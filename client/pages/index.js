@@ -3,13 +3,13 @@ import Navigation from "../components/navbar";
 
 import styles from "../styles/Home.module.css";
 
-export default function Home({ user }) {
+function Home({ data }) {
     return (
         <div className={styles.container}>
             <Meta page="Home" description="Welcome to Matrix Development. We're a small group of developers inspired by our love for programming. We pride ourselves on the things we can do in order to make a difference to people across the world. We strive on becoming a popular development group, not for the money but for the reputation it can bring to us and the opportunities we can earn from this." imageSource="https://cdn.discordapp.com/attachments/891115206338555935/894020157775683684/MatrixBanner.jpg" />
 
             <main className={styles.main}>
-                <Navigation user={user}/>
+                <Navigation data={data}/>
 
                 <h1 className={styles.title}>
                     Welcome to <a href="https://matrixdev.xyz">Matrix Development!</a>
@@ -56,14 +56,13 @@ export default function Home({ user }) {
 
 export async function getServerSideProps() {
     const res = await fetch("http://localhost:8080/api/v1/oauth/details", {
-        credentials: "include"
+        credentials: "include",
+        method: "GET"
     });   
     console.log(res);
     const data = await res.json();
 
-    return {
-        props: {
-            user: data.message
-        }
-    };
+    return { props: { data } };
 };
+
+export default Home;

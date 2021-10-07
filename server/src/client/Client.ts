@@ -4,6 +4,7 @@ import { join } from "path";
 import { configOptions } from "./Config";
 import Configuration from "../structures/Configuration";
 import MatrixUtil from "../structures/Utilities";
+import { MatrixAPI } from "../structures/Interfaces";
 
 declare module "discord-akairo" {
     interface AkairoClient {
@@ -15,6 +16,7 @@ declare module "discord-akairo" {
 };
 
 export default class MatrixClient extends AkairoClient {
+    public API: MatrixAPI;
     public config: Configuration;
     public commandHandler: CommandHandler;
     public inhibitorHandler: InhibitorHandler;
@@ -29,17 +31,26 @@ export default class MatrixClient extends AkairoClient {
             partials: ["CHANNEL", "GUILD_MEMBER", "MESSAGE", "REACTION", "USER"],
         });
 
-        this.config = new Configuration(this, {
+        this.API = {
             apiKey: configOptions.apiKey,
+            errorCodes: {
+                memberNotFound: "MEMBER_NOT_FOUND",
+                userNotFound: "USER_NOT_FOUND",
+                guildNotFound: "GUILD_NOT_FOUND",
+                dataNotReceived: "DATA_NOT_RECEIVED"
+            },
+            urls: {
+                callbackURL: configOptions.urls.callbackURL,
+                redirectURI: configOptions.urls.redirectURI    
+            }
+        };
+
+        this.config = new Configuration(this, {
             clientSecret: configOptions.clientSecret,
             databaseName: configOptions.databaseName,
             defaultPrefix: configOptions.defaultPrefix,
             owners: configOptions.owners,
             token: configOptions.token,
-            urls: {
-                callbackURL: configOptions.urls.callbackURL,
-                redirectURI: configOptions.urls.redirectURI
-            },
             version: configOptions.version
         });
 

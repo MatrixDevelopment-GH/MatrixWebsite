@@ -1,7 +1,7 @@
 import Link from "next/link";
 import PropTypes from "prop-types";
 
-export default function Navigation({ user }) {
+function Navigation({ data }) {
     return (
         <nav className="navbar navbar-expand-lg navbar-dark bg-primary nav-fill w-100">
             <div className="container">
@@ -45,7 +45,7 @@ export default function Navigation({ user }) {
                                 <li><a className="dropdown-item" href="#">Product Three</a></li>
                             </ul>
                         </div>
-                        {user === null ? <Link href="http://localhost:8080/api/v1/oauth/login"><button className="btn btn-light ms-3">Login</button></Link> : <p>{user.username}</p>}
+                        {data.code === "DATA_NOT_RECEIVED" ? <Link href="http://localhost:8080/api/v1/oauth/login"><button className="btn btn-light ms-3">Login</button></Link> : <p>{data.user.username}</p>}
                     </div>
                 </div>
             </div>
@@ -54,5 +54,7 @@ export default function Navigation({ user }) {
 };
 
 Navigation.propTypes = {
-    user: PropTypes.object.isRequired
+    data: PropTypes.object.isRequired
 }
+
+export default Navigation;

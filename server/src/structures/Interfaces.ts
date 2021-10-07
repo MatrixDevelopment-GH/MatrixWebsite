@@ -1,10 +1,21 @@
 import { Command } from "discord-akairo";
-import { Message, User } from "discord.js";
+import { GuildMember, Message, User } from "discord.js";
 import MatrixClient from "../client/Client";
+
+export interface APIErrorCodes {
+    memberNotFound: string;
+    userNotFound: string;
+    guildNotFound: string;
+    dataNotReceived: string;
+};
 
 export interface APIUser {
     user: User
 };
+
+export interface APIMember {
+    user: GuildMember
+}
 
 export interface ConfigURLs {
     callbackURL: string;
@@ -12,13 +23,11 @@ export interface ConfigURLs {
 };
 
 export interface ConfigurationOptions {
-    apiKey: string;
     clientSecret: string;
     databaseName: string;
     defaultPrefix: string;
     owners: string[];
     token: string;
-    urls: ConfigURLs;
     version: string;
 };
 
@@ -28,4 +37,10 @@ export interface ErrorEmbedOptions {
     command?: Command;
     message: Message;
     errorMessage: string;
+};
+
+export interface MatrixAPI {
+    apiKey: string;
+    errorCodes: APIErrorCodes;
+    urls: ConfigURLs;
 };

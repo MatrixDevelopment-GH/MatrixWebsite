@@ -6,7 +6,7 @@ import PropTypes from "prop-types";
  * @param {{ page: string, description: string, imageSource: string }} props
  * @returns 
  */
-export default function Meta({ page, description, imageSource }) {
+function Meta({ page, description, imageSource }) {
     return (
         <Head>
             <meta charset="UTF-8" />
@@ -42,3 +42,5 @@ Meta.propTypes = {
     description: PropTypes.string.isRequired,
     imageSource: PropTypes.string.isRequired
 };
+
+export default Meta;

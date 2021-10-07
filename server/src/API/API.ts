@@ -2,15 +2,19 @@ import express, { Application } from "express";
 import { createServer } from "http";
 import cors from "cors";
 import MatrixClient from "../client/Client";
+import OAuth2 from "../structures/OAuth2";
 
 import MemberRouter from "./routers/MemberRouter";
+import OAuth2Router from "./routers/OAuth2Router";
 
 export default class API {
     protected client: MatrixClient;
     protected server: Application;
+    protected oauth: OAuth2;
 
     public constructor(client: MatrixClient) {
         this.client = client;
+        this.oauth = new OAuth2(this.client);
     };
 
     public start(): void {
@@ -22,6 +26,7 @@ export default class API {
         }));
 
         new MemberRouter(this.server, this.client);
+        new OAuth2Router(this.server, this.client, this.oauth);
 
         createServer(this.server).listen(8888, (): void => console.log(`${this.client.util.time()} | [ Matrix Website API ] Matrix website API is online and running.`));
     };

@@ -8,3 +8,11 @@ export const configOptions = {
     token: "ODU5NDIyODQ4MTk5ODE5Mjg0.YNsd5g.CL4pw1oKb-HazJOeA6hKwAYy5ZM",
     version: version
 };
+
+export const oauthOptions = {
+    callbackURL: "",
+    clientID: "",
+    clientSecret: "",
+    ExpressToken: "",
+    redirectUrl: ""
+}

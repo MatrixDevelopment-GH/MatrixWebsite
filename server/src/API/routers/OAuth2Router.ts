@@ -78,7 +78,7 @@ export default class OAuth2Router {
                 });
         });
 
-        this.router.get("details", async (req: Request, res: Response) => {
+        this.router.get("/details", async (req: Request, res: Response) => {
             const details = await this.oauth.resInfo(req);
             return res.status(200).json({
                 message: details

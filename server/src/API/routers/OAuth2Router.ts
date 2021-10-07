@@ -1,26 +1,17 @@
-import {
-    Router,
-    Request,
-    Response,
-    Application
-} from "express";
-import {
-    AkairoClient
-} from "discord-akairo";
+import { Application, Router, Request, Response } from "express";
+import { oauthOptions } from "../../client/Config";
 import fetch from "node-fetch";
 import session from "express-session";
 import OAuth2 from "../../structures/OAuth2";
-import {
-    oauthOptions
-} from "../../client/Config";
+import MatrixClient from "../../client/Client";
 
 export default class OAuth2Router {
-    protected client: AkairoClient;
+    protected client: MatrixClient;
     protected app: Application;
     protected router: Router;
     protected oauth: OAuth2;
 
-    public constructor(app: Application, client: AkairoClient, oauth: OAuth2) {
+    public constructor(app: Application, client: MatrixClient, oauth: OAuth2) {
         this.app = app;
         this.client = client;
         this.router = Router();
@@ -40,14 +31,10 @@ export default class OAuth2Router {
             })
         );
 
-        this.app.use('/auth', this.router);
+        this.app.use("/auth", this.router);
 
         this.router.get("/login", (req: Request, res: Response) => {
-            return res.redirect(
-                `https://discord.com/api/oauth2/authorize?client_id${oauthOptions.clientID}&redirect_url=${encodeURIComponent(
-            oauthOptions.callbackURL
-        )}&response_type=code&scope=${encodeURIComponent("identidy guilds")}`
-            );
+            return res.redirect(`https://discord.com/api/oauth2/authorize?client_id${this.client.user.id}&redirect_url=${encodeURIComponent(oauthOptions.callbackURL)}&response_type=code&scope=${encodeURIComponent("identify guilds")}`);
         });
 
         this.router.get("/logout", (req: Request, res: Response) => {
@@ -63,7 +50,7 @@ export default class OAuth2Router {
                     },
                     // @ts-ignore
                     body: new URLSearchParams({
-                        client_id: oauthOptions.clientID,
+                        client_id: this.client.user.id,
                         client_secret: oauthOptions.clientSecret,
                         grant_type: "authorization_code",
                         code: req.query.code,
@@ -79,10 +66,8 @@ export default class OAuth2Router {
         });
 
         this.router.get("/details", async (req: Request, res: Response) => {
-            const details = await this.oauth.resInfo(req);
-            return res.status(200).json({
-                message: details
-            });
+            const details = await this.oauth.resolveInformation(req);
+            return res.status(200).json({ message: details });
         });
-    }
-}
+    };
+};

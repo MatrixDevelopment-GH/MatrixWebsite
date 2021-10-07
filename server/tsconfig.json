@@ -2,7 +2,7 @@
     "compilerOptions": {
         "module": "commonjs",
         "target": "es2018",
-        "outDir": "src/dist",
+        "outDir": "dist",
         "lib": [
             "ESNext",
             "ESNext.Array",
@@ -22,7 +22,6 @@
     },
     "include": [
         "src/**/*",
-        "!dist/**/*"
     ],
     "exclude": [
         "node_modules"

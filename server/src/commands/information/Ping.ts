@@ -6,6 +6,7 @@ export default class PingCommand extends Command {
     constructor() {
         super("ping", {
             category: "Information",
+            aliases: ["ping"],
             description: {
                 content: "Check the latency of the ping to the Discord API.",
                 usage: "ping",

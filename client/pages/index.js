@@ -55,10 +55,10 @@ export default function Home({ user }) {
 };
 
 export async function getServerSideProps() {
-    const res = await fetch("http://localhost:8080/api/v1/auth/details", {
+    const res = await fetch("http://localhost:8080/api/v1/oauth/details", {
         credentials: "include"
     });   
-    console.log(res.message);
+    console.log(res);
     const data = await res.json();
 
     return {

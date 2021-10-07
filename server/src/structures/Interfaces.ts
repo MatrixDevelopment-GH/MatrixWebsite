@@ -1,6 +1,10 @@
 import { Command } from "discord-akairo";
-import { Message } from "discord.js";
+import { Message, User } from "discord.js";
 import MatrixClient from "../client/Client";
+
+export interface APIUser {
+    user: User
+};
 
 export interface ConfigURLs {
     callbackURL: string;

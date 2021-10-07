@@ -3,7 +3,7 @@ import PropTypes from "prop-types";
 
 export default function Navigation({ user }) {
     return (
-        <nav className="navbar navbar-expand-lg navbar-dark bg-primary">
+        <nav className="navbar navbar-expand-lg navbar-dark bg-primary nav-fill w-100">
             <div className="container">
                 <a className="navbar-brand" href="#"><img src="/public/images/vercel.svg" alt="Logo" className="img-fluid" /></a>
                 <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
@@ -45,7 +45,7 @@ export default function Navigation({ user }) {
                                 <li><a className="dropdown-item" href="#">Product Three</a></li>
                             </ul>
                         </div>
-                        {user ? <Link href="http://localhost:8080/api/v1/auth/login"><button className="btn btn-light ms-3">Login</button></Link> : <p>{user.id}</p>}
+                        {user === null ? <Link href="http://localhost:8080/api/v1/oauth/login"><button className="btn btn-light ms-3">Login</button></Link> : <p>{user.username}</p>}
                     </div>
                 </div>
             </div>

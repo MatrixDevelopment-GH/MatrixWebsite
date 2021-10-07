@@ -1,5 +1,5 @@
+import { APIUser } from "./Interfaces";
 import { Request } from "express";
-import { User } from "discord.js";
 import fetch from "node-fetch";
 import MatrixClient from "../client/Client";
 
@@ -16,18 +16,20 @@ export default class OAuth2 {
         this.client = client;
     };
 
-    public async resolveInformation(req: Request): Promise <User | null> {
+    public async resolveInformation(req: Request): Promise <APIUser | null> {
         if (!req.session.token) return null;
 
-        const userReq = await fetch("https://discord.com/api/users/@me", {
+        const userReq = await fetch("https://discord.com/api/users/@me", { 
             headers: {
-                Authorization: `Bearer ${req.session.token}`,
-            },
+                "Authorization": `Bearer ${req.session.token}`
+            }
         });
 
-        const user: User = await userReq.json();
+        const user = await userReq.json(); 
         if (!user.id) return null;
 
-        return user;
+        return {
+            user: user
+        };
     };
 };

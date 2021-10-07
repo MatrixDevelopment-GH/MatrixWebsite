@@ -21,7 +21,9 @@ export default class MemberRouter {
             const member: GuildMember = await guild.members.fetch(req.params.id);
             if (!member) return res.status(404).send({ message: "Error 404: Member was not found." });
 
-            return res.status(200).send(member);
+            return res.status(200).send({
+                member: member
+            });
         });
     };
 };

@@ -1,5 +1,5 @@
-import { AkairoClient, CommandHandler, ListenerHandler } from "discord-akairo";
-import { Message } from "discord.js";
+import { AkairoClient, CommandHandler, InhibitorHandler, ListenerHandler } from "discord-akairo";
+import { Message, MessageEmbed } from "discord.js";
 import { join } from "path";
 import { configOptions } from "./Config";
 import Configuration from "../structures/Configuration";
@@ -9,6 +9,7 @@ declare module "discord-akairo" {
     interface AkairoClient {
         commandHandler: CommandHandler;
         config: Configuration;
+        inhibitorHandler: InhibitorHandler;
         listenerHandler: ListenerHandler;
     }
 };
@@ -16,6 +17,7 @@ declare module "discord-akairo" {
 export default class MatrixClient extends AkairoClient {
     public config: Configuration;
     public commandHandler: CommandHandler;
+    public inhibitorHandler: InhibitorHandler;
     public listenerHandler: ListenerHandler;
     public util: MatrixUtil;
 
@@ -46,10 +48,18 @@ export default class MatrixClient extends AkairoClient {
             allowMention: true,
             argumentDefaults: {
                 prompt: {
-                    cancelWord: "cancel" || "Cancel"
-                }
+                    modifyRetry: (_: Message, str: string): string => `${str}\n\nType \`cancel\` to cancel the command.`,
+                    timeout: "You took too long to respond. This command has now been cancelled.",
+                    ended: "You exceeded the maximum amount of retries.",
+                    cancel: "This command has been cancelled.",
+                    cancelWord: "cancel" || "Cancel",
+                    retries: 3,
+                    time: 3e4
+                },
+                otherwise: ""
             },
             commandUtil: true,
+            commandUtilLifetime: 3e5,
             defaultCooldown: 6e4,
             directory: join(__dirname, "..", "commands"),
             fetchMembers: true,
@@ -58,6 +68,10 @@ export default class MatrixClient extends AkairoClient {
             ignorePermissions: this.config.owners,
             prefix: this.config.defaultPrefix,
             storeMessages: true
+        });
+
+        this.inhibitorHandler = new InhibitorHandler(this, {
+            directory: join(__dirname, "..", "inhibitors")
         });
 
         this.listenerHandler = new ListenerHandler(this, {
@@ -69,6 +83,7 @@ export default class MatrixClient extends AkairoClient {
 
     private init(): void {
         this.commandHandler.useListenerHandler(this.listenerHandler);
+        this.commandHandler.useInhibitorHandler(this.inhibitorHandler);
         this.listenerHandler.setEmitters({
             commandHandler: this.commandHandler,
             listenerHandler: this.listenerHandler,

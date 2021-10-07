@@ -4,6 +4,7 @@ import cors from "cors";
 import MatrixClient from "../client/Client";
 import OAuth2 from "../structures/OAuth2";
 
+import InviteRouter from "./routers/InviteRouter";
 import MemberRouter from "./routers/MemberRouter";
 import OAuth2Router from "./routers/OAuth2Router";
 
@@ -25,9 +26,10 @@ export default class API {
             origin: true
         }));
 
+        new InviteRouter(this.server, this.client);
         new MemberRouter(this.server, this.client);
         new OAuth2Router(this.server, this.client, this.oauth);
 
-        createServer(this.server).listen(8888, (): void => console.log(`${this.client.util.time()} | [ Matrix API ] Matrix website API member and OAuth2 routers are online and running.`));
+        createServer(this.server).listen(8080, (): void => console.log(`${this.client.util.time()} | [ Matrix API ] Matrix website API member and OAuth2 routers are online and running.`));
     };
 };

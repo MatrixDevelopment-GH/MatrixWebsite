@@ -28,18 +28,18 @@ export default class OAuth2Router {
             },
         }));
 
-        this.app.use("/auth", this.router);
+        this.app.use("/api/v1", this.router);
 
-        this.router.get("/login", (req: Request, res: Response) => {
-            return res.redirect(`https://discord.com/api/oauth2/authorize?client_id${this.client.user.id}&redirect_url=${encodeURIComponent(this.client.config.urls.callbackURL)}&response_type=code&scope=${encodeURIComponent("identify guilds")}`);
+        this.router.get("/auth/login", (req: Request, res: Response) => {
+            return res.redirect(`https://discord.com/api/oauth2/authorize?client_id=${this.client.user.id}&redirect_url=${encodeURIComponent(this.client.config.urls.callbackURL)}&response_type=code&scope=${encodeURIComponent("identify guilds")}`);
         });
 
-        this.router.get("/logout", (req: Request, res: Response) => {
+        this.router.get("/auth/logout", (req: Request, res: Response) => {
             req.session.destroy(null);
             return res.redirect(this.client.config.urls.redirectURI);
         });
 
-        this.router.get("/callback", (req: Request, res: Response) => {
+        this.router.get("/auth/callback", (req: Request, res: Response) => {
             fetch("https://discord.com/api/oauth/token", {
                 method: "POST",
                 headers: {
@@ -62,7 +62,7 @@ export default class OAuth2Router {
                 });
         });
 
-        this.router.get("/details", async (req: Request, res: Response) => {
+        this.router.get("/auth/details", async (req: Request, res: Response) => {
             const details = await this.oauth.resolveInformation(req);
             return res.status(200).json({ message: details });
         });

@@ -3,7 +3,7 @@ import PropTypes from "prop-types";
 
 /**
  * The meta tag components containing the mtea data for web pages.
- * @param {{ page: string, description: string, imageSource: string }} metaOptions
+ * @param {{ page: string, description: string, imageSource: string }} props
  * @returns 
  */
 export default function Meta({ page, description, imageSource }) {

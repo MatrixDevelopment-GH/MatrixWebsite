@@ -1,4 +1,7 @@
-export default function Navigation() {
+import Link from "next/link";
+import PropTypes from "prop-types";
+
+export default function Navigation({ user }) {
     return (
         <nav className="navbar navbar-expand-lg navbar-dark bg-primary">
             <div className="container">
@@ -42,10 +45,14 @@ export default function Navigation() {
                                 <li><a className="dropdown-item" href="#">Product Three</a></li>
                             </ul>
                         </div>
-                        <button className="btn btn-light ms-3">Login</button>
+                        {user ? <Link href="http://localhost:8080/api/v1/auth/login"><button className="btn btn-light ms-3">Login</button></Link> : <p>{user.id}</p>}
                     </div>
                 </div>
             </div>
         </nav>
     );
 };
+
+Navigation.propTypes = {
+    user: PropTypes.object.isRequired
+}

@@ -12,9 +12,9 @@ export default class MemberRouter {
         this.client = client;
         this.router = Router();
 
-        this.app.use(this.router);
+        this.app.use("/api/v1", this.router);
 
-        this.router.get("/api/v1/get/members/:id", async (req: Request, res: Response) => {
+        this.router.get("/get/members/:id", async (req: Request, res: Response) => {
             const guild: Guild = this.client.guilds.cache.get("755687537753718815"); // Matrix Development server 
             if (!guild) return res.status(404).send({ message: "Error 404: Server was not found. "});
 

@@ -4,11 +4,7 @@
     "description": "The official website for Matrix Development.",
     "main": "server/dist/Index.js",
     "scripts": {
-<<<<<<< HEAD
         "start": "tsc && node dist/Index.js"
-=======
-        "start": "cd server && tsc && node dist/Index.js"
->>>>>>> 651c87f501122c95d81b9d309ecda4cd774836d5
     },
     "repository": {
         "type": "git",

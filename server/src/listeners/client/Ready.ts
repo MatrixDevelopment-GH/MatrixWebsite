@@ -1,9 +1,6 @@
 import { Listener, version as akairo_version } from "discord-akairo";
 import { version } from "discord.js";
-<<<<<<< HEAD
 import API from "../../API/API";
-=======
->>>>>>> 651c87f501122c95d81b9d309ecda4cd774836d5
 import MatrixClient from "../../client/Client";
 
 export default class ReadyListener extends Listener {
@@ -37,11 +34,8 @@ export default class ReadyListener extends Listener {
                 status: "online"
             });
 
-<<<<<<< HEAD
             new API(client).start();
 
-=======
->>>>>>> 651c87f501122c95d81b9d309ecda4cd774836d5
             return console.log(`${client.util.time()} | [ MatrixClient ] ${client.user.tag} is ready and online | Status: ${statuses[client.user.presence.status]} | Websocket Ping: ${client.ws.ping.toFixed(2)}ms`); 
         } catch (error) {
             return console.log(`${client.util.time()} | [ Matrix Client ]: ${error.stack}`);

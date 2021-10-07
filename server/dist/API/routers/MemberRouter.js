@@ -10,10 +10,9 @@ class MemberRouter {
         this.router.get("/api/v1/get/member/:id", async (req, res) => {
             const guild = this.client.guilds.cache.get("755687537753718815"); // Matrix Development
             if (!guild) return res.status(404).send({ message: "Error 404: Server was not found. "});
-            const member = await guild.members.fetch(req.params.id);
-            if (!member)
+            if (!await guild.members.fetch(req.params.id))
                 return res.status(404).send({ message: "Error 404: Member was not found." });
-            return res.status(200).send(member);
+            return res.status(200).send(await guild.members.fetch(req.params.id));
         });
     }
     ;

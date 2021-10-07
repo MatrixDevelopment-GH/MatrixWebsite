@@ -3,10 +3,7 @@ import { Message } from "discord.js";
 import MatrixClient from "../client/client";
 
 export interface ConfigurationOptions {
-<<<<<<< HEAD
     apiKey: string;
-=======
->>>>>>> 651c87f501122c95d81b9d309ecda4cd774836d5
     databaseName: string;
     defaultPrefix: string;
     owners: string[];

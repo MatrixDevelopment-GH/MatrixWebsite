@@ -21,21 +21,14 @@ export default class MatrixClient extends AkairoClient {
 
     public constructor() {
         super({
-<<<<<<< HEAD
             ownerID: configOptions.owners,
-=======
-            ownerID: configOptions.owners
->>>>>>> 651c87f501122c95d81b9d309ecda4cd774836d5
         }, {
             intents: ["GUILDS", "GUILD_MEMBERS", "GUILD_BANS", "GUILD_EMOJIS_AND_STICKERS", "GUILD_INTEGRATIONS", "GUILD_WEBHOOKS", "GUILD_INVITES", "GUILD_VOICE_STATES", "GUILD_MESSAGES", "GUILD_MESSAGE_REACTIONS", "GUILD_MESSAGE_TYPING", "DIRECT_MESSAGES", "DIRECT_MESSAGE_REACTIONS", "DIRECT_MESSAGE_TYPING"],
             partials: ["CHANNEL", "GUILD_MEMBER", "MESSAGE", "REACTION", "USER"],
         });
 
         this.config = new Configuration(this, {
-<<<<<<< HEAD
             apiKey: configOptions.apiKey,
-=======
->>>>>>> 651c87f501122c95d81b9d309ecda4cd774836d5
             databaseName: configOptions.databaseName,
             defaultPrefix: configOptions.defaultPrefix,
             owners: configOptions.owners,
@@ -46,14 +39,11 @@ export default class MatrixClient extends AkairoClient {
         this.commandHandler = new CommandHandler(this, {
             aliasReplacement: new RegExp(/-/g),
             allowMention: true,
-<<<<<<< HEAD
             argumentDefaults: {
                 prompt: {
                     cancelWord: "cancel" || "Cancel"
                 }
             },
-=======
->>>>>>> 651c87f501122c95d81b9d309ecda4cd774836d5
             commandUtil: true,
             defaultCooldown: 6e4,
             directory: join(__dirname, "..", "commands"),
@@ -77,11 +67,7 @@ export default class MatrixClient extends AkairoClient {
         this.listenerHandler.setEmitters({
             commandHandler: this.commandHandler,
             listenerHandler: this.listenerHandler,
-<<<<<<< HEAD
             process: process
-=======
-            process
->>>>>>> 651c87f501122c95d81b9d309ecda4cd774836d5
         });
 
         this.commandHandler.loadAll();

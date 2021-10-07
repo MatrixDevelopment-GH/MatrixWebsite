@@ -2,7 +2,7 @@
     "compilerOptions": {
         "module": "commonjs",
         "target": "es2018",
-        "outDir": "dist",
+        "outDir": "src/dist",
         "lib": [
             "ESNext",
             "ESNext.Array",
@@ -21,7 +21,8 @@
         "emitDecoratorMetadata": true
     },
     "include": [
-        "src/**/*"
+        "src/**/*",
+        "!dist/**/*"
     ],
     "exclude": [
         "node_modules"

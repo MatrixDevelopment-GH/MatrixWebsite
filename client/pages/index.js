@@ -120,7 +120,7 @@ export default function Home() {
                 >
                     Powered by{' '}
                     <span className={styles.logo}>
-                        <Image src="../public/imagesvercel.svg" alt="Vercel Logo" width={72} height={16} />
+                        <Image src="/public/images/vercel.svg" alt="Vercel Logo" width={72} height={16} />
                     </span>
                 </a>
             </footer>

@@ -1,31 +1,8 @@
 export default function Navigation() {
-    /** @type {{ isOpen: false }} */
-    this.state = {
-        isOpen: false
-    };
-
-    /** @type {{}} */
-    this.propTypes = {};
-
-    this.toggleCollapse = () => {
-        this.setState({ isOpen: !this.state.isOpen });
-    };
-
-    this.user = this.props.user;
-
-    /**
-     * @type {boolean}
-     * @returns 
-     */
-    this.isLoggedIn = () => {
-        if (!this.user == null) return true;
-        return false;
-    };
-
     return (
         <nav className="navbar navbar-expand-lg navbar-dark bg-primary">
             <div className="container">
-                <a className="navbar-brand" href="#"><img src="/images/MarkupTag-white-logo.png" alt="Logo" className="img-fluid" /></a>
+                <a className="navbar-brand" href="#"><img src="/public/images/vercel.svg" alt="Logo" className="img-fluid" /></a>
                 <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
                     <span className="navbar-toggler-icon"></span>
                 </button>

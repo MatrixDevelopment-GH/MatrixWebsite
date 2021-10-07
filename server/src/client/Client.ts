@@ -29,10 +29,15 @@ export default class MatrixClient extends AkairoClient {
 
         this.config = new Configuration(this, {
             apiKey: configOptions.apiKey,
+            clientSecret: configOptions.clientSecret,
             databaseName: configOptions.databaseName,
             defaultPrefix: configOptions.defaultPrefix,
             owners: configOptions.owners,
             token: configOptions.token,
+            urls: {
+                callbackURL: configOptions.urls.callbackURL,
+                redirectURI: configOptions.urls.redirectURI
+            },
             version: configOptions.version
         });
 

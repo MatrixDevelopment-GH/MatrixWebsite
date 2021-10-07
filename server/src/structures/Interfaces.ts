@@ -2,12 +2,19 @@ import { Command } from "discord-akairo";
 import { Message } from "discord.js";
 import MatrixClient from "../client/Client";
 
+export interface ConfigURLs {
+    callbackURL: string;
+    redirectURI: string;
+};
+
 export interface ConfigurationOptions {
     apiKey: string;
+    clientSecret: string;
     databaseName: string;
     defaultPrefix: string;
     owners: string[];
     token: string;
+    urls: ConfigURLs;
     version: string;
 };
 

@@ -1,5 +1,4 @@
 import { Application, Router, Request, Response } from "express";
-import { oauthOptions } from "../../client/Config";
 import fetch from "node-fetch";
 import session from "express-session";
 import OAuth2 from "../../structures/OAuth2";
@@ -17,51 +16,49 @@ export default class OAuth2Router {
         this.router = Router();
         this.oauth = oauth;
 
-        this.app.use(
-            session({
-                secret: oauthOptions.ExpressToken,
-                resave: false,
-                saveUninitialized: false,
-                cookie: {
-                    secure: "auto",
-                    sameSite: false,
-                    httpOnly: false,
-                    maxAge: 6048e5,
-                },
-            })
-        );
+        this.app.use(session({
+            secret: this.client.config.apiKey,
+            resave: false,
+            saveUninitialized: false,
+            cookie: {
+                secure: "auto",
+                sameSite: false,
+                httpOnly: false,
+                maxAge: 6048e5,
+            },
+        }));
 
         this.app.use("/auth", this.router);
 
         this.router.get("/login", (req: Request, res: Response) => {
-            return res.redirect(`https://discord.com/api/oauth2/authorize?client_id${this.client.user.id}&redirect_url=${encodeURIComponent(oauthOptions.callbackURL)}&response_type=code&scope=${encodeURIComponent("identify guilds")}`);
+            return res.redirect(`https://discord.com/api/oauth2/authorize?client_id${this.client.user.id}&redirect_url=${encodeURIComponent(this.client.config.urls.callbackURL)}&response_type=code&scope=${encodeURIComponent("identify guilds")}`);
         });
 
         this.router.get("/logout", (req: Request, res: Response) => {
             req.session.destroy(null);
-            return res.redirect(oauthOptions.redirectUrl);
+            return res.redirect(this.client.config.urls.redirectURI);
         });
 
         this.router.get("/callback", (req: Request, res: Response) => {
             fetch("https://discord.com/api/oauth/token", {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/x-www-urlencoded",
-                    },
-                    // @ts-ignore
-                    body: new URLSearchParams({
-                        client_id: this.client.user.id,
-                        client_secret: oauthOptions.clientSecret,
-                        grant_type: "authorization_code",
-                        code: req.query.code,
-                        redirect_uri: oauthOptions.callbackURL,
-                        scope: "identify",
-                    }),
-                })
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/x-www-urlencoded",
+                },
+                // @ts-ignore
+                body: new URLSearchParams({
+                    client_id: this.client.user.id,
+                    client_secret: this.client.config.clientSecret,
+                    grant_type: "authorization_code",
+                    code: req.query.code,
+                    redirect_uri: this.client.config.urls.callbackURL,
+                    scope: "identify",
+                }),
+            })
                 .then((res) => res.json())
                 .then((res) => {
                     req.session.token = res["access_token"];
-                    res.redirect(oauthOptions.redirectUrl);
+                    res.redirect(this.client.config.urls.redirectURI);
                 });
         });
 

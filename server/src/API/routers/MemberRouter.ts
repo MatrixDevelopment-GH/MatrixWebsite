@@ -1,0 +1,26 @@
+import { Application, Router, Request, Response } from "express";
+import { Guild, GuildMember } from "discord.js";
+import MatrixClient from "../../client/Client";
+
+export default class MemberRouter {
+    protected app: Application;
+    protected client: MatrixClient;
+    protected router: Router;
+
+    public constructor(app: Application, client: MatrixClient) {
+        this.app = app;
+        this.client = client;
+        this.router = Router();
+
+        this.app.use(this.router);
+
+        this.router.get("/api/v1/get/member/:id", async (req: Request, res: Response) => {
+            const guild: Guild = this.client.guilds.cache.get("755687537753718815"); // Matrix Development
+            if (!guild) return res.status(404).send({ message: "Error 404: Server was not found. "});
+            const member: GuildMember = await guild.members.fetch(req.params.id);
+            if (!member) return res.status(404).send({ message: "Error 404: Member was not found." });
+
+            return res.status(200).send(member);
+        });
+    };
+};

@@ -1,12 +1,9 @@
 import { Command } from "discord-akairo";
 import { Message } from "discord.js";
-import MatrixClient from "../client/client";
+import MatrixClient from "../client/Client";
 
 export interface ConfigurationOptions {
-<<<<<<< HEAD
     apiKey: string;
-=======
->>>>>>> 651c87f501122c95d81b9d309ecda4cd774836d5
     databaseName: string;
     defaultPrefix: string;
     owners: string[];
@@ -21,3 +18,20 @@ export interface ErrorEmbedOptions {
     message: Message;
     errorMessage: string;
 };
+
+export interface APIUser {
+    id: string;
+    username: string;
+    discriminator: string;
+    avatar: string;
+    guilds: APIGuildMin[];
+    admin: boolean;
+}
+  
+  export interface APIGuildMin {
+    id: string;
+    name: string;
+    icon: string;
+    admin: boolean;
+    invited: boolean;
+}

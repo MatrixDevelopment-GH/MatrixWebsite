@@ -1,4 +1,5 @@
 import { Application, Router, Request, Response } from "express";
+
 import MatrixClient from "../../client/Client";
 
 export default class InviteRouter {

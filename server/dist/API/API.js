@@ -4,12 +4,12 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 const express_1 = __importDefault(require("express"));
-const http_1 = require("http");
-const cors_1 = __importDefault(require("cors"));
-const OAuth2_1 = __importDefault(require("../structures/OAuth2"));
 const InviteRouter_1 = __importDefault(require("./routers/InviteRouter"));
 const MemberRouter_1 = __importDefault(require("./routers/MemberRouter"));
+const OAuth2_1 = __importDefault(require("../structures/OAuth2"));
 const OAuth2Router_1 = __importDefault(require("./routers/OAuth2Router"));
+const http_1 = require("http");
+const cors_1 = __importDefault(require("cors"));
 class API {
     constructor(client) {
         this.client = client;

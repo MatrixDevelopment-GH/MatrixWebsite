@@ -13,8 +13,8 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 const discord_akairo_1 = require("discord-akairo");
-const discord_js_1 = require("discord.js");
 const API_1 = __importDefault(require("../../API/API"));
+const discord_js_1 = require("discord.js");
 class ReadyListener extends discord_akairo_1.Listener {
     constructor() {
         super("ready", {

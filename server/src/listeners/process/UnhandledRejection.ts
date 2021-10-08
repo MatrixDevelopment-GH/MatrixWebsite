@@ -1,4 +1,5 @@
 import { Listener } from "discord-akairo";
+
 import MatrixClient from "../../client/Client";
 
 export default class UnhandledRejectionListener extends Listener {

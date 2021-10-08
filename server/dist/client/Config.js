@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.configOptions = void 0;
-const package_json_1 = require("../../package.json");
 exports.configOptions = {
     apiKey: "O#\"ZJI{we[FX1/A4LwAH2:QQ#`hb--(uAgDzgy$@Upt*($SZDtwpvXnz_3Vt9K@",
     clientSecret: "j_rOBHHKXGpGqKA40p3Qz_lkk5rzpEbm",
@@ -13,5 +12,5 @@ exports.configOptions = {
         callbackURL: "http://localhost:8080/api/v1/oauth/callback",
         redirectURI: "http://localhost:3000"
     },
-    version: package_json_1.version
+    version: "1.0.0"
 };

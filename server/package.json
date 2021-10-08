@@ -1,23 +1,24 @@
 {
     "name": "server",
     "version": "1.0.0",
-    "description": "The official website for Matrix Development.",
+    "description": "The official website API and bot for Matrix Development.",
     "main": "server/dist/Index.js",
     "scripts": {
-        "start": "tsc && node dist/Index.js"
+        "dev": "tsc && node dist/Index.js"
     },
     "repository": {
         "type": "git",
-        "url": "+https://github.com/MatrixDevelopment-GH/MatrixWebsite.git"
+        "url": "+https://github.com/Ascendus/MatrixWebsite.git"
     },
     "keywords": [
         "Matrix",
         "Development"
     ],
-    "author": "Matrix Development",
+    "author": "Ascendus",
+    "contributors": ["Ascendus", "lucaslah"],
     "license": "ISC",
     "bugs": {
-        "url": "https://github.com/MatrixDevelopment-GH/MatrixWebsite/issues"
+        "url": "https://github.com/Ascendus/MatrixWebsite/issues"
     },
     "dependencies": {
         "@types/cors": "^2.8.12",

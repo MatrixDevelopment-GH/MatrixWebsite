@@ -1,4 +1,13 @@
 "use strict";
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
 Object.defineProperty(exports, "__esModule", { value: true });
 const express_1 = require("express");
 class InviteRouter {
@@ -7,12 +16,11 @@ class InviteRouter {
         this.client = client;
         this.router = (0, express_1.Router)();
         this.app.use("/api/v1", this.router);
-        this.router.get("/invite/server", async (req, res) => {
+        this.router.get("/invite/server", (req, res) => __awaiter(this, void 0, void 0, function* () {
             return res.redirect("https://discord.gg/s8rg88XF7N");
-        });
+        }));
     }
     ;
 }
 exports.default = InviteRouter;
 ;
-//# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJmaWxlIjoiSW52aXRlUm91dGVyLmpzIiwic291cmNlUm9vdCI6IiIsInNvdXJjZXMiOlsiLi4vLi4vLi4vLi4vc3JjL0FQSS9yb3V0ZXJzL0ludml0ZVJvdXRlci50cyJdLCJuYW1lcyI6W10sIm1hcHBpbmdzIjoiOztBQUFBLHFDQUFpRTtBQUdqRSxNQUFxQixZQUFZO0lBSzdCLFlBQW1CLEdBQWdCLEVBQUUsTUFBb0I7UUFDckQsSUFBSSxDQUFDLEdBQUcsR0FBRyxHQUFHLENBQUM7UUFDZixJQUFJLENBQUMsTUFBTSxHQUFHLE1BQU0sQ0FBQztRQUNyQixJQUFJLENBQUMsTUFBTSxHQUFHLElBQUEsZ0JBQU0sR0FBRSxDQUFDO1FBRXZCLElBQUksQ0FBQyxHQUFHLENBQUMsR0FBRyxDQUFDLFNBQVMsRUFBRSxJQUFJLENBQUMsTUFBTSxDQUFDLENBQUM7UUFFckMsSUFBSSxDQUFDLE1BQU0sQ0FBQyxHQUFHLENBQUMsZ0JBQWdCLEVBQUUsS0FBSyxFQUFFLEdBQVksRUFBRSxHQUFhLEVBQUUsRUFBRTtZQUNwRSxPQUFPLEdBQUcsQ0FBQyxRQUFRLENBQUMsK0JBQStCLENBQUMsQ0FBQztRQUN6RCxDQUFDLENBQUMsQ0FBQztJQUNQLENBQUM7SUFBQSxDQUFDO0NBQ0w7QUFoQkQsK0JBZ0JDO0FBQUEsQ0FBQyIsInNvdXJjZXNDb250ZW50IjpbImltcG9ydCB7IEFwcGxpY2F0aW9uLCBSb3V0ZXIsIFJlcXVlc3QsIFJlc3BvbnNlIH0gZnJvbSBcImV4cHJlc3NcIjtcclxuaW1wb3J0IE1hdHJpeENsaWVudCBmcm9tIFwiLi4vLi4vY2xpZW50L0NsaWVudFwiO1xyXG5cclxuZXhwb3J0IGRlZmF1bHQgY2xhc3MgSW52aXRlUm91dGVyIHtcclxuICAgIHByb3RlY3RlZCBhcHA6IEFwcGxpY2F0aW9uO1xyXG4gICAgcHJvdGVjdGVkIGNsaWVudDogTWF0cml4Q2xpZW50O1xyXG4gICAgcHJvdGVjdGVkIHJvdXRlcjogUm91dGVyO1xyXG5cclxuICAgIHB1YmxpYyBjb25zdHJ1Y3RvcihhcHA6IEFwcGxpY2F0aW9uLCBjbGllbnQ6IE1hdHJpeENsaWVudCkge1xyXG4gICAgICAgIHRoaXMuYXBwID0gYXBwO1xyXG4gICAgICAgIHRoaXMuY2xpZW50ID0gY2xpZW50O1xyXG4gICAgICAgIHRoaXMucm91dGVyID0gUm91dGVyKCk7XHJcblxyXG4gICAgICAgIHRoaXMuYXBwLnVzZShcIi9hcGkvdjFcIiwgdGhpcy5yb3V0ZXIpO1xyXG5cclxuICAgICAgICB0aGlzLnJvdXRlci5nZXQoXCIvaW52aXRlL3NlcnZlclwiLCBhc3luYyAocmVxOiBSZXF1ZXN0LCByZXM6IFJlc3BvbnNlKSA9PiB7XHJcbiAgICAgICAgICAgIHJldHVybiByZXMucmVkaXJlY3QoXCJodHRwczovL2Rpc2NvcmQuZ2cvczhyZzg4WEY3TlwiKTtcclxuICAgICAgICB9KTtcclxuICAgIH07XHJcbn07Il19

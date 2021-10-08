@@ -1,29 +1,31 @@
 {
     "compilerOptions": {
+        "target": "es6",
         "module": "commonjs",
-        "target": "es2018",
+        "declaration": false,
         "outDir": "dist",
-        "lib": [
-            "ESNext",
-            "ESNext.Array",
-            "ESNext.AsyncIterable",
-            "ESNext.Intl",
-            "ESNext.Symbol",
-            "DOM"
-        ],
-        "sourceMap": false,
-        "inlineSourceMap": true,
-        "resolveJsonModule": true,
-        "inlineSources": true,
-        "incremental": true,
-        "esModuleInterop": true,
+        "emitDecoratorMetadata": true,
         "experimentalDecorators": true,
-        "emitDecoratorMetadata": true
+        "esModuleInterop": true,
+        "resolveJsonModule": true,
+        "sourceMap": false,
+        "typeRoots": [
+            "./node_modules/@types"
+        ],
+        "lib": [
+            "esnext"
+        ]
     },
     "include": [
-        "src/**/*",
+        "src/**/*.ts"
     ],
     "exclude": [
-        "node_modules"
-    ]
+        "node_modules",
+        "dist"
+    ],
+    "ts-node": {
+        "compilerOptions": {
+            "module": "commonjs"
+        }
+    }
 }

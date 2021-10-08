@@ -33,7 +33,7 @@ function Navigation({ data }) {
                         <li className="nav-item">
                             <a className="nav-link" href="#">Contact Us</a>
                         </li>
-                    </ul>
+                    </ul>   
                     <div className="d-flex">
                         <div className="dropdown">
                             <button className="btn btn-light dropdown-toggle" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">

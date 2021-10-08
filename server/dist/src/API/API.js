@@ -1,0 +1,34 @@
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = __importDefault(require("express"));
+const http_1 = require("http");
+const cors_1 = __importDefault(require("cors"));
+const OAuth2_1 = __importDefault(require("../structures/OAuth2"));
+const InviteRouter_1 = __importDefault(require("./routers/InviteRouter"));
+const MemberRouter_1 = __importDefault(require("./routers/MemberRouter"));
+const OAuth2Router_1 = __importDefault(require("./routers/OAuth2Router"));
+class API {
+    constructor(client) {
+        this.client = client;
+        this.oauth = new OAuth2_1.default(this.client);
+    }
+    ;
+    start() {
+        this.server = (0, express_1.default)();
+        this.server.use(express_1.default.json());
+        this.server.use((0, cors_1.default)({
+            credentials: true,
+            origin: true
+        }));
+        new InviteRouter_1.default(this.server, this.client);
+        new MemberRouter_1.default(this.server, this.client);
+        new OAuth2Router_1.default(this.server, this.client, this.oauth);
+        (0, http_1.createServer)(this.server).listen(8080, () => console.log(`${this.client.util.time()} | [ Matrix API ] Matrix website API member and OAuth2 routers are online and running.`));
+    }
+    ;
+}
+exports.default = API;
+;

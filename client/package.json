@@ -1,6 +1,7 @@
 {
     "name": "client",
     "version": "0.1.0",
+    "description": "The official website For Matrix Development.",
     "private": true,
     "scripts": {
         "dev": "next dev",
@@ -8,6 +9,20 @@
         "start": "next start",
         "lint": "next lint",
         "init": "npm run build && npm start"
+    },
+    "repository": {
+        "type": "git",
+        "url": "+https://github.com/Ascendus/MatrixWebsite.git"
+    },
+    "keywords": [
+        "Matrix",
+        "Development"
+    ],
+    "author": "Ascendus",
+    "contributors": ["Ascendus", "lucaslah"],
+    "license": "ISC",
+    "bugs": {
+        "url": "https://github.com/Ascendus/MatrixWebsite/issues"
     },
     "dependencies": {
         "@widgetbot/react-embed": "^1.4.0",

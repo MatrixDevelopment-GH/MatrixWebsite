@@ -1,6 +1,11 @@
 import Link from "next/link";
 import PropTypes from "prop-types";
 
+const isLoggedin = (data) => {
+    if (data == null || data.code === "DATA_NOT_RECEIVED") return false;
+    return true;
+}
+
 function Navigation({ data }) {
     return (
         <nav className="navbar navbar-expand-lg navbar-dark bg-primary nav-fill w-100">
@@ -33,7 +38,7 @@ function Navigation({ data }) {
                         <li className="nav-item">
                             <a className="nav-link" href="#">Contact Us</a>
                         </li>
-                    </ul>   
+                    </ul>
                     <div className="d-flex">
                         <div className="dropdown">
                             <button className="btn btn-light dropdown-toggle" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
@@ -45,7 +50,11 @@ function Navigation({ data }) {
                                 <li><a className="dropdown-item" href="#">Product Three</a></li>
                             </ul>
                         </div>
-                        {data.code === "DATA_NOT_RECEIVED" ? <Link href="http://localhost:8080/api/v1/oauth/login"><button className="btn btn-light ms-3">Login</button></Link> : <p>{data.user.username}</p>}
+                        {isLoggedin() ? (
+                            <p>{data.user.username}</p>
+                        ) : (
+                            <Link href="http://localhost:8080/api/v1/oauth/login"><button className="btn btn-light ms-3">Login</button></Link>
+                        )}
                     </div>
                 </div>
             </div>

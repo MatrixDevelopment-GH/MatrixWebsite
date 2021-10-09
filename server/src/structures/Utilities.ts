@@ -71,4 +71,9 @@ export default class MatrixUtil {
         if (page < 1 || page > maxPages) return;
         return arr.slice((page - 1) * itemsPerPage, page * itemsPerPage);
     };
+
+    public permission(permission: string) {
+        const permissionString: string = permission.replace(/_/g, " ").toLowerCase().replace(/guild/g, "server").split(" ").map(word => word.charAt(0).toUpperCase() + word.substring(1)).join(" ");
+        return permissionString;
+    };
 };

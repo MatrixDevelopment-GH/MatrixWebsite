@@ -9,8 +9,8 @@ import PropTypes from "prop-types";
  * @returns 
  */
 export default class NavigationBar extends Component {
-    constructor({ user }) {
-        super({ user });
+    constructor({ user, page }) {
+        super({ user, page });
 
         this.state = {
             isOpen: false
@@ -25,11 +25,10 @@ export default class NavigationBar extends Component {
 
     render() {
         return (
-            <nav className="flex items-stretch justify-between flex-wrap bg-teal-500 p-6 sticky top-0">
+            <nav className="flex items-stretch justify-between flex-wrap bg-teal-500 p-6 sticky top-0 .shadow-2xl">
                 <div className="flex items-center flex-shrink-0 text-white mr-6">
                     <Link href="/"><Image src="https://matrix.anodyne8709.repl.co/assets/images/matrix-nobg.png" height={45} width={45} className="fill-current h-8 w-8 mr-2 text-black" /></Link>
-                    {/*<svg className="fill-current h-8 w-8 mr-2 text-black" width="54" height="54" viewBox="0 0 54 54" preserveAspectRatio="xMidYMid meet"><g transform="translate(0.000000,56.000000) scale(0.100000,-0.100000)" fill="#000000" stroke="none"><path d="M186 377 c-4 -20 0 -59 9 -93 8 -32 15 -83 15 -114 0 -31 6 -62 13 -70 25 -28 -69 50 -102 84 -27 28 -43 36 -69 36 l-34 0 4 -55 c4 -43 11 -62 33 -84 45 -48 64 -52 282 -49 l201 3 -134 150 c-74 83 -152 167 -173 189 l-38 38 -7 -35z" /></g></svg>*/}
-                    <span className="font-semibold text-xl tracking-tight text-darkGrey ml-3">Matrix Development</span>
+                    <Link href="/"><span className="font-semibold text-xl tracking-tight text-darkGrey ml-3">Matrix Development</span></Link>
                 </div>
                 <div className="block lg:hidden">
                     <button className="flex items-center px-3 py-2 border rounded text-black border-teal-400 hover:text-white hover:border-white">
@@ -38,20 +37,20 @@ export default class NavigationBar extends Component {
                 </div>
                 <div className="w-full block flex-grow lg:flex lg:items-center lg:w-auto self-center ml-10">
                     <div className="text-sm lg:flex-grow">
-                        <Link href="#responsive-header">
-                            <button className="block mt-4 lg:inline-block lg:mt-0 text-lightGrey hover:text-darkBlue mr-6">Home</button>
+                        <Link href="/">
+                            <button className={this.props.page.toLowerCase() === "home" ? "block mt-4 lg:inline-block lg:mt-0 text-darkBlue hover:text-darkBlue mr-6" : "block mt-4 lg:inline-block lg:mt-0 text-lightGrey hover:text-darkBlue mr-6"}>Home</button>
                         </Link>
-                        <Link href="#responsive-header">
-                            <button className="block mt-4 lg:inline-block lg:mt-0 text-lightGrey hover:text-darkBlue mr-6">About Us</button>
+                        <Link href="/404">
+                            <button className={this.props.page.toLowerCase() === "about us" ? "block mt-4 lg:inline-block lg:mt-0 text-darkBlue hover:text-darkBlue mr-6" : "block mt-4 lg:inline-block lg:mt-0 text-lightGrey hover:text-darkBlue mr-6"}>About Us</button>
                         </Link>
-                        <Link href="#responsive-header">
-                            <button className="block mt-4 lg:inline-block lg:mt-0 text-lightGrey hover:text-darkBlue mr-6">Applications</button>
+                        <Link href="/404">
+                            <button className={this.props.page.toLowerCase() === "applications" ? "block mt-4 lg:inline-block lg:mt-0 text-darkBlue hover:text-darkBlue mr-6" : "block mt-4 lg:inline-block lg:mt-0 text-lightGrey hover:text-darkBlue mr-6"}>Applications</button>
                         </Link>
-                        <Link href="#responsive-header">
-                            <button className="block mt-4 lg:inline-block lg:mt-0 text-lightGrey hover:text-darkBlue mr-6">Partners</button>
+                        <Link href="/404">
+                            <button className={this.props.page.toLowerCase() === "partners" ? "block mt-4 lg:inline-block lg:mt-0 text-darkBlue hover:text-darkBlue mr-6" : "block mt-4 lg:inline-block lg:mt-0 text-lightGrey hover:text-darkBlue mr-6"}>Partners</button>
                         </Link>
-                        <Link href="#responsive-header">
-                            <button className="block mt-4 lg:inline-block lg:mt-0 text-lightGrey hover:text-darkBlue">Resources</button>
+                        <Link href="/404">
+                            <button className={this.props.page.toLowerCase() === "resources" ? "block mt-4 lg:inline-block lg:mt-0 text-darkBlue hover:text-darkBlue" : "block mt-4 lg:inline-block lg:mt-0 text-lightGrey hover:text-darkBlue"}>Resources</button>
                         </Link>
                     </div>
                     <div>
@@ -61,8 +60,8 @@ export default class NavigationBar extends Component {
                         }
                     </div>
                     <div className="absolute right-2 mb-50 py-2 w-32 bg-white rounded-lg shadow-xl hidden object-bottom" style={{ display: this.state.isOpen ? "block" : "none" }}>
-                        <Link href="#"><p className="block px-4 py-2 text-gray-800 hover:bg-indigo-500 hover:text-white">Profile</p></Link>
-                        <Link href="#"><p className="block px-4 py-2 text-gray-800 hover:bg-indigo-500 hover:text-white">Settings</p></Link>
+                        <Link href="/404"><p className="block px-4 py-2 text-gray-800 hover:bg-indigo-500 hover:text-white">Profile</p></Link>
+                        <Link href="/404"><p className="block px-4 py-2 text-gray-800 hover:bg-indigo-500 hover:text-white">Settings</p></Link>
                         <Link href="http://localhost:8080/api/v1/oauth/logout"><p className="block px-4 py-2 text-gray-800 hover:bg-indigo-500 hover:text-white">Logout</p></Link>
                     </div>
                 </div>
@@ -72,5 +71,6 @@ export default class NavigationBar extends Component {
 };
 
 NavigationBar.propTypes = {
-    user: PropTypes.object
+    user: PropTypes.object,
+    page: PropTypes.string
 };

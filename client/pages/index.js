@@ -12,7 +12,7 @@ export default class Home extends Component {
     };
 
     componentDidMount() {
-        fetch("http://localhost:8080/api/v1/oauth/details", {
+        fetch("https://beta.matrixdev.xyz:8080/api/v1/oauth/details", {
             credentials: "include"
         })
             .then(res => res.json())
@@ -35,11 +35,11 @@ export default class Home extends Component {
                     <Navigation user={this.state.user} page="Home" />
                     <div className="text-center">
                         <div className="mt-40" >
-                            <span className="mt-10"><Image src="https://matrix.anodyne8709.repl.co/assets/images/matrix-nobg.png" height={45} width={45} /></span>
+                        <span className="mt-10"><Image src="https://matrix.anodyne8709.repl.co/assets/images/matrix-nobg.png" height={45} width={45} alt="Matrix Development logo" /></span>
                             <span className="font-semibold text-4xl tracking-tight text-darkGrey ml-3">Matrix Development</span>
                         </div>
                         <div className="mt-3">
-                            <span className="text-2xl tracking-tight text-darkGrey">We don't shape reality, we create it.</span>
+                            <span className="text-2xl tracking-tight text-darkGrey">We don&apost shape reality, we create it.</span>
                         </div>
                     </div>
                 </Fragment>
@@ -51,11 +51,11 @@ export default class Home extends Component {
                     <Navigation user={this.state.user} page="Home" />
                     <div className="text-center">
                         <div className="mt-40" >
-                            <span className="mt-10"><Image src="https://matrix.anodyne8709.repl.co/assets/images/matrix-nobg.png" height={45} width={45} /></span>
+                        <span className="mt-10"><Image src="https://matrix.anodyne8709.repl.co/assets/images/matrix-nobg.png" height={45} width={45} alt="Matrix Development logo" /></span>
                             <span className="font-semibold text-4xl tracking-tight text-darkGrey ml-3">Matrix Development</span>
                         </div>
                         <div className="mt-3">
-                            <span className="text-2xl tracking-tight text-darkGrey">We don't shape reality, we create it.</span>
+                            <span className="text-2xl tracking-tight text-darkGrey">We don&apost shape reality, we create it.</span>
                         </div>
                     </div>
                 </Fragment>
@@ -70,11 +70,11 @@ export default class Home extends Component {
                         <Navigation user={this.state.user} page="Home" />
                         <div className="text-center">
                             <div className="mt-40" >
-                                <span className="mt-10"><Image src="https://matrix.anodyne8709.repl.co/assets/images/matrix-nobg.png" height={45} width={45} /></span>
+                                <span className="mt-10"><Image src="https://matrix.anodyne8709.repl.co/assets/images/matrix-nobg.png" height={45} width={45} alt="Matrix Development logo" /></span>
                                 <span className="font-semibold text-4xl tracking-tight text-darkGrey ml-3">Matrix Development</span>
                             </div>
                             <div className="mt-3">
-                                <span className="text-2xl tracking-tight text-darkGrey">We don't shape reality, we create it.</span>
+                                <span className="text-2xl tracking-tight text-darkGrey">We don&apost shape reality, we create it.</span>
                             </div>
                         </div>
                     </main>

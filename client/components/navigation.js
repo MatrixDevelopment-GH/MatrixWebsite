@@ -15,7 +15,7 @@ export default class NavigationBar extends Component {
         this.state = {
             isOpen: false
         };
-        
+
         this.toggleCollapse = this.toggleCollapse.bind(this);
     };
 
@@ -27,8 +27,8 @@ export default class NavigationBar extends Component {
         return (
             <nav className="flex items-stretch justify-between flex-wrap bg-teal-500 p-6 sticky top-0 .shadow-2xl">
                 <div className="flex items-center flex-shrink-0 text-white mr-6">
-                    <Link href="/"><Image src="https://matrix.anodyne8709.repl.co/assets/images/matrix-nobg.png" height={45} width={45} className="fill-current h-8 w-8 mr-2 text-black" /></Link>
-                    <Link href="/"><span className="font-semibold text-xl tracking-tight text-darkGrey ml-3">Matrix Development</span></Link>
+                    <Link href="/" passHref><Image src="https://matrix.anodyne8709.repl.co/assets/images/matrix-nobg.png" height={45} width={45} className="fill-current h-8 w-8 mr-2 text-black" alt="Matrix Development logo" /></Link>
+                    <Link href="/" passHref><span className="font-semibold text-xl tracking-tight text-darkGrey ml-3">Matrix Development</span></Link>
                 </div>
                 <div className="block lg:hidden">
                     <button className="flex items-center px-3 py-2 border rounded text-black border-teal-400 hover:text-white hover:border-white">
@@ -37,32 +37,33 @@ export default class NavigationBar extends Component {
                 </div>
                 <div className="w-full block flex-grow lg:flex lg:items-center lg:w-auto self-center ml-10">
                     <div className="text-sm lg:flex-grow">
-                        <Link href="/">
+                        <Link href="/" passHref>
                             <button className={this.props.page.toLowerCase() === "home" ? "block mt-4 lg:inline-block lg:mt-0 text-darkBlue hover:text-darkBlue mr-6" : "block mt-4 lg:inline-block lg:mt-0 text-lightGrey hover:text-darkBlue mr-6"}>Home</button>
                         </Link>
-                        <Link href="/404">
+                        <Link href="/404" passHref>
                             <button className={this.props.page.toLowerCase() === "about us" ? "block mt-4 lg:inline-block lg:mt-0 text-darkBlue hover:text-darkBlue mr-6" : "block mt-4 lg:inline-block lg:mt-0 text-lightGrey hover:text-darkBlue mr-6"}>About Us</button>
                         </Link>
-                        <Link href="/404">
+                        <Link href="/404" passHref>
                             <button className={this.props.page.toLowerCase() === "applications" ? "block mt-4 lg:inline-block lg:mt-0 text-darkBlue hover:text-darkBlue mr-6" : "block mt-4 lg:inline-block lg:mt-0 text-lightGrey hover:text-darkBlue mr-6"}>Applications</button>
                         </Link>
-                        <Link href="/404">
+                        <Link href="/404" passHref>
                             <button className={this.props.page.toLowerCase() === "partners" ? "block mt-4 lg:inline-block lg:mt-0 text-darkBlue hover:text-darkBlue mr-6" : "block mt-4 lg:inline-block lg:mt-0 text-lightGrey hover:text-darkBlue mr-6"}>Partners</button>
                         </Link>
-                        <Link href="/404">
+                        <Link href="/404" passHref>
                             <button className={this.props.page.toLowerCase() === "resources" ? "block mt-4 lg:inline-block lg:mt-0 text-darkBlue hover:text-darkBlue" : "block mt-4 lg:inline-block lg:mt-0 text-lightGrey hover:text-darkBlue"}>Resources</button>
                         </Link>
                     </div>
                     <div>
-                        {this.props.user === null ?
-                            <Link href  ="http://localhost:8080/api/v1/oauth/login"><button className="inline-block text-sm px-4 py-2 leading-none border rounded border-black hover:border-transparent text-black hover:text-white hover:bg-black mt-4 lg:mt-0">Login</button></Link>
-                            : <button className="inline-block text-sm px-4 py-2 leading-none border rounded border-black hover:border-transparent text-black hover:text-white hover:bg-black mt-4 lg:mt-0" onClick={this.toggleCollapse}>{this.props.user.username}</button>
+                        {
+                            this.props.user === null ?
+                                <Link href="https://beta.matrixdev.xyz:8080/api/v1/oauth/login" passHref><button className="inline-block text-sm px-4 py-2 leading-none border rounded border-black hover:border-transparent text-black hover:text-white hover:bg-black mt-4 lg:mt-0">Login</button></Link>
+                                : <button className="inline-block text-sm px-4 py-2 leading-none border rounded border-black hover:border-transparent text-black hover:text-white hover:bg-black mt-4 lg:mt-0" onClick={this.toggleCollapse}>{this.props.user.username}</button>
                         }
                     </div>
                     <div className="absolute right-2 mb-50 py-2 w-32 bg-white rounded-lg shadow-xl hidden object-bottom" style={{ display: this.state.isOpen ? "block" : "none" }}>
-                        <Link href="/404"><p className="block px-4 py-2 text-gray-800 hover:bg-indigo-500 hover:text-white">Profile</p></Link>
-                        <Link href="/404"><p className="block px-4 py-2 text-gray-800 hover:bg-indigo-500 hover:text-white">Settings</p></Link>
-                        <Link href="http://localhost:8080/api/v1/oauth/logout"><p className="block px-4 py-2 text-gray-800 hover:bg-indigo-500 hover:text-white">Logout</p></Link>
+                        <Link href="/404" passHref><p className="block px-4 py-2 text-gray-800 hover:bg-indigo-500 hover:text-white">Profile</p></Link>
+                        <Link href="/404" passHref><p className="block px-4 py-2 text-gray-800 hover:bg-indigo-500 hover:text-white">Settings</p></Link>
+                        <Link href="httsp://beta.matrixdev.xyz:8080/api/v1/oauth/logout" passHref><p className="block px-4 py-2 text-gray-800 hover:bg-indigo-500 hover:text-white">Logout</p></Link>
                     </div>
                 </div>
             </nav>

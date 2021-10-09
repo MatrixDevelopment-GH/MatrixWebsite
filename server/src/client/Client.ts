@@ -1,45 +1,38 @@
-import { AkairoClient, CommandHandler, InhibitorHandler, ListenerHandler } from "discord-akairo";
-import { Connection } from "typeorm";
-import { MatrixAPI } from "../structures/Interfaces";
-import { Message, MessageEmbed } from "discord.js";
-import { Repository } from "typeorm";
+import { API } from "../structures/Interfaces";
+import { Client, Message } from "discord.js";
+import { Connection, Repository } from "typeorm";
 
+import Command from "../structures/Command";
+import CommandHandler from "../handlers/CommandHandler";
 import Configuration from "../structures/Configuration";
 import Database from "../structures/database/Database";
-import MatrixUtil from "../structures/Utilities";
+import ListenerHandler from "../handlers/ListenerHandler";
 import PrefixModel from "../structures/database/models/PrefixModel";
+import Utilities from "../structures/Utilities";
 
 import { configOptions } from "./Config";
 import { join } from "path";
 
-declare module "discord-akairo" {
-    interface AkairoClient {
-        commandHandler: CommandHandler;
-        config: Configuration;
-        db: Connection;
-        inhibitorHandler: InhibitorHandler;
-        listenerHandler: ListenerHandler;
-    }
-};
-
-export default class MatrixClient extends AkairoClient {
-    public API: MatrixAPI;
-    public config: Configuration;
+export default class MatrixClient extends Client {
+    public _api: API;
     public commandHandler: CommandHandler;
+    public config: Configuration;
     public db: Connection;
-    public inhibitorHandler: InhibitorHandler;
     public listenerHandler: ListenerHandler;
-    public util: MatrixUtil;
+    public util: Utilities; 
 
     public constructor() {
         super({
-            ownerID: configOptions.owners,
-        }, {
             intents: ["GUILDS", "GUILD_MEMBERS", "GUILD_BANS", "GUILD_EMOJIS_AND_STICKERS", "GUILD_INTEGRATIONS", "GUILD_WEBHOOKS", "GUILD_INVITES", "GUILD_VOICE_STATES", "GUILD_MESSAGES", "GUILD_MESSAGE_REACTIONS", "GUILD_MESSAGE_TYPING", "DIRECT_MESSAGES", "DIRECT_MESSAGE_REACTIONS", "DIRECT_MESSAGE_TYPING"],
             partials: ["CHANNEL", "GUILD_MEMBER", "MESSAGE", "REACTION", "USER"],
+            ws: {
+                properties: {
+                    $browser: "discord.js"
+                }
+            }
         });
 
-        this.API = {
+        this._api = {
             apiKey: configOptions.apiKey,
             errorCodes: {
                 memberNotFound: "MEMBER_NOT_FOUND",
@@ -47,9 +40,9 @@ export default class MatrixClient extends AkairoClient {
                 guildNotFound: "GUILD_NOT_FOUND",
                 dataNotReceived: "DATA_NOT_RECEIVED"
             },
-            urls: { 
+            urls: {
                 callbackURL: configOptions.urls.callbackURL,
-                redirectURI: configOptions.urls.redirectURI    
+                redirectURI: configOptions.urls.redirectURI
             }
         };
 
@@ -62,79 +55,66 @@ export default class MatrixClient extends AkairoClient {
             version: configOptions.version
         });
 
-        this.db =  Database.get(this.config.databaseName);
+        this.util = new Utilities(this);
+
+        this.db = Database.get(this.config.databaseName);
 
         this.commandHandler = new CommandHandler(this, {
-            aliasReplacement: new RegExp(/-/g),
+            allowDirectMessages: true,
             allowMention: true,
-            argumentDefaults: {
-                prompt: {
-                    modifyRetry: (_: Message, str: string): string => `${str}\n\nType \`cancel\` to cancel the command.`,
-                    timeout: "You took too long to respond. This command has now been cancelled.",
-                    ended: "You exceeded the maximum amount of retries.",
-                    cancel: "This command has been cancelled.",
-                    cancelWord: "cancel" || "Cancel",
-                    retries: 3,
-                    time: 3e4
-                },
-                otherwise: ""
-            },
-            commandUtil: true,
-            commandUtilLifetime: 3e5,
-            defaultCooldown: 6e4,
+            blockBots: true,
             directory: join(__dirname, "..", "commands"),
-            fetchMembers: true,
-            handleEdits: true,
-            ignoreCooldown: this.config.owners,
-            ignorePermissions: this.config.owners,
-            prefix: async (message: Message) => {
-                if (message.guild) {
-                    const prefixManager: Repository<PrefixModel> = await this.db.getRepository(PrefixModel);
-                    if ((await prefixManager.findOne({ guildID: message.guild.id }))) {
-                        const prefixModel: PrefixModel = await prefixManager.findOne({ guildID: message.guild.id });
-                        return prefixModel.prefix;
-                    } else return this.config.defaultPrefix;
-                } else {
-                    return this.config.defaultPrefix;
-                };
+            prefix: {
+                fetch: async (message: Message): Promise<string> => {
+                    if (message.guild) {
+                        const repository: Repository<PrefixModel> = await this.db.getRepository(PrefixModel);
+                        if (await repository.findOne({ guildID: message.guild.id })) {
+                            const guildData: PrefixModel = await repository.findOne({ guildID: message.guild.id });
+                            return guildData.prefix;
+                        } else {
+                            return this.config.defaultPrefix;
+                        };
+                    } else {
+                        return this.config.defaultPrefix;
+                    };
+                }
             },
-            storeMessages: true
-        });
+            warnings: {
+                dmOnly: (message: Message): string => `${message.author}, you can only use this command in servers!`,
+                guildOnly: (message: Message): string => `${message.author}, you can only use this command in direct message channels!`,
+                ownerOnly: (message: Message): string => `${message.author}, only owners can use this command!`,
 
-        this.inhibitorHandler = new InhibitorHandler(this, {
-            directory: join(__dirname, "..", "inhibitors")
+                clientMissingPermissions: (client: MatrixClient, message: Message, permissions: string, command: Command): string => `Hey there **${message.author.username}**. Unfortunately ${client.user.username} was unable to run the **${command.id}** command as it is missing the following permissions in this server: ${permissions}. If you do not have authorization to do change permissions, let a staff member know.`,
+                missingSendPermissions: (message: Message): string => `${message.author}, I am missing the following permission(s): \`SEND_MESSAGES\``,
+                userMissingPermissions: (client: MatrixClient, message: Message, permissions: string, command: Command): string => `Hey there **${message.author.username}**. Unfortunately ${client.user.username} was unable to run the **${command.id}** command as you are missing the following permissions in this server: ${permissions}. If you do not have authorization to do change permissions, let a staff member know.`,
+
+                cooldownWarning: (message: Message, remaining: string, command: Command): string => `${message.author}, please wait **${remaining}** seconds before reusing the \`${command.id}\` command!`
+            }
         });
 
         this.listenerHandler = new ListenerHandler(this, {
             directory: join(__dirname, "..", "listeners")
         });
-
-        this.util = new MatrixUtil(this);
     };
 
-    private async init(): Promise<void> {
-        this.commandHandler.useListenerHandler(this.listenerHandler);
-        this.commandHandler.useInhibitorHandler(this.inhibitorHandler);
-        this.listenerHandler.setEmitters({
-            commandHandler: this.commandHandler,
-            listenerHandler: this.listenerHandler,
-            process: process
-        });
+    private async init() {
+        try {
+            await this.commandHandler.load();
+            await this.listenerHandler.load();
 
-        this.commandHandler.loadAll();
-        this.listenerHandler.loadAll();
-        this.inhibitorHandler.loadAll();
-
-        await this.db.connect();
-        await this.db.synchronize();
+            await this.db.connect();
+            await this.db.synchronize();
+        } catch (err) {
+            return console.log(`${this.util.getTime()} | [ MatrixClient ] ${err.stack}`);
+        };
     };
 
-    public async start(): Promise<string | void> {
+    public async start() {
         try {
             await this.init();
             return this.login(this.config.token);
-        } catch (error) {
-            return console.log(`${this.util.time()} | [ Matrix Client ]: ${error.stack}`);
+        } catch (err) {
+            return console.log(`${this.util.getTime()} | [ MatrixClient ] ${err.stack}`);
         };
     };
 };

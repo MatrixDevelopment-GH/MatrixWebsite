@@ -19,12 +19,12 @@ class MemberRouter {
         this.router.get("/get/members/:id", (req, res) => __awaiter(this, void 0, void 0, function* () {
             const guild = this.client.guilds.cache.get("755687537753718815"); // Matrix Development server 
             if (!guild)
-                return res.status(404).send({ code: this.client.API.errorCodes["guildNotFound"], user: null });
+                return res.status(404).send({ code: this.client._api.errorCodes["guildNotFound"], user: null });
             yield guild.members.fetch(req.params.id)
                 .then(member => {
                 return res.status(200).send({ code: "SUCCESS", user: member });
             }).catch(() => {
-                return res.status(404).send({ code: this.client.API.errorCodes["memberNotFound"], user: null });
+                return res.status(404).send({ code: this.client._api.errorCodes["memberNotFound"], user: null });
             });
         }));
     }

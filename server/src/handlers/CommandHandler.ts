@@ -1,0 +1,263 @@
+import { Collection } from "@discordjs/collection"
+import { CommandHandlerOptions, CommandHandlerWarnings } from "../structures/Interfaces";
+import Discord, { Message, TextChannel } from "discord.js";
+
+import Category from "../structures/Category";
+import Command from "../structures/Command";
+import MatrixClient from "../client/Client";
+
+import { readdirSync } from "fs";
+
+export default class CommandHandler { 
+    public aliases: Collection<string, Command>;
+    private allowDirectMessages: boolean;
+    private allowMention: boolean;
+    private blockBots: boolean;
+    public categories: Collection<string, Category>;
+    public client: MatrixClient;
+    public commands: Collection<string, Command>
+    private cooldowns: Collection<string, Collection<string, number>>;
+    private directory: string;
+    public prefix: { 
+        fetch(message: Message): Promise<string> 
+    };
+    private warnings: CommandHandlerWarnings;
+    
+
+    constructor(client: MatrixClient, { allowDirectMessages, allowMention, blockBots, directory, prefix, warnings }: CommandHandlerOptions) {
+        this.client = client; 
+        this.aliases = new Collection();
+        this.categories = new Collection();
+        this.commands = new Collection();
+        this.cooldowns = new Collection();
+
+        this.allowDirectMessages = allowDirectMessages;
+        this.allowMention = allowMention;
+        this.blockBots = blockBots;
+        this.directory = directory;
+        this.prefix = prefix;
+        this.warnings = warnings;
+    };
+
+    private runCooldown(command: Command, message: Message): Promise<Message> {
+        if (!this.cooldowns.has(command.id)) this.cooldowns.set(command.id, new Collection()); 
+
+        const now: number = Date.now();
+        const timestamps: Collection<string, number> = this.cooldowns.get(command.id);
+        const cooldownAmount: number = (command.cooldown || 3) * 1000;
+        const expirationTime: number = timestamps.get(message.author.id) + cooldownAmount;
+        const timeLeft: number = (expirationTime - now) / 1000;
+
+        if (timestamps.has(message.author.id) && !this.client.config.owners.includes(message.author.id) && (now < expirationTime) && !command.exceptions.ignoreCooldown.includes(message.author.id)) {
+            return message.channel.send(this.warnings.cooldownWarning(message, timeLeft.toFixed(1), command)); 
+        };
+
+        timestamps.set(message.author.id, now);
+        setTimeout((): boolean => timestamps.delete(message.author.id), cooldownAmount); 
+    };
+
+    private runPermissionChecks(command: Command, message: Message): Promise<Message> {
+        if (message.channel.type === "DM" && !this.allowDirectMessages === false && command.channel === "guild") {
+            return message.channel.send(this.warnings.dmOnly(message));
+        };
+
+        if (message.channel.type === "GUILD_TEXT" && command.channel === "dm") {
+            return message.channel.send(this.warnings.guildOnly(message));
+        };
+
+        if (command.ownerOnly && !this.client.config.owners.includes(message.author.id)) {
+            const missingPermissionsMessage = this.warnings.ownerOnly(message);
+
+            return message.channel.send({
+                embeds: [
+                    this.client.util.errorEmbed({
+                        type: "OWNER_ONLY",  
+                        client: this.client,
+                        message: message,
+                        errorMessage: missingPermissionsMessage
+                    })
+                ]
+            });
+        };
+
+        if (message.guild && !(message.channel as TextChannel).permissionsFor(message.guild.me).toArray().includes("SEND_MESSAGES")) {
+            return message.author.send({
+                embeds: [
+                    this.client.util.errorEmbed({
+                        type: "CLIENT_PERMISSIONS_MISSING",
+                        client: this.client,
+                        message: message,
+                        errorMessage: this.warnings.clientMissingPermissions(this.client, message, "`SEND_MESSAGES`", command)
+                    })
+                ]
+            });
+        };
+
+        if (message.guild && command.permissions.clientPermissions && !message.guild.me.permissions.has(command.permissions.clientPermissions)) {
+            const missingPermissionsMessage = this.warnings.clientMissingPermissions(this.client, message, message.guild.me.permissions.missing(command.permissions.clientPermissions).length > 1 ?
+                `${message.guild.me.permissions.missing(command.permissions.clientPermissions).slice(0, -1).map(perm => `\`${perm}\``).join(', ')} and \`${message.guild.me.permissions.missing(command.permissions.clientPermissions).slice(-1)[0]}\`` :
+                `\`${message.guild.me.permissions.missing(command.permissions.clientPermissions)[0]}\``, command);
+            
+            return message.channel.send({
+                embeds: [
+                    this.client.util.errorEmbed({
+                        type: "CLIENT_PERMISSIONS_MISSING",
+                        client: this.client,
+                        message: message,
+                        errorMessage: missingPermissionsMessage
+                    })
+                ]
+            });
+        };
+
+        if (message.guild && command.permissions.userPermissions && !message.member.permissions.has(command.permissions.userPermissions) && !command.exceptions.ignorePermissions.includes(message.author.id)) {
+            const missingPermissionsMessage = this.warnings.userMissingPermissions(this.client, message, message.member.permissions.missing(command.permissions.userPermissions).length > 1 ?
+                `${message.member.permissions.missing(command.permissions.userPermissions).slice(0, -1).map(perm => `\`${perm}\``).join(', ')} and \`${message.member.permissions.missing(command.permissions.userPermissions).slice(-1)[0]}\`` :
+                `\`${message.member.permissions.missing(command.permissions.userPermissions)[0]}\``, command);
+
+            return message.channel.send({
+                embeds: [
+                    this.client.util.errorEmbed({
+                        type: "USER_PERMISSIONS_MISSING",
+                        client: this.client,
+                        message: message,
+                        errorMessage: missingPermissionsMessage
+                    })
+                ]
+            });
+        };
+    };
+
+    public async load(): Promise<void> {
+        try {
+            const categories: string[] = [];
+
+            for (const category of readdirSync(this.directory)) {
+                categories.push(category.toLowerCase()); 
+            };
+
+            categories.forEach(async category => {
+                this.categories.set(this.client.util.capitalize(category), new Category(this.client.util.capitalize(category), null, false));
+            });
+
+            for (const category of categories.values()) {
+                for (const commandFileName of readdirSync(`${this.directory}/${category}`).filter(fileName => fileName.endsWith(".js"))) {
+                    const commandFile = require(`${this.directory}/${category}/${commandFileName}`).default;
+                    const command: Command = new commandFile();
+
+                    this.commands.set(command.id, command); 
+
+                    if (command.aliases) for (const alias of command.aliases) {
+                        this.aliases.set(alias, command); 
+                    };
+                };
+
+                this.categories.set(this.client.util.capitalize(category), new Category(this.client.util.capitalize(category), this.commands.filter(cmd => cmd.categoryID.toLowerCase() === category.toLowerCase()), false)); 
+                console.log(`${this.client.util.getTime()} | [ ${this.client.util.capitalize(category)} Module ] Loaded ${readdirSync(`${this.directory}/${category}`).length} command(s)`); 
+            };
+
+            console.log(`${this.client.util.getTime()} | [ Command Handler ] Loaded ${this.commands.size} command(s)`); 
+
+
+            this.client.on("messageCreate", async (message) => {
+                if (message.author.bot && this.blockBots.valueOf() === true) return;
+
+                const escapeRegex = str => str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); 
+                const prefixRegex = this.allowMention.valueOf() === true ? new RegExp(`^(<@!?${this.client.user.id}>|${escapeRegex((await this.prefix.fetch(message)).toLowerCase())})\\s*`) : new RegExp(`^(<@!?${this.client.user.id}>`); 
+                if (!prefixRegex.test(message.content)) return;
+
+                const [, matchedPrefix] = message.content.match(prefixRegex);
+                const args = message.content.slice(matchedPrefix.length).trim().split(/ +/g);
+                const commandName = args.shift().toLowerCase(); 
+                const command = this.commands.get(commandName) || this.aliases.get(commandName);
+                if (!command) return;
+
+                this.runPermissionChecks(command, message);
+
+                if (message.guild) {
+                    this.runCooldown(command, message);
+                };
+
+                return command.exec(this.client, message, message.content.split(/ +/g), Discord);
+            });
+
+            this.client.on("error", async (err) => {
+                console.log(`${this.client.util.getTime()} | [ MatrixClient ] ${err}`);
+            });
+
+            process.on("unhandledRejection", async (err) => {
+                console.log(`${this.client.util.getTime()} | [ MatrixClient] Unhandled Rejection: ${err}`);
+            });
+        } catch (err) {
+            return console.log(`${this.client.util.getTime()} | [ MatrixClient ] ${err.stack}`); 
+        };
+    };
+
+    public reloadCommand(commandName: string): void {
+        const cmd: Command = this.commands.get(commandName) || this.aliases.get(commandName);
+        if (!cmd) throw new Error(`${this.client.util.getTime()} | [ MatrixClient ] Error: Command not found`);
+        const commandFile = require(`${this.directory}/${cmd.categoryID}/${cmd.id}`).default; 
+        const command: Command = new commandFile();
+
+        this.commands.set(command.id, command);
+
+        if (command.aliases) for (const alias of command.aliases) {
+            this.aliases.set(alias, command);
+        };
+    };
+
+    public reloadCategory(categoryName: string): Collection<string, Category> {
+        const category: Category = this.categories.get(categoryName.toLowerCase());
+        if (!category) throw new Error(`${this.client.util.getTime()} | [ MatrixClient ] Error: Category not found`);
+
+        for (const cmd of readdirSync(`${this.directory}/${category.id}`)) {
+            const commandFile = require(`${this.directory}/${category.id}/${cmd}`).default; 
+            const command: Command = new commandFile();
+
+            this.commands.set(command.id, command); 
+
+            if (command.aliases) for (const alias of command.aliases) {
+                this.aliases.set(alias, command);
+            };
+        };
+
+        return this.categories.set(category.id, new Category(category.id, this.commands.filter(cmd => cmd.categoryID.toLowerCase() === category.id.toLowerCase()), false)); 
+    };
+
+    public reloadCommands(): void {
+        for (const category of this.categories.values()) {
+            for (const cmd of category.commands.values()) {
+                const commandFile = require(`${this.directory}/${cmd.categoryID}/${cmd}`).default;
+                const command: Command = new commandFile();
+
+                this.commands.set(command.id, command); 
+
+                if (command.aliases) for (const alias of command.aliases) {
+                    this.aliases.set(alias, command); 
+                };
+            };
+        };
+    };
+
+    public fetchCommand(searchQuery: string): Command {
+        const command: Command = this.commands.get(searchQuery.toLowerCase()) || this.aliases.get(searchQuery.toLowerCase()); 
+        if (!command) throw new Error(`${this.client.util.getTime()} | [ MatrixClient ] Error: Command not found`);
+        return command;
+    };
+
+    public hasCommand(searchQuery: string): boolean {
+        const command: Command = this.commands.get(searchQuery.toLowerCase()) || this.aliases.get(searchQuery.toLowerCase());
+        return command ? true : false;
+    };
+
+    public fetchCategory(searchQuery: string): Category {
+        const category: Category = this.categories.get(searchQuery.toLowerCase());
+        if (!category) throw new Error(`${this.client.util.getTime()} | [ MatrixClient ] Error: Command not found`); 
+        return category;
+    };
+
+    public hasCategory(searchQuery: string): boolean {
+        const category: Category = this.categories.get(searchQuery.toLowerCase());
+        return category ? true : false;
+    };
+};

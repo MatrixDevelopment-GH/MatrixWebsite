@@ -8,24 +8,36 @@ var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, ge
         step((generator = generator.apply(thisArg, _arguments || [])).next());
     });
 };
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
 Object.defineProperty(exports, "__esModule", { value: true });
-const discord_akairo_1 = require("discord-akairo");
-class PingCommand extends discord_akairo_1.Command {
+const Command_1 = __importDefault(require("../../structures/Command"));
+const Config_1 = require("../../client/Config");
+class PingCommand extends Command_1.default {
     constructor() {
         super("ping", {
-            category: "Information",
-            aliases: ["ping"],
-            description: {
-                content: "Check the latency of the ping to the Discord API.",
-                usage: "ping",
-                examples: ["ping"]
-            }
+            categoryID: "Information",
+            channel: "all",
+            cooldown: 5,
+            description: "Check the latency of the ping to the Discord API.",
+            disabled: false,
+            examples: ["ping"],
+            exceptions: {
+                ignoreCooldown: Config_1.configOptions.owners,
+                ignorePermissions: Config_1.configOptions.owners
+            },
+            permissions: {
+                clientPermissions: ["SEND_MESSAGES", "USE_EXTERNAL_EMOJIS", "EMBED_LINKS", "MANAGE_MESSAGES"],
+                userPermissions: ["SEND_MESSAGES"]
+            },
+            ownerOnly: false,
+            usage: "ping"
         });
     }
     ;
-    exec(message) {
+    exec(client, message, args, Discord) {
         return __awaiter(this, void 0, void 0, function* () {
-            const client = this.client;
             try {
                 return message.channel.send({
                     embeds: [
@@ -42,16 +54,16 @@ class PingCommand extends discord_akairo_1.Command {
                             embeds: [
                                 {
                                     color: client.util.defaultEmbedColour,
-                                    description: `**:ping_pong: Pong! Discord websocket ping is:** \`${client.ws.ping.toFixed(2)}ms\``
+                                    description: `**:ping_pong: Pong! Latency of ping to Discord API is:** \`${client.ws.ping.toFixed(2)}ms\``
                                 }
                             ]
                         });
                     }, 3000);
                 })
-                    .catch((error) => console.log(`[ MatrixClient ] ${error.stack}`));
+                    .catch((error) => console.log(`${client.util.getTime()} | [ MatrixClient ] ${error.stack}`));
             }
             catch (error) {
-                return console.log(`${client.util.time()}[ MatrixClient ] ${error.stack}`);
+                return console.log(`${client.util.getTime()} | [ MatrixClient ] ${error.stack}`);
             }
             ;
         });

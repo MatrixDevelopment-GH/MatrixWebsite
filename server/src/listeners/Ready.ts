@@ -1,22 +1,19 @@
-import { Listener, version as akairo_version } from "discord-akairo";
-
-import API from "../../API/API";
-import MatrixClient from "../../client/Client";
+import API from "../API/API";
+import Listener from "../structures/Listener";
+import MatrixClient from "../client/Client";
 
 import { version } from "discord.js";
 
 export default class ReadyListener extends Listener {
     public constructor() {
         super("ready", {
-            category: "client",
+            categoryID: "client",
             emitter: "client",
-            event: "ready"
+            name: "ready"
         });
     };
 
-    public async exec(): Promise<void> {
-        const client: MatrixClient = this.client as MatrixClient;
-
+    public async exec(client: MatrixClient): Promise<void> {
         try {
             const statuses = {
                 "online": "Online",
@@ -25,7 +22,7 @@ export default class ReadyListener extends Listener {
                 "invisible": "Offline"
             };
 
-            console.log(`${client.util.time()} | [ discord-akairo ] discord-akairo Version: ${akairo_version}\n${client.util.time()} | [ discord.js ] discord.vs Version: ${version}`);
+            console.log(`${client.util.getTime()} | [ discord.js ] discord.js Version: ${version}`);
             client.user.setPresence({
                 activities: [
                     {
@@ -38,9 +35,9 @@ export default class ReadyListener extends Listener {
 
             new API(client).start();
 
-            return console.log(`${client.util.time()} | [ MatrixClient ] ${client.user.tag} is ready and online | Status: ${statuses[client.user.presence.status]} | Websocket Ping: ${client.ws.ping.toFixed(2)}ms`); 
+            return console.log(`${client.util.getTime()} | [ MatrixClient ] ${client.user.tag} is ready and online | Status: ${statuses[client.user.presence.status]} | Websocket Ping: ${client.ws.ping.toFixed(2)}ms`); 
         } catch (error) {
-            return console.log(`${client.util.time()} | [ Matrix Client ]: ${error.stack}`);
+            return console.log(`${client.util.getTime()} | [ Matrix Client ]: ${error.stack}`);
         };
     };
 };

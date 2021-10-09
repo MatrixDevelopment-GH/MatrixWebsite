@@ -29,7 +29,6 @@
         "@types/http-server": "^0.12.1",
         "@types/node": "^16.10.3",
         "cors": "^2.8.5",
-        "discord-akairo": "github:1Computer1/discord-akairo",
         "discord.js": "^13.2.0",
         "encoding": "^0.1.13",
         "express": "^4.17.1",

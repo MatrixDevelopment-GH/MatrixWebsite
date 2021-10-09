@@ -1,7 +1,14 @@
-import { Command } from "discord-akairo";
-import { GuildMember, Message, User } from "discord.js";
+import { CommandChannel } from "./Types";
+import { Message, PermissionString } from "discord.js";
 
+import Command from "../structures/Command";
 import MatrixClient from "../client/Client";
+
+export interface API {
+    apiKey: string;
+    errorCodes: APIErrorCodes;
+    urls: ConfigURLs;
+};
 
 export interface APIErrorCodes {
     memberNotFound: string;
@@ -10,13 +17,52 @@ export interface APIErrorCodes {
     dataNotReceived: string;
 };
 
-export interface APIUser {
-    user: User
+export interface CommandHandlerOptions {
+    allowDirectMessages: boolean;
+    allowMention: boolean;
+    blockBots: boolean;
+    directory: string;
+    prefix: { 
+        fetch(message: Message): Promise<string> 
+    };
+    warnings: CommandHandlerWarnings;
 };
 
-export interface APIMember {
-    user: GuildMember
+export interface CommandHandlerWarnings {
+    dmOnly(message: Message): string;
+    guildOnly(message: Message): string;
+    ownerOnly(message: Message): string;
+
+    clientMissingPermissions(client: MatrixClient, message: Message, permissions: string, command: Command): string;
+    missingSendPermissions(message: Message): string
+    userMissingPermissions(client: MatrixClient, message: Message, permissions: string, command: Command): string;
+
+    cooldownWarning(message: Message, remaining: string, command: Command): string;
+};
+
+export interface CommandExceptions {
+    ignoreCooldown: string[];
+    ignorePermissions: string[];
+};
+
+export interface CommandOptions {
+    aliases?: string[];
+    categoryID: string;
+    channel: CommandChannel;
+    cooldown: number;
+    description: string;
+    disabled: boolean;
+    examples: string[];
+    exceptions: CommandExceptions;
+    permissions: CommandPermissions;
+    ownerOnly: boolean;
+    usage: string;
 }
+
+export interface CommandPermissions {
+    clientPermissions: PermissionString[];
+    userPermissions: PermissionString[];
+};
 
 export interface ConfigURLs {
     callbackURL: string;
@@ -40,8 +86,8 @@ export interface ErrorEmbedOptions {
     errorMessage: string;
 };
 
-export interface MatrixAPI {
-    apiKey: string;
-    errorCodes: APIErrorCodes;
-    urls: ConfigURLs;
+export interface ListenerOptions {
+    categoryID: string;
+    emitter: string;
+    name: string;
 };

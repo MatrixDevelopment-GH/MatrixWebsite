@@ -23,27 +23,15 @@ class OAuth2 {
         return __awaiter(this, void 0, void 0, function* () {
             if (!req.session.token)
                 return null;
-            const userReq = yield (0, node_fetch_1.default)("https://discord.com/api/users/@me", {
+            const userRequest = yield (0, node_fetch_1.default)("https://discord.com/api/users/@me", {
                 headers: {
                     "Authorization": `Bearer ${req.session.token}`
                 }
             });
-            const user = yield userReq.json();
+            const user = yield userRequest.json();
             if (!user.id)
                 return null;
-            const guild = this.client.guilds.cache.get("755687537753718815"); // Matrix Development server 
-            if (!guild)
-                return {
-                    user: user
-                };
-            const member = yield guild.members.fetch(user.id);
-            if (!member)
-                return {
-                    user: user
-                };
-            return {
-                user: member
-            };
+            return user;
         });
     }
     ;

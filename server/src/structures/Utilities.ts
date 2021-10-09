@@ -1,67 +1,55 @@
-import { ClientUtil } from "discord-akairo";
-import { ColorResolvable } from "discord.js";
+import { ColorResolvable, MessageEmbed, MessageEmbedOptions } from "discord.js";
 import { ErrorEmbedOptions } from "./Interfaces";
 
 import ErrorEmbed from "./ErrorEmbed";
 import MatrixClient from "../client/Client";
 
-export default class MatrixUtil extends ClientUtil {
-    client: MatrixClient;
-    emojis: { loadingEmoji: string };
-    defaultEmbedColour: ColorResolvable;
-    _date: Date;
-    moduleDescriptions: { "Information": string, "Configuration": string }
+export default class MatrixUtil {
+    public client: MatrixClient;
+    public date: Date;
+    public defaultEmbedColour: ColorResolvable;
+    public emojis: { loadingEmoji: string };
+    public moduleDescriptions: { "Information": string, "Configuration": string }
 
     constructor(client: MatrixClient) {
-        super(client);
-
         this.client = client;
+        this.date = new Date();
+        this.defaultEmbedColour = 0x2f3136;
         this.emojis = {
             loadingEmoji: "<a:discord_loading:796184140378144808>"
         };
-        this.defaultEmbedColour = 0x2f3136;
-        this._date = new Date();
         this.moduleDescriptions = {
             "Information": "The information module contains commands that contain certain information that users may need for help or usage of the bot.",
             "Configuration": "The configuration module contains commands used for setting/editing server preferences for the bot, and only users with the \`Manage Server\` permission have access to these commands."
         };
     };
 
-    public errorEmbed(embedOptions: ErrorEmbedOptions): void {
-        const errorEmbed = new ErrorEmbed();
+    public embed(embedOptions: MessageEmbedOptions): MessageEmbed  {
+        return new MessageEmbed(embedOptions);
+    };
+
+    public errorEmbed(embedOptions: ErrorEmbedOptions): MessageEmbed {
+        const errorEmbed: ErrorEmbed = new ErrorEmbed();
+
         switch (embedOptions.type) {
-            case "INVALID_ARGS":
-                errorEmbed.invalidArguments(embedOptions.client, embedOptions.command, embedOptions.message, embedOptions.errorMessage);
-                break;
-
-            case "MISSING_ARGS":
-                errorEmbed.missingAruments(embedOptions.client, embedOptions.command, embedOptions.message, embedOptions.errorMessage);
-                break;
-
-            case "CLIENT_PERMISSIONS_MISSING":
-                errorEmbed.clientPermissionsMissing(embedOptions.client, embedOptions.errorMessage, embedOptions.message);
-                break;
-
-            case "USER_PERMISSIONS_MISSING":
-                errorEmbed.userPermissionsMissing(embedOptions.client, embedOptions.errorMessage, embedOptions.message);
-                break;
-
-            case "OWNER_ONLY":
-                errorEmbed.ownerOnly(embedOptions.client, embedOptions.errorMessage, embedOptions.message);
-                break;
+            case "INVALID_ARGS": return errorEmbed.invalidArguments(embedOptions.client, embedOptions.command, embedOptions.message, embedOptions.errorMessage);
+            case "MISSING_ARGS": return errorEmbed.missingAruments(embedOptions.client, embedOptions.command, embedOptions.message, embedOptions.errorMessage);
+            case "CLIENT_PERMISSIONS_MISSING": return errorEmbed.clientPermissionsMissing(embedOptions.client, embedOptions.errorMessage, embedOptions.message);
+            case "USER_PERMISSIONS_MISSING": return errorEmbed.userPermissionsMissing(embedOptions.client, embedOptions.errorMessage, embedOptions.message);
+            case "OWNER_ONLY": return errorEmbed.ownerOnly(embedOptions.client, embedOptions.errorMessage, embedOptions.message); 
         };
     };
 
-    public day(): Date {
-        return this._date; 
+    public getDay(): Date {
+        return this.date; 
     };
 
-    public date(): string {
-        return `${this._date.getUTCDay()} ${this._date.getUTCDay()}${this.getDateSuffix(this._date.getUTCDay())} of ${this._date.getUTCMonth()} ${this._date.getUTCFullYear()}`; // Returns the current date as a string
+    public getDate(): string {
+        return `${this.date.getUTCDay()} ${this.date.getUTCDay()}${this.getDateSuffix(this.date.getUTCDay())} of ${this.date.getUTCMonth()} ${this.date.getUTCFullYear()}`;
     };
 
-    public time(): string {
-        return this._date.toLocaleTimeString("en");
+    public getTime(): string {
+        return this.date.toLocaleTimeString("en");
     };
 
     public capitalize(string: string): string {

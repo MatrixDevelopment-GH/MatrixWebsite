@@ -31,6 +31,6 @@ export default class API {
         new MemberRouter(this.server, this.client);
         new OAuth2Router(this.server, this.client, this.oauth);
 
-        createServer(this.server).listen(8080, (): void => console.log(`${this.client.util.time()} | [ Matrix API ] Matrix website API member and OAuth2 routers are online and running.`));
+        createServer(this.server).listen(8080, (): void => console.log(`${this.client.util.getTime()} | [ Matrix API ] Matrix website API member and OAuth2 routers are online and running.`));
     };
 };

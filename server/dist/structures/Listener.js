@@ -8,31 +8,25 @@ var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, ge
         step((generator = generator.apply(thisArg, _arguments || [])).next());
     });
 };
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
 Object.defineProperty(exports, "__esModule", { value: true });
-const discord_akairo_1 = require("discord-akairo");
-class CooldownListener extends discord_akairo_1.Listener {
-    constructor() {
-        super("cooldown", {
-            emitter: "commandHandler",
-            event: "cooldown",
-            category: "commandHandler"
-        });
+const Error_1 = __importDefault(require("./Error"));
+class Listener {
+    constructor(id, { categoryID, emitter, name }) {
+        this.categoryID = categoryID;
+        this.emitter = emitter;
+        this.id = id;
+        this.name = name;
     }
     ;
-    exec(message, command, remaining) {
+    exec(_client) {
         return __awaiter(this, void 0, void 0, function* () {
-            const client = this.client;
-            return message.channel.send({
-                embeds: [
-                    {
-                        color: client.util.defaultEmbedColour,
-                        description: `<:time:795827549044473956> ${message.author}, please wait **${Math.floor(remaining / 1000)}** second(s) before reusing the \`${command.id}\` command.`
-                    }
-                ]
-            });
+            throw new Error_1.default("NOT_IMPLEMENTED", _client, this.constructor.name, this.exec.name);
         });
     }
     ;
 }
-exports.default = CooldownListener;
+exports.default = Listener;
 ;

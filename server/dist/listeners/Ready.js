@@ -12,21 +12,20 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-const discord_akairo_1 = require("discord-akairo");
-const API_1 = __importDefault(require("../../API/API"));
+const API_1 = __importDefault(require("../API/API"));
+const Listener_1 = __importDefault(require("../structures/Listener"));
 const discord_js_1 = require("discord.js");
-class ReadyListener extends discord_akairo_1.Listener {
+class ReadyListener extends Listener_1.default {
     constructor() {
         super("ready", {
-            category: "client",
+            categoryID: "client",
             emitter: "client",
-            event: "ready"
+            name: "ready"
         });
     }
     ;
-    exec() {
+    exec(client) {
         return __awaiter(this, void 0, void 0, function* () {
-            const client = this.client;
             try {
                 const statuses = {
                     "online": "Online",
@@ -34,7 +33,7 @@ class ReadyListener extends discord_akairo_1.Listener {
                     "dnd": "Do Not Disturb",
                     "invisible": "Offline"
                 };
-                console.log(`${client.util.time()} | [ discord-akairo ] discord-akairo Version: ${discord_akairo_1.version}\n${client.util.time()} | [ discord.js ] discord.vs Version: ${discord_js_1.version}`);
+                console.log(`${client.util.getTime()} | [ discord.js ] discord.js Version: ${discord_js_1.version}`);
                 client.user.setPresence({
                     activities: [
                         {
@@ -45,10 +44,10 @@ class ReadyListener extends discord_akairo_1.Listener {
                     status: "online"
                 });
                 new API_1.default(client).start();
-                return console.log(`${client.util.time()} | [ MatrixClient ] ${client.user.tag} is ready and online | Status: ${statuses[client.user.presence.status]} | Websocket Ping: ${client.ws.ping.toFixed(2)}ms`);
+                return console.log(`${client.util.getTime()} | [ MatrixClient ] ${client.user.tag} is ready and online | Status: ${statuses[client.user.presence.status]} | Websocket Ping: ${client.ws.ping.toFixed(2)}ms`);
             }
             catch (error) {
-                return console.log(`${client.util.time()} | [ Matrix Client ]: ${error.stack}`);
+                return console.log(`${client.util.getTime()} | [ Matrix Client ]: ${error.stack}`);
             }
             ;
         });

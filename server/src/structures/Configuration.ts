@@ -1,5 +1,6 @@
-import MatrixClient from "../client/Client";
 import { ConfigurationOptions, ConfigURLs } from "./Interfaces";
+
+import MatrixClient from "../client/Client";
 
 export default class Configuration {
     public client: MatrixClient;

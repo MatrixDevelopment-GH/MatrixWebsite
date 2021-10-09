@@ -1,5 +1,6 @@
 import { Application, Router, Request, Response } from "express";
 import { Guild, GuildMember } from "discord.js";
+
 import MatrixClient from "../../client/Client";
 
 export default class MemberRouter {

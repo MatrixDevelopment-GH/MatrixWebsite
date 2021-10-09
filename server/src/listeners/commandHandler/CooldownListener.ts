@@ -1,5 +1,6 @@
 import { Command, Listener } from "discord-akairo";
 import { Message } from "discord.js";
+
 import MatrixClient from "../../client/Client";
 
 export default class CooldownListener extends Listener {

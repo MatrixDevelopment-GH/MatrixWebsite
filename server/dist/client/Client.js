@@ -1,13 +1,24 @@
 "use strict";
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
 var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 const discord_akairo_1 = require("discord-akairo");
-const path_1 = require("path");
-const Config_1 = require("./Config");
 const Configuration_1 = __importDefault(require("../structures/Configuration"));
+const Database_1 = __importDefault(require("../structures/database/Database"));
 const Utilities_1 = __importDefault(require("../structures/Utilities"));
+const PrefixModel_1 = __importDefault(require("../structures/database/models/PrefixModel"));
+const Config_1 = require("./Config");
+const path_1 = require("path");
 ;
 class MatrixClient extends discord_akairo_1.AkairoClient {
     constructor() {
@@ -38,6 +49,7 @@ class MatrixClient extends discord_akairo_1.AkairoClient {
             token: Config_1.configOptions.token,
             version: Config_1.configOptions.version
         });
+        this.db = Database_1.default.get(this.config.databaseName);
         this.commandHandler = new discord_akairo_1.CommandHandler(this, {
             aliasReplacement: new RegExp(/-/g),
             allowMention: true,
@@ -61,7 +73,21 @@ class MatrixClient extends discord_akairo_1.AkairoClient {
             handleEdits: true,
             ignoreCooldown: this.config.owners,
             ignorePermissions: this.config.owners,
-            prefix: this.config.defaultPrefix,
+            prefix: (message) => __awaiter(this, void 0, void 0, function* () {
+                if (message.guild) {
+                    const prefixManager = yield this.db.getRepository(PrefixModel_1.default);
+                    if ((yield prefixManager.findOne({ guildID: message.guild.id }))) {
+                        const prefixModel = yield prefixManager.findOne({ guildID: message.guild.id });
+                        return prefixModel.prefix;
+                    }
+                    else
+                        return this.config.defaultPrefix;
+                }
+                else {
+                    return this.config.defaultPrefix;
+                }
+                ;
+            }),
             storeMessages: true
         });
         this.inhibitorHandler = new discord_akairo_1.InhibitorHandler(this, {
@@ -74,26 +100,33 @@ class MatrixClient extends discord_akairo_1.AkairoClient {
     }
     ;
     init() {
-        this.commandHandler.useListenerHandler(this.listenerHandler);
-        this.commandHandler.useInhibitorHandler(this.inhibitorHandler);
-        this.listenerHandler.setEmitters({
-            commandHandler: this.commandHandler,
-            listenerHandler: this.listenerHandler,
-            process: process
+        return __awaiter(this, void 0, void 0, function* () {
+            this.commandHandler.useListenerHandler(this.listenerHandler);
+            this.commandHandler.useInhibitorHandler(this.inhibitorHandler);
+            this.listenerHandler.setEmitters({
+                commandHandler: this.commandHandler,
+                listenerHandler: this.listenerHandler,
+                process: process
+            });
+            this.commandHandler.loadAll();
+            this.listenerHandler.loadAll();
+            this.inhibitorHandler.loadAll();
+            yield this.db.connect();
+            yield this.db.synchronize();
         });
-        this.commandHandler.loadAll();
-        this.listenerHandler.loadAll();
     }
     ;
     start() {
-        try {
-            this.init();
-            return this.login(this.config.token);
-        }
-        catch (error) {
-            return console.log(`${this.util.time()} | [ Matrix Client ]: ${error.stack}`);
-        }
-        ;
+        return __awaiter(this, void 0, void 0, function* () {
+            try {
+                yield this.init();
+                return this.login(this.config.token);
+            }
+            catch (error) {
+                return console.log(`${this.util.time()} | [ Matrix Client ]: ${error.stack}`);
+            }
+            ;
+        });
     }
     ;
 }

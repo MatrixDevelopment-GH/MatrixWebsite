@@ -1,12 +1,13 @@
 import express, { Application } from "express";
-import { createServer } from "http";
-import cors from "cors";
-import MatrixClient from "../client/Client";
-import OAuth2 from "../structures/OAuth2";
 
 import InviteRouter from "./routers/InviteRouter";
+import MatrixClient from "../client/Client";
 import MemberRouter from "./routers/MemberRouter";
+import OAuth2 from "../structures/OAuth2";
 import OAuth2Router from "./routers/OAuth2Router";
+
+import { createServer } from "http";
+import cors from "cors";
 
 export default class API {
     protected client: MatrixClient;

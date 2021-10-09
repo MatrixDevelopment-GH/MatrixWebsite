@@ -15,7 +15,10 @@
         "Development"
     ],
     "author": "Ascendus",
-    "contributors": ["Ascendus", "lucaslah"],
+    "contributors": [
+        "Ascendus",
+        "lucaslah"
+    ],
     "license": "ISC",
     "bugs": {
         "url": "https://github.com/Ascendus/MatrixWebsite/issues"
@@ -30,7 +33,9 @@
         "discord.js": "^13.2.0",
         "express": "^4.17.1",
         "express-session": "^1.17.2",
-        "http-server": "^13.0.2"
+        "http-server": "^13.0.2",
+        "sqlite3": "^4.2.0",
+        "typeorm": "^0.2.38"
     },
     "devDependencies": {
         "@types/express-session": "^1.17.4",

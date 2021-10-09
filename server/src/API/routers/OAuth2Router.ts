@@ -1,7 +1,9 @@
 import { Router, Request, Response, Application } from "express";
-import fetch from "node-fetch";
+
 import MatrixClient from "../../client/Client";
 import OAuth2 from "../../structures/OAuth2";
+
+import fetch from "node-fetch";
 import session from "express-session";
 
 export default class OAuth2Router {

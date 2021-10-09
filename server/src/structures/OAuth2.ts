@@ -1,8 +1,11 @@
 import { APIUser, APIMember } from "./Interfaces";
 import { Guild, GuildMember, User } from "discord.js";
 import { Request } from "express";
-import fetch from "node-fetch";
+
 import MatrixClient from "../client/Client";
+
+import fetch from "node-fetch";
+
 
 declare module "express-session" {
     export interface SessionData {

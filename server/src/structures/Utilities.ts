@@ -1,6 +1,7 @@
 import { ClientUtil } from "discord-akairo";
 import { ColorResolvable } from "discord.js";
 import { ErrorEmbedOptions } from "./Interfaces";
+
 import ErrorEmbed from "./ErrorEmbed";
 import MatrixClient from "../client/Client";
 

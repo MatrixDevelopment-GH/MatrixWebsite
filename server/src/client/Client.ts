@@ -1,15 +1,22 @@
 import { AkairoClient, CommandHandler, InhibitorHandler, ListenerHandler } from "discord-akairo";
-import { Message, MessageEmbed } from "discord.js";
-import { join } from "path";
-import { configOptions } from "./Config";
-import Configuration from "../structures/Configuration";
-import MatrixUtil from "../structures/Utilities";
+import { Connection } from "typeorm";
 import { MatrixAPI } from "../structures/Interfaces";
+import { Message, MessageEmbed } from "discord.js";
+import { Repository } from "typeorm";
+
+import Configuration from "../structures/Configuration";
+import Database from "../structures/database/Database";
+import MatrixUtil from "../structures/Utilities";
+import PrefixModel from "../structures/database/models/PrefixModel";
+
+import { configOptions } from "./Config";
+import { join } from "path";
 
 declare module "discord-akairo" {
     interface AkairoClient {
         commandHandler: CommandHandler;
         config: Configuration;
+        db: Connection;
         inhibitorHandler: InhibitorHandler;
         listenerHandler: ListenerHandler;
     }
@@ -19,6 +26,7 @@ export default class MatrixClient extends AkairoClient {
     public API: MatrixAPI;
     public config: Configuration;
     public commandHandler: CommandHandler;
+    public db: Connection;
     public inhibitorHandler: InhibitorHandler;
     public listenerHandler: ListenerHandler;
     public util: MatrixUtil;
@@ -39,7 +47,7 @@ export default class MatrixClient extends AkairoClient {
                 guildNotFound: "GUILD_NOT_FOUND",
                 dataNotReceived: "DATA_NOT_RECEIVED"
             },
-            urls: {
+            urls: { 
                 callbackURL: configOptions.urls.callbackURL,
                 redirectURI: configOptions.urls.redirectURI    
             }
@@ -53,6 +61,8 @@ export default class MatrixClient extends AkairoClient {
             token: configOptions.token,
             version: configOptions.version
         });
+
+        this.db =  Database.get(this.config.databaseName);
 
         this.commandHandler = new CommandHandler(this, {
             aliasReplacement: new RegExp(/-/g),
@@ -77,7 +87,17 @@ export default class MatrixClient extends AkairoClient {
             handleEdits: true,
             ignoreCooldown: this.config.owners,
             ignorePermissions: this.config.owners,
-            prefix: this.config.defaultPrefix,
+            prefix: async (message: Message) => {
+                if (message.guild) {
+                    const prefixManager: Repository<PrefixModel> = await this.db.getRepository(PrefixModel);
+                    if ((await prefixManager.findOne({ guildID: message.guild.id }))) {
+                        const prefixModel: PrefixModel = await prefixManager.findOne({ guildID: message.guild.id });
+                        return prefixModel.prefix;
+                    } else return this.config.defaultPrefix;
+                } else {
+                    return this.config.defaultPrefix;
+                };
+            },
             storeMessages: true
         });
 
@@ -92,7 +112,7 @@ export default class MatrixClient extends AkairoClient {
         this.util = new MatrixUtil(this);
     };
 
-    private init(): void {
+    private async init(): Promise<void> {
         this.commandHandler.useListenerHandler(this.listenerHandler);
         this.commandHandler.useInhibitorHandler(this.inhibitorHandler);
         this.listenerHandler.setEmitters({
@@ -103,11 +123,15 @@ export default class MatrixClient extends AkairoClient {
 
         this.commandHandler.loadAll();
         this.listenerHandler.loadAll();
+        this.inhibitorHandler.loadAll();
+
+        await this.db.connect();
+        await this.db.synchronize();
     };
 
-    public start(): Promise<string> | void {
+    public async start(): Promise<string | void> {
         try {
-            this.init();
+            await this.init();
             return this.login(this.config.token);
         } catch (error) {
             return console.log(`${this.util.time()} | [ Matrix Client ]: ${error.stack}`);

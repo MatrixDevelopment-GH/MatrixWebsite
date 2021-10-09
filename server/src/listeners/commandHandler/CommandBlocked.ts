@@ -1,5 +1,6 @@
 import { Command, Listener } from "discord-akairo";
 import { Message, MessageEmbed } from "discord.js";
+
 import MatrixClient from "../../client/Client";
 
 export default class CommandBlockedListener extends Listener {

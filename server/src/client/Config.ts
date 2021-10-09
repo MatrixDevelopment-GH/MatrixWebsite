@@ -1,5 +1,3 @@
-import { version } from "../../package.json";
-
 export const configOptions = {
     apiKey: "O#\"ZJI{we[FX1/A4LwAH2:QQ#`hb--(uAgDzgy$@Upt*($SZDtwpvXnz_3Vt9K@",
     clientSecret: "j_rOBHHKXGpGqKA40p3Qz_lkk5rzpEbm",
@@ -11,5 +9,5 @@ export const configOptions = {
         callbackURL: "http://localhost:8080/api/v1/oauth/callback",
         redirectURI: "http://localhost:3000"
     },
-    version: version
+    version: "1.0.0"
 };      

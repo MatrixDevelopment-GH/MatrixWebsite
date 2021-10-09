@@ -1,7 +1,9 @@
 import { Listener, version as akairo_version } from "discord-akairo";
-import { version } from "discord.js";
+
 import API from "../../API/API";
 import MatrixClient from "../../client/Client";
+
+import { version } from "discord.js";
 
 export default class ReadyListener extends Listener {
     public constructor() {

@@ -19,13 +19,16 @@
         "Development"
     ],
     "author": "Ascendus",
-    "contributors": ["Ascendus", "lucaslah"],
+    "contributors": [
+        "Ascendus",
+        "lucaslah"
+    ],
     "license": "ISC",
     "bugs": {
         "url": "https://github.com/Ascendus/MatrixWebsite/issues"
     },
     "dependencies": {
-        "@widgetbot/react-embed": "^1.4.0",
+        "@widgetbot/crate": "^3.3.0",
         "bootstrap": "^5.1.1",
         "classnames": "^2.2.6",
         "install": "^0.13.0",

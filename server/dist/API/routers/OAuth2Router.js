@@ -13,6 +13,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 const express_1 = require("express");
+const url_1 = require("url");
 const node_fetch_1 = __importDefault(require("node-fetch"));
 const express_session_1 = __importDefault(require("express-session"));
 class OAuth2Router {
@@ -47,7 +48,7 @@ class OAuth2Router {
                     "Content-Type": "application/x-www-form-urlencoded"
                 },
                 //@ts-ignore
-                body: new URLSearchParams({
+                body: new url_1.URLSearchParams({
                     "client_id": this.client.user.id,
                     "client_secret": this.client.config.clientSecret,
                     "grant_type": "authorization_code",
@@ -64,7 +65,7 @@ class OAuth2Router {
         });
         this.router.get("/oauth/details", (req, res) => __awaiter(this, void 0, void 0, function* () {
             const details = yield this.oauth.resolveInformation(req);
-            return details ? res.status(200).send(details) : res.status(404).send({ code: this.client.API.errorCodes["dataNotReceived"] });
+            return res.status(200).send({ code: "SUCCESS", user: details });
         }));
     }
     ;

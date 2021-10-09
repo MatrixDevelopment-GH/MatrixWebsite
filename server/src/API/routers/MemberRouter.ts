@@ -17,14 +17,14 @@ export default class MemberRouter {
 
         this.router.get("/get/members/:id", async (req: Request, res: Response) => {
             const guild: Guild = this.client.guilds.cache.get("755687537753718815"); // Matrix Development server 
-            if (!guild) return res.status(404).send({ code: this.client.API.errorCodes["guildNotFound"] });
+            if (!guild) return res.status(404).send({ code: this.client.API.errorCodes["guildNotFound"], user: null });
 
-            const member: GuildMember = await guild.members.fetch(req.params.id);
-            if (!member) return res.status(404).send({ code: this.client.API.errorCodes["memberNotFound"] });
-
-            return res.status(200).send({
-                member: member
-            });
+            await guild.members.fetch(req.params.id)
+                .then(member => {
+                    return res.status(200).send({ code: "SUCCESS", user: member });
+                }).catch(() => {
+                    return res.status(404).send({ code: this.client.API.errorCodes["memberNotFound"], user: null });
+                });
         });
     };
 };

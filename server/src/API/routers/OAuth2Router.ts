@@ -1,4 +1,5 @@
 import { Router, Request, Response, Application } from "express";
+import { URLSearchParams } from "url";
 
 import MatrixClient from "../../client/Client";
 import OAuth2 from "../../structures/OAuth2";
@@ -23,7 +24,7 @@ export default class OAuth2Router {
             resave: false,
             saveUninitialized: false,
             cookie: {
-                secure: "auto",
+                secure: "auto", 
                 sameSite: false,
                 httpOnly: false,
                 maxAge: 6048e5
@@ -66,7 +67,7 @@ export default class OAuth2Router {
 
         this.router.get("/oauth/details", async (req: Request, res: Response) => {
             const details = await this.oauth.resolveInformation(req);
-            return details ? res.status(200).send(details) : res.status(404).send({ code: this.client.API.errorCodes["dataNotReceived"] });
+            return res.status(200).send({ code: "SUCCESS", user: details });
         });
     };
 };

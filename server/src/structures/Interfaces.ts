@@ -1,5 +1,5 @@
 import { Command } from "discord-akairo";
-import { GuildMember, Message, User } from "discord.js";
+import {  Message} from "discord.js";
 
 import MatrixClient from "../client/Client";
 
@@ -9,14 +9,6 @@ export interface APIErrorCodes {
     guildNotFound: string;
     dataNotReceived: string;
 };
-
-export interface APIUser {
-    user: User
-};
-
-export interface APIMember {
-    user: GuildMember
-}
 
 export interface ConfigURLs {
     callbackURL: string;

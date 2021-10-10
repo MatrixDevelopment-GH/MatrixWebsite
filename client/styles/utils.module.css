@@ -50,3 +50,15 @@
 .lightText {
     color: #666;
 }
+
+.hoverItem:hover {
+    animation-name: drawLine;
+    animation-duration: 1s;
+    animation-fill-mode: forwards;
+}
+
+@keyframes drawLine {
+    100% {
+        border-bottom-color:tomato;
+    }
+}

@@ -35,6 +35,8 @@ export default class MetaData extends Component {
                 <title>{this.props.page} - Matrix Development</title>
                 <link rel="icon" type="image/png" href="https://matrix.anodyne8709.repl.co/assets/images/matrix-nobg.png" />
                 <link rel="shortcut icon" type="image/png" href="https://matrix.anodyne8709.repl.co/assets/images/matrix-nobg.png" />
+
+                <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/node-waves@0.7.6/dist/waves.min.css" />
             </Head>
         );
     };

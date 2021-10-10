@@ -1,9 +1,13 @@
 import { Component, Fragment } from "react";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 import Bacgkround1 from "../components/svg/backgrounds/background1";
 import Image from "next/image";
+import Link from "next/link";
 import Meta from "../components/meta";
 import Navigation from "../components/navigation";
+
+import { faArrowRight } from "@fortawesome/free-solid-svg-icons";
 
 export default class Home extends Component {
     state = {
@@ -42,7 +46,23 @@ export default class Home extends Component {
                                 <span className="font-semibold text-4xl tracking-tight text-darkGrey ml-3">Matrix Development</span>
                             </div>
                             <div className="mt-3">
-                                <span className="text-2xl tracking-tight text-darkGrey">We don&apos;t shape reality, we create it.</span>
+                                <span className="text-2xl tracking-tight text-darkGrey">We don&apos;t <span className="text-darkBlue">shape</span> reality, we <span className="text-darkBlue">create</span> it.</span>
+                            </div>
+                            <div>
+                                <Link href="/" passHref>
+                                    <button className="mt-5 self-center place-self-center inline-block px-6 py-2 text-xs font-medium leading-6 text-center text-blue-700 uppercase transition bg-transparent border-2 border-blue-700 rounded-full ripple hover:bg-blue-100 focus:outline-none">
+                                        <FontAwesomeIcon icon={faArrowRight} />
+                                        &nbsp;
+                                        Learn More
+                                    </button>
+                                </Link> 
+                                <Link href="https://matrixwebsite.cssudii.tk/api/v1/invite/server" passHref>
+                                <button className="ml-5 mt-5 self-center place-self-center inline-block px-6 py-2 text-xs font-medium leading-6 text-center text-blue-700 uppercase transition bg-transparent border-2 border-blue-700 rounded-full ripple hover:bg-blue-100 focus:outline-none">
+                                    <FontAwesomeIcon icon={faArrowRight} />
+                                    &nbsp;
+                                    Join Us
+                                </button>
+                                </Link>
                             </div>
                         </div>
                     </main>
@@ -62,7 +82,23 @@ export default class Home extends Component {
                                 <span className="font-semibold text-4xl tracking-tight text-darkGrey ml-3">Matrix Development</span>
                             </div>
                             <div className="mt-3">
-                                <span className="text-2xl tracking-tight text-darkGrey">We don&apos;t shape reality, we create it.</span>
+                                <span className="text-2xl tracking-tight text-darkGrey">We don&apos;t <span className="text-darkBlue">shape</span> reality, we <span className="text-darkBlue">create</span> it.</span>
+                            </div>
+                            <div>
+                                <Link href="/" passHref>
+                                    <button className="mt-5 self-center place-self-center inline-block px-6 py-2 text-xs font-medium leading-6 text-center text-blue-700 uppercase transition bg-transparent border-2 border-blue-700 rounded-full ripple hover:bg-blue-100 focus:outline-none">
+                                        <FontAwesomeIcon icon={faArrowRight} />
+                                        &nbsp;
+                                        Learn More
+                                    </button>
+                                </Link> 
+                                <Link href="https://matrixwebsite.cssudii.tk/api/v1/invite/server" passHref>
+                                <button className="ml-5 mt-5 self-center place-self-center inline-block px-6 py-2 text-xs font-medium leading-6 text-center text-blue-700 uppercase transition bg-transparent border-2 border-blue-700 rounded-full ripple hover:bg-blue-100 focus:outline-none">
+                                    <FontAwesomeIcon icon={faArrowRight} />
+                                    &nbsp;
+                                    Join Us
+                                </button>
+                                </Link>
                             </div>
                         </div>
                     </main>
@@ -82,7 +118,23 @@ export default class Home extends Component {
                                 <span className="font-semibold text-4xl tracking-tight text-darkGrey ml-3">Matrix Development</span>
                             </div>
                             <div className="mt-3">
-                                <span className="text-2xl tracking-tight text-darkGrey">We don&apos;t shape reality, we create it.</span>
+                                <span className="text-2xl tracking-tight text-darkGrey">We don&apos;t <span className="text-darkBlue">shape</span> reality, we <span className="text-darkBlue">create</span> it.</span>
+                            </div>
+                            <div>
+                                <Link href="/" passHref>
+                                    <button className="mt-5 self-center place-self-center inline-block px-6 py-2 text-xs font-medium leading-6 text-center text-blue-700 uppercase transition bg-transparent border-2 border-blue-700 rounded-full ripple hover:bg-blue-100 focus:outline-none">
+                                        <FontAwesomeIcon icon={faArrowRight} />
+                                        &nbsp;
+                                        Learn More
+                                    </button>
+                                </Link> 
+                                <Link href="https://matrixwebsite.cssudii.tk/api/v1/invite/server" passHref>
+                                <button className="ml-5 mt-5 self-center place-self-center inline-block px-6 py-2 text-xs font-medium leading-6 text-center text-blue-700 uppercase transition bg-transparent border-2 border-blue-700 rounded-full ripple hover:bg-blue-100 focus:outline-none">
+                                    <FontAwesomeIcon icon={faArrowRight} />
+                                    &nbsp;
+                                    Join Us
+                                </button>
+                                </Link>
                             </div>
                         </div>
                     </main>

@@ -1,8 +1,11 @@
 import { Component } from "react";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 import Image from "next/image";
 import Link from "next/link";
 import PropTypes from "prop-types";
+
+import { faHouseUser, faInfoCircle, faClipboard, faUsers, faWrench, faArrowRight } from "@fortawesome/free-solid-svg-icons";
 
 /**
  * A responsive navigation bar component which allows users to navigate the website.
@@ -35,31 +38,43 @@ export default class NavigationBar extends Component {
                         <svg className="fill-current h-3 w-3" viewBox="0 0 20 20" xmlns="http://ww  w.w3.org/2000/svg"><title>Menu</title><path d="M0 3h20v2H0V3zm0 6h20v2H0V9zm0 6h20v2H0v-2z" /></svg>
                     </button>
                 </div>
-                <div className="w-full block flex-grow lg:flex lg:items-center lg:w-auto self-center ml-10">
+                <div className="w-full block flex-grow lg:flex lg:items-center lg:w-auto self-center ml-10 relative">
                     <div className="text-sm lg:flex-grow">
                         <Link href="/" passHref>
-                            <button className={this.props.page.toLowerCase() === "home" ? "block mt-4 lg:inline-block lg:mt-0 text-darkBlue hover:text-darkBlue mr-6" : "block mt-4 lg:inline-block lg:mt-0 text-lightGrey hover:text-darkBlue mr-6"}>Home</button>
+                            <div className={this.props.page.toLowerCase() === "home" ? "block mt-4 lg:inline-block lg:mt-0 text-darkBlue hover:text-darkBlue mr-8" : "block mt-4 lg:inline-block lg:mt-0 text-lightGrey hover:text-darkBlue mr-5"}  >
+                                <FontAwesomeIcon icon={faHouseUser} />
+                                <button className="ml-2">Home</button>
+                            </div>
                         </Link>
                         <Link href="/404" passHref>
-                            <button className={this.props.page.toLowerCase() === "about us" ? "block mt-4 lg:inline-block lg:mt-0 text-darkBlue hover:text-darkBlue mr-6" : "block mt-4 lg:inline-block lg:mt-0 text-lightGrey hover:text-darkBlue mr-6"}>About Us</button>
+                            <div className={this.props.page.toLowerCase() === "about us" ? "block mt-4 lg:inline-block lg:mt-0 text-darkBlue hover:text-darkBlue mr-8" : "block mt-4 lg:inline-block lg:mt-0 text-lightGrey hover:text-darkBlue mr-8"}>
+                                <FontAwesomeIcon icon={faInfoCircle} />  
+                                <button className="ml-2">About Us</button>
+                            </div>
                         </Link>
                         <Link href="/404" passHref>
-                            <button className={this.props.page.toLowerCase() === "applications" ? "block mt-4 lg:inline-block lg:mt-0 text-darkBlue hover:text-darkBlue mr-6" : "block mt-4 lg:inline-block lg:mt-0 text-lightGrey hover:text-darkBlue mr-6"}>Applications</button>
+                            <div className={this.props.page.toLowerCase() === "applications" ? "block mt-4 lg:inline-block lg:mt-0 text-darkBlue hover:text-darkBlue mr-8" : "block mt-4 lg:inline-block lg:mt-0 text-lightGrey hover:text-darkBlue mr-8"}>
+                                <FontAwesomeIcon icon={faClipboard} />
+                                <button className="ml-2">Applications</button>
+                            </div>
                         </Link>
                         <Link href="/404" passHref>
-                            <button className={this.props.page.toLowerCase() === "partners" ? "block mt-4 lg:inline-block lg:mt-0 text-darkBlue hover:text-darkBlue mr-6" : "block mt-4 lg:inline-block lg:mt-0 text-lightGrey hover:text-darkBlue mr-6"}>Partners</button>
+                            <div className={this.props.page.toLowerCase() === "partners" ? "block mt-4 lg:inline-block lg:mt-0 text-darkBlue hover:text-darkBlue mr-8" : "block mt-4 lg:inline-block lg:mt-0 text-lightGrey hover:text-darkBlue mr-8"}>
+                                <FontAwesomeIcon icon={faUsers} />
+                                <button className="ml-2">Partners</button>
+                            </div>
                         </Link>
                         <Link href="/404" passHref>
-                            <button className={this.props.page.toLowerCase() === "resources" ? "block mt-4 lg:inline-block lg:mt-0 text-darkBlue hover:text-darkBlue mr-6" : "block mt-4 lg:inline-block lg:mt-0 text-lightGrey hover:text-darkBlue mr-6"}>Resources</button>
-                        </Link>
-                        <Link href="/404" passHref>
-                            <button className={this.props.page.toLowerCase() === "legal" ? "block mt-4 lg:inline-block lg:mt-0 text-darkBlue hover:text-darkBlue" : "block mt-4 lg:inline-block lg:mt-0 text-lightGrey hover:text-darkBlue"}>Legal</button>
+                            <div className={this.props.page.toLowerCase() === "resources" ? "block mt-4 lg:inline-block lg:mt-0 text-darkBlue hover:text-darkBlue" : "block mt-4 lg:inline-block lg:mt-0 text-lightGrey hover:text-darkBlue"}>
+                                <FontAwesomeIcon icon={faWrench} />
+                                <button className="ml-2">Resources</button>
+                            </div>
                         </Link>
                     </div>
                     <div>
                         {
                             this.props.user === null ?
-                                <Link href="https://beta.matrixdev.xyz:8080/api/v1/oauth/login" passHref><button className="inline-block text-sm px-4 py-2 leading-none border rounded border-black hover:border-transparent text-black hover:text-white hover:bg-black mt-4 lg:mt-0">Login</button></Link>
+                                <Link href="https://beta.matrixdev.xyz:8080/api/v1/oauth/login" passHref><button className="inline-block text-sm px-4 py-2 leading-none border rounded border-black hover:border-transparent text-black hover:text-white hover:bg-black mt-4 lg:mt-0"><FontAwesomeIcon icon={faArrowRight} className="mr-2" />Login</button></Link>
                                 : <button className="inline-block text-sm px-4 py-2 leading-none border rounded border-black hover:border-transparent text-black hover:text-white hover:bg-black mt-4 lg:mt-0" onClick={this.toggleCollapse}>{this.props.user.username}</button>
                         }
                     </div>

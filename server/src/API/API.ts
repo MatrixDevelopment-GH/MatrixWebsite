@@ -31,7 +31,7 @@ export default class API {
         new MemberRouter(this.server, this.client);
         new OAuth2Router(this.server, this.client, this.oauth);
         
-        const port = process.env.PORT as any || 8080
+        const port = process.env.PORT as any || 8080;
 
         createServer(this.server).listen(port, "0.0.0.0", (): void => console.log(`${this.client.util.getTime()} | [ Matrix API ] Matrix website API member and OAuth2 routers are online and running.`));
     };

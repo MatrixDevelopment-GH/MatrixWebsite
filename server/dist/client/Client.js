@@ -51,7 +51,10 @@ class MatrixClient extends discord_js_1.Client {
             defaultPrefix: Config_1.configOptions.defaultPrefix,
             owners: Config_1.configOptions.owners,
             token: Config_1.configOptions.token,
-            version: Config_1.configOptions.version
+            version: Config_1.configOptions.version,
+            webhooks: {
+                botStatus: "https://discord.com/api/webhooks/896602529356468304/KhnflDEduyXjy3NgM3jBeCDnYVaZj3ye8pJh27ohaPho_1bQObW3jx4noy71YUKhGhpI"
+            }
         });
         this.util = new Utilities_1.default(this);
         this.db = Database_1.default.get(this.config.databaseName);
@@ -92,6 +95,9 @@ class MatrixClient extends discord_js_1.Client {
         this.listenerHandler = new ListenerHandler_1.default(this, {
             directory: (0, path_1.join)(__dirname, "..", "listeners")
         });
+        this.webhooks = {
+            botStatus: new discord_js_1.WebhookClient({ url: this.config.webhooks.botStatus })
+        };
     }
     ;
     init() {

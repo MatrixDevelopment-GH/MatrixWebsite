@@ -12,7 +12,7 @@ export default class Home extends Component {
     };
 
     componentDidMount() {
-        fetch("https://beta.matrixdev.xyz:8080/api/v1/oauth/details", {
+        fetch("https://matrixwebsite.cssudii.tk/api/v1/oauth/details", {
             credentials: "include"
         })
             .then(res => res.json())

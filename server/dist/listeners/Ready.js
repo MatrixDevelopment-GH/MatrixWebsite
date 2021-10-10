@@ -33,6 +33,11 @@ class ReadyListener extends Listener_1.default {
                     "dnd": "Do Not Disturb",
                     "invisible": "Offline"
                 };
+                const platforms = {
+                    "web": "Browser",
+                    "mobile": "Mobile",
+                    "desktop": "Desktop App"
+                };
                 console.log(`${client.util.getTime()} | [ discord.js ] discord.js Version: ${discord_js_1.version}`);
                 client.user.setPresence({
                     activities: [
@@ -44,6 +49,25 @@ class ReadyListener extends Listener_1.default {
                     status: "online"
                 });
                 new API_1.default(client).start();
+                /*client.webhooks.botStatus.send({
+                    embeds: [
+                        {
+                            color: client.util.defaultEmbedColour,
+                            author: {
+                                name: `Matrix Development: ${client.user.username} | Bot Status Update`,
+                                icon_url: client.user.displayAvatarURL({ dynamic: true })
+                            },
+                            thumbnail: {
+                                url: client.user.displayAvatarURL({ dynamic: true })
+                            },
+                            fields: [
+                                { name: "Client Status", value: `${client.util.emojis.online.toString()} ${(statuses[client.user.presence.status as string]).toString()}`, inline: true },
+                                { name: "Time", value: client.util.getTime().toString(), inline: true },
+                                { name: "Platform", value: platforms[client.user.presence.clientStatus as keyof ClientPresenceStatusData].toString() }
+                            ]
+                        }
+                    ]
+                });*/
                 return console.log(`${client.util.getTime()} | [ MatrixClient ] ${client.user.tag} is ready and online | Status: ${statuses[client.user.presence.status]} | Websocket Ping: ${client.ws.ping.toFixed(2)}ms`);
             }
             catch (error) {

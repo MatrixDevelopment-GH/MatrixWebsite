@@ -1,5 +1,5 @@
-import { API } from "../structures/Interfaces";
-import { Client, Message } from "discord.js";
+import { API, ClientWebhooks } from "../structures/Interfaces";
+import { Client, Message, WebhookClient } from "discord.js";
 import { Connection, Repository } from "typeorm";
 
 import Command from "../structures/Command";
@@ -20,6 +20,7 @@ export default class MatrixClient extends Client {
     public db: Connection;
     public listenerHandler: ListenerHandler;
     public util: Utilities; 
+    public webhooks: ClientWebhooks;
 
     public constructor() {
         super({
@@ -52,7 +53,10 @@ export default class MatrixClient extends Client {
             defaultPrefix: configOptions.defaultPrefix,
             owners: configOptions.owners,
             token: configOptions.token,
-            version: configOptions.version
+            version: configOptions.version,
+            webhooks: {
+                botStatus: "https://discord.com/api/webhooks/896602529356468304/KhnflDEduyXjy3NgM3jBeCDnYVaZj3ye8pJh27ohaPho_1bQObW3jx4noy71YUKhGhpI"
+            }
         });
 
         this.util = new Utilities(this);
@@ -95,6 +99,10 @@ export default class MatrixClient extends Client {
         this.listenerHandler = new ListenerHandler(this, {
             directory: join(__dirname, "..", "listeners")
         });
+
+        this.webhooks = {
+            botStatus: new WebhookClient({ url: this.config.webhooks.botStatus })
+        };
     };
 
     private async init() {

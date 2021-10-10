@@ -10,8 +10,11 @@ export default class Configuration {
     public owners: string[];
     public token: string;
     public version: string;
+    public webhooks: {
+        botStatus: string
+    };
 
-    public constructor(client: MatrixClient, { clientSecret, databaseName, defaultPrefix, owners, token, version }: ConfigurationOptions) {
+    public constructor(client: MatrixClient, { clientSecret, databaseName, defaultPrefix, owners, token, version, webhooks }: ConfigurationOptions) {
         this.client = client;
         this.clientSecret = clientSecret;
         this.databaseName = databaseName;
@@ -19,5 +22,6 @@ export default class Configuration {
         this.owners = owners;
         this.token = token;
         this.version = version;
+        this.webhooks = webhooks;
     };
 };

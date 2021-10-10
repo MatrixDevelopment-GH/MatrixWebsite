@@ -33,7 +33,7 @@ export default class PingCommand extends Command {
                 embeds: [
                     {
                         color: client.util.defaultEmbedColour,
-                        description: `${client.util.emojis.loadingEmoji} **Pinging...**`
+                        description: `${client.util.emojis.loading} **Pinging...**`
                     }
                 ]
             })

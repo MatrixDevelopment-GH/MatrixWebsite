@@ -8,7 +8,7 @@ export default class MatrixUtil {
     public client: MatrixClient;
     public date: Date;
     public defaultEmbedColour: ColorResolvable;
-    public emojis: { loadingEmoji: string };
+    public emojis: { loading: string, online: string };
     public moduleDescriptions: { "Information": string, "Configuration": string }
 
     constructor(client: MatrixClient) {
@@ -16,7 +16,8 @@ export default class MatrixUtil {
         this.date = new Date();
         this.defaultEmbedColour = 0x2f3136;
         this.emojis = {
-            loadingEmoji: "<a:discord_loading:796184140378144808>"
+            loading: "<a:discord_loading:796184140378144808>",
+            online: "<:online_circle:896604994827059211>"
         };
         this.moduleDescriptions = {
             "Information": "The information module contains commands that contain certain information that users may need for help or usage of the bot.",

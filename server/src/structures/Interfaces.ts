@@ -1,5 +1,5 @@
 import { CommandChannel } from "./Types";
-import { Message, PermissionString } from "discord.js";
+import { Message, PermissionString, WebhookClient } from "discord.js";
 
 import Command from "../structures/Command";
 import MatrixClient from "../client/Client";
@@ -15,6 +15,10 @@ export interface APIErrorCodes {
     userNotFound: string;
     guildNotFound: string;
     dataNotReceived: string;
+};
+
+export interface ClientWebhooks {
+    botStatus: WebhookClient;
 };
 
 export interface CommandHandlerOptions {
@@ -76,6 +80,9 @@ export interface ConfigurationOptions {
     owners: string[];
     token: string;
     version: string;
+    webhooks: {
+        botStatus: string;
+    };
 };
 
 export interface ErrorEmbedOptions {

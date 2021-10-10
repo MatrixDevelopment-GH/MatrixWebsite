@@ -50,7 +50,10 @@ export default class NavigationBar extends Component {
                             <button className={this.props.page.toLowerCase() === "partners" ? "block mt-4 lg:inline-block lg:mt-0 text-darkBlue hover:text-darkBlue mr-6" : "block mt-4 lg:inline-block lg:mt-0 text-lightGrey hover:text-darkBlue mr-6"}>Partners</button>
                         </Link>
                         <Link href="/404" passHref>
-                            <button className={this.props.page.toLowerCase() === "resources" ? "block mt-4 lg:inline-block lg:mt-0 text-darkBlue hover:text-darkBlue" : "block mt-4 lg:inline-block lg:mt-0 text-lightGrey hover:text-darkBlue"}>Resources</button>
+                            <button className={this.props.page.toLowerCase() === "resources" ? "block mt-4 lg:inline-block lg:mt-0 text-darkBlue hover:text-darkBlue mr-6" : "block mt-4 lg:inline-block lg:mt-0 text-lightGrey hover:text-darkBlue mr-6"}>Resources</button>
+                        </Link>
+                        <Link href="/404" passHref>
+                            <button className={this.props.page.toLowerCase() === "legal" ? "block mt-4 lg:inline-block lg:mt-0 text-darkBlue hover:text-darkBlue" : "block mt-4 lg:inline-block lg:mt-0 text-lightGrey hover:text-darkBlue"}>Legal</button>
                         </Link>
                     </div>
                     <div>

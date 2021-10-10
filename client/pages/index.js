@@ -39,7 +39,7 @@ export default class Home extends Component {
                             <span className="font-semibold text-4xl tracking-tight text-darkGrey ml-3">Matrix Development</span>
                         </div>
                         <div className="mt-3">
-                            <span className="text-2xl tracking-tight text-darkGrey">We don&apost shape reality, we create it.</span>
+                            <span className="text-2xl tracking-tight text-darkGrey">We don&apos;t shape reality, we create it.</span>
                         </div>
                     </div>
                 </Fragment>
@@ -55,7 +55,7 @@ export default class Home extends Component {
                             <span className="font-semibold text-4xl tracking-tight text-darkGrey ml-3">Matrix Development</span>
                         </div>
                         <div className="mt-3">
-                            <span className="text-2xl tracking-tight text-darkGrey">We don&apost shape reality, we create it.</span>
+                            <span className="text-2xl tracking-tight text-darkGrey">We don&apos;t shape reality, we create it.</span>
                         </div>
                     </div>
                 </Fragment>
@@ -74,7 +74,7 @@ export default class Home extends Component {
                                 <span className="font-semibold text-4xl tracking-tight text-darkGrey ml-3">Matrix Development</span>
                             </div>
                             <div className="mt-3">
-                                <span className="text-2xl tracking-tight text-darkGrey">We don&apost shape reality, we create it.</span>
+                                <span className="text-2xl tracking-tight text-darkGrey">We don&apos;t shape reality, we create it.</span>
                             </div>
                         </div>
                     </main>

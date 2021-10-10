@@ -74,14 +74,14 @@ export default class NavigationBar extends Component {
                     <div>
                         {
                             this.props.user === null ?
-                                <Link href="https://beta.matrixdev.xyz:8080/api/v1/oauth/login" passHref><button className="inline-block text-sm px-4 py-2 leading-none border rounded border-black hover:border-transparent text-black hover:text-white hover:bg-black mt-4 lg:mt-0"><FontAwesomeIcon icon={faArrowRight} className="mr-2" />Login</button></Link>
+                                <Link href="https://matrixwebsite.cssudii.tk/api/v1/oauth/login" passHref><button className="inline-block text-sm px-4 py-2 leading-none border rounded border-black hover:border-transparent text-black hover:text-white hover:bg-black mt-4 lg:mt-0"><FontAwesomeIcon icon={faArrowRight} className="mr-2" />Login</button></Link>
                                 : <button className="inline-block text-sm px-4 py-2 leading-none border rounded border-black hover:border-transparent text-black hover:text-white hover:bg-black mt-4 lg:mt-0" onClick={this.toggleCollapse}>{this.props.user.username}</button>
                         }
                     </div>
                     <div className="absolute right-2 mb-50 py-2 w-32 bg-white rounded-lg shadow-xl hidden object-bottom" style={{ display: this.state.isOpen ? "block" : "none" }}>
                         <Link href="/404" passHref><p className="block px-4 py-2 text-gray-800 hover:bg-indigo-500 hover:text-white">Profile</p></Link>
                         <Link href="/404" passHref><p className="block px-4 py-2 text-gray-800 hover:bg-indigo-500 hover:text-white">Settings</p></Link>
-                        <Link href="httsp://beta.matrixdev.xyz:8080/api/v1/oauth/logout" passHref><p className="block px-4 py-2 text-gray-800 hover:bg-indigo-500 hover:text-white">Logout</p></Link>
+                        <Link href="https://matrixwebsite.cssudii.tk/api/v1/oauth/logout" passHref><p className="block px-4 py-2 text-gray-800 hover:bg-indigo-500 hover:text-white">Logout</p></Link>
                     </div>
                 </div>
             </nav>

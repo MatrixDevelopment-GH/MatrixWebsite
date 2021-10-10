@@ -70,6 +70,11 @@ class MatrixUtil {
         return arr.slice((page - 1) * itemsPerPage, page * itemsPerPage);
     }
     ;
+    permission(permission) {
+        const permissionString = permission.replace(/_/g, " ").toLowerCase().replace(/guild/g, "server").split(" ").map(word => word.charAt(0).toUpperCase() + word.substring(1)).join(" ");
+        return permissionString;
+    }
+    ;
 }
 exports.default = MatrixUtil;
 ;

@@ -22,7 +22,7 @@ class HelpCommand extends Command_1.default {
             cooldown: 10,
             description: "The command/module help center for Matrix Bot.",
             disabled: false,
-            examples: ["help", "help ping", "help information", "help commmand", "help modules"],
+            examples: ["help", "help ping", "help information"],
             exceptions: {
                 ignoreCooldown: Config_1.configOptions.owners,
                 ignorePermissions: Config_1.configOptions.owners
@@ -110,10 +110,10 @@ class HelpCommand extends Command_1.default {
                         if (cmd) {
                             const firstLine = `**Command Name:** \`${cmd.id}\` **| Module:** \`${cmd.categoryID}\` **| Command Cooldown:** \`${command.cooldown} seconds\``.length <= 88 ? `**Command Name:** \`${cmd.id}\` **| Module:** \`${cmd.categoryID}\` **| Command Cooldown:** \`${command.cooldown} seconds\`` : `**Command Name:** \`${cmd.id}\` **| Module:** \`${cmd.categoryID}\` **| Cooldown:** \`${command.cooldown} seconds\``;
                             const secondLine = `**Command Description:** \`${cmd.description.length <= "Change Matrix Bot's prefix for the current server".length - "...".length ? cmd.description : `${cmd.description.slice(0, "Change Matrix Bot's prefix for the current server".length - "...".length)}...`}\``;
-                            const thirdLine = !cmd.aliases || cmd.aliases.length < 2 ? `**Command Aliases:** ${cmd.aliases ? cmd.aliases.map(name => `\`${name}\``).join(", ") : "`No command aliases were found`"} **| Command Usage:** \`${prefix}${cmd.usage}\`` : `**Command Aliases:** ${cmd.aliases ? `\`${cmd.aliases[0]} +${cmd.aliases.length - 1} more\`` : "`None`"} **| Usage:** \`${prefix}${cmd.usage}\``;
+                            const thirdLine = !cmd.aliases || cmd.aliases.length < 2 ? `**Command Aliases:** ${cmd.aliases ? cmd.aliases.map(name => `\`${name}\``).join(", ") : "`N/A`"} **| Command Usage:** \`${prefix}${cmd.usage}\`` : `**Command Aliases:** ${cmd.aliases ? `\`${cmd.aliases[0]} +${cmd.aliases.length - 1} more\`` : "`None`"} **| Usage:** \`${prefix}${cmd.usage}\``;
                             const commandExamples = (yield Promise.all(cmd.examples.map((example) => __awaiter(this, void 0, void 0, function* () { return `\`${prefix}${example}\``; })))).join(", ");
-                            const userPermissions = (yield Promise.all(cmd.permissions.userPermissions.map((permission) => __awaiter(this, void 0, void 0, function* () { return `\`${permission}\``; })))).join(", ");
-                            const clientPermissions = (yield Promise.all(cmd.permissions.clientPermissions.map((permission) => __awaiter(this, void 0, void 0, function* () { return `\`${permission}\``; })))).join(", ");
+                            const userPermissions = (yield Promise.all(cmd.permissions.userPermissions.map((permission) => __awaiter(this, void 0, void 0, function* () { return `\`${client.util.permission(permission)}\``; })))).join(", ");
+                            const clientPermissions = (yield Promise.all(cmd.permissions.clientPermissions.map((permission) => __awaiter(this, void 0, void 0, function* () { return `\`${client.util.permission(permission)}\``; })))).join(", ");
                             return message.channel.send({
                                 embeds: [
                                     new Discord.MessageEmbed()

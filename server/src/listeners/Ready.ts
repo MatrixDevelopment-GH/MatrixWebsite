@@ -26,7 +26,7 @@ export default class ReadyListener extends Listener {
             client.user.setPresence({
                 activities: [
                     {
-                        name: `${client.guilds.cache.size} servers | ${client.config.defaultPrefix}help`,
+                        name: `${client.users.cache.size} users | ${client.config.defaultPrefix}help`,
                         type: "WATCHING"
                     }
                 ],

@@ -16,3 +16,21 @@ body {
     font-family: "Acquire";
     width: 100%;
 }
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: #33C5FF;
+    border-radius: 10px 10px 10px 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: #33C5FF;
+    box-shadow: inset rgba(0, 0, 0, 0.2) 0 0 10000px;
+}

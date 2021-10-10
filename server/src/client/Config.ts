@@ -6,8 +6,8 @@ export const configOptions = {
     owners: ["760995822120468511", "752114457202917436", "599324888716804108", "724019967149867100", "739708287267766323", "690277666900934666"], // Ascendus, lucaslah, Trxppy, Anodyne, Ascendus (Light), Ascendus (Dark)
     token: "ODU5NDIyODQ4MTk5ODE5Mjg0.YNsd5g.CL4pw1oKb-HazJOeA6hKwAYy5ZM",
     urls: {
-        callbackURL: "http://localhost:8080/api/v1/oauth/callback",
-        redirectURI: "http://localhost:3000"
+        callbackURL: "https://beta.matrixdev.xyz:8080/api/v1/oauth/callback",
+        redirectURI: "https://beta.matrixdev.xyz/"
     },
     version: "1.0.0"
 };      

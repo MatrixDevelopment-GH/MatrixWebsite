@@ -8,7 +8,7 @@ import Meta from "../components/meta";
 import Navigation from "../components/navigation";
 import ScrollTopButton from "../components/scrollupbutton";
 
-import { faArrowRight } from "@fortawesome/free-solid-svg-icons";
+import { faArrowRight, faCode, faUser, faDollarSign, faIdCard, faCheck, faUserFriends } from "@fortawesome/free-solid-svg-icons";
 
 import styles from "../styles/utils.module.css";
 
@@ -78,7 +78,7 @@ export default class Home extends Component {
                         </div>
                     </div>
 
-                    <div className="mt-96 pb-8" id="section-one">
+                    <div className="mt-96 pb-8" id="about">
                         <div className="w-5/12 ml-20 text-left">
                             <h2 className="text-3xl text-darkGrey">The <span className="text-darkBlue">community</span> imagining great things.</h2>
                             <p className="mt-4">Welcome to Matrix Development. We&apos;re a small group of developers inspired by our love for programming.
@@ -121,7 +121,105 @@ export default class Home extends Component {
                         </div>
                     </div>
 
-                    <div className="h-40 text-center mt-44 text-5xl">More content coming soon.</div>
+                    <div className="h-40 mt-44" id="features" style={{ zIndex: 1 }}>
+                        <section class="text-gray-600 body-font">
+                            <div class="container px-5 py-24 mx-auto">
+                                <div class="flex flex-wrap w-full mb-8">
+                                    <div class="w-full mb-6 lg:mb-0 text-center">
+                                        <h1 class="sm:text-4xl text-5xl font-medium title-font mb-2 text-gray-900">Features</h1>
+                                        <div class="h-1 w-20 bg-darkBlue rounded text-center m-auto"></div>
+                                    </div>
+                                </div>
+                                <div class="flex flex-wrap -m-4">
+                                    <div class="p-4 lg:w-1/3 w-1/2 transition duration-500 ease-in-out transform hover:-translate-y-3">
+                                        <div class="flex rounded-lg h-full bg-white shadow-2xl p-8 flex-col">
+                                            <div class="flex items-center mb-3">
+                                                <div class="w-8 h-8 mr-3 inline-flex items-center justify-center rounded-full bg-darkBlue hover:bg-darkBlue-300 text-white flex-shrink-0">
+                                                    <FontAwesomeIcon icon={faCode} />
+                                                </div>
+                                                <h2 class="text-darkBlue text-lg title-font font-medium">Active Development</h2>
+                                            </div>
+                                            <div class="flex-grow">
+                                                <p class="leading-relaxed text-base text-darkGrey">Our Development team is constantly working on all of our active projects. These projects include products being made on Discord and products made on Roblox.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="p-4 lg:w-1/3 w-1/2 transition duration-500 ease-in-out transform hover:-translate-y-3">
+                                        <div class="flex rounded-lg h-full bg-white shadow-2xl p-8 flex-col">
+                                            <div class="flex items-center mb-3">
+                                                <div class="w-8 h-8 mr-3 inline-flex items-center justify-center rounded-full bg-darkBlue text-white flex-shrink-0">
+                                                    <FontAwesomeIcon icon={faUser} />
+                                                </div>
+                                                <h2 class="text-darkBlue text-lg title-font font-medium">Unique Services</h2>
+                                            </div>
+                                            <div class="flex-grow">
+                                                <p class="leading-relaxed text-base text-lightGrey">We offer several services regarding frontend, backend, API's, and Discord Bot-creating services. As we continue to expand, we plan on offering more services concerning the platforms we extend across (like Roblox). We use programming languages like HTML, CSS, PHP, JavaScript, Node.JS and Python.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="p-4 lg:w-1/3 w-1/2 transition duration-500 ease-in-out transform hover:-translate-y-3">
+                                        <div class="flex rounded-lg h-full bg-white shadow-2xl p-8 flex-col">
+                                            <div class="flex items-center mb-3">
+                                                <div class="w-8 h-8 mr-3 inline-flex items-center justify-center rounded-full bg-darkBlue text-white flex-shrink-0">
+                                                    <FontAwesomeIcon icon={faDollarSign} />
+                                                </div>
+                                                <h2 class="text-darkBlue text-lg title-font font-medium">Affordable Prices</h2>
+                                            </div>
+                                            <div class="flex-grow">
+                                                <p class="leading-relaxed text-base text-lightGrey">All of our services begin at $5 regardless of how simple it is. Depending on how complex it is, our prices can reach up to $50. We offer services regarding bot development, API's, backend, frontend, Node.js, HTML, CSS, PHP and Python.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="text-gray-600 body-font -mt-36">
+                            <div class="container px-5 py-24 mx-auto">
+                                <div class="flex flex-wrap -m-4">
+                                    <div class="p-4 lg:w-1/3 w-1/2 transition duration-500 ease-in-out transform hover:-translate-y-3">
+                                        <div class="flex rounded-lg h-full bg-white shadow-2xl p-8 flex-col">
+                                            <div class="flex items-center mb-3">
+                                                <div class="w-8 h-8 mr-3 inline-flex items-center justify-center rounded-full bg-darkBlue hover:bg-darkBlue-300 text-white flex-shrink-0">
+                                                    <FontAwesomeIcon icon={faIdCard} />
+                                                </div>
+                                                <h2 class="text-darkBlue text-lg title-font font-medium">Efficient Staff Members</h2>
+                                            </div>
+                                            <div class="flex-grow">
+                                                <p class="leading-relaxed text-base text-darkGrey">All of our staff members are active daily and are very experienced when it comes to executing their role and the tasks that come with it.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="p-4 lg:w-1/3 w-1/2 transition duration-500 ease-in-out transform hover:-translate-y-3">
+                                        <div class="flex rounded-lg h-full bg-white shadow-2xl p-8 flex-col">
+                                            <div class="flex items-center mb-3">
+                                                <div class="w-8 h-8 mr-3 inline-flex items-center justify-center rounded-full bg-darkBlue text-white flex-shrink-0">
+                                                    <FontAwesomeIcon icon={faCheck} />
+                                                </div>
+                                                <h2 class="text-darkBlue text-lg title-font font-medium">Reliable Products</h2>
+                                            </div>
+                                            <div class="flex-grow">
+                                                <p class="leading-relaxed text-base text-lightGrey">All of our products are reliable in terms of safety, security and reliability. We have a status page specifically designed to display the status of our products. They are automated but there may be a delay in changing the status on the status page if one of the components go offline. We will also send alerts through email and on our main website if there is a safety/security threat.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="p-4 lg:w-1/3 w-1/2 transition duration-500 ease-in-out transform hover:-translate-y-3">
+                                        <div class="flex rounded-lg h-full bg-white shadow-2xl p-8 flex-col">
+                                            <div class="flex items-center mb-3">
+                                                <div class="w-8 h-8 mr-3 inline-flex items-center justify-center rounded-full bg-darkBlue text-white flex-shrink-0">
+                                                    <FontAwesomeIcon icon={faUserFriends} />
+                                                </div>
+                                                <h2 class="text-darkBlue text-lg title-font font-medium">Flexiblity</h2>
+                                            </div>
+                                            <div class="flex-grow">
+                                                <p class="leading-relaxed text-base text-lightGrey">Matrix is extremely flexible when it comes to payment methods and how much someone owes us. If someone can't pay us in terms of money, then we can offer other forms of payment. However, if those other forms of payment aren't considered suitable, then we will take action against the user. We will go out of our way and pay our own developers the money they deserve if the customer's situation is dire and if they can't pay their due. We do have certain policies made to prevent scamming.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
 
                     <ScrollTopButton />
                 </main>

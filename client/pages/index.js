@@ -47,7 +47,7 @@ export default class Home extends Component {
                     <Bacgkround1 />
                     <Navigation user={this.state.user} page="Home" />
 
-                    <div className="text-center">
+                    <div className="text-center" id="header">
                         <div className="mt-40" >
                             <Link href="/" passHref>
                                 <span className="mt-10"><Image src="https://matrix.anodyne8709.repl.co/assets/images/matrix-nobg.png" height={45} width={45} alt="Matrix Development logo" /></span>
@@ -61,7 +61,7 @@ export default class Home extends Component {
                             <span className="text-2xl tracking-tight text-darkGrey">We don&apos;t <span className="text-Navy hover:text-darkBlue 700">shape</span> reality, we <span className="text-darkBlue">create</span> it.</span>
                         </div>
                         <div>
-                            <Link href="#section-one" passHref>
+                            <Link href="#about" passHref>
                                 <button className="mt-5 self-center place-self-center inline-block px-6 py-2 text-xs font-medium leading-6 text-center text-blue-700 uppercase transition bg-transparent border-2 border-blue-700 rounded-full ripple hover:bg-blue-100 focus:outline-none">
                                     <FontAwesomeIcon icon={faArrowRight} />
                                     &nbsp;
@@ -121,7 +121,7 @@ export default class Home extends Component {
                         </div>
                     </div>
 
-                    <div className="h-40 mt-44" id="features" style={{ zIndex: 1 }}>
+                    <div className="h-40 mt-44" id="features">
                         <section className="text-gray-600 body-font">
                             <div className="container px-5 py-24 mx-auto">
                                 <div className="flex flex-wrap w-full mb-8">
@@ -170,13 +170,6 @@ export default class Home extends Component {
                                             </div>
                                         </div>
                                     </div>
-                                </div>
-                            </div>
-                        </section>
-
-                        <section className="text-gray-600 body-font -mt-36">
-                            <div className="container px-5 py-24 mx-auto">
-                                <div className="flex flex-wrap -m-4">
                                     <div className="p-4 lg:w-1/3 w-1/2 transition duration-500 ease-in-out transform hover:-translate-y-3">
                                         <div className="flex rounded-lg h-full bg-white shadow-2xl p-8 flex-col">
                                             <div className="flex items-center mb-3">
@@ -215,10 +208,15 @@ export default class Home extends Component {
                                                 <p className="leading-relaxed text-base text-lightGrey">Matrix is extremely flexible when it comes to payment methods and how much someone owes us. If someone can&apos;t pay us in terms of money, then we can offer other forms of payment. However, if those other forms of payment aren&apos;t considered suitable, then we will take action against the user. We will go out of our way and pay our own developers the money they deserve if the customer&apos;s situation is dire and if they can&apos;t pay their due. We do have certain policies made to prevent scamming.</p>
                                             </div>
                                         </div>
-                                    </div>
+                                    </div>  
                                 </div>
                             </div>
                         </section>
+                    </div>
+
+                    <div className="mt-43 text-center text-4xl" id="links">
+                        <div>Links</div>
+                        <div>Check out our other pages!</div>
                     </div>
 
                     <ScrollTopButton />

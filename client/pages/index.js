@@ -86,33 +86,33 @@ export default class Home extends Component {
                             </p>
                         </div>
 
-                        <div class="w-1/5 ml-auto -mt-56 relative mr-40 shadow-2xl transition duration-500 ease-in-out transform hover:-translate-y-3" style={{ zIndex: 100 }}>
-                            <div class="widget w-full p-4 rounded bg-white border-l-4 border-blue-400 hover:border-blue-500">
-                                <div class="flex items-center">
-                                    <div class="icon w-14 p-3.5 bg-blue-400 text-white rounded-full mr-3 hover:bg-blue-500">
+                        <div className="w-1/5 ml-auto -mt-56 relative mr-40 shadow-2xl transition duration-500 ease-in-out transform hover:-translate-y-3" style={{ zIndex: 100 }}>
+                            <div className="widget w-full p-4 rounded bg-white border-l-4 border-blue-400 hover:border-blue-500">
+                                <div className="flex items-center">
+                                    <div className="icon w-14 p-3.5 bg-blue-400 text-white rounded-full mr-3 hover:bg-blue-500">
                                         <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
                                         </svg>
                                     </div>
                                     <div class="flex flex-col justify-center">
-                                        <div class="text-lg">502</div>
-                                        <div class="text-sm text-gray-400">Members</div>
+                                        <div className="text-lg">502</div>
+                                        <div className="text-sm text-gray-400">Members</div>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
-                        <div class="lg:w-1/5 ml-auto mt-8 relative mr-40 shadow-2xl transition duration-500 ease-in-out transform hover:-translate-y-3">
-                            <div class="widget w-full p-4 rounded bg-white border-l-4 border-yellow-400 hover:border-yellow-500">
-                                <div class="flex items-center">
-                                    <div class="icon w-14 p-3.5 bg-yellow-400 text-white rounded-full mr-3 hover:bg-yellow-500">
+                        <div className="lg:w-1/5 ml-auto mt-8 relative mr-40 shadow-2xl transition duration-500 ease-in-out transform hover:-translate-y-3">
+                            <div className="widget w-full p-4 rounded bg-white border-l-4 border-yellow-400 hover:border-yellow-500">
+                                <div className="flex items-center">
+                                    <div className="icon w-14 p-3.5 bg-yellow-400 text-white rounded-full mr-3 hover:bg-yellow-500">
                                         <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
+                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
                                         </svg>
                                     </div>
-                                    <div class="flex flex-col justify-center">
-                                        <div class="text-lg">4</div>
-                                        <div class="text-sm text-gray-400">Products</div>
+                                    <div className="flex flex-col justify-center">
+                                        <div className="text-lg">4</div>
+                                        <div className="text-sm text-gray-400">Products</div>
                                     </div>
                                 </div>
                             </div>

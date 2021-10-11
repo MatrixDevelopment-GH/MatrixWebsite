@@ -58,7 +58,7 @@ export default class Home extends Component {
                             </Link>
                         </div>
                         <div className="mt-3">
-                            <span className="text-2xl tracking-tight text-darkGrey">We don&apos;t <span className="text-darkBlue hover:text-lightGray 700">shape</span> reality, we <span className="text-darkBlue hover:text-lightGray 700">create</span> it.</span>
+                            <span className="text-2xl tracking-tight text-darkGrey">We don&apos;t <span className="text-darkBlue hover:text-lightGray 700">shape</span> reality, we <span className="text-darkBlue hover:text-lightGray ">create</span> it.</span>
                         </div>
                         <div>
                             <Link href="#section-one" passHref>

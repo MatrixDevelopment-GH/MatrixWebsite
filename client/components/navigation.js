@@ -108,7 +108,7 @@ export default class NavigationBar extends Component {
                                         Login
                                     </button>
                                 </Link>
-                                : <button className="inline-block text-sm px-4 py-2 leading-none border rounded border-black hover:border-transparent text-black hover:text-white hover:bg-black mt-4 lg:mt-0" onClick={this.toggleUserCollapse}>Ascendus{this.props.user.username}</button>
+                                : <button className="inline-block text-sm px-4 py-2 leading-none border rounded border-black hover:border-transparent text-black hover:text-white hover:bg-black mt-4 lg:mt-0" onClick={this.toggleUserCollapse}>{this.props.user.username}</button>
                         }
                     </div>
                 </div>

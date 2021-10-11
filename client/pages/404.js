@@ -154,7 +154,7 @@ function PageNotFound() {
                 </div>
 
                 <div className="w-2/3 text-center relative m-auto">
-                    Whoops! Looks like you got lost around this vast place. Don't worry, we're here to help. Click on the button below to head back to safety.
+                    Whoops! Looks like you got lost around this vast place. Don't worry, we&apos;re here to help. Click on the button below to head back to safety.
                 </div>
 
                 <Link href="/" passHref>

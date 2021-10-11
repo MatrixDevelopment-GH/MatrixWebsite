@@ -41,10 +41,10 @@ export default class ScrollTopButton extends Component {
     render() {
         const { isVisible } = this.state;
         return (
-            <div className="fixed cursor-pointer rounded-full w-10 h-10">
+            <div>
                 {isVisible && (
-                    <div onClick={() => this.scrollToTop()}>
-                        <FontAwesomeIcon user={faArrowUp} />
+                    <div className="fixed flex items-center cursor-pointer rounded-full bg-darkBlue w-14 h-14 mb-96" onClick={() => this.scrollToTop()}>
+                        <FontAwesomeIcon icon={faArrowUp} />
                     </div>
                 )}
             </div>

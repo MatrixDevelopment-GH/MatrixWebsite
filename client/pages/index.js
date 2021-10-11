@@ -79,7 +79,7 @@ export default class Home extends Component {
                     <div className="mt-96 pb-8" id="section-one">
                         <div className="w-5/12 ml-20 text-left">
                             <h2 className="text-3xl text-darkGrey">The <span className="text-darkBlue">community</span> imagining great things.</h2>
-                            <p className="mt-4">Welcome to Matrix Development. We're a small group of developers inspired by our love for programming.
+                            <p className="mt-4">Welcome to Matrix Development. We&apos;re a small group of developers inspired by our love for programming.
                                 We pride ourselves on the things we can do in order to make a difference to people across the world.
                                 We strive on becoming a popular development group, not for the money but for the
                                 reputation it can bring to us and the opportunities we can earn from this.

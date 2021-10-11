@@ -37,6 +37,7 @@ export default class MetaData extends Component {
                 <link rel="shortcut icon" type="image/png" href="https://matrix.anodyne8709.repl.co/assets/images/matrix-nobg.png" />
 
                 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/node-waves@0.7.6/dist/waves.min.css" />
+                <script type="text/javascript" charSet="UTF-8" src="//cdn.cookie-script.com/s/97927b514370336ebd1308019d43e294.js"></script>
             </Head>
         );
     };

@@ -1,4 +1,4 @@
-import { Guild, GuildMember, User } from "discord.js";
+import { GuildMember, User } from "discord.js";
 import { Request } from "express";
 
 import MatrixClient from "../client/Client";

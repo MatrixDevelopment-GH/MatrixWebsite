@@ -51,14 +51,102 @@
     color: #666;
 }
 
-.hoverItem:hover {
-    animation-name: drawLine;
-    animation-duration: 1s;
-    animation-fill-mode: forwards;
+.hoverItemHome:before {
+    content: "";
+    position: absolute;
+    width: 7.5%;
+    height: 0px;
+    border-bottom: 1.5px solid #33C5FF;
+    bottom: 4px;
+    -webkit-transform: scaleX(0);
+    -ms-transform: scaleX(0);
+    transform: scaleX(0);
+    -webkit-transition: -webkit-transform 0.2s ease-in-out;
+    transition: transform 0.2s ease-in;
 }
 
-@keyframes drawLine {
-    100% {
-        border-bottom-color:tomato;
-    }
+.hoverItemHome:hover:before {
+    -webkit-transform: scaleX(1);
+    -ms-transform: scaleX(1);
+    transform: scaleX(1);
+}
+
+.hoverItemAbout:before {
+    content: "";
+    position: absolute;
+    width: 11.5%;
+    height: 0px;
+    border-bottom: 1.5px solid #33C5FF;
+    bottom: 4px;
+    -webkit-transform: scaleX(0);
+    -ms-transform: scaleX(0);
+    transform: scaleX(0);
+    -webkit-transition: -webkit-transform 0.2s ease-in-out;
+    transition: transform 0.2s ease-in;
+}
+
+.hoverItemAbout:hover:before {
+    -webkit-transform: scaleX(1);
+    -ms-transform: scaleX(1);
+    transform: scaleX(1);
+}
+
+.hoverItemApplications:before {
+    content: "";
+    position: absolute;
+    width: 14%;
+    height: 0px;
+    border-bottom: 1.5px solid #33C5FF;
+    bottom: 4px;
+    -webkit-transform: scaleX(0);
+    -ms-transform: scaleX(0);
+    transform: scaleX(0);
+    -webkit-transition: -webkit-transform 0.2s ease-in-out;
+    transition: transform 0.2s ease-in;
+}
+
+.hoverItemApplications:hover:before {
+    -webkit-transform: scaleX(1);
+    -ms-transform: scaleX(1);
+    transform: scaleX(1);
+}
+
+.hoverItemPartners:before {
+    content: "";
+    position: absolute;
+    width: 11.5%;
+    height: 0px;
+    border-bottom: 1.5px solid #33C5FF;
+    bottom: 4px;
+    -webkit-transform: scaleX(0);
+    -ms-transform: scaleX(0);
+    transform: scaleX(0);
+    -webkit-transition: -webkit-transform 0.2s ease-in-out;
+    transition: transform 0.2s ease-in;
+}
+
+.hoverItemPartners:hover:before {
+    -webkit-transform: scaleX(1);
+    -ms-transform: scaleX(1);
+    transform: scaleX(1);
+}
+
+.hoverItemResources:before {
+    content: "";
+    position: absolute;
+    width: 12.5%;
+    height: 0px;
+    border-bottom: 1.5px solid #33C5FF;
+    bottom: 4px;
+    -webkit-transform: scaleX(0);
+    -ms-transform: scaleX(0);
+    transform: scaleX(0);
+    -webkit-transition: -webkit-transform 0.2s ease-in-out;
+    transition: transform 0.2s ease-in;
+}
+
+.hoverItemResources:hover:before {
+    -webkit-transform: scaleX(1);
+    -ms-transform: scaleX(1);
+    transform: scaleX(1);
 }

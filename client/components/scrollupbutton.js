@@ -20,7 +20,7 @@ export default class ScrollTopButton extends Component {
     };
 
     toggleVisibility() {
-        if (window.pageYOffset > 300) {
+        if (window.pageYOffset > 1\) {
             this.setState({
                 isVisible: true
             });

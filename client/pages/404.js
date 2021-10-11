@@ -14,7 +14,7 @@ function PageNotFound() {
             <Head>
                 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
                 <meta name="title" content="Error 404" />
-                <meta name="description" content="Whoops! Looks like you've come to a page that doesn't exist. Click here to return back to the home pahe." />
+                <meta name="description" content="Whoops! Looks like you've come to a page that doesn't exist. Click here to return back to the home page." />
 
                 <meta name="theme-color" content="#1779E6" />
                 <meta name="apple-mobile-web-app-status-bar-style" content="#1779E6" />

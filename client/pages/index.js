@@ -10,6 +10,8 @@ import ScrollTopButton from "../components/scrollupbutton";
 
 import { faArrowRight } from "@fortawesome/free-solid-svg-icons";
 
+import styles from "../styles/utils.module.css";
+
 export default class Home extends Component {
     constructor({ user }) {
         super({ user });
@@ -52,7 +54,7 @@ export default class Home extends Component {
                             </Link>
 
                             <Link href="/" passHref>
-                                <span className="font-semibold text-4xl tracking-tight text-darkGrey ml-3">Matrix Development</span>
+                                <span className={`font-semibold text-4xl tracking-tight text-darkGrey ml-5 ${styles.typewriter}`}>Matrix Development</span>
                             </Link>
                         </div>
                         <div className="mt-3">

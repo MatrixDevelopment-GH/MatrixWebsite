@@ -53,20 +53,24 @@ export default class NavigationBar extends Component {
             <nav className={
                 this.state.hasMounted ?
                     document.body.scrollTop > 1 || document.documentElement.scrollTop > 1 ?
-                        "flex absolute items-stretch justify-between flex-wrap p-6 sticky top-0 shadow-2xl bg-white" :
-                        "flex absolute items-stretch justify-between flex-wrap p-6 sticky top-0"
-                    : "flex absolute items-stretch justify-between flex-wrap p-6 sticky top-0 shadow-2xl bg-white"
+                        "flex absolute items-stretch justify-between flex-wrap p-6 sticky top-0 shadow-2xl bg-white transition duration-700 ease-in-out text-center" :
+                        "flex absolute items-stretch justify-between flex-wrap p-6 sticky top-0 transition duration-700 ease-in-out text-center"
+                    : "flex absolute items-stretch justify-between flex-wrap p-6 sticky top-0 shadow-2xl bg-white transition duration-700 ease-in-out text-center"
             } style={{ zIndex: 999 }}>
                 <div className="flex items-center flex-shrink-0 text-white mr-6">
-                    <Link href="/" passHref><Image src="https://matrix.anodyne8709.repl.co/assets/images/matrix-nobg.png" height={45} width={45} className="fill-current h-8 w-8 mr-2 text-black" alt="Matrix Development logo" /></Link>
-                    <Link href="/" passHref><span className="font-semibold text-xl tracking-tight text-darkGrey ml-3">Matrix Development</span></Link>
+                    <Link href="/" passHref>
+                        <Image src="https://matrix.anodyne8709.repl.co/assets/images/matrix-nobg.png" height={45} width={45} className="fill-current h-8 w-8 mr-2 text-black" alt="Matrix Development logo" />
+                    </Link>
+                    <Link href="/" passHref>
+                        <span className="font-semibold text-xl tracking-tight text-darkGrey ml-3">Matrix Development</span>
+                    </Link>
                 </div>
                 <div className="absolute right-2 block lg:hidden">
                     <button className="flex items-center px-3 py-2 border rounded text-black hover:text-white hover:border-white" onClick={this.toggleMobileCollapse}>
                         <svg className="fill-current h-3 w-3" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><title>Menu</title><path d="M0 3h20v2H0V3zm0 6h20v2H0V9zm0 6h20v2H0v-2z" /></svg>
                     </button>
                 </div>
-                <div className="w-full block flex-grow lg:flex lg:items-center lg:w-auto self-center ml-10 relative mx-auto space-x-12">
+                <div className="w-full block flex-grow lg:flex lg:items-center lg:w-auto self-center     relative mx-auto space-x-12">
                     <div className="text-sm lg:flex-grow" style={{ display: this.state.mobileMenuIsOpen ? "block" : "none" }}>
                         <Link href="/" passHref>
                             <div className={this.props.page.toLowerCase() === "home" ? `block mt-4 lg:inline-block lg:mt-0 text-darkBlue hover:text-darkBlue mr-8 ${styles.hoverItemHome}` : `block mt-4 lg:inline-block lg:mt-0 text-lightGrey hover:text-darkBlue mr-5 ${styles.hoverItemHome}`}>

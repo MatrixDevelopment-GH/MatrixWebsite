@@ -109,7 +109,7 @@ export default class Home extends Component {
                             </p>
                         </div>
 
-                        <a href="https://matrixwebsite.cssudii.tk/api/v1/invite/server" target="_blank">
+                        <a href="https://matrixwebsite.cssudii.tk/api/v1/invite/server" target="_blank" rel="noreferrer">
                             <div className="w-1/5 ml-auto -mt-56 relative mr-40 shadow-2xl transition duration-500 ease-in-out transform hover:-translate-y-3" style={{ zIndex: 100 }}>
                                 <div className="widget w-full p-4 rounded bg-white border-l-4 border-blue-400 hover:border-blue-500">
                                     <div className="flex items-center">

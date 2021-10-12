@@ -56,7 +56,7 @@ export default class Home extends Component {
     render() {
         return (
             <Fragment>
-                <Meta page="Resources" description="Hi." imageSource="https://cdn.discordapp.com/attachments/891115206338555935/894020157775683684/MatrixBanner.jpg" />
+                <Meta page="Resources" description="Welcome to the Matrix Develpoment resources page!" imageSource="https://cdn.discordapp.com/attachments/891115206338555935/894020157775683684/MatrixBanner.jpg" />
 
                 <main>
                     <Bacgkround1 />

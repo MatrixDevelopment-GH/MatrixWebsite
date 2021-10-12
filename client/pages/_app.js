@@ -20,10 +20,10 @@ export default class App extends Component {
         const result = await import("@widgetbot/crate");
         const Crate = await result.cdn();
 
-        this.crate = new Crate({
+        new Crate({
             server: "755687537753718815", // Matrix Development
             channel: "846856416870137887" // #general
-        })
+        });
     };
 
     render() {

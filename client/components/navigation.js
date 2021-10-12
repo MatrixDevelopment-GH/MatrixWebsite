@@ -53,9 +53,9 @@ export default class NavigationBar extends Component {
             <nav className={
                 this.state.hasMounted ?
                     document.body.scrollTop > 1 || document.documentElement.scrollTop > 1 ?
-                        "flex absolute fixed items-stretch justify-between flex-wrap p-6 sticky top-0 shadow-2xl bg-white transition duration-700 ease-in-out text-center" :
-                        "flex absolute fixed items-stretch justify-between flex-wrap p-6 sticky top-0 transition duration-700 ease-in-out text-center"
-                    : "flex absolute fixed items-stretch justify-between flex-wrap p-6 sticky top-0 shadow-2xl bg-white transition duration-700 ease-in-out text-center"
+                        "flex relative mx-auto fixed items-stretch justify-between flex-wrap p-6 sticky top-0 shadow-2xl bg-white transition duration-700 ease-in-out text-center" :
+                        "flex relative mx-auto fixed items-stretch justify-between flex-wrap p-6 sticky top-0 transition duration-700 ease-in-out text-center"
+                    : "flex relative mx-auto fixed items-stretch justify-between flex-wrap p-6 sticky top-0 shadow-2xl bg-white transition duration-700 ease-in-out text-center"
             } style={{ zIndex: 999 }}>
                 <div className="flex items-center flex-shrink-0 text-white mr-6">
                     <Link href="/" passHref>

@@ -119,7 +119,7 @@ export default class Home extends Component {
                                             </svg>
                                         </div>
                                         <div className="flex flex-col justify-center">
-                                            <div className="text-lg">{this.state.guildData !== null ? this.state.guildData.members.size : "502"} Members</div>
+                                            <div className="text-lg">{this.state.guildData !== null ? this.state.guildData.members.size : "502"} 502 Members</div>
                                             <div className="text-sm text-gray-400">Who&apos;ve joined us</div>
                                         </div>
                                     </div>

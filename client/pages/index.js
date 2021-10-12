@@ -34,14 +34,14 @@ export default class Home extends Component {
             })
             .catch(() => this.setState({ pending: false }));
 
-        fetch("http://localhost:8080/api/v1/get/server/755687537753718815", {
+        fetch("https://matrixwebsite.cssudii.tk/api/v1/get/server/755687537753718815", {
             credentials: "include"
         })
             .then(res => res.json())
             .then(res => {
                 if (!res) return this.setState({ guildData: null });
                 this.setState({
-                    guildData: res
+                    guildData: res.guild
                 });
             })
             .catch(() => this.setState({ guildData: null }));

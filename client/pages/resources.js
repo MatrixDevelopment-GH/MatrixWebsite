@@ -56,11 +56,11 @@ export default class Home extends Component {
     render() {
         return (
             <Fragment>
-                <Meta page="Home" description="Welcome to Matrix Development. We're a small group of developers inspired by our love for programming. We pride ourselves on the things we can do in order to make a difference to people across the world. We strive on becoming a popular development group, not for the money but for the reputation it can bring to us and the opportunities we can earn from this." imageSource="https://cdn.discordapp.com/attachments/891115206338555935/894020157775683684/MatrixBanner.jpg" />
+                <Meta page="Resources" description="Hi." imageSource="https://cdn.discordapp.com/attachments/891115206338555935/894020157775683684/MatrixBanner.jpg" />
 
                 <main>
                     <Bacgkround1 />
-                    <Nav user={this.state.user} page="Home" />
+                    <Nav user={this.state.user} page="Resources" />
 
                     <div className="text-center" id="header">
                         <div className="mt-40" >

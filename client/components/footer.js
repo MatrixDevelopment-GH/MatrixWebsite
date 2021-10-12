@@ -66,17 +66,17 @@ export default class Footer extends Component {
                                                 </li>
                                             </ul>
                                         </div>
-                                        <div class="w-full lg:w-4/12 px-4">
-                                            <span class="block uppercase text-darkBlue text-sm font-semibold mb-2">Legal</span>
-                                            <ul class="list-unstyled">
+                                        <div className="w-full lg:w-4/12 px-4">
+                                            <span className="block uppercase text-darkBlue text-sm font-semibold mb-2">Legal</span>
+                                            <ul className="list-unstyled">
                                                 <li>
-                                                    <Link href="/cookies" passHref><p class="text-blueGray-600 hover:text-darkBlue font-semibold block pb-2 text-sm" href="https://github.com/creativetimofficial/notus-js/blob/main/LICENSE.md?ref=njs-profile">Cookie Policy</p></Link>
+                                                    <Link href="/cookies" passHref><p className="text-blueGray-600 hover:text-darkBlue font-semibold block pb-2 text-sm" href="https://github.com/creativetimofficial/notus-js/blob/main/LICENSE.md?ref=njs-profile">Cookie Policy</p></Link>
                                                 </li>
                                                 <li>
-                                                    <Link href="/terms" passHref><p class="text-blueGray-600 hover:text-darkBlue font-semibold block pb-2 text-sm" href="https://creative-tim.com/terms?ref=njs-profile">Terms &amp; Conditions</p></Link>
+                                                    <Link href="/terms" passHref><p className="text-blueGray-600 hover:text-darkBlue font-semibold block pb-2 text-sm" href="https://creative-tim.com/terms?ref=njs-profile">Terms &amp; Conditions</p></Link>
                                                 </li>
                                                 <li>
-                                                    <Link href="/privacy" passHref><p class="text-blueGray-600 hover:text-darkBlue font-semibold block pb-2 text-sm" href="https://creative-tim.com/privacy?ref=njs-profile">Privacy Policy</p></Link>
+                                                    <Link href="/privacy" passHref><p className="text-blueGray-600 hover:text-darkBlue font-semibold block pb-2 text-sm" href="https://creative-tim.com/privacy?ref=njs-profile">Privacy Policy</p></Link>
                                                 </li>
                                             </ul>
                                         </div>

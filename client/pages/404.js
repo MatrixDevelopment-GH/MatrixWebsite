@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
 
+import Bacgkround1 from "../components/svg/backgrounds/background1";
 import Head from "next/head";
 import Link from "next/link";
 
@@ -26,6 +27,10 @@ function PageNotFound() {
             </Head>
 
             <main className="text-center">
+                <div className="top-0 mt-0 absolute">
+                    <Bacgkround1 />
+                </div>
+
                 <div className="wrapper mt-20">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" height="350" style={{ display: "block", marginLeft: "auto", marginRight: "auto" }}>
                         <g id="Layer_12 yellow-back-fig" dataName="Layer 12">
@@ -153,12 +158,12 @@ function PageNotFound() {
                     </svg>
                 </div>
 
-                <div className="w-2/3 text-center relative m-auto">
+                <div className="w-2/3 mt-10 text-center relative m-auto">
                     Whoops! Looks like you got lost around this vast place. Don&apos;t worry, we&apos;re here to help. Click on the button below to head back to safety.
                 </div>
 
                 <Link href="/" passHref>
-                    <button className="mt-5 self-center place-self-center inline-block px-6 py-2 text-xs font-medium leading-6 text-center text-darkBlue uppercase transition bg-transparent border-2 border-darkBlue rounded-full ripple hover:bg-darkBlue hover:text-white focus:outline-none">
+                    <button className="mt-10 self-center place-self-center inline-block px-6 py-2 text-xs font-medium leading-6 text-center text-darkBlue uppercase transition bg-transparent border-2 border-darkBlue rounded-full ripple hover:bg-darkBlue hover:text-white focus:outline-none">
                         <FontAwesomeIcon icon={faArrowRight} />
                         &nbsp;
                         Head Back To Safety

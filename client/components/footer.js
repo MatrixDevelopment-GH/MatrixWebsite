@@ -22,22 +22,22 @@ export default class Footer extends Component {
                                     <h5 className="text-lg mt-2 text-blueGray-600">Matrix Development</h5>
                                     <div className="text-xs mt-2 text-blueGray-600">Developed by Ascendus, Lucaslah and JPG</div>
                                     <div className="mt-6 lg:mb-0 mb-6">
-                                        <a href="https://twitter.com/MatrixDevelopm3" target="_blank">
+                                        <a href="https://twitter.com/MatrixDevelopm3" target="_blank" rel="noreferrer">
                                             <button className="transition duration-500 ease-in-out transform hover:-translate-y-3 bg-white text-lightBlue-400 shadow-lg font-normal h-10 w-10 items-center justify-center align-center rounded-full outline-none focus:outline-none mr-2" type="button">
                                                 <i className="fab fa-twitter"></i>
                                             </button>
                                         </a>
-                                        <a href="https://reddit.com/" target="_blank">
+                                        <a href="https://reddit.com/" target="_blank" rel="noreferrer">
                                             <button className="transition duration-500 ease-in-out transform hover:-translate-y-3 bg-white text-lightBlue-600 shadow-lg font-normal h-10 w-10 items-center justify-center align-center rounded-full outline-none focus:outline-none mr-2" type="button">
                                                 <i className="fab fa-reddit"></i>
                                             </button>
                                         </a>
-                                        <a href="https://www.instagram.com/official_matrix_development/" target="_blank">
+                                        <a href="https://www.instagram.com/official_matrix_development/" target="_blank" rel="noreferrer">
                                             <button className="transition duration-500 ease-in-out transform hover:-translate-y-3 bg-white text-pink-400 shadow-lg font-normal h-10 w-10 items-center justify-center align-center rounded-full outline-none focus:outline-none mr-2" type="button">
                                                 <i className="fab fa-instagram"></i>
                                             </button>
                                         </a>
-                                        <a href="https://github.com/MatrixDevelopment-GH" target="_blank">
+                                        <a href="https://github.com/MatrixDevelopment-GH" target="_blank" rel="noreferrer">
                                             <button className="transition duration-500 ease-in-out transform hover:-translate-y-3 bg-white text-blueGray-800 shadow-lg font-normal h-10 w-10 items-center justify-center align-center rounded-full outline-none focus:outline-none mr-2" type="button">
                                                 <i className="fab fa-github"></i>
                                             </button>

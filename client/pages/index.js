@@ -89,7 +89,7 @@ export default class Home extends Component {
                                     </button>
                                 </Link>
                             }
-                            <a href="https://matrixwebsite.cssudii.tk/api/v1/invite/server" target="_blank">
+                            <a href="https://matrixwebsite.cssudii.tk/api/v1/invite/server" target="_blank" rel="noreferrer">
                                 <button className="ml-5 mt-5 self-center place-self-center inline-block px-6 py-2 text-xs font-medium leading-6 text-center text-blue-700 uppercase transition bg-transparent border-2 border-blue-700 rounded-full ripple hover:bg-blue-100 focus:outline-none">
                                     <FontAwesomeIcon icon={faArrowRight} />
                                     &nbsp;

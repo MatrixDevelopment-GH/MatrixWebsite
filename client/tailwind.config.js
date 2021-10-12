@@ -35,6 +35,7 @@ module.exports = {
             darkBlue: "#33C5FF",
             mediumBlue: "#33CCFF",
             lightBlue: "#70E0FF",
+            highlightYellow: "#f2ff00",
 
             widgetBlue: "#5865f2"
         },

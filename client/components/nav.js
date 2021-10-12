@@ -78,25 +78,25 @@ export default class Nav extends Component {
                                 <button className="ml-2">Home</button>
                             </div>
                         </Link>
-                        <Link href="/404" passHref>
-                            <div className={this.props.page.toLowerCase() === "about us" ? `block relative mt-4 lg:inline-block lg:mt-0 text-darkBlue hover:text-darkBlue mr-8 ${styles.hoverItemAbout}` : `block mt-4 lg:inline-block lg:mt-0 text-lightGrey hover:text-darkBlue mr-8 ${styles.hoverItemAbout}`}>
+                        <Link href="/about" passHref>
+                            <div className={this.props.page.toLowerCase() === "about" ? `block relative mt-4 lg:inline-block lg:mt-0 text-darkBlue hover:text-darkBlue mr-8 ${styles.hoverItemAbout}` : `block mt-4 lg:inline-block lg:mt-0 text-lightGrey hover:text-darkBlue mr-8 ${styles.hoverItemAbout}`}>
                                 <FontAwesomeIcon icon={faInfoCircle} />
                                 <button className="ml-2">About Us</button>
                             </div>
                         </Link>
-                        <Link href="/404" passHref>
+                        <Link href="/applications" passHref>
                             <div className={this.props.page.toLowerCase() === "applications" ? `block mt-4 lg:inline-block lg:mt-0 text-darkBlue hover:text-darkBlue mr-8 ${styles.hoverItemApplications}` : `block mt-4 lg:inline-block lg:mt-0 text-lightGrey hover:text-darkBlue mr-8 ${styles.hoverItemApplications}`}>
                                 <FontAwesomeIcon icon={faClipboard} />
                                 <button className="ml-2">Applications</button>
                             </div>
                         </Link>
-                        <Link href="/404" passHref>
+                        <Link href="/partners" passHref>
                             <div className={this.props.page.toLowerCase() === "partners" ? `block mt-4 lg:inline-block lg:mt-0 text-darkBlue hover:text-darkBlue mr-8 ${styles.hoverItemPartners}` : `block mt-4 lg:inline-block lg:mt-0 text-lightGrey hover:text-darkBlue mr-8 ${styles.hoverItemPartners}`}>
                                 <FontAwesomeIcon icon={faUsers} />
                                 <button className="ml-2">Partners</button>
                             </div>
                         </Link>
-                        <Link href="/404" passHref>
+                        <Link href="/resources" passHref>
                             <div className={this.props.page.toLowerCase() === "resources" ? `block mt-4 lg:inline-block lg:mt-0 text-darkBlue hover:text-darkBlue ${styles.hoverItemResources}` : `block mt-4 lg:inline-block lg:mt-0 text-lightGrey hover:text-darkBlue ${styles.hoverItemResources}`}>
                                 <FontAwesomeIcon icon={faWrench} />
                                 <button className="ml-2">Resources</button>

@@ -7,17 +7,12 @@ import Image from "next/image";
 import Link from "next/link";
 import Meta from "../components/meta";
 import Nav from "../components/nav";
-import ScrollTopButton from "../components/scrollupbutton";
 
 import { faArrowRight, faCode, faUser, faDollarSign, faIdCard, faCheck, faUserFriends, faClipboard, faTools, faQuestionCircle } from "@fortawesome/free-solid-svg-icons";
 
 import styles from "../styles/utils.module.css";
 
 export default class Home extends Component {
-    constructor({ user }) {
-        super({ user });
-    };
-
     state = {
         guildData: null,
         hasMounted: false,
@@ -94,19 +89,19 @@ export default class Home extends Component {
                                     </button>
                                 </Link>
                             }
-                            <Link href="https://matrixwebsite.cssudii.tk/api/v1/invite/server" passHref>
+                            <a href="https://matrixwebsite.cssudii.tk/api/v1/invite/server" target="_blank">
                                 <button className="ml-5 mt-5 self-center place-self-center inline-block px-6 py-2 text-xs font-medium leading-6 text-center text-blue-700 uppercase transition bg-transparent border-2 border-blue-700 rounded-full ripple hover:bg-blue-100 focus:outline-none">
                                     <FontAwesomeIcon icon={faArrowRight} />
                                     &nbsp;
                                     Join Us
                                 </button>
-                            </Link>
+                            </a>
                         </div>
                     </div>
 
                     <div className="mt-96 pb-8" id="about">
                         <div className="w-5/12 ml-20 text-left">
-                            <h2 className="text-3xl text-darkGrey">The <span className="text-darkBlue hover:text-darkGrey">community</span> imagining great things.</h2>
+                            <h2 className="text-3xl text-darkGrey">The <span className="text-darkBlue hover:text-darkGrey">organization</span> imagining great things.</h2>
                             <p className="mt-4">Welcome to Matrix Development. We&apos;re a small group of developers inspired by our love for programming.
                                 We pride ourselves on the things we can do in order to make a difference to people across the world.
                                 We strive on becoming a popular development group, not for the money but for the
@@ -114,7 +109,7 @@ export default class Home extends Component {
                             </p>
                         </div>
 
-                        <Link href="https://matrixwebsite.cssudii.tk/api/v1/invite/server" passHref>
+                        <a href="https://matrixwebsite.cssudii.tk/api/v1/invite/server" target="_blank">
                             <div className="w-1/5 ml-auto -mt-56 relative mr-40 shadow-2xl transition duration-500 ease-in-out transform hover:-translate-y-3" style={{ zIndex: 100 }}>
                                 <div className="widget w-full p-4 rounded bg-white border-l-4 border-blue-400 hover:border-blue-500">
                                     <div className="flex items-center">
@@ -130,9 +125,9 @@ export default class Home extends Component {
                                     </div>
                                 </div>
                             </div>
-                        </Link>
+                        </a>
 
-                        <Link href="/products" passHref>
+                        <Link href="/about" passHref>
                             <div className="lg:w-1/5 ml-auto mt-8 relative mr-40 shadow-2xl transition duration-500 ease-in-out transform hover:-translate-y-3">
                                 <div className="widget w-full p-4 rounded bg-white border-l-4 border-yellow-400 hover:border-yellow-500">
                                     <div className="flex items-center">
@@ -288,7 +283,6 @@ export default class Home extends Component {
                         </div>
                     </div>
 
-                    <ScrollTopButton />
                     <Footer />
                 </main>
             </Fragment>

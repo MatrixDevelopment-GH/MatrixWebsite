@@ -9,7 +9,7 @@ import Script from "next/script";
  * The meta tag components containing the mtea data for web pages.
  * @returns 
  */
-export default class MetaData extends Component {
+export default class Meta extends Component {
     render() {
         return (
             <Head>
@@ -44,7 +44,7 @@ export default class MetaData extends Component {
     };
 }; 
 
-MetaData.propTypes = {
+Meta.propTypes = {
     page: PropTypes.string.isRequired,
     description: PropTypes.string.isRequired,
     imageSource: PropTypes.string.isRequired

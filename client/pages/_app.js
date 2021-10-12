@@ -2,6 +2,7 @@ import { Component } from "react";
 
 import Loader from "../components/loader";
 import PropTypes from "prop-types";
+import ScrollTopButton from "../components/scrollupbutton";
 
 import "../styles/globals.css";
 import "tailwindcss/tailwind.css";
@@ -29,7 +30,7 @@ export default class App extends Component {
     render() {
         return (
             <>
-                {this.isLoading ? <Loader loading={this.isLoading} /> : <><this.props.Component {...this.props.pageProps} /></>}
+                {this.isLoading ? <Loader loading={this.isLoading} /> : <><this.props.Component {...this.props.pageProps} /><ScrollTopButton /></>}
             </>
         );
     };

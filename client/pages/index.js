@@ -2,10 +2,11 @@ import React, { Component, Fragment } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 import Bacgkround1 from "../components/svg/backgrounds/background1";
+import Footer from "../components/footer";
 import Image from "next/image";
 import Link from "next/link";
 import Meta from "../components/meta";
-import Navigation from "../components/navigation";
+import Nav from "../components/nav";
 import ScrollTopButton from "../components/scrollupbutton";
 
 import { faArrowRight, faCode, faUser, faDollarSign, faIdCard, faCheck, faUserFriends, faClipboard, faTools, faQuestionCircle } from "@fortawesome/free-solid-svg-icons";
@@ -19,6 +20,7 @@ export default class Home extends Component {
 
     state = {
         guildData: null,
+        hasMounted: false,
         pending: true,
         user: null
     };
@@ -48,6 +50,12 @@ export default class Home extends Component {
                 });
             })
             .catch(() => this.setState({ guildData: null }));
+
+        this.setState(() => {
+            return {
+                hasMounted: true
+            };
+        });
     };
 
     render() {
@@ -56,9 +64,8 @@ export default class Home extends Component {
                 <Meta page="Home" description="Welcome to Matrix Development. We're a small group of developers inspired by our love for programming. We pride ourselves on the things we can do in order to make a difference to people across the world. We strive on becoming a popular development group, not for the money but for the reputation it can bring to us and the opportunities we can earn from this." imageSource="https://cdn.discordapp.com/attachments/891115206338555935/894020157775683684/MatrixBanner.jpg" />
 
                 <main>
-                    <ScrollTopButton />
                     <Bacgkround1 />
-                    <Navigation user={this.state.user} page="Home" />
+                    <Nav user={this.state.user} page="Home" />
 
                     <div className="text-center" id="header">
                         <div className="mt-40" >
@@ -74,13 +81,19 @@ export default class Home extends Component {
                             <span className="text-2xl tracking-tight text-darkGrey">We don&apos;t <span className="text-darkBlue hover:text-lightGrey 700">shape</span> reality, we <span className="text-darkBlue hover:text-lightGrey ">create</span> it.</span>
                         </div>
                         <div>
-                            <Link href="#about" passHref>
-                                <button className="mt-5 self-center place-self-center inline-block px-6 py-2 text-xs font-medium leading-6 text-center text-blue-700 uppercase transition bg-transparent border-2 border-blue-700 rounded-full ripple hover:bg-blue-100 focus:outline-none">
-                                    <FontAwesomeIcon icon={faArrowRight} />
-                                    &nbsp;
-                                    Learn More
-                                </button>
-                            </Link>
+                            {this.state.hasMounted ? <button className="mt-5 self-center place-self-center inline-block px-6 py-2 text-xs font-medium leading-6 text-center text-blue-700 uppercase transition bg-transparent border-2 border-blue-700 rounded-full ripple hover:bg-blue-100 focus:outline-none" onClick={() => window.scrollTo({ top: 600, behavior: "smooth" })}>
+                                <FontAwesomeIcon icon={faArrowRight} />
+                                &nbsp;
+                                Learn More
+                            </button> :
+                                <Link href="#about" passHref>
+                                    <button className="mt-5 self-center place-self-center inline-block px-6 py-2 text-xs font-medium leading-6 text-center text-blue-700 uppercase transition bg-transparent border-2 border-blue-700 rounded-full ripple hover:bg-blue-100 focus:outline-none">
+                                        <FontAwesomeIcon icon={faArrowRight} />
+                                        &nbsp;
+                                        Learn More
+                                    </button>
+                                </Link>
+                            }
                             <Link href="https://matrixwebsite.cssudii.tk/api/v1/invite/server" passHref>
                                 <button className="ml-5 mt-5 self-center place-self-center inline-block px-6 py-2 text-xs font-medium leading-6 text-center text-blue-700 uppercase transition bg-transparent border-2 border-blue-700 rounded-full ripple hover:bg-blue-100 focus:outline-none">
                                     <FontAwesomeIcon icon={faArrowRight} />
@@ -111,7 +124,7 @@ export default class Home extends Component {
                                             </svg>
                                         </div>
                                         <div className="flex flex-col justify-center">
-                                            <div className="text-lg">{this.state.guildData !== null ? this.state.guildData.members.size : "502"} Members</div>
+                                            <div className="text-lg">{this.state.guildData !== null ? this.state.guildData.members.cache.size : "502"} Members</div>
                                             <div className="text-sm text-gray-400">Who&apos;ve joined us</div>
                                         </div>
                                     </div>
@@ -274,6 +287,9 @@ export default class Home extends Component {
                             </Link>
                         </div>
                     </div>
+
+                    <ScrollTopButton />
+                    <Footer />
                 </main>
             </Fragment>
         );

@@ -1,4 +1,4 @@
-import { Component } from "react";
+import { Component, Fragment } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 import { faArrowUp } from "@fortawesome/free-solid-svg-icons";
@@ -41,13 +41,13 @@ export default class ScrollTopButton extends Component {
     render() {
         const { isVisible } = this.state;
         return (
-            <div>
+            <Fragment>
                 {isVisible && (
-                    <div className="fixed flex items-center cursor-pointer rounded-full bg-darkBlue w-14 h-14 mb-96" onClick={() => this.scrollToTop()}>
-                        <FontAwesomeIcon icon={faArrowUp} />
+                    <div className="bottom-24 right-5 fixed flex items-center cursor-pointer rounded-full bg-widgetBlue w-14 h-14" style={{ zIndex: 998 }} onClick={() => this.scrollToTop()}>
+                        <FontAwesomeIcon icon={faArrowUp} className="m-auto text-white"/>
                     </div>
                 )}
-            </div>
+            </Fragment>
         );
     };
 };

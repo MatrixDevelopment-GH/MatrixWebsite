@@ -34,7 +34,9 @@ module.exports = {
             lightGrey: "#3D3D3D",
             darkBlue: "#33C5FF",
             mediumBlue: "#33CCFF",
-            lightBlue: "#70E0FF"
+            lightBlue: "#70E0FF",
+
+            widgetBlue: "#5865f2"
         },
         spacing: {
             px: '1px',

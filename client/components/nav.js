@@ -13,7 +13,7 @@ import styles from "../styles/utils.module.css";
  * A responsive navigation bar component which allows users to navigate the website.
  * @returns 
  */
-export default class NavigationBar extends Component {
+export default class Nav extends Component {
     constructor({ user, page }) {
         super({ user, page });
 
@@ -127,7 +127,7 @@ export default class NavigationBar extends Component {
     };
 };
 
-NavigationBar.propTypes = {
+Nav.propTypes = {
     user: PropTypes.object,
     page: PropTypes.string
 };

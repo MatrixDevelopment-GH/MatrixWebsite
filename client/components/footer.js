@@ -20,7 +20,7 @@ export default class Footer extends Component {
                                 <div className="w-full lg:w-6/12 px-4">
                                     <Image src="https://matrix.anodyne8709.repl.co/assets/images/matrix-nobg.png" height={45} width={45} className="fill-current h-8 w-8 mr-2 text-black" alt="Matrix Development logo" />
                                     <h5 className="text-lg mt-2 text-blueGray-600">Matrix Development</h5>
-                                    <div className="text-xs mt-2 text-blueGray-600">Developed by Ascendus, Lucaslah and JPG</div>
+                                    <div className="text-xs mt-2 text-blueGray-600">Developed by Ascendus, Lucaslah, JPG and .Z</div>
                                     <div className="mt-6 lg:mb-0 mb-6">
                                         <a href="https://twitter.com/MatrixDevelopm3" target="_blank" rel="noreferrer">
                                             <button className="transition duration-500 ease-in-out transform hover:-translate-y-3 bg-white text-lightBlue-400 shadow-lg font-normal h-10 w-10 items-center justify-center align-center rounded-full outline-none focus:outline-none mr-2" type="button">
@@ -50,19 +50,19 @@ export default class Footer extends Component {
                                             <span className="block uppercase text-darkBlue text -sm font-semibold mb-2">Pages</span>
                                             <ul className="list-unstyled">
                                                 <li>
-                                                    <Link href="/" passHref><p className="text-blueGray-600 hover:text-darkBlue font-semibold block pb-2 text-sm">Home</p></Link>
+                                                    <Link href="/" passHref><p className="text-blueGray-600 hover:text-darkBlue font-semibold block pb-2 text-sm cursor-pointer">Home</p></Link>
                                                 </li>
                                                 <li>
-                                                    <Link href="/about" passHref><p className="text-blueGray-600 hover:text-darkBlue font-semibold block pb-2 text-sm">About Us</p></Link>
+                                                    <Link href="/about" passHref><p className="text-blueGray-600 hover:text-darkBlue font-semibold block pb-2 text-sm cursor-pointer">About Us</p></Link>
                                                 </li>
                                                 <li>
-                                                    <Link href="/applications" passHref><p className="text-blueGray-600 hover:text-darkBlue font-semibold block pb-2 text-sm">Applications</p></Link>
+                                                    <Link href="/applications" passHref><p className="text-blueGray-600 hover:text-darkBlue font-semibold block pb-2 text-sm cursor-pointer">Applications</p></Link>
                                                 </li>
                                                 <li>
-                                                    <Link href="/partners" passHref><p className="text-blueGray-600 hover:text-darkBlue font-semibold block pb-2 text-sm">Partners</p></Link>
+                                                    <Link href="/partners" passHref><p className="text-blueGray-600 hover:text-darkBlue font-semibold block pb-2 text-sm cursor-pointer">Partners</p></Link>
                                                 </li>
                                                 <li>
-                                                    <Link href="/resources" passHref><p className="text-blueGray-600 hover:text-darkBlue font-semibold block pb-2 text-sm">Resources</p></Link>
+                                                    <Link href="/resources" passHref><p className="text-blueGray-600 hover:text-darkBlue font-semibold block pb-2 text-sm cursor-pointer">Resources</p></Link>
                                                 </li>
                                             </ul>
                                         </div>
@@ -70,16 +70,16 @@ export default class Footer extends Component {
                                             <span className="block uppercase text-darkBlue text-sm font-semibold mb-2">Legal</span>
                                             <ul className="list-unstyled">
                                                 <li>
-                                                    <Link href="/cookies" passHref><p className="text-blueGray-600 hover:text-darkBlue font-semibold block pb-2 text-sm">Cookie Policy</p></Link>
+                                                    <Link href="/cookies" passHref><p className="text-blueGray-600 hover:text-darkBlue font-semibold block pb-2 text-sm cursor-pointer">Cookie Policy</p></Link>
                                                 </li>
                                                 <li>
-                                                    <Link href="/terms" passHref><p className="text-blueGray-600 hover:text-darkBlue font-semibold block pb-2 text-sm">Terms &amp; Conditions</p></Link>
+                                                    <Link href="/terms" passHref><p className="text-blueGray-600 hover:text-darkBlue font-semibold block pb-2 text-sm cursor-pointer">Terms &amp; Conditions</p></Link>
                                                 </li>
                                                 <li>
-                                                    <Link href="/privacy" passHref><p className="text-blueGray-600 hover:text-darkBlue font-semibold block pb-2 text-sm">Privacy Policy</p></Link>
+                                                    <Link href="/privacy" passHref><p className="text-blueGray-600 hover:text-darkBlue font-semibold block pb-2 text-sm cursor-pointer">Privacy Policy</p></Link>
                                                 </li>
                                                 <li>
-                                                    <Link href="/disclaimer" passHref><p className="text-blueGray-600 hover:text-darkBlue font-semibold block pb-2 text-sm">Disclaimer</p></Link>
+                                                    <Link href="/disclaimer" passHref><p className="text-blueGray-600 hover:text-darkBlue font-semibold block pb-2 text-sm cursor-pointer">Disclaimer</p></Link>
                                                 </li>
                                             </ul>
                                         </div>

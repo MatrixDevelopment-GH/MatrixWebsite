@@ -214,7 +214,7 @@ export default class Home extends Component {
                                                 <div className="hover:bg-darkGrey w-8 h-8 mr-3 inline-flex items-center justify-center rounded-full bg-darkBlue text-white flex-shrink-0">
                                                     <FontAwesomeIcon icon={faCheck} />
                                                 </div>
-                                                <h2 className="hover:highlightPurp text-darkBlue text-lg title-font font-medium">Reliable Products</h2>
+                                                <h2 className="hover:text-highlightPurp text-darkBlue text-lg title-font font-medium">Reliable Products</h2>
                                             </div>
                                             <div className="flex-grow">
                                                 <p className="leading-relaxed text-base text-lightGrey">All of our products are reliable in terms of safety, security and reliability. We have a status page specifically designed to display the status of our products. They are automated but there may be a delay in changing the status on the status page if one of the components go offline. We will also send alerts through email and on our main website if there is a safety/security threat.</p>

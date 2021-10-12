@@ -74,7 +74,7 @@ export default class Footer extends Component {
                                                     <Link href="/cookies" passHref><p className="text-blueGray-600 hover:text-darkBlue font-semibold block pb-2 text-sm cursor-pointer">Cookie Policy</p></Link>
                                                 </li>
                                                 <li>
-                                                    <Link href="/terms" passHref><p className="text-blueGray-600 hover:text-darkBlue font-semibold block pb-2 text-sm cursor-pointer">Terms &amp; Conditions</p></Link>
+                                                    <Link href="/tos" passHref><p className="text-blueGray-600 hover:text-darkBlue font-semibold block pb-2 text-sm cursor-pointer">Terms Of Service</p></Link>
                                                 </li>
                                                 <li>
                                                     <Link href="/privacy" passHref><p className="text-blueGray-600 hover:text-darkBlue font-semibold block pb-2 text-sm cursor-pointer">Privacy Policy</p></Link>

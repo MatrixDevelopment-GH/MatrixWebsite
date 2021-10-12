@@ -74,7 +74,7 @@ export default class Home extends Component {
                             </Link>
                         </div>
                         <div className="mt-3">
-                            <span className="text-2xl tracking-tight text-darkGrey">We don&apos;t <span className="text-darkBlue hover:text-highlightPurp ">shape</span> reality, we <span className="text-darkBlue hover:text-highlightPurp ">create</span> it.</span>
+                            <span className="text-2xl tracking-tight text-darkGrey">We don&apos;t <span className="text-darkBlue hover:text-darkGrey">shape</span> reality, we <span className="text-darkBlue hover:text-darkGrey">create</span> it.</span>
                         </div>
                         <div>
                             {this.state.hasMounted ? <button className="mt-5 self-center place-self-center inline-block px-6 py-2 text-xs font-medium leading-6 text-center text-blue-700 uppercase transition bg-transparent border-2 border-blue-700 rounded-full ripple hover:bg-blue-100 focus:outline-none" onClick={() => window.scrollTo({ top: 600, behavior: "smooth" })}>
@@ -102,7 +102,7 @@ export default class Home extends Component {
 
                     <div className="mt-96 pb-8" id="about">
                         <div className="w-5/12 ml-20 text-left">
-                            <h2 className="text-3xl text-darkGrey">The <span className="text-darkBlue hover:text-highlightPurp">organization</span> imagining great things.</h2>
+                            <h2 className="text-3xl text-darkGrey">The <span className="text-darkBlue hover:text-darkGrey">organization</span> imagining great things.</h2>
                             <p className="mt-4">Welcome to Matrix Development. We&apos;re a small group of developers inspired by our love for programming.
                                 We pride ourselves on the things we can do in order to make a difference to people across the world.
                                 We strive on becoming a popular development group, not for the money but for the

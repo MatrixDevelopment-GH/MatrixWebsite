@@ -271,7 +271,7 @@ export default class Home extends Component {
                             </Link>
                             <Link href="https://help.matrixdev.xyz/" passHref>
                                 <div className="text-center m-auto mt-10">
-                                    <div className="text-xl">Matrix&apos;s Official Help Desk</div>
+                                    <div className="text-xl">Matrix&apos;s official Help Desk</div>
                                     <button className="mt-3 inline-block px-6 py-2 text-xs font-medium leading-6 text-center text-white uppercase transition bg-blue-700 rounded shadow ripple hover:shadow-lg hover:bg-blue-800 focus:outline-none">
                                         <FontAwesomeIcon icon={faQuestionCircle} />&nbsp;Help Desk
                                     </button>

@@ -1,5 +1,6 @@
 import express, { Application } from "express";
 
+import GuildRouter from "./routers/GuildRouter";
 import InviteRouter from "./routers/InviteRouter";
 import MatrixClient from "../client/Client";
 import MemberRouter from "./routers/MemberRouter";
@@ -27,6 +28,7 @@ export default class API {
             origin: true
         }));
 
+        new GuildRouter(this.server, this.client);
         new InviteRouter(this.server, this.client);
         new MemberRouter(this.server, this.client);
         new OAuth2Router(this.server, this.client, this.oauth);

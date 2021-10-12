@@ -8,7 +8,7 @@ import "../styles/globals.css";
 import "tailwindcss/tailwind.css";
 
 import { config } from "@fortawesome/fontawesome-svg-core";
-import { useRouter } from "next/router";
+// import { useRouter } from "next/router";
 import "@fortawesome/fontawesome-svg-core/styles.css";
 config.autoAddCss = false;
 
@@ -30,11 +30,13 @@ export default class App extends Component {
             channel: "846856416870137887" // #general
         });
 
+        /*
         this.router = useRouter();
 
         this.router.events.on("routeChangeStart", () => this.setState({ isLoading: true }));
         this.router.events.on("routeChangeComplete", () => this.setState({ isLoading: false }));
         this.router.events.on("routeChangeError", () => this.setState({ isLoading: false }));
+        */
     };
 
     render() {

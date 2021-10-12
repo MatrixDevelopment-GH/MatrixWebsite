@@ -94,7 +94,7 @@ export default class Footer extends Component {
                                     </div>
                                 </div>
                                 <a href="//www.dmca.com/Protection/Status.aspx?ID=a1980356-4cb7-4a63-84e4-035363ad4545" title="DMCA.com Protection Status" className="dmca-badge absolute mr-auto ml-4">
-                                    <img src="https://images.dmca.com/Badges/dmca-badge-w100-5x1-02.png?ID=a1980356-4cb7-4a63-84e4-035363ad4545" alt="DMCA.com Protection Status" />
+                                    <Image src="https://images.dmca.com/Badges/dmca-badge-w100-5x1-02.png?ID=a1980356-4cb7-4a63-84e4-035363ad4545" alt="DMCA.com Protection Status" />
                                 </a>
                                 <script src="https://images.dmca.com/Badges/DMCABadgeHelper.min.js"> </script>
                             </div>

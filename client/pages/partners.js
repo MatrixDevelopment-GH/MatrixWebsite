@@ -43,7 +43,7 @@ export default class Partners extends Component {
     render() {
         return (
             <Fragment>
-                <Meta page="Partners" description="Meet Matrix Development's awesome partners, the people who help us get the big jobs done."/>
+                <Meta page="Partners" description="Meet Matrix Development's awesome partners, the people who help us get the big jobs done." />
 
                 <main>
                     <Bacgkround1 />
@@ -60,10 +60,10 @@ export default class Partners extends Component {
                             </Link>
                         </div>
                         <div className="mt-3">
-                            <span className="text-2xl tracking-tight text-darkGrey">The <span className="text-darkBlue hover:text-highlightYellow 700">people</span> who help us get the job done.</span>
+                            <span className="text-2xl tracking-tight text-darkGrey">The <span className="text-darkBlue hover:text-darkGrey 700">people</span> who help us get the job done.</span>
                         </div>
                         <div>
-                            {this.state.hasMounted ? <button className="mt-5 self-center place-self-center inline-block px-6 py-2 text-xs font-medium leading-6 text-center text-blue-700 uppercase transition bg-transparent border-2 border-blue-700 rounded-full ripple hover:bg-blue-100 focus:outline-none" onClick={() => window.scrollTo({ top: 600, behavior: "smooth" })}>
+                            {this.state.hasMounted ? <button className="mt-5 self-center place-self-center inline-block px-6 py-2 text-xs font-medium leading-6 text-center text-blue-700 uppercase transition bg-transparent border-2 border-blue-700 rounded-full ripple hover:bg-blue-100 focus:outline-none" onClick={() => window.scrollTo({ top: 680, behavior: "smooth" })}>
                                 <FontAwesomeIcon icon={faArrowRight} />
                                 &nbsp;
                                 Learn More
@@ -79,7 +79,64 @@ export default class Partners extends Component {
                         </div>
                     </div>
 
-                    <div className="text-center text-3xl mt-96">Content coming soon!</div>
+                    <div className="text-center text-3xl mt-96 ml-20">
+                        <div class="py-6">
+                            <div class="flex bg-white shadow-2xl rounded-lg overflow-hidden w-11/12 transition duration-500 ease-in-out transform hover:-translate-y-10">
+                                <div class="w-1/3 bg-cover" style={{ backgroundImage: "url('https://cdn.discordapp.com/attachments/874217985210994778/897607599942414356/unknown.png')" }}></div>
+                                <div class="w-2/3 p-4">
+                                    <h1 class="text-darkBlue font-bold text-2xl text-left hover:text-darkGrey">AnyHost Cloud Solutions</h1>
+                                    <p class="mt-2 text-darkGrey text-sm text-left">With 99% uptime and as low as $0.50 for an entire month, Anyhost is without doubt a go to solution! Ayhost Cloud Solution intends to deliver quality hosting for a low price. Our servers run on an anycast DNS system meaning our website and your services run in multiple different locations meaning. We have multiple staff members, so feel free to contact us at support@anyhost.cloud or go to our <a className="text-darkBlue hover:text-darkGrey" href="https://anyhost.cloud/contact.html" target="_blank" rel="noreferrer">contact page</a>!</p>
+                                    <p class="mt-4 text-darkGrey text-sm text-left">Features
+                                        <br />
+                                        → Hosting as low as $0.50/month
+                                        <br />
+                                        → Softaculous Support
+                                        <br />
+                                        → Fully Featured cPanel
+                                        <br />
+                                        → No hidden charges
+                                        <br />
+                                        → No Inode Limits
+                                        <br />
+                                        → 99% Uptime
+                                        <br />
+                                        → Free SSL
+                                        <br />
+                                        → Up to 20GB Free Storage
+                                    </p>
+                                    <div class="flex item-center justify-between mt-3">
+                                        <a href="https://matrixdev.xyz/p/anyhost" target="_blank" rel="noreferrer">
+                                            <button class="px-3 py-2 bg-darkBlue text-white text-xs font-bold uppercase rounded hover:bg-darkGrey">Visit</button>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex mt-20 bg-white shadow-2xl rounded-lg overflow-hidden w-11/12 transition duration-500 ease-in-out transform hover:-translate-y-10">
+                                <div class="w-1/3 bg-cover" style={{ backgroundImage: "url('https://cdn.discordapp.com/attachments/818020532531625987/892567576297758780/unknown.png')", backgroundPosition: "center" }}></div>
+                                <div class="w-2/3 p-4">
+                                    <h1 class="text-darkBlue font-bold text-2xl text-left hover:text-darkGrey">JavaScripters</h1>
+                                    <p class="mt-2 text-darkGrey text-sm text-left">JavaScripters/ECMAScripters is a place where programmers who use ECMAScript, whether on the client side or the server, and whether they are using native JavaScript, Typescript, or even Coffeescript, can talk, ask questions, and more!</p>
+                                    <p class="mt-4 text-darkGrey text-sm text-left">Features
+                                        <br />
+                                        → A peaceful, sfw environment where everyone is welcome.
+                                        <br />
+                                        → A cool bot made by the creator of the server (in JavaScript of course).
+                                        <br />
+                                        → Cool custom emojis to express yourself.
+                                        <br />
+                                        → A place to ask questions about anything related to ECMAScript or even other programming questions.
+                                        <br />
+                                        → Games, both programming related and non-programming related (like Among Us).
+                                    </p>
+                                    <div class="flex item-center justify-between mt-3">
+                                        <a href="https://matrixdev.xyz/p/javascripters" target="_blank" rel="noreferrer">
+                                            <button class="px-3 py-2 bg-darkBlue text-white text-xs font-bold uppercase rounded hover:bg-darkGrey">Visit</button>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
 
                     <Footer />
                 </main>

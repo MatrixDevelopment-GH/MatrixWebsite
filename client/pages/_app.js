@@ -1,4 +1,4 @@
-import { Component } from "react";
+import React, { Component } from "react";
 
 import Loader from "../components/loader";
 import PropTypes from "prop-types";
@@ -8,13 +8,17 @@ import "../styles/globals.css";
 import "tailwindcss/tailwind.css";
 
 import { config } from "@fortawesome/fontawesome-svg-core";
+import { useRouter } from "next/router";
 import "@fortawesome/fontawesome-svg-core/styles.css";
 config.autoAddCss = false;
 
 export default class App extends Component {
     constructor({ Component, ...pageProps }) {
         super({ Component, ...pageProps });
-        this.isLoading = false;
+
+        this.state = {
+            isLoading: false
+        };
     };
 
     async componentDidMount() {
@@ -25,12 +29,18 @@ export default class App extends Component {
             server: "755687537753718815", // Matrix Development
             channel: "846856416870137887" // #general
         });
+
+        this.router = useRouter();
+
+        this.router.events.on("routeChangeStart", () => this.setState({ isLoading: true }));
+        this.router.events.on("routeChangeComplete", () => this.setState({ isLoading: false }));
+        this.router.events.on("routeChangeError", () => this.setState({ isLoading: false }));
     };
 
     render() {
         return (
             <>
-                {this.isLoading ? <Loader loading={this.isLoading} /> : <><this.props.Component {...this.props.pageProps} /><ScrollTopButton /></>}
+                {this.state.isLoading ? <Loader loading={this.state.isLoading} /> : <><this.props.Component {...this.props.pageProps} /><ScrollTopButton /></>}
             </>
         );
     };

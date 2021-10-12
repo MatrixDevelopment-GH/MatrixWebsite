@@ -43,7 +43,6 @@ export default class Home extends Component {
                 this.setState({
                     guildData: res.guild
                 });
-                console.log(res.guild);
             })
             .catch(() => this.setState({ guildData: null }));
             

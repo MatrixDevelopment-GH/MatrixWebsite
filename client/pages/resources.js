@@ -101,8 +101,8 @@ export default class Home extends Component {
 
                     <div className="mt-96 pb-8" id="about">
                         <div className="w-5/12 ml-20 text-left">
-                            <h2 className="text-3xl text-darkGrey">The <span className="text-darkBlue hover:text-darkGrey">organization</span> imagining great things.</h2>
-                            <p className="mt-4">We cant do it
+                            <h2 className="text-3xl text-darkGrey">Can we program?</h2>
+                            <p className="mt-4">No, we can not do it.
                             </p>
                         </div>
 
@@ -145,7 +145,7 @@ export default class Home extends Component {
 
                     <div className="relative h-40 mt-44" id="features">
                         <section className="relative text-gray-600 body-font">
-                            <div className="relative container px-5 py-24 mx-auto">
+                            <div className="relative container px-5 py-24 mx-auto">we
                                 <div className="relative flex flex-wrap w-full mb-8">
                                     <div className="w-full mb-6 lg:mb-0 text-center">
                                         <h1 className="sm:text-4xl text-5xl font-medium title-font mb-2 text-gray-900">Features</h1>

@@ -3,6 +3,7 @@ import React, { Component, Fragment } from "react";
 import Head from "next/head";
 import Image from "next/image";
 import Link from "next/link";
+import Script from "next/script";
 
 export default class Footer extends Component {
     render() {
@@ -94,9 +95,9 @@ export default class Footer extends Component {
                                     </div>
                                 </div>
                                 <a href="//www.dmca.com/Protection/Status.aspx?ID=a1980356-4cb7-4a63-84e4-035363ad4545" title="DMCA.com Protection Status" className="dmca-badge absolute mr-auto ml-4">
-                                    <Image src="https://images.dmca.com/Badges/dmca-badge-w100-5x1-02.png?ID=a1980356-4cb7-4a63-84e4-035363ad4545" alt="DMCA.com Protection Status" />
+                                    <Image src="https://images.dmca.com/Badges/dmca-badge-w100-5x1-02.png?ID=a1980356-4cb7-4a63-84e4-035363ad4545" alt="DMCA.com Protection Status" height="20%" width="100%" />
                                 </a>
-                                <script src="https://images.dmca.com/Badges/DMCABadgeHelper.min.js"> </script>
+                                <Script src="https://images.dmca.com/Badges/DMCABadgeHelper.min.js"></Script>
                             </div>
                         </div>
                     </footer>

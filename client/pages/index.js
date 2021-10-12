@@ -243,7 +243,7 @@ export default class Home extends Component {
                             <Link href="https://docs.matrixdev.xyz/" passHref>
                                 <div className="text-center m-auto mt-10">
                                     <div className="text-xl">Matrix&apos;s Official Documentation</div>
-                                    <button class="mt-3 inline-block px-6 py-2 text-xs font-medium leading-6 text-center text-white uppercase transition bg-blue-700 rounded shadow ripple hover:shadow-lg hover:bg-blue-800 focus:outline-none">
+                                    <button className="mt-3 inline-block px-6 py-2 text-xs font-medium leading-6 text-center text-white uppercase transition bg-blue-700 rounded shadow ripple hover:shadow-lg hover:bg-blue-800 focus:outline-none">
                                         <FontAwesomeIcon icon={faClipboard} />&nbsp;Documentation
                                     </button>
                                 </div>
@@ -251,7 +251,7 @@ export default class Home extends Component {
                             <Link href="https://dashboard.matrixdev.xyz/" passHref>
                                 <div className="text-center m-auto mt-10">
                                     <div className="text-xl">Matrix&apos;s Official Dashboard</div>
-                                    <button class="mt-3 inline-block px-6 py-2 text-xs font-medium leading-6 text-center text-white uppercase transition bg-blue-700 rounded shadow ripple hover:shadow-lg hover:bg-blue-800 focus:outline-none">
+                                    <button className="mt-3 inline-block px-6 py-2 text-xs font-medium leading-6 text-center text-white uppercase transition bg-blue-700 rounded shadow ripple hover:shadow-lg hover:bg-blue-800 focus:outline-none">
                                         <FontAwesomeIcon icon={faTools} />&nbsp;Dashboard
                                     </button>
                                 </div>
@@ -259,7 +259,7 @@ export default class Home extends Component {
                             <Link href="https://matrixdevelopment.statuspage.io/" passHref>
                                 <div className="text-center m-auto mt-10">
                                     <div className="text-xl">Matrix&apos;s Official Status Page</div>
-                                    <button class="mt-3 inline-block px-6 py-2 text-xs font-medium leading-6 text-center text-white uppercase transition bg-blue-700 rounded shadow ripple hover:shadow-lg hover:bg-blue-800 focus:outline-none">
+                                    <button className="mt-3 inline-block px-6 py-2 text-xs font-medium leading-6 text-center text-white uppercase transition bg-blue-700 rounded shadow ripple hover:shadow-lg hover:bg-blue-800 focus:outline-none">
                                         <FontAwesomeIcon icon={faCheck} />&nbsp;Status Page
                                     </button>
                                 </div>
@@ -267,7 +267,7 @@ export default class Home extends Component {
                             <Link href="https://help.matrixdev.xyz/" passHref>
                                 <div className="text-center m-auto mt-10">
                                     <div className="text-xl">Matrix&apos;s Official Help Desk</div>
-                                    <button class="mt-3 inline-block px-6 py-2 text-xs font-medium leading-6 text-center text-white uppercase transition bg-blue-700 rounded shadow ripple hover:shadow-lg hover:bg-blue-800 focus:outline-none">
+                                    <button className="mt-3 inline-block px-6 py-2 text-xs font-medium leading-6 text-center text-white uppercase transition bg-blue-700 rounded shadow ripple hover:shadow-lg hover:bg-blue-800 focus:outline-none">
                                         <FontAwesomeIcon icon={faQuestionCircle} />&nbsp;Help Desk
                                     </button>
                                 </div>

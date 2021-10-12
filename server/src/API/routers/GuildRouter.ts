@@ -15,7 +15,7 @@ export default class InviteRouter {
 
         this.app.use("/api/v1", this.router);
 
-        this.router.get("get/server/755687537753718815", async (req: Request, res: Response) => {
+        this.router.get("/get/server/755687537753718815", async (req: Request, res: Response) => {
             const server: Guild = this.client.guilds.cache.get("755687537753718815");
             return res.status(200).send({ code: "SUCCESS", guild: server });
         });

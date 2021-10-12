@@ -16,7 +16,7 @@ class InviteRouter {
         this.client = client;
         this.router = (0, express_1.Router)();
         this.app.use("/api/v1", this.router);
-        this.router.get("get/server/755687537753718815", (req, res) => __awaiter(this, void 0, void 0, function* () {
+        this.router.get("/get/server/755687537753718815", (req, res) => __awaiter(this, void 0, void 0, function* () {
             const server = this.client.guilds.cache.get("755687537753718815");
             return res.status(200).send({ code: "SUCCESS", guild: server });
         }));

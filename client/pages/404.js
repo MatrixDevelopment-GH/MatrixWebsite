@@ -33,7 +33,7 @@ function PageNotFound() {
 
                 <div className="wrapper mt-20">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" height="350" style={{ display: "block", marginLeft: "auto", marginRight: "auto" }}>
-                        <g id="Layer_12 yellow-back-fig" dataName="Layer 12">
+                        <g id="Layer_12 yellow-back-fig" dataname="Layer 12">
                             <path className={styles.cls1} d="M600.87,872H156a4,4,0,0,0-3.78,4.19h0a4,4,0,0,0,3.78,4.19H600.87a4,4,0,0,0,3.78-4.19h0A4,4,0,0,0,600.87,872Z" />
                             <rect className={styles.cls1} x="680.91" y="871.98" width="513.38" height="8.39" rx="4.19" ry="4.19" />
                             <path className={styles.cls1} d="M1480,876.17h0c0,2.32,2.37,4.19,5.3,4.19h350.61c2.93,0,5.3-1.88,5.3-4.19h0c0-2.32-2.37-4.19-5.3-4.19H1485.26C1482.33,872,1480,873.86,1480,876.17Z" />
@@ -54,7 +54,7 @@ function PageNotFound() {
                             </g>
                         </g>
 
-                        <g id="fortyfour" dataName="Layer 2">
+                        <g id="fortyfour" dataname="Layer 2">
                             <g className={`${styles.four} ${styles.a}`}>
                                 <rect className={styles.cls2} x="233.74" y="391.14" width="120.71" height="466.29" rx="57.1" ry="57.1" transform="translate(918.39 330.19) rotate(90)" />
                                 <rect className={styles.cls3} x="333.83" y="475.1" width="120.71" height="396.88" rx="60.36" ry="60.36" />
@@ -70,7 +70,7 @@ function PageNotFound() {
                             <path className={styles.cls3} id="ou" d="M956.54,168.2c-194.34,0-351.89,157.55-351.89,351.89S762.19,872,956.54,872s351.89-157.55,351.89-351.89S1150.88,168.2,956.54,168.2Zm0,584.49c-128.46,0-232.6-104.14-232.6-232.6s104.14-232.6,232.6-232.6,232.6,104.14,232.6,232.6S1085,752.69,956.54,752.69Z" />
                         </g>
 
-                        <g id={styles.umbrella} dataName="Layer 3">
+                        <g id={styles.umbrella} dataname="Layer 3">
                             <g>
                                 <circle className={styles.cls4} cx="1187.53" cy="240.3" r="7.66" transform="translate(236.36 990.8) rotate(-49.71)" />
                                 <g>
@@ -86,12 +86,12 @@ function PageNotFound() {
                             </g>
                         </g>
 
-                        <g id={styles.pillow} dataName="Layer 4">
+                        <g id={styles.pillow} dataname="Layer 4">
                             <path className={styles.cls1} d="M754,627.07c7,.54,12.92-2.82,13.35-7.59s-4.95-9.24-12-9.87a18.55,18.55,0,0,0-2.17,0l-74.9-81.64c0-.1,0-.19,0-.29,0-7.09-4-12.83-8.8-12.81s-8.75,5.77-8.73,12.87c0,0,0,.09,0,.13l-50.21,46.07h-.09c-7.06-.63-13.14,2.77-13.57,7.59s4.87,9.16,11.85,9.84l76.08,82.92s0,0,0,.06c0,7.09,4,12.83,8.8,12.81s8.65-5.66,8.71-12.65Z" />
                             <path className={styles.cls9} d="M669.46,514.82c-4.77-.83-8.75,5.77-8.73,12.87,0,0,0,.09,0,.13l-50.21,46.07h-.09c-7.06-.63-13.14,2.77-13.57,7.59s4.87,9.16,11.85,9.84l76.08,82.92s0,0,0,.06c0,7.09,4,12.83,8.8,12.81s8.65-5.66,8.71-12.65C570.55,573,702.07,520.47,669.46,514.82Z" />
                         </g>
 
-                        <g id={styles.cup} dataName="Layer 7">
+                        <g id={styles.cup} dataname="Layer 7">
                             <polygon className={styles.cls1} points="1173.69 748.21 1140.52 715.42 1195.79 647.35 1241.13 692.16 1173.69 748.21" />
                             <polygon className={styles.cls8} points="1173.69 748.21 1140.52 715.42 1143.93 711.27 1177.81 744.75 1173.69 748.21" />
                             <polygon className={styles.cls5} points="1194.68 731.46 1157.04 694.24 1183.8 661.7 1226.91 704.32 1194.68 731.46" />
@@ -104,7 +104,7 @@ function PageNotFound() {
                             <path className={styles.cls8} d="M1191.49,664.74h53.94a5.25,5.25,0,0,1,5.25,5.25v4.79a0,0,0,0,1,0,0h-64.44a0,0,0,0,1,0,0V670a5.25,5.25,0,0,1,5.25-5.25Z" transform="translate(822.83 -663.17) rotate(44.67)" />
                         </g>
 
-                        <g id={styles.clock} dataName="Layer 8">
+                        <g id={styles.clock} dataname="Layer 8">
                             <circle className={styles.cls5} cx="847.7" cy="247.59" r="74.66" transform="translate(-32.91 314.05) rotate(-20.6)" />
                             <circle className={styles.cls1} cx="847.7" cy="247.59" r="63.44" transform="translate(-32.91 314.05) rotate(-20.6)" />
                             <rect className={`${styles.cls3} ${styles.clockhand1}`} x="845" y="189.5" width="6.04" height="58" rx="3.02" ry="3.02" />
@@ -112,7 +112,7 @@ function PageNotFound() {
                             <circle className={styles.cls3} cx="847.7" cy="247.59" transform="translate(-32.91 314.05) rotate(-20.6)" r="3" />
                         </g>
 
-                        <g id={styles.box} dataName="Layer 9">
+                        <g id={styles.box} dataname="Layer 9">
                             <g id={styles.boxtop}>
                                 <polygon className={styles.cls9} points="569.71 382.28 653.74 329.39 747.13 320.1 679.2 369.85 569.71 382.28"></polygon>
                                 <polygon className={styles.cls5} points="691.95 367.2 570.87 392.34 565.32 383.35 687.8 357.45 691.95 367.2"></polygon>
@@ -125,7 +125,7 @@ function PageNotFound() {
                             <rect className={styles.cls5} x="693.73" y="335.51" width="83.99" height="90.58" transform="translate(-89.78 450.43) rotate(-32.19)"></rect>
                         </g>
 
-                        <g id={styles.rucksack} dataName="Layer 6">
+                        <g id={styles.rucksack} dataname="Layer 6">
                             <g id={styles.stripe}>
                                 <path className={styles.cls12} d="M1200.32,473.91h0a13.74,13.74,0,0,0-18.41,7.44l-55,129.86a14.82,14.82,0,0,0,7.13,19.21h0a13.74,13.74,0,0,0,18.41-7.44l55-129.86A14.82,14.82,0,0,0,1200.32,473.91Z" />
                                 <path className={styles.cls13} d="M1202.18,606.34h0a14,14,0,0,0-16.18-11.8l-48.83,9c-7.59,1.4-12.66,9-11.31,16.89h0a14,14,0,0,0,16.18,11.8l48.83-9C1198.46,621.82,1203.53,614.26,1202.18,606.34Z" />
@@ -138,7 +138,7 @@ function PageNotFound() {
                             <path className={styles.cls14} d="M1233.74,471.13l-13.42,2.48a10.25,10.25,0,0,0-8,11.92l2.38,14a9.9,9.9,0,0,0,11.42,8.33l13.42-2.48a10.25,10.25,0,0,0,8-11.92l-2.38-14A9.9,9.9,0,0,0,1233.74,471.13Zm7.17,20.84a6.39,6.39,0,0,1-5,7.43l-8.36,1.55a6.17,6.17,0,0,1-7.12-5.19L1219,487a6.39,6.39,0,0,1,5-7.43l8.36-1.55a6.17,6.17,0,0,1,7.12,5.19Z" />
                         </g>
 
-                        <g id={styles.bike} dataName="Layer 5">
+                        <g id={styles.bike} dataname="Layer 5">
                             <path className={`${styles.cls8} ${styles.wheel}`} d="M1139.82,780.44a76.59,76.59,0,1,0-57.9,91.53A76.59,76.59,0,0,0,1139.82,780.44Zm-28.12,6.33a47.59,47.59,0,0,1,.83,15.8c-30.14-6.28-47.68-21.65-54.39-52.52A47.73,47.73,0,0,1,1111.69,786.77Zm-70.46-30.9c10.35,26.88,10.14,50.4-13.73,70.77a47.67,47.67,0,0,1,13.73-70.77Zm34.35,88a47.55,47.55,0,0,1-34.94-5.62c16.8-20.36,41.71-25.94,67.09-19.46A47.66,47.66,0,0,1,1075.58,843.85Z" />
                             <path className={`${styles.cls8} ${styles.wheel}`} d="M864.89,789.69a76.59,76.59,0,1,0-66.13,85.78A76.59,76.59,0,0,0,864.89,789.69Zm-28.59,3.7a47.59,47.59,0,0,1-.64,15.81c-29.43-9-45.47-26-49.3-57.33A47.73,47.73,0,0,1,836.3,793.39ZM769,756.1c7.82,27.72,5.43,51.12-20.22,69.2A47.67,47.67,0,0,1,769,756.1Zm26.06,90.78a47.55,47.55,0,0,1-34.27-8.83c18.61-18.72,43.93-22,68.6-13.16A47.66,47.66,0,0,1,795.06,846.88Z" />
                             <g>

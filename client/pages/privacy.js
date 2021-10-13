@@ -43,7 +43,7 @@ export default class PrivacyPolicy extends Component {
     render() {
         return (
             <Fragment>
-                <Meta page="Privacy Policy" description="View Matrix Development's official privacy policy." />
+                <Meta page="Privacy Policy" description="View Matrix Development's official privacy policy." imageSource="https://cdn.discordapp.com/attachments/891115206338555935/894020157775683684/MatrixBanner.jpg" />
 
                 <main>
                     <Bacgkround1 />

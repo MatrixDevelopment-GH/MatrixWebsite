@@ -43,7 +43,7 @@ export default class Partners extends Component {
     render() {
         return (
             <Fragment>
-                <Meta page="Partners" description="Meet Matrix Development's awesome partners, the people who help us get the big jobs done." />
+                <Meta page="Partners" description="Meet Matrix Development's awesome partners, the people who help us get the big jobs done." imageSource="https://cdn.discordapp.com/attachments/891115206338555935/894020157775683684/MatrixBanner.jpg" />
 
                 <main>
                     <Bacgkround1 />

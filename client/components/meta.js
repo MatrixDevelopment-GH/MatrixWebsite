@@ -2,8 +2,6 @@ import { Component } from "react";
 
 import Head from "next/head";
 import PropTypes from "prop-types";
-import Script from "next/script";
-
 
 /**
  * The meta tag components containing the mtea data for web pages.

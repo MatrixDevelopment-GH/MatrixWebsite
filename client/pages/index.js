@@ -149,7 +149,7 @@ export default class Home extends Component {
                         </Link>
                     </div>
 
-                    <div className="relative h-40 mt-44" id="features" style={{ zIndex: 10}}>
+                    <div className="relative h-40 mt-44" id="features" style={{ zIndex: 10 }}>
                         <section className="relative text-gray-600 body-font">
                             <div className="relative container px-5 py-24 mx-auto">
                                 <div className="relative flex flex-wrap w-full mb-8">

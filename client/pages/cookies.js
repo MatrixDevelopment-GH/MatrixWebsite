@@ -43,7 +43,7 @@ export default class CookiePolicy extends Component {
     render() {
         return (
             <Fragment>
-                <Meta page="Cookie Policy" description="View Matrix Development's official cookie policy." />
+                <Meta page="Cookie Policy" description="View Matrix Development's official cookie policy." imageSource="https://cdn.discordapp.com/attachments/891115206338555935/894020157775683684/MatrixBanner.jpg" />
 
                 <main>
                     <Bacgkround1 />

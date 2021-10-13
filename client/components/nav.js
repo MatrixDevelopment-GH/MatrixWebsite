@@ -117,10 +117,10 @@ export default class Nav extends Component {
                     </div>
                 </div>
 
-                <div className="absolute right-2 mt-10 py-2 w-36 bg-white rounded-lg shadow-xl hidden object-bottom" style={{ display: this.state.userOptionsIsOpen ? "block" : "none" }}>
-                    <Link href="/404" passHref><p className="block px-4 py-2 text-gray-800 hover:bg-darkBlue hover:text-white"><FontAwesomeIcon icon={faUser} />&nbsp;Profile</p></Link>
-                    <Link href="/404" passHref><p className="block px-4 py-2 text-gray-800 hover:bg-darkBlue hover:text-white"><FontAwesomeIcon icon={faCog} />&nbsp;Settings</p></Link>
-                    <Link href="https://matrixwebsite.cssudii.tk/api/v1/oauth/logout" passHref><p className="block px-4 py-2 text-gray-800 hover:bg-darkBlue hover:text-white"><FontAwesomeIcon icon={faArrowRight} />&nbsp;Logout</p></Link>
+                <div className="absolute right-2 mt-10 py-2 w-36 bg-white rounded-lg shadow-xl hidden object-bottom text-left" style={{ display: this.state.userOptionsIsOpen ? "block" : "none" }}>
+                    <Link href="/404" passHref><p className="text-left block px-4 py-2 text-gray-800 hover:bg-darkBlue hover:text-white"><FontAwesomeIcon icon={faUser} />&nbsp;Profile</p></Link>
+                    <Link href="/404" passHref><p className="text-left block px-4 py-2 text-gray-800 hover:bg-darkBlue hover:text-white"><FontAwesomeIcon icon={faCog} />&nbsp;Settings</p></Link>
+                    <Link href="https://matrixwebsite.cssudii.tk/api/v1/oauth/logout" passHref><p className="text-left block px-4 py-2 text-gray-800 hover:bg-darkBlue hover:text-white"><FontAwesomeIcon icon={faArrowRight} />&nbsp;Logout</p></Link>
                 </div>
             </nav>
         );

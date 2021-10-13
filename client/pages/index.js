@@ -163,7 +163,7 @@ export default class Home extends Component {
                                                 <div className="hover:bg-darkGrey relative w-8 h-8 mr-3 inline-flex items-center justify-center rounded-full bg-darkBlue hover:bg-darkBlue-300 text-white flex-shrink-0">
                                                     <FontAwesomeIcon icon={faCode} />
                                                 </div>
-                                                <h2 className="hover:text-highlightPurp relative text-darkBlue text-lg title-font font-medium">Active Development</h2>
+                                                <h2 className="hover:text-darkGrey relative text-darkBlue text-lg title-font font-medium">Active Development</h2>
                                             </div>
                                             <div className="relative flex-grow">
                                                 <p className="relative leading-relaxed text-base text-darkGrey">Our Development team is constantly working on all of our active projects. These projects include products being made on Discord and products made on Roblox.</p>
@@ -176,7 +176,7 @@ export default class Home extends Component {
                                                 <div className="hover:bg-darkGrey w-8 h-8 mr-3 inline-flex items-center justify-center rounded-full bg-darkBlue text-white flex-shrink-0">
                                                     <FontAwesomeIcon icon={faUser} />
                                                 </div>
-                                                <h2 className="hover:text-highlightPurp relative text-darkBlue text-lg title-font font-medium">Unique Services</h2>
+                                                <h2 className="hover:text-darkGrey relative text-darkBlue text-lg title-font font-medium">Unique Services</h2>
                                             </div>
                                             <div className="relative flex-grow">
                                                 <p className="relative leading-relaxed text-base text-lightGrey">We offer several services regarding frontend, backend, API&apos;s, and Discord Bot-creating services. As we continue to expand, we plan on offering more services concerning the platforms we extend across (like Roblox). We use programming languages like HTML, CSS, PHP, JavaScript, Node.JS and Python.</p>
@@ -189,7 +189,7 @@ export default class Home extends Component {
                                                 <div className="hover:bg-darkGrey relative w-8 h-8 mr-3 inline-flex items-center justify-center rounded-full bg-darkBlue text-white flex-shrink-0">
                                                     <FontAwesomeIcon icon={faDollarSign} />
                                                 </div>
-                                                <h2 className="hover:text-highlightPurp relative text-darkBlue text-lg title-font font-medium">Affordable Prices</h2>
+                                                <h2 className="hover:text-darkGrey relative text-darkBlue text-lg title-font font-medium">Affordable Prices</h2>
                                             </div>
                                             <div className="relative flex-grow">
                                                 <p className="relative leading-relaxed text-base text-lightGrey">All of our services begin at $5 regardless of how simple it is. Depending on how complex it is, our prices can reach up to $50. We offer services regarding bot development, API&apos;s, backend, frontend, Node.js, HTML, CSS, PHP and Python.</p>
@@ -202,7 +202,7 @@ export default class Home extends Component {
                                                 <div className="hover:bg-darkGrey w-8 h-8 mr-3 inline-flex items-center justify-center rounded-full bg-darkBlue hover:bg-darkBlue-300 text-white flex-shrink-0">
                                                     <FontAwesomeIcon icon={faIdCard} />
                                                 </div>
-                                                <h2 className="hover:text-highlightPurp text-darkBlue text-lg title-font font-medium">Efficient Staff Members</h2>
+                                                <h2 className="hover:text-darkGrey text-darkBlue text-lg title-font font-medium">Efficient Staff Members</h2>
                                             </div>
                                             <div className="flex-grow">
                                                 <p className="leading-relaxed text-base text-darkGrey">All of our staff members are active daily and are very experienced when it comes to executing their role and the tasks that come with it.</p>
@@ -215,7 +215,7 @@ export default class Home extends Component {
                                                 <div className="hover:bg-darkGrey w-8 h-8 mr-3 inline-flex items-center justify-center rounded-full bg-darkBlue text-white flex-shrink-0">
                                                     <FontAwesomeIcon icon={faCheck} />
                                                 </div>
-                                                <h2 className="hover:text-highlightPurp text-darkBlue text-lg title-font font-medium">Reliable Products</h2>
+                                                <h2 className="hover:text-darkGrey text-darkBlue text-lg title-font font-medium">Reliable Products</h2>
                                             </div>
                                             <div className="flex-grow">
                                                 <p className="leading-relaxed text-base text-lightGrey">All of our products are reliable in terms of safety, security and reliability. We have a status page specifically designed to display the status of our products. They are automated but there may be a delay in changing the status on the status page if one of the components go offline. We will also send alerts through email and on our main website if there is a safety/security threat.</p>
@@ -228,7 +228,7 @@ export default class Home extends Component {
                                                 <div className="hover:bg-darkGrey w-8 h-8 mr-3 inline-flex items-center justify-center rounded-full bg-darkBlue text-white flex-shrink-0">
                                                     <FontAwesomeIcon icon={faUserFriends} />
                                                 </div>
-                                                <h2 className="hover:text-highlightPurp text-darkBlue text-lg title-font font-medium">Flexiblity</h2>
+                                                <h2 className="hover:text-darkGrey text-darkBlue text-lg title-font font-medium">Flexiblity</h2>
                                             </div>
                                             <div className="flex-grow">
                                                 <p className="leading-relaxed text-base text-lightGrey">Matrix is extremely flexible when it comes to payment methods and how much someone owes us. If someone can&apos;t pay us in terms of money, then we can offer other forms of payment. However, if those other forms of payment aren&apos;t considered suitable, then we will take action against the user. We will go out of our way and pay our own developers the money they deserve if the customer&apos;s situation is dire and if they can&apos;t pay their due. We do have certain policies made to prevent scamming.</p>

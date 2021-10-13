@@ -28,6 +28,7 @@ export default class App extends Component {
         new Crate({
             server: "755687537753718815", // Matrix Development
             channel: "846856416870137887" // #general
+
         });
 
         /*

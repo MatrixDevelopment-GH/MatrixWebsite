@@ -162,7 +162,7 @@ export default class PrivacyPolicy extends Component {
                                 To facilitate account creation and logon process. If you choose to link your account with us to a third-party account (such as your Google or Facebook account), we use the information you allowed us to collect from those third parties to facilitate account creation and logon process for the performance of the contract.<br />
                                 To post testimonials. We post testimonials on our Website that may contain personal information. Prior to posting a testimonial, we will obtain your consent to use your name and the content of the testimonial. If you wish to update, or delete your testimonial, please contact us at legal@matrixdev.xyz and be sure to include your name, testimonial location, and contact information.<br />
                                 Request feedback. We may use your information to request feedback and to contact you about your use of our Website.<br />
-                                To enable user-to-user communications. We may use your information in order to enable user-to-user communications with each user's consent.<br />
+                                To enable user-to-user communications. We may use your information in order to enable user-to-user communications with each user&apos;s consent.<br />
                                 To manage user accounts. We may use your information for the purposes of managing our account and keeping it in working order.<br />
                                 To send administrative information to you. We may use your personal information to send you product, service and new feature information and/or information about changes to our terms, conditions, and policies.<br />
                                 To protect our Services. We may use your information as part of our efforts to keep our Website safe and secure (for example, for fraud monitoring and prevention).<br />
@@ -179,7 +179,7 @@ export default class PrivacyPolicy extends Component {
                                 <br />
                                 <br />
                                 To respond to user inquiries/offer support to users. We may use your information to respond to your inquiries and solve any potential issues you might have with the use of our Services.<br />
-                                To send you marketing and promotional communications. We and/or our third-party marketing partners may use the personal information you send to us for our marketing purposes, if this is in accordance with your marketing preferences. For example, when expressing an interest in obtaining information about us or our Website, subscribing to marketing or otherwise contacting us, we will collect personal information from you. You can opt-out of our marketing emails at any time (see the "WHAT ARE YOUR PRIVACY RIGHTS?" below).<br />
+                                To send you marketing and promotional communications. We and/or our third-party marketing partners may use the personal information you send to us for our marketing purposes, if this is in accordance with your marketing preferences. For example, when expressing an interest in obtaining information about us or our Website, subscribing to marketing or otherwise contacting us, we will collect personal information from you. You can opt-out of our marketing emails at any time (see the &quot;WHAT ARE YOUR PRIVACY RIGHTS?&quot; below).<br />
                                 Deliver targeted advertising to you. We may use your information to develop and display personalized content and advertising (and work with third parties who do so) tailored to your interests and/or location and to measure its effectiveness.<br />
                                 For other business purposes. We may use your information for other business purposes, such as data analysis, identifying usage trends, determining the effectiveness of our promotional campaigns and to evaluate and improve our Website, products, marketing and your experience. We may use and store this information in aggregated and anonymized form so that it is not associated with individual end users and does not include personal information. We will not use identifiable personal information without your consent.<br />
                                 <br />
@@ -218,7 +218,7 @@ export default class PrivacyPolicy extends Component {
                                 In Short:  We keep your information for as long as necessary to fulfill the purposes outlined in this privacy notice unless otherwise required by law.
                                 <br />
                                 <br />
-                                We will only keep your personal information for as long as it is necessary for the purposes set out in this privacy notice, unless a longer retention period is required or permitted by law (such as tax, accounting or other legal requirements). No purpose in this notice will require us keeping your personal information for longer than twenty four (24) months past the start of idle period of the user's account.
+                                We will only keep your personal information for as long as it is necessary for the purposes set out in this privacy notice, unless a longer retention period is required or permitted by law (such as tax, accounting or other legal requirements). No purpose in this notice will require us keeping your personal information for longer than twenty four (24) months past the start of idle period of the user&apos;s account.
                                 <br />
                                 <br />
                                 When we have no ongoing legitimate business need to process your personal information, we will either delete or anonymize such information, or, if this is not possible (for example, because your personal information has been stored in backup archives), then we will securely store your personal information and isolate it from any further processing until deletion is possible.
@@ -281,7 +281,7 @@ export default class PrivacyPolicy extends Component {
                                 10. CONTROLS FOR DO-NOT-TRACK FEATURES
                                 <br />
                                 <br />
-                                Most web browsers and some mobile operating systems and mobile applications include a Do-Not-Track ("DNT") feature or setting you can activate to signal your privacy preference not to have data about your online browsing activities monitored and collected. At this stage no uniform technology standard for recognizing and implementing DNT signals has been finalized. As such, we do not currently respond to DNT browser signals or any other mechanism that automatically communicates your choice not to be tracked online. If a standard for online tracking is adopted that we must follow in the future, we will inform you about that practice in a revised version of this privacy notice.
+                                Most web browsers and some mobile operating systems and mobile applications include a Do-Not-Track (&quot;DNT&quot;) feature or setting you can activate to signal your privacy preference not to have data about your online browsing activities monitored and collected. At this stage no uniform technology standard for recognizing and implementing DNT signals has been finalized. As such, we do not currently respond to DNT browser signals or any other mechanism that automatically communicates your choice not to be tracked online. If a standard for online tracking is adopted that we must follow in the future, we will inform you about that practice in a revised version of this privacy notice.
                                 <br />
                                 <br />
                                 11. DO CALIFORNIA RESIDENTS HAVE SPECIFIC PRIVACY RIGHTS?
@@ -290,7 +290,7 @@ export default class PrivacyPolicy extends Component {
                                 In Short:  Yes, if you are a resident of California, you are granted specific rights regarding access to your personal information.
                                 <br />
                                 <br />
-                                California Civil Code Section 1798.83, also known as the "Shine The Light" law, permits our users who are California residents to request and obtain from us, once a year and free of charge, information about categories of personal information (if any) we disclosed to third parties for direct marketing purposes and the names and addresses of all third parties with which we shared personal information in the immediately preceding calendar year. If you are a California resident and would like to make such a request, please submit your request in writing to us using the contact information provided below.
+                                California Civil Code Section 1798.83, also known as the &quot;Shine The Light&quot; law, permits our users who are California residents to request and obtain from us, once a year and free of charge, information about categories of personal information (if any) we disclosed to third parties for direct marketing purposes and the names and addresses of all third parties with which we shared personal information in the immediately preceding calendar year. If you are a California resident and would like to make such a request, please submit your request in writing to us using the contact information provided below.
                                 <br />
                                 <br />
                                 If you are under 18 years of age, reside in California, and have a registered account with the Website, you have the right to request removal of unwanted data that you publicly post on the Website. To request removal of such data, please contact us using the contact information provided below, and include the email address associated with your account and a statement that you reside in California. We will make sure the data is not publicly displayed on the Website, but please be aware that the data may not be completely or comprehensively removed from all our systems (e.g. backups, etc.).
@@ -299,17 +299,17 @@ export default class PrivacyPolicy extends Component {
                                 CCPA Privacy Notice
                                 <br />
                                 <br />
-                                The California Code of Regulations defines a "resident" as:
+                                The California Code of Regulations defines a &quot;resident&quot; as:
                                 <br />
                                 <br />
                                 (1) every individual who is in the State of California for other than a temporary or transitory purpose and
                                 (2) every individual who is domiciled in the State of California who is outside the State of California for a temporary or transitory purpose
                                 <br />
                                 <br />
-                                All other individuals are defined as "non-residents."
+                                All other individuals are defined as &quot;non-residents.&quot;
                                 <br />
                                 <br />
-                                If this definition of "resident" applies to you, we must adhere to certain rights and obligations regarding your personal information.
+                                If this definition of &quot;resident&quot; applies to you, we must adhere to certain rights and obligations regarding your personal information.
                                 <br />
                                 <br />
                                 What categories of personal information do we collect?
@@ -430,7 +430,7 @@ export default class PrivacyPolicy extends Component {
                                 We may disclose your personal information with our service providers pursuant to a written contract between us and each service provider. Each service provider is a for-profit entity that processes the information on our behalf.
                                 <br />
                                 <br />
-                                We may use your personal information for our own business purposes, such as for undertaking internal research for technological development and demonstration. This is not considered to be "selling" of your personal data.
+                                We may use your personal information for our own business purposes, such as for undertaking internal research for technological development and demonstration. This is not considered to be &quot;selling&quot; of your personal data.
                                 <br />
                                 <br />
                                 Matrix Devlopment, has not disclosed or sold any personal information to third parties for a business or commercial purpose in the preceding 12 months. Matrix Devlopment, will not sell personal information in the future belonging to website visitors, users and other consumers.
@@ -488,7 +488,7 @@ export default class PrivacyPolicy extends Component {
                                 In Short:  Yes, we will update this notice as necessary to stay compliant with relevant laws.
                                 <br />
                                 <br />
-                                We may update this privacy notice from time to time. The updated version will be indicated by an updated "Revised" date and the updated version will be effective as soon as it is accessible. If we make material changes to this privacy notice, we may notify you either by prominently posting a notice of such changes or by directly sending you a notification. We encourage you to review this privacy notice frequently to be informed of how we are protecting your information.
+                                We may update this privacy notice from time to time. The updated version will be indicated by an updated &quot;Revised&quot; date and the updated version will be effective as soon as it is accessible. If we make material changes to this privacy notice, we may notify you either by prominently posting a notice of such changes or by directly sending you a notification. We encourage you to review this privacy notice frequently to be informed of how we are protecting your information.
                                 <br />
                                 <br />
                                 13. HOW CAN YOU CONTACT US ABOUT THIS NOTICE?

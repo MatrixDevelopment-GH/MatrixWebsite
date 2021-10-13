@@ -43,7 +43,7 @@ export default class CookiePolicy extends Component {
     render() {
         return (
             <Fragment>
-                <Meta page="Cookie Policy" description="Not sure what cookies are or want to know what we do with them? Here's our cookie policy to ensure you are safe." />
+                <Meta page="Cookie Policy" description="View Matrix Development's official cookie policy." />
 
                 <main>
                     <Bacgkround1 />
@@ -60,7 +60,7 @@ export default class CookiePolicy extends Component {
                             </Link>
                         </div>
                         <div className="mt-3">
-                            <span className="text-2xl tracking-tight text-darkGrey">Keeping your cookies <span className="text-darkBlue hover:text-darkGrey">safe</span>.</span>
+                            <span className="text-2xl tracking-tight text-darkGrey">Matrix Development&apos;s official <span className="text-darkBlue hover:text-darkGrey">cookie policy</span>.</span>
                         </div>
                         <div>
                             {this.state.hasMounted ? <button className="mt-5 self-center place-self-center inline-block px-6 py-2 text-xs font-medium leading-6 text-center text-blue-700 uppercase transition bg-transparent border-2 border-blue-700 rounded-full ripple hover:bg-blue-100 focus:outline-none" onClick={() => window.scrollTo({ top: 600, behavior: "smooth" })}>

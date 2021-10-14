@@ -34,13 +34,13 @@ export default class About extends Component {
             })
             .catch(() => this.setState({ pending: false }));
 
-        this.setState(() => {
+        this.setState(() => {   
             return {
                 hasMounted: true
             };
         });
     };
-
+        
     render() {
         return (
             <Fragment>

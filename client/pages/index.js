@@ -259,7 +259,7 @@ export default class Home extends Component {
                                     </button>
                                 </div>
                             </Link>
-                            <Link href="https://dashboard.matrixdev.xyz/" passHref>
+                            <Link href="https://dash.matrixdev.xyz/" passHref>
                                 <div className="text-center m-auto mt-10">
                                     <div className="text-xl">Matrix&apos;s Official Dashboard</div>
                                     <button className="mt-3 inline-block px-6 py-2 text-xs font-medium leading-6 text-center text-white uppercase transition bg-blue-700 rounded shadow ripple hover:shadow-lg hover:bg-blue-800 focus:outline-none">

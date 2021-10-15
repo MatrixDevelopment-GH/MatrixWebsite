@@ -65,7 +65,7 @@ export default class Home extends Component {
                     <Nav user={this.state.user} page="Home" />
                     <Alert />
 
-                    <div className="text-center" id="header">
+                    <div className="text-center overflow-hidden" id="header">
                         <div className="mt-40" >
                             <Link href="/" passHref>
                                 <span className="mt-10"><Image src="https://matrix.anodyne8709.repl.co/assets/images/matrix-nobg.png" height={45} width={45} alt="Matrix Development logo" /></span>
@@ -102,7 +102,7 @@ export default class Home extends Component {
                         </div>
                     </div>
 
-                    <div className="mt-96 pb-8" id="about">
+                    <div className="mt-96 pb-8 overflow-hidden" id="about">
                         <div className="w-5/12 ml-20 text-left">
                             <h2 className="text-3xl text-darkGrey">The <span className="text-darkBlue hover:text-darkGrey">organization</span> imagining great things.</h2>
                             <p className="mt-4">Welcome to Matrix Development. We&apos;re a small group of developers inspired by our love for programming.
@@ -242,7 +242,7 @@ export default class Home extends Component {
                         </section>
                     </div>
 
-                    <div className="text-center" id="links" style={{ marginTop: "75rem" }}>
+                    <div className="text-center overflow-hidden" id="links" style={{ marginTop: "75rem" }}>
                         <div className="relative flex flex-wrap w-full mb-8">
                             <div className="w-full mb-6 lg:mb-0 text-center">
                                 <div className="text-4xl">Links</div>

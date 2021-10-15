@@ -14,6 +14,9 @@ module.exports = {
             lg: '1024px',
             xl: '1280px',
             '2xl': '1536px',
+            "tablet": "640px",
+            "laptop": "1024px",
+            "desktop": "1280px",
         },
         colors: {
             transparent: 'transparent',

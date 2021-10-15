@@ -87,7 +87,7 @@ export default class Applications extends Component {
                                     <div className={`border-b ${styles.tab}`}>
                                         <div className="border-l-2 border-transparent relative">
                                             <input className="w-full absolute z-10 cursor-pointer opacity-0 h-5 top-6" type="checkbox" id="chck1" />
-                                            <header className={`flex justify-between items-center p-5 pl-8 pr-8 cursor-pointer select-none ${styles.tab_label}`} for="chck1">
+                                            <header className={`flex justify-between items-center p-5 pl-8 pr-8 cursor-pointer select-none ${styles.tab_label}`} htmlFor="chck1">
                                                 <span className="text-grey-darkest font-thin text-xl">
                                                     Developer Application
                                                 </span>
@@ -108,7 +108,7 @@ export default class Applications extends Component {
                                     <div className={`border-b ${styles.tab}`}>
                                         <div className="border-l-2 border-transparent relative">
                                             <input className="w-full absolute z-10 cursor-pointer opacity-0 h-5 top-6" type="checkbox" id="chck2" />
-                                            <header className={`flex justify-between items-center p-5 pl-8 pr-8 cursor-pointer select-none ${styles.tab_label}`} for="chck2">
+                                            <header className={`flex justify-between items-center p-5 pl-8 pr-8 cursor-pointer select-none ${styles.tab_label}`} htmlFor="chck2">
                                                 <span className="text-grey-darkest font-thin text-xl">
                                                     Supervisor Application
                                                 </span>
@@ -129,7 +129,7 @@ export default class Applications extends Component {
                                     <div className={`border-b ${styles.tab}`}>
                                         <div className="border-l-2 border-transparent relative">
                                             <input className="w-full absolute z-10 cursor-pointer opacity-0 h-5 top-6" type="checkbox" id="chck3" />
-                                            <header className={`flex justify-between items-center p-5 pl-8 pr-8 cursor-pointer select-none ${styles.tab_label}`} for="chck3">
+                                            <header className={`flex justify-between items-center p-5 pl-8 pr-8 cursor-pointer select-none ${styles.tab_label}`} htmlFor="chck3">
                                                 <span className="text-grey-darkest font-thin text-xl">
                                                     Support Application
                                                 </span>
@@ -150,7 +150,7 @@ export default class Applications extends Component {
                                     <div className={`border-b ${styles.tab}`}>
                                         <div className="border-l-2 border-transparent relative">
                                             <input className="w-full absolute z-10 cursor-pointer opacity-0 h-5 top-6" type="checkbox" id="chck3" />
-                                            <header className={`flex justify-between items-center p-5 pl-8 pr-8 cursor-pointer select-none ${styles.tab_label}`} for="chck3">
+                                            <header className={`flex justify-between items-center p-5 pl-8 pr-8 cursor-pointer select-none ${styles.tab_label}`} htmlFor="chck3">
                                                 <span className="text-grey-darkest font-thin text-xl">
                                                     Moderator Application
                                                 </span>
@@ -171,7 +171,7 @@ export default class Applications extends Component {
                                     <div className={`border-b ${styles.tab}`}>
                                         <div className="border-l-2 border-transparent relative">
                                             <input className="w-full absolute z-10 cursor-pointer opacity-0 h-5 top-6" type="checkbox" id="chck3" />
-                                            <header className={`flex justify-between items-center p-5 pl-8 pr-8 cursor-pointer select-none ${styles.tab_label}`} for="chck3">
+                                            <header className={`flex justify-between items-center p-5 pl-8 pr-8 cursor-pointer select-none ${styles.tab_label}`} htmlFor="chck3">
                                                 <span className="text-grey-darkest font-thin text-xl">
                                                     D.S.A Application
                                                 </span>
@@ -192,7 +192,7 @@ export default class Applications extends Component {
                                     <div className={`border-b ${styles.tab}`}>
                                         <div className="border-l-2 border-transparent relative">
                                             <input className="w-full absolute z-10 cursor-pointer opacity-0 h-5 top-6" type="checkbox" id="chck3" />
-                                            <header className={`flex justify-between items-center p-5 pl-8 pr-8 cursor-pointer select-none ${styles.tab_label}`} for="chck3">
+                                            <header className={`flex justify-between items-center p-5 pl-8 pr-8 cursor-pointer select-none ${styles.tab_label}`} htmlFor="chck3">
                                                 <span className="text-grey-darkest font-thin text-xl">
                                                     Partnership Application
                                                 </span>

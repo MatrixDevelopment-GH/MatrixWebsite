@@ -92,7 +92,7 @@ export default class Applications extends Component {
                                                     Developer Application
                                                 </span>
                                                 <div className={`rounded-full border border-grey w-7 h-7 flex items-center justify-center ${styles.test}`}>
-                                                    <svg aria-hidden="true" class="" data-reactid="266" fill="none" height="24" stroke="#606F7B" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                                                    <svg aria-hidden="true" className="" data-reactid="266" fill="none" height="24" stroke="#606F7B" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
                                                         <polyline points="6 9 12 15 18 9">
                                                         </polyline>
                                                     </svg>
@@ -113,7 +113,7 @@ export default class Applications extends Component {
                                                     Supervisor Application
                                                 </span>
                                                 <div className={`rounded-full border border-grey w-7 h-7 flex items-center justify-center ${styles.test}`}>
-                                                    <svg aria-hidden="true" class="" data-reactid="266" fill="none" height="24" stroke="#606F7B" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                                                    <svg aria-hidden="true" className="" data-reactid="266" fill="none" height="24" stroke="#606F7B" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
                                                         <polyline points="6 9 12 15 18 9">
                                                         </polyline>
                                                     </svg>
@@ -134,7 +134,7 @@ export default class Applications extends Component {
                                                     Support Application
                                                 </span>
                                                 <div class={`rounded-full border border-grey w-7 h-7 flex items-center justify-center ${styles.test}`}>
-                                                    <svg aria-hidden="true" class="" data-reactid="266" fill="none" height="24" stroke="#606F7B" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                                                    <svg aria-hidden="true" className="" data-reactid="266" fill="none" height="24" stroke="#606F7B" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
                                                         <polyline points="6 9 12 15 18 9">
                                                         </polyline>
                                                     </svg>
@@ -155,7 +155,7 @@ export default class Applications extends Component {
                                                     Moderator Application
                                                 </span>
                                                 <div className={`rounded-full border border-grey w-7 h-7 flex items-center justify-center ${styles.test}`}>
-                                                    <svg aria-hidden="true" class="" data-reactid="266" fill="none" height="24" stroke="#606F7B" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                                                    <svg aria-hidden="true" className="" data-reactid="266" fill="none" height="24" stroke="#606F7B" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
                                                         <polyline points="6 9 12 15 18 9">
                                                         </polyline>
                                                     </svg>
@@ -176,7 +176,7 @@ export default class Applications extends Component {
                                                     D.S.A Application
                                                 </span>
                                                 <div className={`rounded-full border border-grey w-7 h-7 flex items-center justify-center ${styles.test}`}>
-                                                    <svg aria-hidden="true" class="" data-reactid="266" fill="none" height="24" stroke="#606F7B" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                                                    <svg aria-hidden="true" className="" data-reactid="266" fill="none" height="24" stroke="#606F7B" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
                                                         <polyline points="6 9 12 15 18 9">
                                                         </polyline>
                                                     </svg>
@@ -197,14 +197,14 @@ export default class Applications extends Component {
                                                     Partnership Application
                                                 </span>
                                                 <div className={`rounded-full border border-grey w-7 h-7 flex items-center justify-center ${styles.test}`}>
-                                                    <svg aria-hidden="true" class="" data-reactid="266" fill="none" height="24" stroke="#606F7B" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                                                    <svg aria-hidden="true" className="" data-reactid="266" fill="none" height="24" stroke="#606F7B" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
                                                         <polyline points="6 9 12 15 18 9">
                                                         </polyline>
                                                     </svg>
                                                 </div>
                                             </header>
                                             <div className={styles.tab_content}>
-                                                <div class="pl-8 pr-8 pb-5 text-grey-darkest">
+                                                <div className="pl-8 pr-8 pb-5 text-grey-darkest">
                                                     Coming soon!
                                                 </div>
                                             </div>

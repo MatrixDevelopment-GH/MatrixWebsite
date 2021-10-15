@@ -133,14 +133,14 @@ export default class Applications extends Component {
                                                 <span className="text-grey-darkest font-thin text-xl">
                                                     Support Application
                                                 </span>
-                                                <div class={`rounded-full border border-grey w-7 h-7 flex items-center justify-center ${styles.test}`}>
+                                                <div className={`rounded-full border border-grey w-7 h-7 flex items-center justify-center ${styles.test}`}>
                                                     <svg aria-hidden="true" className="" data-reactid="266" fill="none" height="24" stroke="#606F7B" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
                                                         <polyline points="6 9 12 15 18 9">
                                                         </polyline>
                                                     </svg>
                                                 </div>
                                             </header>
-                                            <div class={styles.tab_content}>
+                                            <div className={styles.tab_content}>
                                                 <div className="pl-8 pr-8 pb-5 text-grey-darkest">
                                                     Coming soon!
                                                 </div>

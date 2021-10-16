@@ -66,7 +66,7 @@ export default class Home extends Component {
                     <Alert />
 
                     <div className="text-center overflow-hidden" id="header">
-                        <div className="mt-40" >
+                        <div className="mt-60" >
                             <Link href="/" passHref>
                                 <span className="mt-10"><Image src="https://matrix.anodyne8709.repl.co/assets/images/matrix-nobg.png" height={45} width={45} alt="Matrix Development logo" /></span>
                             </Link>

@@ -7,7 +7,7 @@ export default class Alert extends Component {
 
     render() {
         return (
-            <div className="flex flex-col p-8 bg-white shadow-md bottom-5 hover:shadow-lg rounded-2xl fixed ml-64 shadow-2xl w-3/5 b-5 transition duration-500 ease-in-out " style={this.state.isOpen ? { zIndex: 999999 } : { display: "none" }}>
+            <div className="flex flex-row flex-wrap justify-center items-center left-1/2 transform -translate-x-1/2 p-8 bg-white bottom-5 hover:shadow-lg rounded-2xl fixed shadow-2xl w-3/5 b-5 transition duration-500 ease-in-out" style={this.state.isOpen ? { zIndex: 999999 } : { display: "none" }}>
                 <div className="flex items-center justify-between text-left">
                     <div className="flex items-center">
                         <svg xmlns="http://www.w3.org/2000/svg"

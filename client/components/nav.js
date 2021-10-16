@@ -61,12 +61,19 @@ export default class Nav extends Component {
                             : "px-6 py-6 flex top-0 justify-between items-center fixed transition duration-700 ease-in-out text-center w-full"
                     } style={{ zIndex: 999 }}>
                         {/* Branding */}
-                        <Link href="/" passHref>
-                            <a className="text-3xl font-bold leading-none">
-                                <Image className="h-12 w-auto" src="https://matrix.anodyne8709.repl.co/assets/images/matrix-nobg.png" alt="" height={45} width={45} />
-                                <span className="font-semibold text-xl tracking-tight text-darkGrey absolute hidden mt-2.5 ml-3 lg:inline-block">Matrix Development</span>
-                            </a>
-                        </Link>
+                        <div className="text-3xl font-bold leading-none" style={{ zIndex: 2000 }}>
+                            <Link href="/" passHref>
+                                <a>
+                                    <Image className="h-12 w-auto" src="https://matrix.anodyne8709.repl.co/assets/images/matrix-nobg.png" alt="" height={45} width={45} />
+                                </a>
+                            </Link>
+
+                            <Link href="/" passHref>
+                                <a>
+                                    <span className="font-semibold text-xl tracking-tight text-darkGrey absolute hidden mt-2.5 ml-3 lg:inline-block">Matrix Development</span>
+                                </a>
+                            </Link>
+                        </div>
 
                         {/* Mobile Menu Icon */}
                         <div className="lg:hidden">
@@ -79,7 +86,7 @@ export default class Nav extends Component {
                         </div>
 
                         {/* Navigation Bar Links */}
-                        <ul className="hidden absolute top-3 left-1/2 transform -translate-y-1/2 -translate-x-1/2 lg:flex lg:relative lg:items-center lg:w-auto lg:space-x-8 flex-1 justify-center"> 
+                        <ul className="hidden absolute top-3 left-1/2 transform -translate-y-1/2 -translate-x-1/2 lg:flex lg:relative lg:items-center lg:w-auto lg:space-x-8 flex-1 justify-center">
                             <li>
                                 <Link href="/" passHref>
                                     <a className={this.props.page.toLowerCase() === "home" ? "text-sm text-darkBlue" : "text-sm text-darkGrey hover:text-darkBlue"}><FontAwesomeIcon icon={faHouseUser} />&nbsp;Home</a>
@@ -108,14 +115,16 @@ export default class Nav extends Component {
                         </ul>
 
                         {/* Login Button */}
-                        {
-                            this.props.user === null ?
-                                <Link href="https://matrixwebsite.cssudii.tk/api/v1/oauth/login" passHref>
-                                    <a className="hidden lg:inline-block lg:ml-auto lg:mr-3 py-2 px-6 border rounded border-darkGrey hover:border-transparent text-darkGrey hover:text-white hover:bg-darkGrey text-xs font-semibold"><FontAwesomeIcon icon={faArrowRight} className="mr-2" />Login</a>
-                                </Link>
-                                :
-                                <a className="hidden lg:inline-block lg:ml-auto lg:mr-3 py-2 px-6 border rounded border-darkGrey hover:border-transparent text-darkGrey hover:text-white hover:bg-darkGrey text-xs font-semibold">{this.props.user.username}</a>
-                        }
+                        <div className="hidden lg:inline-block" style={{ zIndex: 2001 }}>
+                            {
+                                this.props.user === null ?
+                                    <Link href="https://matrixwebsite.cssudii.tk/api/v1/oauth/login" passHref>
+                                        <button className="hidden lg:inline-block lg:ml-auto lg:mr-3 py-2 px-6 border rounded border-darkGrey hover:border-transparent text-darkGrey hover:text-white hover:bg-darkGrey text-xs font-semibold"><FontAwesomeIcon icon={faArrowRight} className="mr-2" />Login</button>
+                                    </Link>
+                                    :
+                                    <button className="hidden lg:inline-block lg:ml-auto lg:mr-3 py-2 px-6 border rounded border-darkGrey hover:border-transparent text-darkGrey hover:text-white hover:bg-darkGrey text-xs font-semibold">{this.props.user.username}</button>
+                            }
+                        </div>
 
                         {/* Login Button Dropdown */}
                         <div className="absolute right-2 mt-10 py-2 w-36 bg-white rounded-lg shadow-xl hidden object-bottom text-left" style={{ display: this.state.userOptionsIsOpen ? "block" : "none" }}>
@@ -126,7 +135,7 @@ export default class Nav extends Component {
                     </nav>
 
                     {/* Mobile Navigation Menu */}
-                    <div className={this.state.mobileMenuVisible ? "navbar-menu relative z-50 overflow-hidden" : "hidden navbar-menu relative z-50 overflow-hidden"} style={{ zIndex: 1000}}>
+                    <div className={this.state.mobileMenuVisible ? "navbar-menu relative z-50 overflow-hidden" : "hidden navbar-menu relative z-50 overflow-hidden"} style={{ zIndex: 1000 }}>
                         {/* Screen Cover */}
                         <div className="navbar-backdrop fixed inset-0 bg-gray-800 opacity-25" />
 

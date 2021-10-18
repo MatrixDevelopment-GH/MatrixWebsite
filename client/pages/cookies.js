@@ -82,10 +82,10 @@ export default class CookiePolicy extends Component {
                     <div className="text-center text-3xl mt-96">
                         <div style={{ borderBottom: "2px solid #eaeaea" }}>
                             <ul className="flex cursor-pointer">
-                                <Link href="/cookies" passHref><li className="py-2 px-6 bg-white rounded-t-lg text-base">Cookies</li></Link>
-                                <Link href="/tos" passHref><li className="py-2 px-6 bg-white rounded-t-lg text-gray-500 bg-gray-200 text-base hover:bg-white hover:text-black">Terms Of Service</li></Link>
-                                <Link href="/privacy" passHref><li className="py-2 px-6 bg-white rounded-t-lg text-gray-500 bg-gray-200 text-base hover:bg-white hover:text-black">Privacy</li></Link>
-                                <Link href="/disclaimer" passHref><li className="py-2 px-6 bg-white rounded-t-lg text-gray-500 bg-gray-200 text-base hover:bg-white hover:text-black">Disclaimer</li></Link>
+                                <Link href="/cookies" passHref scroll={false}><li className="py-2 px-6 bg-white rounded-t-lg text-base">Cookies</li></Link>
+                                <Link href="/tos" passHref scroll={false}><li className="py-2 px-6 bg-white rounded-t-lg text-gray-500 bg-gray-200 text-base hover:bg-white hover:text-black">Terms Of Service</li></Link>
+                                <Link href="/privacy" passHref scroll={false}><li className="py-2 px-6 bg-white rounded-t-lg text-gray-500 bg-gray-200 text-base hover:bg-white hover:text-black">Privacy</li></Link>
+                                <Link href="/disclaimer" passHref scroll={false}><li className="py-2 px-6 bg-white rounded-t-lg text-gray-500 bg-gray-200 text-base hover:bg-white hover:text-black">Disclaimer</li></Link>
                             </ul>
                             <div className="text-xs text-left mt-10 ml-5">
                                 This Cookie Policy explains how Matrix Development uses cookies and similar technologies to recognize you when you visit our websites at https://matrixdev.xyz. It explains what these technologies are and why we use them, as well as your rights to control our use of them.

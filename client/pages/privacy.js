@@ -82,10 +82,10 @@ export default class PrivacyPolicy extends Component {
                     <div className="text-center text-3xl mt-96">
                         <div style={{ borderBottom: "2px solid #eaeaea" }}>
                             <ul className="flex cursor-pointer">
-                                <Link href="/cookies" passHref><li className="py-2 px-6 bg-white rounded-t-lg text-gray-500 bg-gray-200 text-base hover:bg-white hover:text-black">Cookies</li></Link>
-                                <Link href="/tos" passHref><li className="py-2 px-6 bg-white rounded-t-lg text-gray-500 bg-gray-200 text-base hover:bg-white hover:text-black">Terms Of Service</li></Link>
-                                <Link href="/privacy" passHref><li className="py-2 px-6 bg-white rounded-t-lg text-base">Privacy</li></Link>
-                                <Link href="/disclaimer" passHref><li className="py-2 px-6 bg-white rounded-t-lg text-gray-500 bg-gray-200 text-base hover:bg-white hover:text-black">Disclaimer</li></Link>
+                                <Link href="/cookies" passHref scroll={false}><li className="py-2 px-6 bg-white rounded-t-lg text-gray-500 bg-gray-200 text-base hover:bg-white hover:text-black">Cookies</li></Link>
+                                <Link href="/tos" passHref scroll={false}><li className="py-2 px-6 bg-white rounded-t-lg text-gray-500 bg-gray-200 text-base hover:bg-white hover:text-black">Terms Of Service</li></Link>
+                                <Link href="/privacy" passHref scroll={false}><li className="py-2 px-6 bg-white rounded-t-lg text-base">Privacy</li></Link>
+                                <Link href="/disclaimer" passHref scroll={false}><li className="py-2 px-6 bg-white rounded-t-lg text-gray-500 bg-gray-200 text-base hover:bg-white hover:text-black">Disclaimer</li></Link>
                             </ul>
                             <div className="text-xs text-left mt-10 ml-5">
                                 Thank you for choosing to be part of our community at Matrix Development. We are committed to protecting your personal information and your right to privacy. If you have any questions or concerns about this privacy notice, or our practices with regards to your personal information, please contact us at legal@matrixdev.xyz.

@@ -14,8 +14,8 @@ export default class Footer extends Component {
                     <link rel="stylesheet" href="https://demos.creative-tim.com/notus-js/assets/vendor/@fortawesome/fontawesome-free/css/all.min.css" />
                 </Head>
 
-                <main className="overflow-hidden">
-                    <footer className="relative bg-white pt-8 pb-6 mt-32">
+                <main className="overflow-hidden w-full">
+                    <footer className="relative bg-white pt-8 pb-6 mt-32 w-full">
                         <div className="w-full container mx-auto px-4">
                             <div className="flex flex-wrap text-left lg:text-left w-full">
                                 <div className="w-full lg:w-6/12 px-4">

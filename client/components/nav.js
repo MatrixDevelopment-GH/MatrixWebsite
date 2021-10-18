@@ -120,7 +120,7 @@ export default class Nav extends Component {
                                 this.props.user === null ?
                                     <Link href="https://matrixwebsite.cssudii.tk/api/v1/oauth/login" passHref>
                                         <button className="hidden lg:inline-block lg:ml-auto lg:mr-3 py-2 px-6 border rounded border-darkGrey hover:border-transparent text-darkGrey hover:text-white hover:bg-darkGrey text-xs font-semibold"><FontAwesomeIcon icon={faArrowRight} className="mr-2" />Login</button>
-                                    </Link>
+                                    </Link> 
                                     :
                                     <button className="hidden lg:inline-block lg:ml-auto lg:mr-3 py-2 px-6 border rounded border-darkGrey hover:border-transparent text-darkGrey hover:text-white hover:bg-darkGrey text-xs font-semibold">{this.props.user.username}</button>
                             }

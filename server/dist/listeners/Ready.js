@@ -42,7 +42,7 @@ class ReadyListener extends Listener_1.default {
                 client.user.setPresence({
                     activities: [
                         {
-                            name: `${client.users.cache.size} users | ${client.config.defaultPrefix}help`,
+                            name: `${yield (yield client.guilds.fetch("755687537753718815")).memberCount} users | ${client.config.defaultPrefix}help`,
                             type: "WATCHING"
                         }
                     ],

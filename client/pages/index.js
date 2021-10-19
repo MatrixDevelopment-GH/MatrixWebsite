@@ -46,7 +46,7 @@ export default class Home extends Component {
                 });
             })
             .catch(() => this.setState({ guildData: null }));
-            
+
 
         this.setState(() => {
             return {
@@ -60,49 +60,51 @@ export default class Home extends Component {
             <Fragment>
                 <Meta page="Home" description="Welcome to Matrix Development. We're a small group of developers inspired by our love for programming. We pride ourselves on the things we can do in order to make a difference to people across the world. We strive on becoming a popular development group, not for the money but for the reputation it can bring to us and the opportunities we can earn from this." imageSource="https://cdn.discordapp.com/attachments/891115206338555935/894020157775683684/MatrixBanner.jpg" />
 
-                <main>
+                <main className>
                     <Bacgkround1 />
                     <Nav user={this.state.user} page="Home" />
                     <Alert />
 
-                    <div className="text-center overflow-hidden" id="header">
-                        <div className="mt-60" >
-                            <Link href="/" passHref>
-                                <span className="mt-10"><Image src="https://matrix.anodyne8709.repl.co/assets/images/matrix-nobg.png" height={45} width={45} alt="Matrix Development logo" /></span>
-                            </Link>
-
-                            <Link href="/" passHref>
-                                <span className={`font-semibold text-4xl tracking-tight text-darkGrey ml-5 ${styles.typewriter}`}>Matrix Development</span>
-                            </Link>
-                        </div>
-                        <div className="mt-3">
-                            <span className="text-2xl tracking-tight text-darkGrey">We don&apos;t <span className="text-darkBlue hover:text-darkGrey">shape</span> reality, we <span className="text-darkBlue hover:text-darkGrey">create</span> it.</span>
-                        </div>
+                    <div className="text-center flex-shrink overflow-hidden flex flex-row justify-center çontent-center items-center flex-wrap min-h-screen" id="header">
                         <div>
-                            {this.state.hasMounted ? <button className="mt-5 self-center place-self-center inline-block px-6 py-2 text-xs font-medium leading-6 text-center text-blue-700 uppercase transition bg-transparent border-2 border-blue-700 rounded-full ripple hover:bg-blue-100 focus:outline-none" onClick={() => window.scrollTo({ top: 600, behavior: "smooth" })}>
-                                <FontAwesomeIcon icon={faArrowRight} />
-                                &nbsp;
-                                Learn More
-                            </button> :
-                                <Link href="#about" passHref>
-                                    <button className="mt-5 self-center place-self-center inline-block px-6 py-2 text-xs font-medium leading-6 text-center text-blue-700 uppercase transition bg-transparent border-2 border-blue-700 rounded-full ripple hover:bg-blue-100 focus:outline-none">
-                                        <FontAwesomeIcon icon={faArrowRight} />
-                                        &nbsp;
-                                        Learn More
-                                    </button>
+                            <div>
+                                <Link href="/" passHref>
+                                    <span className="mt-10"><Image src="https://matrix.anodyne8709.repl.co/assets/images/matrix-nobg.png" height={45} width={45} alt="Matrix Development logo" /></span>
                                 </Link>
-                            }
-                            <a href="https://matrixwebsite.cssudii.tk/api/v1/invite/server" target="_blank" rel="noreferrer">
-                                <button className="ml-5 mt-5 self-center place-self-center inline-block px-6 py-2 text-xs font-medium leading-6 text-center text-blue-700 uppercase transition bg-transparent border-2 border-blue-700 rounded-full ripple hover:bg-blue-100 focus:outline-none">
+
+                                <Link href="/" passHref>
+                                    <span className={`font-semibold text-2xl md:text-4xl lg:text-4xl xl:text-4xl 2xl:text-4xl tracking-tight text-darkGrey ml-5 transition duration-500 ease-in-out ${styles.typewriter}`}>Matrix Development</span>
+                                </Link>
+                            </div>
+                            <div className="mt-3">
+                                <span className="text-xl md:text-2xl lg:text-2xl xl:text-2xl 2xl:text-2xl tracking-tight text-darkGrey transition duration-500 ease-in-out">We don&apos;t <span className="text-darkBlue hover:text-darkGrey">shape</span> reality, we <span className="text-darkBlue hover:text-darkGrey">create</span> it.</span>
+                            </div>
+                            <div>
+                                {this.state.hasMounted ? <button className="mt-5 self-center place-self-center inline-block px-6 py-2 text-xs font-medium leading-6 text-center text-blue-700 uppercase transition bg-transparent border-2 border-blue-700 rounded-full ripple hover:bg-blue-100 focus:outline-none" onClick={() => window.scrollTo({ top: 600, behavior: "smooth" })}>
                                     <FontAwesomeIcon icon={faArrowRight} />
                                     &nbsp;
-                                    Join Us
-                                </button>
-                            </a>
+                                    Learn More
+                                </button> :
+                                    <Link href="#about" passHref>
+                                        <button className="mt-5 self-center place-self-center inline-block px-6 py-2 text-xs font-medium leading-6 text-center text-blue-700 uppercase transition bg-transparent border-2 border-blue-700 rounded-full ripple hover:bg-blue-100 focus:outline-none">
+                                            <FontAwesomeIcon icon={faArrowRight} />
+                                            &nbsp;
+                                            Learn More
+                                        </button>
+                                    </Link>
+                                }
+                                <a href="https://matrixwebsite.cssudii.tk/api/v1/invite/server" target="_blank" rel="noreferrer">
+                                    <button className="ml-5 mt-5 self-center place-self-center inline-block px-6 py-2 text-xs font-medium leading-6 text-center text-blue-700 uppercase transition bg-transparent border-2 border-blue-700 rounded-full ripple hover:bg-blue-100 focus:outline-none">
+                                        <FontAwesomeIcon icon={faArrowRight} />
+                                        &nbsp;
+                                        Join Us
+                                    </button>
+                                </a>
+                            </div>
                         </div>
                     </div>
 
-                    <div className="mt-96 pb-8 overflow-hidden" id="about">
+                    <div className="overflow-hidden" id="about" style={{ zIndex: "auto" }}>
                         <div className="w-5/12 ml-20 text-left">
                             <h2 className="text-3xl text-darkGrey">The <span className="text-darkBlue hover:text-darkGrey">organization</span> imagining great things.</h2>
                             <p className="mt-4">Welcome to Matrix Development. We&apos;re a small group of developers inspired by our love for programming.

@@ -10,6 +10,7 @@ export default class Bacgkround1 extends Component {
                         <stop offset={0} stopColor="#005092" />
                         <stop offset={0} stopColor="#007cc4" />
                     </linearGradient>
+
                     <linearGradient id="b" gradientUnits="userSpaceOnUse" x1={75} y1={76} x2={168} y2={160}>
                         <stop offset={0} stopColor="#868686" />
                         <stop offset={0.09} stopColor="#ababab" />
@@ -20,6 +21,7 @@ export default class Bacgkround1 extends Component {
                         <stop offset={0.75} stopColor="#f9f9f9" />
                         <stop offset={1} stopColor="#FFFFFF" />
                     </linearGradient>
+                    
                     <filter id="c" x={0} y={0} width="200%" height="200%">
                         <feGaussianBlur in="SourceGraphic" stdDeviation={12} />
                     </filter>

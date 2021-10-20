@@ -34,7 +34,6 @@ export default class OAuth2Router {
         this.app.use("/api/v1", this.router);
 
         this.router.get("/oauth/login", (req: Request, res: Response) => {
-            console.log(`https://discord.com/api/oauth2/authorize?client_id=${this.client.user.id}&redirect_uri=${encodeURIComponent(this.client._api.urls.callbackURL)}&response_type=code&scope=${encodeURIComponent("identify guilds")}`);
             return res.redirect(`https://discord.com/api/oauth2/authorize?client_id=${this.client.user.id}&redirect_uri=${encodeURIComponent(this.client._api.urls.callbackURL)}&response_type=code&scope=${encodeURIComponent("identify guilds")}`);
         });
 
@@ -66,7 +65,7 @@ export default class OAuth2Router {
             });
         });
 
-        this.router.get("/oauth/details", async (req: Request, res: Response) => {
+        this.router.get("/oauth/details", async (req: Request, res: Response): Promise<Response> => {
             const details = await this.oauth.resolveInformation(req);
             return res.status(200).send({ code: "SUCCESS", user: details });
         });

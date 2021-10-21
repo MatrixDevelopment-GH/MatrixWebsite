@@ -1,7 +1,7 @@
 import { Component } from "react";
 
 import PropTypes from "prop-types";
-import styles from "../styles/Loader.module.css";
+import styles from "../../styles/Loader.module.css";
 
 /**
  * The website page loader. Activates if `isLoading` prop is set to `true`, otherwise hides if value of `isLoading` prop is set to `false`.

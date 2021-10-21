@@ -1,8 +1,8 @@
 import React, { Component } from "react";
 
-import Loader from "../components/loader";
+import Loader from "../components/utils/loader";
 import PropTypes from "prop-types";
-import ScrollTopButton from "../components/scrollupbutton";
+import ScrollTopButton from "../components/utils/scrollupbutton";
 
 import "../styles/globals.css";
 import "tailwindcss/tailwind.css";

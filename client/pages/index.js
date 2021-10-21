@@ -1,9 +1,9 @@
 import React, { Component, Fragment } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
-import Alert from "../components/alert";
+import Alert from "../components/cards/alert";
 import Bacgkround1 from "../components/svg/backgrounds/background1";
-import FeatureCard from "../components/features/card";
+import FeatureCard from "../components/cards/feature";
 import Footer from "../components/footer";
 import Image from "next/image";
 import Link from "next/link";
@@ -162,14 +162,14 @@ export default class Home extends Component {
                             <div className="relative container px-5 py-24 mx-auto">
                                 <div className="relative flex flex-wrap w-full mb-8">
                                     <div className="w-full mb-6 lg:mb-0 text-center">
-                                        <h1 className="sm:text-4xl text-5xl font-medium title-font mb-2 text-gray-900">Features</h1>
+                                        <h1 className="text-2xl md:text-4xl lg:text-4xl xl:text-4xl 2xl-text-4xl font-medium title-font mb-2 text-gray-900">Features</h1>
                                         <div className="h-1 w-20 bg-darkBlue rounded text-center m-auto hover:bg-darkGrey"></div>
                                     </div>
                                 </div>
-                                <div className="relative flex flex-wrap flex-shrink -m-4">
+                                <div className="relative flex flex-auto flex-1 flex-wrap flex-shrink">
                                     {features.map(feature => {
                                         return (
-                                            <FeatureCard title={feature.title} description={feature.description} icon={feature.icon} />
+                                            <FeatureCard key={feature.title} title={feature.title} description={feature.description} icon={feature.icon} />
                                         );
                                     })}
                                 </div>
@@ -180,7 +180,7 @@ export default class Home extends Component {
                     <div className="text-center overflow-hidden min-h-screen" id="links">
                         <div className="relative flex flex-wrap w-full mb-8">
                             <div className="w-full mb-6 lg:mb-0 text-center">
-                                <div className="text-4xl">Links</div>
+                                <div className="text-2xl md:text-4xl lg:text-4xl xl:text-4xl 2xl-text-4xl">Links</div>
                                 <div className="mt-3 h-1 w-20 bg-darkBlue rounded text-center m-auto hover:bg-darkGrey"></div>
                             </div>
                         </div>
@@ -188,7 +188,7 @@ export default class Home extends Component {
                         <div className="grid grid-cols-1 relative text-center m-auto">
                             <Link href="https://docs.matrixdev.xyz/" passHref>
                                 <div className="text-center m-auto mt-10">
-                                    <div className="text-xl">Matrix&apos;s Official Documentation</div>
+                                    <div className="text-sm md:text-xl lg:text-xl xl:text-xl 2xl:text-xl">Matrix&apos;s Official Documentation</div>
                                     <button className="mt-3 inline-block px-6 py-2 text-xs font-medium leading-6 text-center text-white uppercase transition bg-blue-700 rounded shadow ripple hover:shadow-lg hover:bg-blue-800 focus:outline-none">
                                         <FontAwesomeIcon icon={faClipboard} />&nbsp;Documentation
                                     </button>
@@ -196,7 +196,7 @@ export default class Home extends Component {
                             </Link>
                             <Link href="https://dash.matrixdev.xyz/" passHref>
                                 <div className="text-center m-auto mt-10">
-                                    <div className="text-xl">Matrix&apos;s Official Dashboard</div>
+                                    <div className="text-sm md:text-xl lg:text-xl xl:text-xl 2xl:text-xl">Matrix&apos;s Official Dashboard</div>
                                     <button className="mt-3 inline-block px-6 py-2 text-xs font-medium leading-6 text-center text-white uppercase transition bg-blue-700 rounded shadow ripple hover:shadow-lg hover:bg-blue-800 focus:outline-none">
                                         <FontAwesomeIcon icon={faTools} />&nbsp;Dashboard
                                     </button>
@@ -204,7 +204,7 @@ export default class Home extends Component {
                             </Link>
                             <Link href="https://matrixdevelopment.statuspage.io/" passHref>
                                 <div className="text-center m-auto mt-10">
-                                    <div className="text-xl">Matrix&apos;s Official Status Page</div>
+                                    <div className="text-sm md:text-xl lg:text-xl xl:text-xl 2xl:text-xl">Matrix&apos;s Official Status Page</div>
                                     <button className="mt-3 inline-block px-6 py-2 text-xs font-medium leading-6 text-center text-white uppercase transition bg-blue-700 rounded shadow ripple hover:shadow-lg hover:bg-blue-800 focus:outline-none">
                                         <FontAwesomeIcon icon={faCheck} />&nbsp;Status Page
                                     </button>
@@ -212,7 +212,7 @@ export default class Home extends Component {
                             </Link>
                             <Link href="https://help.matrixdev.xyz/" passHref>
                                 <div className="text-center m-auto mt-10">
-                                    <div className="text-xl">Matrix&apos;s Official Help Desk</div>
+                                    <div className="text-sm md:text-xl lg:text-xl xl:text-xl 2xl:text-xl">Matrix&apos;s Official Help Desk</div>
                                     <button className="mt-3 inline-block px-6 py-2 text-xs font-medium leading-6 text-center text-white uppercase transition bg-blue-700 rounded shadow ripple hover:shadow-lg hover:bg-blue-800 focus:outline-none">
                                         <FontAwesomeIcon icon={faQuestionCircle} />&nbsp;Help Desk
                                     </button>

@@ -17,7 +17,7 @@ export default class FeatureCard extends Component {
                         <h2 className="hover:text-darkGrey relative text-darkBlue text-base md:text-lg lg:text-lg xl:text-lg 2xl:text-lg title-font font-medium">{this.props.title}</h2>
                     </div>
                     <div className="relative flex-grow">
-                        <p className="relative leading-relaxed text-base text-darkGrey">{this.props.description}</p>
+                        <p className="relative leading-relaxed text-xs md:text-base lg:text-base xl:text-base 2xl:text-base text-darkGrey">{this.props.description}</p>
                     </div>
                 </div>
             </div>

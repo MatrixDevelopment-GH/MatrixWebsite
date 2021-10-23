@@ -18,9 +18,7 @@ export default class PartnerCard extends Component {
                         <br />
                         {this.props.features.map(feature => {
                             return (
-                                <Fragment>
-                                    <p key={feature}>→ {feature}</p>
-                                </Fragment>
+                                <p key={feature}>→ {feature}</p>
                             );
                         })}
                     </p>

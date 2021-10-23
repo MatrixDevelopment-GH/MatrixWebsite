@@ -208,7 +208,7 @@ export default class Home extends Component {
                         </div>
                     </section>
 
-                    <div className="min-h-screen mt-48" id="features">
+                    <div id="features">
                         <section className="relative text-gray-600 body-font">
                             <div className="relative container px-5 py-24 mx-auto">
                                 <div className="relative flex flex-wrap w-full mb-8">
@@ -229,7 +229,7 @@ export default class Home extends Component {
                         </section>
                     </div>
 
-                    <div className="text-center overflow-hidden min-h-screen mt-10" id="links">
+                    <div id="links">
                         <div className="relative flex flex-wrap w-full mb-8">
                             <div className="w-full mb-6 lg:mb-0 text-center">
                                 <div className="text-2xl md:text-4xl lg:text-4xl xl:text-4xl 2xl-text-4xl">Links</div>

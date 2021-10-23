@@ -1,6 +1,8 @@
 import React, { Component, Fragment } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
+import PropTypes from "prop-types";
+
 export default class FeatureCard extends Component {
     constructor({ title, description, icon }) {
         super({ title, description, icon });
@@ -24,3 +26,9 @@ export default class FeatureCard extends Component {
         );
     };
 };
+
+FeatureCard.propTypes = {
+    title: PropTypes.string.isRequired,
+    description: PropTypes.string.isRequired,
+    icon: PropTypes.object.isRequired
+}

@@ -1,5 +1,7 @@
 import React, { Component, Fragment } from "react";
 
+import PropTypes from "prop-types";
+
 export default class PartnerCard extends Component {
     constructor({ name, description, features, hyperlinks, imageSource, url }) {
         super({ name, description, features, hyperlinks, imageSource, url });
@@ -31,4 +33,13 @@ export default class PartnerCard extends Component {
             </div>
         );
     };
+};
+
+PartnerCard.propTypes = {
+    name: PropTypes.string.isRequired,
+    description: PropTypes.string.isRequired,
+    features: PropTypes.array.isRequired,
+    hyperlinks: PropTypes.array,
+    imageSource: PropTypes.string.isRequired,
+    url: PropTypes.string.isRequired
 };

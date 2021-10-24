@@ -2,6 +2,7 @@ import React, { Component, Fragment } from "react";
 
 import Bacgkround1 from "../components/svg/backgrounds/background1";
 import Header from "../components/header";
+import LegalTab from "../components/tabs/legal";
 import Link from "next/link";
 import Meta from "../components/meta";
 import Nav from "../components/nav";
@@ -43,16 +44,12 @@ export default class TermsOfService extends Component {
                 <main>
                     <Bacgkround1 />
                     <Nav page="terms of service" user={this.state.user} />
-                    <Header page="Terms Of Service" startOfDescription="Matrix Development's official " highlightedText="terms of service" endOfDescription="." />    
+                    <Header page="Terms Of Service" startOfDescription="Matrix Development's official " highlightedText="terms of service" endOfDescription="." />
 
-                    <div className="text-center text-3xl mt-96">
+                    <div className="text-center text-3xl mt-10">
                         <div style={{ borderBottom: "2px solid #eaeaea" }}>
-                            <ul className="flex cursor-pointer">
-                                <Link href="/cookies" passHref scroll={false}><li className="py-2 px-6 bg-white rounded-t-lg text-gray-500 bg-gray-200 text-base hover:bg-white hover:text-black">Cookies</li></Link>
-                                <Link href="/tos" passHref scroll={false}><li className="py-2 px-6 bg-white rounded-t-lg text-base">Terms Of Service</li></Link>
-                                <Link href="/privacy" passHref scroll={false}><li className="py-2 px-6 bg-white rounded-t-lg text-gray-500 bg-gray-200 text-base hover:bg-white hover:text-black">Privacy</li></Link>
-                                <Link href="/disclaimer" passHref scroll={false}><li className="py-2 px-6 bg-white rounded-t-lg text-gray-500 bg-gray-200 text-base hover:bg-white hover:text-black">Disclaimer</li></Link>
-                            </ul>
+                            <LegalTab page="tos" />
+
                             <div className="text-xs text-left mt-10 ml-5">
                                 Agreement To Terms
                                 <br />
@@ -164,7 +161,7 @@ export default class TermsOfService extends Component {
                                 This license will apply to any form, media, or technology now known or hereafter developed, and includes our use of your name, company name, and franchise name, as applicable, and any of the trademarks, service marks, trade names, logos, and personal and commercial images you provide. You waive all moral rights in your Contributions, and you warrant that moral rights have not otherwise been asserted in your Contributions.
                                 <br />
                                 <br />
-                                We do not assert any ownership over your Contributions. You retain full ownership of all of your Contributions and any intellectual property rights or other proprietary rights associated with your Contributions. We are not liable for any statements or representations in your Contributions provided by you in any area on the Site. You are solely responsible for your Contributions to the Site and you expressly agree to exonerate us from any and all responsibility and to refrain from any legal action against us regarding your Contributions. 
+                                We do not assert any ownership over your Contributions. You retain full ownership of all of your Contributions and any intellectual property rights or other proprietary rights associated with your Contributions. We are not liable for any statements or representations in your Contributions provided by you in any area on the Site. You are solely responsible for your Contributions to the Site and you expressly agree to exonerate us from any and all responsibility and to refrain from any legal action against us regarding your Contributions.
                                 <br />
                                 <br />
                                 We have the right, in our sole and absolute discretion, (1) to edit, redact, or otherwise change any Contributions; (2) to re-categorize any Contributions to place them in more appropriate locations on the Site; and (3) to pre-screen or delete any Contributions at any time and for any reason, without notice. We have no obligation to monitor your Contributions.
@@ -245,7 +242,7 @@ export default class TermsOfService extends Component {
                                 Modifications and Interruptions
                                 <br />
                                 <br />
-                                We reserve the right to change, modify, or remove the contents of the Site at any time or for any reason at our sole discretion without notice. However, we have no obligation to update any information on our Site. We also reserve the right to modify or discontinue all or part of the Site without notice at any time. We will not be liable to you or any third party for any modification, price change, suspension, or discontinuance of the Site.  
+                                We reserve the right to change, modify, or remove the contents of the Site at any time or for any reason at our sole discretion without notice. However, we have no obligation to update any information on our Site. We also reserve the right to modify or discontinue all or part of the Site without notice at any time. We will not be liable to you or any third party for any modification, price change, suspension, or discontinuance of the Site.
                                 <br />
                                 <br />
                                 We cannot guarantee the Site will be available at all times. We may experience hardware, software, or other problems or need to perform maintenance related to the Site, resulting in interruptions, delays, or errors. We reserve the right to change, revise, update, suspend, discontinue, or otherwise modify the Site at any time or for any reason without notice to you. You agree that we have no liability whatsoever for any loss, damage, or inconvenience caused by your inability to access or use the Site during any downtime or discontinuance of the Site. Nothing in these Terms of Use will be construed to obligate us to maintain and support the Site or to supply any corrections, updates, or releases in connection therewith.
@@ -293,8 +290,8 @@ export default class TermsOfService extends Component {
                                 <br />
                                 THE SITE IS PROVIDED ON AN AS-IS AND AS-AVAILABLE BASIS. YOU AGREE THAT YOUR USE OF THE SITE AND OUR SERVICES WILL BE AT YOUR SOLE RISK. TO THE FULLEST EXTENT PERMITTED BY LAW, WE DISCLAIM ALL WARRANTIES, EXPRESS OR IMPLIED, IN CONNECTION WITH THE SITE AND YOUR USE THEREOF, INCLUDING, WITHOUT LIMITATION, THE IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT. WE MAKE NO WARRANTIES OR REPRESENTATIONS ABOUT THE ACCURACY OR COMPLETENESS OF THE SITE’S CONTENT OR THE CONTENT OF ANY WEBSITES LINKED TO THE SITE AND WE WILL ASSUME NO LIABILITY OR RESPONSIBILITY FOR ANY (1) ERRORS, MISTAKES, OR INACCURACIES OF CONTENT AND MATERIALS, (2) PERSONAL INJURY OR PROPERTY DAMAGE, OF ANY NATURE WHATSOEVER, RESULTING FROM YOUR ACCESS TO AND USE OF THE SITE, (3) ANY UNAUTHORIZED ACCESS TO OR USE OF OUR SECURE SERVERS AND/OR ANY AND ALL PERSONAL INFORMATION AND/OR FINANCIAL INFORMATION STORED THEREIN, (4) ANY INTERRUPTION OR CESSATION OF TRANSMISSION TO OR FROM THE SITE, (5) ANY BUGS, VIRUSES, TROJAN HORSES, OR THE LIKE WHICH MAY BE TRANSMITTED TO OR THROUGH THE SITE BY ANY THIRD PARTY, AND/OR (6) ANY ERRORS OR OMISSIONS IN ANY CONTENT AND MATERIALS OR FOR ANY LOSS OR DAMAGE OF ANY KIND INCURRED AS A RESULT OF THE USE OF ANY CONTENT POSTED, TRANSMITTED, OR OTHERWISE MADE AVAILABLE VIA THE SITE. WE DO NOT WARRANT, ENDORSE, GUARANTEE, OR ASSUME RESPONSIBILITY FOR ANY PRODUCT OR SERVICE ADVERTISED OR OFFERED BY A THIRD PARTY THROUGH THE SITE, ANY HYPERLINKED WEBSITE, OR ANY WEBSITE OR MOBILE APPLICATION FEATURED IN ANY BANNER OR OTHER ADVERTISING, AND WE WILL NOT BE A PARTY TO OR IN ANY WAY BE RESPONSIBLE FOR MONITORING ANY TRANSACTION BETWEEN YOU AND ANY THIRD-PARTY PROVIDERS OF PRODUCTS OR SERVICES. AS WITH THE PURCHASE OF A PRODUCT OR SERVICE THROUGH ANY MEDIUM OR IN ANY ENVIRONMENT, YOU SHOULD USE YOUR BEST JUDGMENT AND EXERCISE CAUTION WHERE APPROPRIATE.
                                 <br />
-                                <br />                               
-                                <br />    
+                                <br />
+                                <br />
                                 Limitations Of liability
                                 <br />
                                 <br />
@@ -319,7 +316,7 @@ export default class TermsOfService extends Component {
                                 Electronic Communications, Transactions and Signatures
                                 <br />
                                 <br />
-                                Visiting the Site, sending us emails, and completing online forms constitute electronic communications. You consent to receive electronic communications, and you agree that all agreements, notices, disclosures, and other communications we provide to you electronically, via email and on the Site, satisfy any legal requirement that such communication be in writing. YOU HEREBY AGREE TO THE USE OF ELECTRONIC SIGNATURES, CONTRACTS, ORDERS, AND OTHER RECORDS, AND TO ELECTRONIC DELIVERY OF NOTICES, POLICIES, AND RECORDS OF TRANSACTIONS INITIATED OR COMPLETED BY US OR VIA THE SITE. You hereby waive any rights or requirements under any statutes, regulations, rules, ordinances, or other laws in any jurisdiction which require an original signature or delivery or retention of non-electronic records, or to payments or the granting of credits by any means other than electronic means. 
+                                Visiting the Site, sending us emails, and completing online forms constitute electronic communications. You consent to receive electronic communications, and you agree that all agreements, notices, disclosures, and other communications we provide to you electronically, via email and on the Site, satisfy any legal requirement that such communication be in writing. YOU HEREBY AGREE TO THE USE OF ELECTRONIC SIGNATURES, CONTRACTS, ORDERS, AND OTHER RECORDS, AND TO ELECTRONIC DELIVERY OF NOTICES, POLICIES, AND RECORDS OF TRANSACTIONS INITIATED OR COMPLETED BY US OR VIA THE SITE. You hereby waive any rights or requirements under any statutes, regulations, rules, ordinances, or other laws in any jurisdiction which require an original signature or delivery or retention of non-electronic records, or to payments or the granting of credits by any means other than electronic means.
                                 <br />
                                 <br />
                                 <br />
@@ -330,24 +327,24 @@ export default class TermsOfService extends Component {
                                 <br />
                                 <br />
                                 <br />
-                                __________  
+                                __________
                                 <br />
                                 <br />
                                 <br />
                                 Contact Us
                                 <br />
                                 <br />
-                                In order to resolve a complaint regarding the Site or to receive further information regarding use of the Site, please contact us at: 
+                                In order to resolve a complaint regarding the Site or to receive further information regarding use of the Site, please contact us at:
                                 <br />
                                 <br />
                                 Matrix Development
                                 <br />
-                                <br />  
+                                <br />
                                 legal@matrixdev.xyz
                                 <br />
-                                <br />  
                                 <br />
-                                <br />  
+                                <br />
+                                <br />
                                 <br />
                             </div>
                         </div>

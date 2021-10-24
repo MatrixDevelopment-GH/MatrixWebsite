@@ -13,6 +13,8 @@ export default class Header extends Component {
     constructor({ page, startOfDescription, highlightedText, endOfDescription }) {
         super({ page, startOfDescription, highlightedText, endOfDescription });
 
+        this.legalPages = ["cookie policy", "disclaimer", "privacy policy", "terms of service"];
+
         this.state = {
             hasMounted: false
         };
@@ -43,7 +45,7 @@ export default class Header extends Component {
                         }
                     </div>
                     <div>
-                        {this.state.hasMounted ? <button className="mt-5 self-center place-self-center inline-block px-6 py-2 text-xs font-medium leading-6 text-center text-blue-700 uppercase transition bg-transparent border-2 border-blue-700 rounded-full ripple hover:bg-blue-100 focus:outline-none" onClick={() => window.scrollTo({ top: 670, behavior: "smooth" })}>
+                        {this.state.hasMounted ? <button className="mt-5 self-center place-self-center inline-block px-6 py-2 text-xs font-medium leading-6 text-center text-blue-700 uppercase transition bg-transparent border-2 border-blue-700 rounded-full ripple hover:bg-blue-100 focus:outline-none" onClick={() => window.scrollTo({ top: this.legalPages.includes(this.props.page.toLowerCase()) ? 500 : 670, behavior: "smooth" })}>
                             <FontAwesomeIcon icon={faArrowRight} />
                             &nbsp;
                             Learn More

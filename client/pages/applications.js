@@ -1,10 +1,14 @@
 import React, { Component, Fragment } from "react";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 import Bacgkround1 from "../components/svg/backgrounds/background1";
 import Header from "../components/header";
+import Link from "next/link";
 import Meta from "../components/meta";
 import Nav from "../components/nav";
 import Footer from "../components/footer";
+
+import { faArrowRight, faCode, faClipboardCheck, faQuestionCircle, faHammer } from "@fortawesome/free-solid-svg-icons";
 
 import styles from "../styles/Applications.module.css";
 
@@ -46,8 +50,94 @@ export default class Applications extends Component {
                     <Nav page="applications" user={this.state.user} />
                     <Header page="Applications" startOfDescription="Become part of our awesome " highlightedText="team" endOfDescription="." />
 
-                    <div className="mt-96 pb-8 transition duration-500 ease-in-out transform" id="about">
-                        <main className="w-11/12 p-8 mx-auto transition duration-500 ease-in-out transform">
+                    <section>
+                        <div className="skew skew-top mr-for-radius">
+                            <svg className="h-8 md:h-12 lg:h-20 w-full text-gray-50" viewBox="0 0 10 10" preserveAspectRatio="none">
+                                <polygon fill="currentColor" points="0 0 10 10 0 10" />
+                            </svg>
+                        </div>
+                        <div className="skew skew-top ml-for-radius">
+                            <svg className="h-8 md:h-12 lg:h-20 w-full text-gray-50" viewBox="0 0 10 10" preserveAspectRatio="none">
+                                <polygon fill="currentColor" points="0 10 10 0 10 10" />
+                            </svg>
+                        </div>
+                        <div className="py-20 bg-gray-50 radius-for-skewed">
+                            <div className="container mx-auto px-4">
+                                <div className="mb-16 md:mx-20 lg:mx-20 xl:mx-20 2xl:mx-20 text-center">
+                                    <span className="text-darkBlue font-bold">Matrix Development Staff Team Applications</span>
+                                    <h2 className="text-2xl md:text-4xl lg:text-3xl xl:text-3xl 2xl:text-3xl font-bold mt-5 md:mt-0 lg:mt-0 xl:mt-0 2xl:mt-0">We&apos;ve got a diverse variety of departments for you to choose from.</h2>
+                                </div>
+
+                                <div className="flex flex-wrap mx-4">
+                                    <div className="mb-12 lg:mb-0 w-full md:w-1/2 lg:w-1/4 px-4 transition duration-500 ease-in-out transform hover:-translate-y-3">
+                                        <span className="mb-4 md:mb-6 inline-block bg-blue-100 p-3 text-blue-600 rounded">
+                                            <svg className="w-8 h-8" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                                                <FontAwesomeIcon icon={faCode} />
+                                            </svg>
+                                        </span>
+                                        <h4 className="mb-4 text-2xl font-bold font-heading">Development</h4>
+                                        <p className="text-gray-500 leading-loose">Join our diverse team of experienced bot, app, website and game developers from across the world and learn new skills and languages along the way.</p>
+                                    </div>
+
+                                    <div className="mb-12 lg:mb-0 w-full md:w-1/2 lg:w-1/4 px-4 transition duration-500 ease-in-out transform hover:-translate-y-3">
+                                        <span className="mb-4 md:mb-6 inline-block bg-blue-100 p-3 text-blue-600 rounded">
+                                            <svg className="w-8 h-8" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                                                <FontAwesomeIcon icon={faClipboardCheck} />
+                                            </svg>
+                                        </span>
+                                        <h4 className="mb-4 text-2xl font-bold font-heading">Supervision</h4>
+                                        <p className="text-gray-500 leading-loose">Ut tempus tellus ac nisi vestibulum tempus. Nunc tincidunt lectus libero, ac ultricies augue elementum at.</p>
+                                    </div>
+
+                                    <div className="mb-12 lg:mb-0 w-full md:w-1/2 lg:w-1/4 px-4 transition duration-500 ease-in-out transform hover:-translate-y-3">
+                                        <span className="mb-4 md:mb-6 inline-block bg-blue-100 p-3 text-blue-600 rounded">
+                                            <svg className="w-8 h-8" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <FontAwesomeIcon icon={faQuestionCircle} />
+                                            </svg>
+                                        </span>
+                                        <h4 className="mb-4 text-2xl font-bold font-heading">Support</h4>
+                                        <p className="text-gray-500 leading-loose">Ut tempus tellus ac nisi vestibulum tempus. Nunc tincidunt lectus libero, ac ultricies augue elementum at.</p>
+                                    </div>
+
+                                    <div className="w-full md:w-1/2 lg:w-1/4 px-4 transition duration-500 ease-in-out transform hover:-translate-y-3">
+                                        <span className="mb-4 md:mb-6 inline-block bg-blue-100 p-3 text-blue-600 rounded">
+                                            <svg className="w-8 h-8" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                                                <FontAwesomeIcon icon={faHammer} />
+                                            </svg>
+                                        </span>
+                                        <h4 className="mb-4 text-2xl font-bold font-heading">Moderation</h4>
+                                        <p className="text-gray-500 leading-loose">Duis ut facilisis orci. Morbi lacinia nunc a augue eleifend, sed placerat ex faucibus. Duis ante arcu, pretium ac luctus vulputate.</p>
+                                    </div>
+                                </div>
+
+                                <div className="text-center mt-10">
+                                    <Link href="#applications" passHref>
+                                        <button className="self-center place-self-center inline-block px-6 py-2 text-xs font-medium leading-6 text-center text-blue-700 uppercase transition bg-transparent border-2 border-blue-700 rounded-full ripple hover:bg-blue-100 focus:outline-none">
+                                            <FontAwesomeIcon icon={faArrowRight} />
+                                            &nbsp;
+                                            Apply Now
+                                        </button>
+                                    </Link>
+                                </div>
+                            </div>
+                        </div>
+                        <div className="skew skew-bottom mr-for-radius">
+                            <svg className="h-8 md:h-12 lg:h-20 w-full text-gray-50" viewBox="0 0 10 10" preserveAspectRatio="none">
+                                <polygon fill="currentColor" points="0 0 10 0 0 10" />
+                            </svg>
+                        </div>
+                        <div className="skew skew-bottom ml-for-radius">
+                            <svg className="h-8 md:h-12 lg:h-20 w-full text-gray-50" viewBox="0 0 10 10" preserveAspectRatio="none">
+                                <polygon fill="currentColor" points="0 0 10 0 10 10" />
+                            </svg>
+                        </div>
+                    </section>
+
+                    <div className="transition duration-500 ease-in-out transform" id="applications">
+                        <div className="text-center text-3xl md:text-5xl lg:text-5xl xl:text-5xl 2xl:text-5xl">Apply Here</div>
+                        <div className="text-center text-xl md:text-2xl lg:text-2xl xl:text-2xl 2xl:text-2xl text-darkBlue mt-5">We'll get back to you as soon as possible.</div>
+
+                        <main className="w-full md:w-11/12 lg:w-11/12 xl:w-11/12 2xl:w-11/12 px-0 py-8 md:p-8 lg:p-8 xl:p-8 2xl:p-8 mx-auto transition duration-500 ease-in-out transform">
                             <section className="shadow row transition duration-500 ease-in-out transform">
                                 <div className="tabs transition duration-500 ease-in-out transform">
                                     <div className={`border-b ${styles.tab}`}>

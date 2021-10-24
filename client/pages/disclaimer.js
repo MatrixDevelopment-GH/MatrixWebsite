@@ -2,6 +2,7 @@ import React, { Component, Fragment } from "react";
 
 import Bacgkround1 from "../components/svg/backgrounds/background1";
 import Header from "../components/header";
+import LegalTab from "../components/tabs/legal";
 import Link from "next/link";
 import Meta from "../components/meta";
 import Nav from "../components/nav";
@@ -45,14 +46,10 @@ export default class Disclaimer extends Component {
                     <Nav page="disclaimer" user={this.state.user} />
                     <Header page="Disclaimer" startOfDescription="Matrix Development's official " highlightedText="disclaimer" endOfDescription=" documentation." />                  
 
-                    <div className="text-center text-3xl mt-96">
+                    <div className="text-center text-3xl mt-10">
                         <div style={{ borderBottom: "2px solid #eaeaea" }}>
-                            <ul className="flex cursor-pointer">
-                                <Link href="/cookies" passHref scroll={false}><li className="py-2 px-6 bg-white rounded-t-lg text-gray-500 bg-gray-200 text-base hover:bg-white hover:text-black">Cookies</li></Link>
-                                <Link href="/tos" passHref scroll={false}><li className="py-2 px-6 bg-white rounded-t-lg text-gray-500 bg-gray-200 text-base hover:bg-white hover:text-black">Terms Of Service</li></Link>
-                                <Link href="/privacy" passHref scroll={false}><li className="py-2 px-6 bg-white rounded-t-lg text-gray-500 bg-gray-200 text-base hover:bg-white hover:text-black">Privacy</li></Link>
-                                <Link href="/disclaimer" passHref scroll={false}><li className="py-2 px-6 bg-white rounded-t-lg text-base">Disclaimer</li></Link>
-                            </ul>
+                            <LegalTab page="disclaimer" />
+
                             <div className="text-xs text-left mt-10 ml-5">
                                 The information provided by Matrix Development on https://matrixdev.xyz is for general informational purposes only. All information on the Site is provided in good faith, however we make no representation or warranty of any kind, express or implied, regarding the accuracy, adequacy, validity, reliability, availability or completeness of any information on the Site. UNDER NO CIRCUMSTANCE SHALL WE HAVE ANY LIABILITY TO YOU FOR ANY LOSS OR DAMAGE OF ANY KIND INCURRED AS A RESULT OF THE USE OF THE SITE OR RELIANCE ON ANY INFORMATION PROVIDED ON THE SITE. YOUR USE OF THE SITE AND YOUR RELIANCE ON ANY INFORMATION ON THE SITE IS SOLELY AT YOUR OWN RISK.
                                 <br />

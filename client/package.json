@@ -5,6 +5,7 @@
     "private": true,
     "scripts": {
         "dev": "next dev -p 80",
+        "deploy": "next build && next start",
         "build": "next build",
         "start": "next start",
         "lint": "next lint",

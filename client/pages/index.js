@@ -33,9 +33,9 @@ export default class Home extends Component {
                     pending: false,
                     user: res.user
                 });
-                console.log(this.state.user);
+                console.log(res);
             })
-            .catch(() => this.setState({ pending: false }));
+            .catch((error) => this.setState({ pending: false }) && console.log(error));
 
         fetch("https://matrixwebsite.cssudii.tk/api/v1/get/server/755687537753718815", {
             credentials: "include"
@@ -104,12 +104,12 @@ export default class Home extends Component {
                                                 <li className="flex mb-4">
                                                     <svg className="mr-2 w-6 h-6 text-green-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
                                                         <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                                                    </svg>
+                                                    </svg>  
                                                     <span>Cheap and flexible services</span>
                                                 </li>
                                             </ul>
                                         </div>
-                                    </div>
+                                    </div>  
                                     <div className="w-full lg:w-1/2 flex flex-wrap -mx-4">
                                         <div className="mb-8 lg:mb-0 w-full md:w-1/2 px-4">
                                             <div className="mb-8 py-6 pl-6 pr-4 shadow-xl rounded bg-white transition duration-500 ease-in-out transform hover:-translate-y-3">

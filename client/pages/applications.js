@@ -135,7 +135,7 @@ export default class Applications extends Component {
 
                     <div className="transition duration-500 ease-in-out transform" id="applications">
                         <div className="text-center text-3xl md:text-5xl lg:text-5xl xl:text-5xl 2xl:text-5xl">Apply Here</div>
-                        <div className="text-center text-xl md:text-2xl lg:text-2xl xl:text-2xl 2xl:text-2xl text-darkBlue mt-5">We'll get back to you as soon as possible.</div>
+                        <div className="text-center text-xl md:text-2xl lg:text-2xl xl:text-2xl 2xl:text-2xl text-darkBlue mt-5">We&apos;ll get back to you as soon as possible.</div>
 
                         <main className="w-full md:w-11/12 lg:w-11/12 xl:w-11/12 2xl:w-11/12 px-0 py-8 md:p-8 lg:p-8 xl:p-8 2xl:p-8 mx-auto transition duration-500 ease-in-out transform">
                             <section className="shadow row transition duration-500 ease-in-out transform">

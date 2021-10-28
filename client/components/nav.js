@@ -26,7 +26,7 @@ export default class Nav extends Component {
     componentDidMount() {
         document.addEventListener("scroll", (e) => {
             this.setState({ position: document.body.scrollTop });
-        });
+        });  
 
         this.setState(() => {
             return {

@@ -9,6 +9,10 @@ import { faArrowRight } from "@fortawesome/free-solid-svg-icons";
 
 import util from "../styles/utils.module.css";
 
+const loader = ({ src, width, quality }) => {
+    return "https://matrix.anodyne8709.repl.co/assets/images/matrix-nobg.png";
+};
+
 export default class Header extends Component {
     constructor({ page, startOfDescription, highlightedText, endOfDescription }) {
         super({ page, startOfDescription, highlightedText, endOfDescription });
@@ -30,7 +34,7 @@ export default class Header extends Component {
                 <div className="flex-shrink">
                     <div className="inline-block">
                         <Link href="/" passHref>
-                            <span className="mt-10"><Image src="https://matrix.anodyne8709.repl.co/assets/images/matrix-nobg.png" height={45} width={45} className="sm:h-30 sm:w-30" alt="Matrix Development logo" /></span>
+                            <span className="mt-10"><Image src="https://matrix.anodyne8709.repl.co/assets/images/matrix-nobg.png" height={45} width={45} className="sm:h-30 sm:w-30" alt="Matrix Development logo" loader={loader}/></span>
                         </Link>
 
                         <Link href="/" passHref>

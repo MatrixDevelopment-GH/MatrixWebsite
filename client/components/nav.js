@@ -8,6 +8,10 @@ import PropTypes from "prop-types";
 
 import { faHouseUser, faInfoCircle, faClipboard, faUsers, faWrench, faArrowRight, faUser, faCog } from "@fortawesome/free-solid-svg-icons";
 
+const loader = ({ src, width, quality }) => {
+    return "https://matrix.anodyne8709.repl.co/assets/images/matrix-nobg.png";
+};
+
 export default class Nav extends Component {
     constructor({ page, user }) {
         super({ page, user });
@@ -64,7 +68,7 @@ export default class Nav extends Component {
                         <div className="text-3xl font-bold leading-none" style={{ zIndex: 2000 }}>
                             <Link href="/" passHref>
                                 <a>
-                                    <Image className="h-12 w-auto" src="https://matrix.anodyne8709.repl.co/assets/images/matrix-nobg.png" alt="" height={45} width={45} />
+                                    <Image className="h-12 w-auto" src="https://matrix.anodyne8709.repl.co/assets/images/matrix-nobg.png" alt="" height={45} width={45} loader={loader}/>
                                 </a>
                             </Link>
 
@@ -145,7 +149,7 @@ export default class Nav extends Component {
                             <div className="flex items-center mb-8">
                                 <Link href="/" passHref>
                                     <a className="mr-auto text-3xl font-bold leading-none">
-                                        <Image className="h-10 w-auto" src="https://matrix.anodyne8709.repl.co/assets/images/matrix-nobg.png" alt="" height={45} width={45} />
+                                        <Image className="h-10 w-auto" src="https://matrix.anodyne8709.repl.co/assets/images/matrix-nobg.png" alt="" height={45} width={45} loader={loader} />
                                     </a>
                                 </Link>
                                 <button className="navbar-close" onClick={() => this.toggleMobileMenu()}>

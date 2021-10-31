@@ -5,6 +5,14 @@ import Image from "next/image";
 import Link from "next/link";
 import Script from "next/script";
 
+const loader = ({ src, width, quality }) => {
+    return "https://matrix.anodyne8709.repl.co/assets/images/matrix-nobg.png";
+};
+
+const secondLoader = ({ src, width, quality }) => {
+    return "https://images.dmca.com/Badges/dmca-badge-w100-5x1-02.png?ID=a1980356-4cb7-4a63-84e4-035363ad4545";
+};
+
 export default class Footer extends Component {
     render() {
         return (
@@ -19,7 +27,7 @@ export default class Footer extends Component {
                         <div className="w-full px-4 bg-white">
                             <div className="flex flex-wrap text-left lg:text-left w-full">
                                 <div className="w-full lg:w-6/12 px-4">
-                                    <Image src="https://matrix.anodyne8709.repl.co/assets/images/matrix-nobg.png" height={45} width={45} className="fill-current h-8 w-8 mr-2 text-black" alt="Matrix Development logo" />
+                                    <Image src="https://matrix.anodyne8709.repl.co/assets/images/matrix-nobg.png" height={45} width={45} className="fill-current h-8 w-8 mr-2 text-black" alt="Matrix Development logo" loader={loader} />
                                     <h5 className="text-lg mt-2 text-blueGray-600">Matrix Development</h5>
                                     <div className="text-xs mt-2 text-blueGray-600">Developed by Ascendus, Lucaslah, JPG, .Z and Trxppy</div>
 
@@ -98,7 +106,7 @@ export default class Footer extends Component {
                                     </div>
                                 </div>
                                 <a href="//www.dmca.com/Protection/Status.aspx?ID=a1980356-4cb7-4a63-84e4-035363ad4545" title="DMCA.com Protection Status" className="dmca-badge absolute mr-auto md:ml-4 lg:ml-4 xl:ml-4 2xl:ml-4 mt-20 md:mt-auto lg:mt-auto xl:mt-auto 2xl:mt-auto">
-                                    <Image src="https://images.dmca.com/Badges/dmca-badge-w100-5x1-02.png?ID=a1980356-4cb7-4a63-84e4-035363ad4545" alt="DMCA.com Protection Status" height="20%" width="100%" />
+                                    <Image src="https://images.dmca.com/Badges/dmca-badge-w100-5x1-02.png?ID=a1980356-4cb7-4a63-84e4-035363ad4545" alt="DMCA.com Protection Status" height="20%" width="100%" loader={secondLoader} />
                                 </a>
                                 <Script src="https://images.dmca.com/Badges/DMCABadgeHelper.min.js"></Script>
                             </div>

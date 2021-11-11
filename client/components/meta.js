@@ -37,6 +37,8 @@ export default class Meta extends Component {
 
                 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/node-waves@0.7.6/dist/waves.min.css" />
                 {/*<Script type="text/javascript" charSet="UTF-8" src="//cdn.cookie-script.com/s/97927b514370336ebd1308019d43e294.js"></Script>*/}
+
+                <meta name="dmca-site-verification" content="dmJKQkliOGNxRjQ2TEtFL3FGMWNyQT090" />
             </Head>
         );
     };

@@ -86,7 +86,7 @@ export default class Applications extends Component {
                                             </svg>
                                         </span>
                                         <h4 className="mb-4 text-2xl font-bold font-heading">Supervision</h4>
-                                        <p className="text-gray-500 leading-loose">Ut tempus tellus ac nisi vestibulum tempus. Nunc tincidunt lectus libero, ac ultricies augue elementum at.</p>
+                                        <p className="text-gray-500 leading-loose">Join our experienced and global management team and become a manager for the group. We'll definitely make it worth the time and effort you put in.</p>
                                     </div>
 
                                     <div className="mb-12 lg:mb-0 w-full md:w-1/2 lg:w-1/4 px-4 transition duration-500 ease-in-out transform hover:-translate-y-3">
@@ -96,7 +96,7 @@ export default class Applications extends Component {
                                             </svg>
                                         </span>
                                         <h4 className="mb-4 text-2xl font-bold font-heading">Support</h4>
-                                        <p className="text-gray-500 leading-loose">Ut tempus tellus ac nisi vestibulum tempus. Nunc tincidunt lectus libero, ac ultricies augue elementum at.</p>
+                                        <p className="text-gray-500 leading-loose">Feel free to join our esteemed and kind support team. These guys are experienced individuals with training in helping people with any background. You'll definitely get to participate in a lot of unique situations and encounter all kinds of people.</p>
                                     </div>
 
                                     <div className="w-full md:w-1/2 lg:w-1/4 px-4 transition duration-500 ease-in-out transform hover:-translate-y-3">
@@ -106,7 +106,7 @@ export default class Applications extends Component {
                                             </svg>
                                         </span>
                                         <h4 className="mb-4 text-2xl font-bold font-heading">Moderation</h4>
-                                        <p className="text-gray-500 leading-loose">Duis ut facilisis orci. Morbi lacinia nunc a augue eleifend, sed placerat ex faucibus. Duis ante arcu, pretium ac luctus vulputate.</p>
+                                        <p className="text-gray-500 leading-loose">Rules are rules. People need to follow them. If you're interested in enforcing our rules then check out our moderation department. They're active, prepared, and trained individuals with the one goal of providing a safe haven for everyone in our server. Don't worry, they're pretty friendly as well.</p>
                                     </div>
                                 </div>
 

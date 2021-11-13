@@ -8,13 +8,9 @@ import PropTypes from "prop-types";
 
 import { faHouseUser, faInfoCircle, faClipboard, faUsers, faWrench, faArrowRight, faUser, faCog } from "@fortawesome/free-solid-svg-icons";
 
-const loader = ({ src, width, quality }) => {
-    return "https://matrix.anodyne8709.repl.co/assets/images/matrix-nobg.png";
-};
-
 export default class Nav extends Component {
-    constructor({ page, user }) {
-        super({ page, user });
+    constructor({ page, user, APIOnline }) {
+        super({ page, user, APIOnline });
 
         this.state = {
             hasMounted: false,
@@ -68,7 +64,7 @@ export default class Nav extends Component {
                         <div className="text-3xl font-bold leading-none" style={{ zIndex: 2000 }}>
                             <Link href="/" passHref>
                                 <a>
-                                    <Image className="h-12 w-auto" src="https://matrix.anodyne8709.repl.co/assets/images/matrix-nobg.png" alt="" height={45} width={45} loader={loader}/>
+                                    <Image className="h-12 w-auto" src="https://matrix.anodyne8709.repl.co/assets/images/matrix-nobg.png" alt="" height={45} width={45} />
                                 </a>
                             </Link>
 
@@ -149,7 +145,7 @@ export default class Nav extends Component {
                             <div className="flex items-center mb-8">
                                 <Link href="/" passHref>
                                     <a className="mr-auto text-3xl font-bold leading-none">
-                                        <Image className="h-10 w-auto" src="https://matrix.anodyne8709.repl.co/assets/images/matrix-nobg.png" alt="" height={45} width={45} loader={loader} />
+                                        <Image className="h-10 w-auto" src="https://matrix.anodyne8709.repl.co/assets/images/matrix-nobg.png" alt="" height={45} width={45} />
                                     </a>
                                 </Link>
                                 <button className="navbar-close" onClick={() => this.toggleMobileMenu()}>
@@ -200,7 +196,7 @@ export default class Nav extends Component {
                                 <div className="pt-6">
                                     {
                                         this.props.user === null ?
-                                            <Link href="https://matrixwebsite.cssudii.tk/api/v1/oauth/login" passHref>
+                                            <Link href={this.props.APIOnline ? "https://matrixwebsite.cssudii.tk/api/v1/oauth/login" : "/500"} passHref>
                                                 <a className="block px-4 py-3 mb-3 leading-loose text-xs text-center border rounded border-darkGrey hover:border-transparent text-darkGrey hover:text-white hover:bg-darkGrey text-xs font-semibold"><FontAwesomeIcon icon={faArrowRight} className="mr-2" />Login</a>
                                             </Link>
                                             :
@@ -242,5 +238,6 @@ export default class Nav extends Component {
 
 Nav.propTypes = {
     user: PropTypes.object,
-    page: PropTypes.string
+    page: PropTypes.string,
+    APIOnline: PropTypes.bool
 };

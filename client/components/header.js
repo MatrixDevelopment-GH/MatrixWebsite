@@ -9,10 +9,6 @@ import { faArrowRight } from "@fortawesome/free-solid-svg-icons";
 
 import util from "../styles/utils.module.css";
 
-const loader = ({ src, width, quality }) => {
-    return "https://matrix.anodyne8709.repl.co/assets/images/matrix-nobg.png";
-};
-
 export default class Header extends Component {
     constructor({ page, startOfDescription, highlightedText, endOfDescription }) {
         super({ page, startOfDescription, highlightedText, endOfDescription });
@@ -34,7 +30,7 @@ export default class Header extends Component {
                 <div className="flex-shrink">
                     <div className="inline-block">
                         <Link href="/" passHref>
-                            <span className="mt-10"><Image src="https://matrix.anodyne8709.repl.co/assets/images/matrix-nobg.png" height={45} width={45} className="sm:h-30 sm:w-30" alt="Matrix Development logo" loader={loader}/></span>
+                            <span className="mt-10"><Image src="https://matrix.anodyne8709.repl.co/assets/images/matrix-nobg.png" height={45} width={45} className="sm:h-30 sm:w-30" alt="Matrix Development logo" /></span>
                         </Link>
 
                         <Link href="/" passHref>
@@ -64,7 +60,7 @@ export default class Header extends Component {
                         }
                         {
                             this.props.page.toLowerCase() === "home" ?
-                                <a href="https://matrixwebsite.cssudii.tk/api/v1/invite/server" target="_blank" rel="noreferrer">
+                                <a href="/invite/server" target="_blank" rel="noreferrer">
                                     <button className="ml-5 mt-5 self-center place-self-center inline-block px-6 py-2 text-xs font-medium leading-6 text-center text-blue-700 uppercase transition bg-transparent border-2 border-blue-700 rounded-full ripple hover:bg-blue-100 focus:outline-none">
                                         <FontAwesomeIcon icon={faArrowRight} />
                                         &nbsp;

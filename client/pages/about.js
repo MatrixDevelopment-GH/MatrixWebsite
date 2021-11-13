@@ -67,12 +67,20 @@ export default class About extends Component {
                         </div>
                     </div>
 
-                    {/*<div className="mt-44 w-full mr-auto">
-                        <div className="w-5/12 ml-96 text-right leading-normal">
+                    <div className="mt-44 w-full mr-auto">
+                        <div className="ml-96 w-2/3 text-right leading-normal">
                             <h2 className="text-3xl"><span className="text-darkBlue hover:text-darkGrey">Services</span></h2>
                             <p className="mt-4 text-base">We offer services regarding backend, frontend and API&apos;s (websites and dashboards; Web Development). We also offer bot-creating services (regarding discord.js or discord.py; Bot Development). We use programming languages like HTML, CSS, PHP, JavaScript, Node.js and Python. To request a service, just open a ticket!</p>
                         </div>
-                    </div>*/}
+                    </div>
+
+                    <div className="mt-44 pb-8" id="introduction">
+                        <div className="w-5/12 ml-20 text-left">
+                            <h2 className="text-3xl"><span className="text-darkBlue hover:text-darkGrey">Prices</span></h2>
+                            <p className="mt-4"> Tired of being overcharged for a simple project? Well, we (Matrix Development) strive to make our customers happy with our affordable prices and top-notch quaility Discord bots, dashboard's, websites, etc.
+                            </p>
+                        </div>
+                    </div>
 
                     <Footer />
                 </main>

@@ -2,11 +2,17 @@ import React, { Component, Fragment } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 import Bacgkround1 from "../components/svg/backgrounds/background1";
+import DeveloperApplication from "../components/applications/developer";
+import DSAApplication from "../components/applications/dsa";
+import Footer from "../components/footer";
 import Header from "../components/header";
 import Link from "next/link";
 import Meta from "../components/meta";
+import ModeratorApplication from "../components/applications/moderator";
 import Nav from "../components/nav";
-import Footer from "../components/footer";
+import PartnershipApplication from "../components/applications/partnership";
+import SupervisorApplication from "../components/applications/supervisor";
+import SupportApplication from "../components/applications/support";
 
 import { faArrowRight, faCode, faClipboardCheck, faQuestionCircle, faHammer } from "@fortawesome/free-solid-svg-icons";
 
@@ -96,7 +102,7 @@ export default class Applications extends Component {
                                             </svg>
                                         </span>
                                         <h4 className="mb-4 text-2xl font-bold font-heading">Support</h4>
-                                        <p className="text-gray-500 leading-loose">Feel free to join our esteemed and kind support team. These guys are experienced individuals with training in helping people with any background. You'll definitely get to participate in a lot of unique situations and encounter all kinds of people.</p>
+                                        <p className="text-gray-500 leading-loose">Join our esteemed and kind support team, full of experienced individuals with training in helping people with any background.</p>
                                     </div>
 
                                     <div className="w-full md:w-1/2 lg:w-1/4 px-4 transition duration-500 ease-in-out transform hover:-translate-y-3">
@@ -106,7 +112,7 @@ export default class Applications extends Component {
                                             </svg>
                                         </span>
                                         <h4 className="mb-4 text-2xl font-bold font-heading">Moderation</h4>
-                                        <p className="text-gray-500 leading-loose">Rules are rules. People need to follow them. If you're interested in enforcing our rules then check out our moderation department. They're active, prepared, and trained individuals with the one goal of providing a safe haven for everyone in our server. Don't worry, they're pretty friendly as well.</p>
+                                        <p className="text-gray-500 leading-loose">Rules are rules, and people need to follow them. If you're interested in enforcing our rules, then check out our moderation department.</p>
                                     </div>
                                 </div>
 
@@ -155,9 +161,7 @@ export default class Applications extends Component {
                                                 </div>
                                             </header>
                                             <div className={styles.tab_content}>
-                                                <div className="pl-8 pr-8 pb-5 text-grey-darkest">
-                                                    Coming soon!
-                                                </div>
+                                                <DeveloperApplication />
                                             </div>
                                         </div>
                                     </div>
@@ -176,9 +180,7 @@ export default class Applications extends Component {
                                                 </div>
                                             </header>
                                             <div className={styles.tab_content}>
-                                                <div className="pl-8 pr-8 pb-5 text-grey-darkest">
-                                                    Coming soon!
-                                                </div>
+                                                <SupervisorApplication />
                                             </div>
                                         </div>
                                     </div>
@@ -197,9 +199,7 @@ export default class Applications extends Component {
                                                 </div>
                                             </header>
                                             <div className={styles.tab_content}>
-                                                <div className="pl-8 pr-8 pb-5 text-grey-darkest">
-                                                    Coming soon!
-                                                </div>
+                                                <SupportApplication />
                                             </div>
                                         </div>
                                     </div>
@@ -218,30 +218,7 @@ export default class Applications extends Component {
                                                 </div>
                                             </header>
                                             <div className={styles.tab_content}>
-                                                <div className="pl-8 pr-8 pb-5 text-grey-darkest">
-                                                    Coming soon!
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div className={`border-b ${styles.tab}`}>
-                                        <div className="border-l-2 border-transparent relative">
-                                            <input className="w-full absolute z-10 cursor-pointer opacity-0 h-5 top-6" type="checkbox" id="chck3" />
-                                            <header className={`flex justify-between items-center p-5 pl-8 pr-8 cursor-pointer select-none ${styles.tab_label}`} htmlFor="chck3">
-                                                <span className="text-grey-darkest font-thin text-xl">
-                                                    D.S.A Application
-                                                </span>
-                                                <div className={`rounded-full border border-grey w-7 h-7 flex items-center justify-center ${styles.test}`}>
-                                                    <svg aria-hidden="true" className="" data-reactid="266" fill="none" height="24" stroke="#606F7B" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
-                                                        <polyline points="6 9 12 15 18 9">
-                                                        </polyline>
-                                                    </svg>
-                                                </div>
-                                            </header>
-                                            <div className={styles.tab_content}>
-                                                <div className="pl-8 pr-8 pb-5 text-grey-darkest">
-                                                    Coming soon!
-                                                </div>
+                                                <ModeratorApplication />
                                             </div>
                                         </div>
                                     </div>
@@ -260,9 +237,26 @@ export default class Applications extends Component {
                                                 </div>
                                             </header>
                                             <div className={styles.tab_content}>
-                                                <div className="pl-8 pr-8 pb-5 text-grey-darkest">
-                                                    Coming soon!
+                                                <PartnershipApplication />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div className={`border-b ${styles.tab}`}>
+                                        <div className="border-l-2 border-transparent relative">
+                                            <input className="w-full absolute z-10 cursor-pointer opacity-0 h-5 top-6" type="checkbox" id="chck3" />
+                                            <header className={`flex justify-between items-center p-5 pl-8 pr-8 cursor-pointer select-none ${styles.tab_label}`} htmlFor="chck3">
+                                                <span className="text-grey-darkest font-thin text-xl">
+                                                    D.S.A Application (For kicked/banned members)
+                                                </span>
+                                                <div className={`rounded-full border border-grey w-7 h-7 flex items-center justify-center ${styles.test}`}>
+                                                    <svg aria-hidden="true" className="" data-reactid="266" fill="none" height="24" stroke="#606F7B" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                                                        <polyline points="6 9 12 15 18 9">
+                                                        </polyline>
+                                                    </svg>
                                                 </div>
+                                            </header>
+                                            <div className={styles.tab_content}>
+                                                <DSAApplication />
                                             </div>
                                         </div>
                                     </div>

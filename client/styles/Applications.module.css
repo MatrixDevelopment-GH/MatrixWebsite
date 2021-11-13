@@ -23,5 +23,5 @@ input:checked + .tab_label::after {
 }
 
 input:checked ~ .tab_content {
-    max-height: 100vh;
+    max-height: 100%;
 }

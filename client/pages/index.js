@@ -16,6 +16,7 @@ import features from "../data/features";
 
 export default class Home extends Component {
     state = {
+        APIOnline: true,
         guildData: null,
         hasMounted: false,
         pending: true,
@@ -42,13 +43,19 @@ export default class Home extends Component {
         })
             .then(res => res.json())
             .then(res => {
-                if (!res) return this.setState({ guildData: null });
+                if (!res) return this.setState({ 
+                    APIOnline: false, 
+                    guildData: null 
+                });
+
                 this.setState({
                     guildData: res.guild
                 });
             })
-            .catch(() => this.setState({ guildData: null }));
-
+            .catch(() => this.setState({ 
+                APIOnline: false,
+                guildData: null
+            }));
 
         this.setState(() => {
             return {
@@ -64,7 +71,7 @@ export default class Home extends Component {
 
                 <main>
                     <Bacgkround1 />
-                    <Nav user={this.state.user} page="Home" />
+                    <Nav user={this.state.user} page="Home" APIOnline={this.state.APIOnline} />
                     <Alert />
 
                     <Header page="Home" startOfDescription="" highlightedText="" endOfDescription="" />
@@ -118,7 +125,7 @@ export default class Home extends Component {
                                                         <FontAwesomeIcon icon={faUserFriends} />
                                                     </svg>
                                                 </span>
-                                                <h4 className="mb-2 text-2xl font-bold font-heading">{this.state.guildData !== null ? this.state.guildData.memberCount : "537"} Members</h4>
+                                                <h4 className="mb-2 text-2xl font-bold font-heading">{this.state.guildData !== null ? this.state.guildData.memberCount : "591"} Members</h4>
                                                 <p className="text-gray-500 leading-loose">A safe, engaging community with user-interactive features.</p>
                                             </div>
 

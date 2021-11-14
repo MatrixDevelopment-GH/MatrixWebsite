@@ -43,7 +43,7 @@ export default class ScrollTopButton extends Component {
         return (
             <Fragment>
                 {isVisible && (
-                    <div className="bottom-24 right-5 fixed flex items-center cursor-pointer rounded-full bg-widgetBlue w-14 h-14" style={{ zIndex: 998 }} onClick={() => this.scrollToTop()}>
+                    <div className="bottom-24 right-5 fixed flex items-center cursor-pointer rounded-full bg-widgetBlue w-14 h-14 transition duration-700 ease-in-out" style={{ zIndex: 998 }} onClick={() => this.scrollToTop()}>
                         <FontAwesomeIcon icon={faArrowUp} className="m-auto text-white"/>
                     </div>
                 )}

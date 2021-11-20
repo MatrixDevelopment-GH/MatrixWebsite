@@ -8,11 +8,11 @@
     <img alt="Maintenance" src="https://img.shields.io/badge/Maintained%3F-yes-green.svg" />
   </a>
   <a href="https://www.gnu.org/licenses/gpl-3.0.en.html" target="_blank">
-    <img alt="License: GNU General Public License v3.0" src="https://img.shields.io/github/license/Ascendus/Matrix Website" />
+    <img alt="License: GNU General Public License v3.0" src="https://img.shields.io/github/license/Ascendus/MatrixWebsite" />
   </a>
 </p>
 
-> The official website API and bot for Matrix Development.
+> The official website, API and bot for Matrix Development.
 
 ### 🏠 [Homepage](https://github.com/Ascendus/MatrixWebsite)
 

@@ -2,7 +2,7 @@ import API from "../API/API";
 import Listener from "../structures/Listener";
 import MatrixClient from "../client/Client";
 
-import { ClientPresenceStatusData, version } from "discord.js";
+import { version } from "discord.js";
 
 export default class ReadyListener extends Listener {
     public constructor() {

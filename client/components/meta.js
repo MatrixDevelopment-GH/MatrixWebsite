@@ -39,6 +39,7 @@ export default class Meta extends Component {
                 {/*<Script type="text/javascript" charSet="UTF-8" src="//cdn.cookie-script.com/s/97927b514370336ebd1308019d43e294.js"></Script>*/}
 
                 <meta name="dmca-site-verification" content="dmJKQkliOGNxRjQ2TEtFL3FGMWNyQT090" />
+                <script async="async" src="https://arc.io/widget.min.js#E47aGAEg" />
             </Head>
         );
     };

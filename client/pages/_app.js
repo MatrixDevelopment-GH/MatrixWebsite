@@ -1,7 +1,8 @@
 import React, { Component } from "react";
 
 import Loader from "../components/utils/loader";
-import PropTypes from "prop-types";
+import MuteButton from "../components/utils/mutebutton";
+import PropTypes, { any } from "prop-types";
 import ScrollTopButton from "../components/utils/scrollupbutton";
 
 import "../styles/globals.css";
@@ -10,13 +11,15 @@ import "tailwindcss/tailwind.css";
 import { config } from "@fortawesome/fontawesome-svg-core";
 // import { useRouter } from "next/router";
 import "@fortawesome/fontawesome-svg-core/styles.css";
-config.autoAddCss = false;
+config.autoAddCss = true;
 
 export default class App extends Component {
     constructor({ Component, ...pageProps }) {
         super({ Component, ...pageProps });
 
         this.state = {
+            audioElement: null,
+            hasMounted: false,
             isLoading: false
         };
     };
@@ -30,6 +33,12 @@ export default class App extends Component {
             channel: "846856416870137887" // #general
         });
 
+        const audio = document.getElementsByClassName("audio")[0];
+        this.setState({ hasMounted: true });
+        if (!audio) return;
+        this.setState({ audioElement: audio });
+        audio.play();
+
         /*
         this.router = useRouter();
 
@@ -42,7 +51,15 @@ export default class App extends Component {
     render() {
         return (
             <>
-                {this.state.isLoading ? <Loader loading={this.state.isLoading} /> : <><this.props.Component {...this.props.pageProps} /><ScrollTopButton /></>}
+                {this.state.isLoading ? <Loader loading={this.state.isLoading} /> : <>
+                    <this.props.Component {...this.props.pageProps} />
+                    <ScrollTopButton />
+                    {this.state.hasMounted ? <MuteButton audioElement={this.state.audioElement}>
+                        <audio className="audio">
+                            <source src="audio/BackgroundMusic.mp3" />
+                        </audio>
+                    </MuteButton> : <></>}
+                </>}
             </>
         );
     };

@@ -118,7 +118,7 @@ export default class Nav extends Component {
                         <div className="hidden lg:inline-block" style={{ zIndex: 2001 }}>
                             {
                                 this.props.user === null ?
-                                    <Link href="https://matrixwebsite.cssudii.tk/api/v1/oauth/login" passHref>
+                                    <Link href="https://matrixdev.xyz/api/v1/oauth/login" passHref>
                                         <button className="hidden lg:inline-block lg:ml-auto lg:mr-3 py-2 px-6 border rounded border-darkGrey hover:border-transparent text-darkGrey hover:text-white hover:bg-darkGrey text-xs font-semibold"><FontAwesomeIcon icon={faArrowRight} className="mr-2" />Login</button>
                                     </Link> 
                                     :
@@ -130,7 +130,7 @@ export default class Nav extends Component {
                         <div className="absolute right-2 mt-10 py-2 w-36 bg-white rounded-lg shadow-xl hidden object-bottom text-left" style={{ display: this.state.userOptionsIsOpen ? "block" : "none" }}>
                             <Link href="/404" passHref><p className="text-left block px-4 py-2 text-gray-800 hover:bg-darkBlue hover:text-white"><FontAwesomeIcon icon={faUser} />&nbsp;Profile</p></Link>
                             <Link href="/404" passHref><p className="text-left block px-4 py-2 text-gray-800 hover:bg-darkBlue hover:text-white"><FontAwesomeIcon icon={faCog} />&nbsp;Settings</p></Link>
-                            <Link href="https://matrixwebsite.cssudii.tk/api/v1/oauth/logout" passHref><p className="text-left block px-4 py-2 text-gray-800 hover:bg-darkBlue hover:text-white"><FontAwesomeIcon icon={faArrowRight} />&nbsp;Logout</p></Link>
+                            <Link href="https://matrixdev.xyz/api/v1/oauth/logout" passHref><p className="text-left block px-4 py-2 text-gray-800 hover:bg-darkBlue hover:text-white"><FontAwesomeIcon icon={faArrowRight} />&nbsp;Logout</p></Link>
                         </div>
                     </nav>
 
@@ -196,7 +196,7 @@ export default class Nav extends Component {
                                 <div className="pt-6">
                                     {
                                         this.props.user === null ?
-                                            <Link href={this.props.APIOnline ? "https://matrixwebsite.cssudii.tk/api/v1/oauth/login" : "/500"} passHref>
+                                            <Link href={this.props.APIOnline ? "https://matrixdev.xyz/api/v1/oauth/login" : "/500"} passHref>
                                                 <a className="block px-4 py-3 mb-3 leading-loose text-xs text-center border rounded border-darkGrey hover:border-transparent text-darkGrey hover:text-white hover:bg-darkGrey text-xs font-semibold"><FontAwesomeIcon icon={faArrowRight} className="mr-2" />Login</a>
                                             </Link>
                                             :

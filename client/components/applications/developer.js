@@ -1,5 +1,6 @@
 import { Component } from "react";
 import { Webhook } from "../../functions/webhook";
+import { fetchServer } from "../../functions/fetch";
 
 export default class DeveloperApplication extends Component {
     constructor() {
@@ -11,9 +12,7 @@ export default class DeveloperApplication extends Component {
     handleSubmit = (event) => {
         event.preventDefault(); 
         const message = `Developer Application submitted at ${new Date().toLocaleDateString()} ${new Date().toLocaleTimeString()}.\n\n**Email:** ${document.getElementById("email").value}\n**Discord:** ${document.getElementById("username").value}\n**How active are you?:** ${document.getElementById("active").value}\n**Do you have any experience with Node.js or Python?:** ${document.getElementById("nodejspython").value}\n**Do you have any experience with Lua:?** ${document.getElementById("lua").value}\n**Which one would you prefer?:** ${document.getElementById("langpreference").value}\n**What kind of development do you prefer to do?:** ${document.getElementById("developmentpreference").value}\n**Any questions?:** ${document.getElementById("questions").value || "N/A"}`;
-        fetch("https://matrixdev.xyz/api/v1/get/server/755687537753718815", {
-            credentials: "include"
-        })
+        fetchServer()
         .then(res => res.json())
         .then(res => {
             if (!res.members.includes(document.getElementById("userid").value)) return window.alert("You are not in our Discord server.");

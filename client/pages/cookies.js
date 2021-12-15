@@ -7,6 +7,7 @@ import Link from "next/link";
 import Meta from "../components/meta";
 import Nav from "../components/nav";
 import Footer from "../components/footer";
+import { fetchOAuthDetails } from "../functions/fetch";
 
 export default class CookiePolicy extends Component {
     state = {
@@ -16,9 +17,7 @@ export default class CookiePolicy extends Component {
     };
 
     componentDidMount() {
-        fetch("https://matrixwebsite.cssudii.tk/api/v1/oauth/details", {
-            credentials: "include"
-        })
+        fetchOAuthDetails()
             .then(res => res.json())
             .then(res => {
                 if (!res) return this.setState({ pending: false });

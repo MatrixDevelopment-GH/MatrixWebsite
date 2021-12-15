@@ -9,7 +9,7 @@ export default class MatrixUtil {
     public date: Date;
     public defaultEmbedColour: ColorResolvable;
     public emojis: { loading: string, online: string };
-    public moduleDescriptions: { "Information": string, "Configuration": string, "Image": string };
+    public moduleDescriptions: { "Information": string, "Configuration": string, "Image": string, "Moderation": string, "Utility": string };
 
     constructor(client: MatrixClient) {
         this.client = client;
@@ -22,7 +22,9 @@ export default class MatrixUtil {
         this.moduleDescriptions = {
             "Information": "The information module contains commands that contain certain information that users may need for help or usage of the bot.",
             "Configuration": "The configuration module contains commands used for setting/editing server preferences for the bot, and only users with the \`Manage Server\` permission have access to these commands.",
-            "Image": "The image module allows you to spice things up, equipped with various fun image tools that allow to create memes and edit profile pictures."
+            "Image": "The image module allows you to spice things up, equipped with various fun image tools that allow you to create memes and edit profile pictures.",
+            "Moderation": "The moderation module contains moderator-exclusive commands for enforcing the rules within the server.",
+            "Utility": "The utility module contains commands equipped with several useful features to make things easier for users."
         };
     };
 

@@ -6,7 +6,10 @@
         },
         {
             "src": "/api/(.*)",
-            "dest": "https://stone.cssudii.tk/matrix/api/$1"
+            "dest": "https://stone.cssudii.tk/matrix/api/$1",
+            "headers": {
+                "Access-Control-Allow-Headers": "*"
+            }
         }
     ]
 }

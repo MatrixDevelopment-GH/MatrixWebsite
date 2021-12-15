@@ -3,6 +3,10 @@
         {
             "src": "/arc-sw.js",
             "dest": "https://arc.io/arc-sw.js"
+        },
+        {
+            "src": "/api/(.*)",
+            "dest": "https://stone.cssudii.tk/matrix/api/$1"
         }
     ]
 }

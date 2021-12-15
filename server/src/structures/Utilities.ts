@@ -9,7 +9,7 @@ export default class MatrixUtil {
     public date: Date;
     public defaultEmbedColour: ColorResolvable;
     public emojis: { loading: string, online: string };
-    public moduleDescriptions: { "Information": string, "Configuration": string }
+    public moduleDescriptions: { "Information": string, "Configuration": string, "Image": string };
 
     constructor(client: MatrixClient) {
         this.client = client;
@@ -21,7 +21,8 @@ export default class MatrixUtil {
         };
         this.moduleDescriptions = {
             "Information": "The information module contains commands that contain certain information that users may need for help or usage of the bot.",
-            "Configuration": "The configuration module contains commands used for setting/editing server preferences for the bot, and only users with the \`Manage Server\` permission have access to these commands."
+            "Configuration": "The configuration module contains commands used for setting/editing server preferences for the bot, and only users with the \`Manage Server\` permission have access to these commands.",
+            "Image": "The image module allows you to spice things up, equipped with various fun image tools that allow to create memes and edit profile pictures."
         };
     };
 
@@ -39,6 +40,16 @@ export default class MatrixUtil {
             case "USER_PERMISSIONS_MISSING": return errorEmbed.userPermissionsMissing(embedOptions.client, embedOptions.errorMessage, embedOptions.message);
             case "OWNER_ONLY": return errorEmbed.ownerOnly(embedOptions.client, embedOptions.errorMessage, embedOptions.message); 
         };
+    };
+
+    public generateString(length: number): string {
+        let result: string = "";
+        const characters: string = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+        for (let i: number = 0; i < length; i++) {
+            result += characters.charAt(Math.floor(Math.random() * characters.length));
+        };
+
+        return result;
     };
 
     public getDay(): Date {

@@ -1,4 +1,6 @@
+export type ActionType = "mute" | "tempmute" | "warn" | "kick" | "ban" | "tempban";
 export type CommandChannel = "guild" | "dm" | "all";
+export type DefaultOptions = "true" | "false";
 
 /**
 export type ErrorCode =

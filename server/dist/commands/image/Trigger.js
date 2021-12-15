@@ -46,7 +46,7 @@ class TriggerCommand extends Command_1.default {
                 const image = yield canvacord_1.default.Canvacord.trigger(member.user.displayAvatarURL({ format: "png", dynamic: false }));
                 const attachment = new discord_js_1.MessageAttachment(image, `${member.id}-triggered.gif`);
                 return message.reply({
-                    attachments: [
+                    files: [
                         attachment
                     ]
                 });

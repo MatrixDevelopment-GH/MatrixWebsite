@@ -18,6 +18,7 @@ export default class CommandHandler {
     public commands: Collection<string, Command>
     private cooldowns: Collection<string, Collection<string, number>>;
     private directory: string;
+    public permissionChecksPassed: boolean;
     public prefix: { 
         fetch(message: Message): Promise<string> 
     };
@@ -37,35 +38,16 @@ export default class CommandHandler {
         this.directory = directory;
         this.prefix = prefix;
         this.warnings = warnings;
-    };
 
-    private runCooldown(command: Command, message: Message): Promise<Message> {
-        if (!this.cooldowns.has(command.id)) this.cooldowns.set(command.id, new Collection()); 
-
-        const now: number = Date.now();
-        const timestamps: Collection<string, number> = this.cooldowns.get(command.id);
-        const cooldownAmount: number = (command.cooldown || 3) * 1000;
-        const expirationTime: number = timestamps.get(message.author.id) + cooldownAmount;
-        const timeLeft: number = (expirationTime - now) / 1000;
-
-        if (timestamps.has(message.author.id) && !this.client.config.owners.includes(message.author.id) && (now < expirationTime) && !command.exceptions.ignoreCooldown.includes(message.author.id)) {
-            return message.channel.send(this.warnings.cooldownWarning(message, timeLeft.toFixed(1), command)); 
-        };
-
-        timestamps.set(message.author.id, now);
-        setTimeout((): boolean => timestamps.delete(message.author.id), cooldownAmount); 
+        this.permissionChecksPassed = false;
     };
 
     private runPermissionChecks(command: Command, message: Message): Promise<Message> {
         if (message.channel.type === "DM" && !this.allowDirectMessages === false && command.channel === "guild") {
             return message.channel.send(this.warnings.dmOnly(message));
-        };
-
-        if (message.channel.type === "GUILD_TEXT" && command.channel === "dm") {
+        } else if (message.channel.type === "GUILD_TEXT" && command.channel === "dm") {
             return message.channel.send(this.warnings.guildOnly(message));
-        };
-
-        if (command.ownerOnly && !this.client.config.owners.includes(message.author.id)) {
+        } else if (command.ownerOnly && !this.client.config.owners.includes(message.author.id)) {
             const missingPermissionsMessage = this.warnings.ownerOnly(message);
 
             return message.channel.send({
@@ -78,9 +60,7 @@ export default class CommandHandler {
                     })
                 ]
             });
-        };
-
-        if (message.guild && !(message.channel as TextChannel).permissionsFor(message.guild.me).toArray().includes("SEND_MESSAGES")) {
+        } else if (message.guild && !(message.channel as TextChannel).permissionsFor(message.guild.me).toArray().includes("SEND_MESSAGES")) {
             return message.author.send({
                 embeds: [
                     this.client.util.errorEmbed({
@@ -91,9 +71,7 @@ export default class CommandHandler {
                     })
                 ]
             });
-        };
-
-        if (message.guild && command.permissions.clientPermissions && !message.guild.me.permissions.has(command.permissions.clientPermissions)) {
+        } else if (message.guild && command.permissions.clientPermissions && !message.guild.me.permissions.has(command.permissions.clientPermissions)) {
             const missingPermissionsMessage = this.warnings.clientMissingPermissions(this.client, message, message.guild.me.permissions.missing(command.permissions.clientPermissions).length > 1 ?
                 `${message.guild.me.permissions.missing(command.permissions.clientPermissions).slice(0, -1).map(perm => `\`${perm}\``).join(', ')} and \`${message.guild.me.permissions.missing(command.permissions.clientPermissions).slice(-1)[0]}\`` :
                 `\`${message.guild.me.permissions.missing(command.permissions.clientPermissions)[0]}\``, command);
@@ -108,9 +86,7 @@ export default class CommandHandler {
                     })
                 ]
             });
-        };
-
-        if (message.guild && command.permissions.userPermissions && !message.member.permissions.has(command.permissions.userPermissions) && !command.exceptions.ignorePermissions.includes(message.author.id)) {
+        } else if (message.guild && command.permissions.userPermissions && !message.member.permissions.has(command.permissions.userPermissions) && !command.exceptions.ignorePermissions.includes(message.author.id)) {
             const missingPermissionsMessage = this.warnings.userMissingPermissions(this.client, message, message.member.permissions.missing(command.permissions.userPermissions).length > 1 ?
                 `${message.member.permissions.missing(command.permissions.userPermissions).slice(0, -1).map(perm => `\`${perm}\``).join(', ')} and \`${message.member.permissions.missing(command.permissions.userPermissions).slice(-1)[0]}\`` :
                 `\`${message.member.permissions.missing(command.permissions.userPermissions)[0]}\``, command);
@@ -125,7 +101,7 @@ export default class CommandHandler {
                     })
                 ]
             });
-        };
+        } else this.permissionChecksPassed = true;
     };
 
     public async load(): Promise<void> {
@@ -175,10 +151,26 @@ export default class CommandHandler {
                 this.runPermissionChecks(command, message);
 
                 if (message.guild) {
-                    this.runCooldown(command, message);
+                    if (!this.cooldowns.has(command.id)) this.cooldowns.set(command.id, new Collection()); 
+
+                    const now: number = Date.now();
+                    const timestamps: Collection<string, number> = this.cooldowns.get(command.id);
+                    const cooldownAmount: number = (command.cooldown || 3) * 1000;
+                    const expirationTime: number = timestamps.get(message.author.id) + cooldownAmount;
+                    const timeLeft: number = (expirationTime - now) / 1000;
+            
+                    if (timestamps.has(message.author.id) && !this.client.config.owners.includes(message.author.id) && (now < expirationTime) && !command.exceptions.ignoreCooldown.includes(message.author.id)) {
+                        return message.channel.send(this.warnings.cooldownWarning(message, timeLeft.toFixed(1), command)); 
+                    };
+            
+                    timestamps.set(message.author.id, now);
+
+                    setTimeout((): void => {
+                        timestamps.delete(message.author.id);
+                    }, cooldownAmount); 
                 };
 
-                return command.exec(this.client, message, message.content.split(/ +/g), Discord);
+                if (this.permissionChecksPassed) return command.exec(this.client, message, message.content.split(/ +/g), Discord);
             });
 
             this.client.on("error", async (err) => {
@@ -186,7 +178,7 @@ export default class CommandHandler {
             });
 
             process.on("unhandledRejection", async (err) => {
-                console.log(`${this.client.util.getTime()} | [ MatrixClient] Unhandled Rejection: ${err}`);
+                console.log(`${this.client.util.getTime()} | [ MatrixClient ] Unhandled Rejection: ${err}`);
             });
         } catch (err) {
             return console.log(`${this.client.util.getTime()} | [ MatrixClient ] ${err.stack}`); 

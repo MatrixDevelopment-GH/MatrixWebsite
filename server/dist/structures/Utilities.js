@@ -16,7 +16,8 @@ class MatrixUtil {
         };
         this.moduleDescriptions = {
             "Information": "The information module contains commands that contain certain information that users may need for help or usage of the bot.",
-            "Configuration": "The configuration module contains commands used for setting/editing server preferences for the bot, and only users with the \`Manage Server\` permission have access to these commands."
+            "Configuration": "The configuration module contains commands used for setting/editing server preferences for the bot, and only users with the \`Manage Server\` permission have access to these commands.",
+            "Image": "The image module allows you to spice things up, equipped with various fun image tools that allow to create memes and edit profile pictures."
         };
     }
     ;
@@ -34,6 +35,16 @@ class MatrixUtil {
             case "OWNER_ONLY": return errorEmbed.ownerOnly(embedOptions.client, embedOptions.errorMessage, embedOptions.message);
         }
         ;
+    }
+    ;
+    generateString(length) {
+        let result = "";
+        const characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+        for (let i = 0; i < length; i++) {
+            result += characters.charAt(Math.floor(Math.random() * characters.length));
+        }
+        ;
+        return result;
     }
     ;
     getDay() {

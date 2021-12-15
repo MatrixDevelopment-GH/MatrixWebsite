@@ -16,7 +16,7 @@ export default class Listener {
         this.name = name;
     };
 
-    public async exec(_client: MatrixClient): Promise<any> {
+    public async exec(_client: MatrixClient, ...args: any[]): Promise<any> {
         throw new MatrixError("NOT_IMPLEMENTED", _client, this.constructor.name, this.exec.name);
     };
 };

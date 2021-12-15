@@ -1,5 +1,5 @@
 import { CommandChannel } from "./Types";
-import { Message, PermissionString, WebhookClient } from "discord.js";
+import { Message, MessageAttachment, PermissionString, TextBasedChannels, User, WebhookClient } from "discord.js";
 
 import Command from "../structures/Command";
 import MatrixClient from "../client/Client";
@@ -97,4 +97,11 @@ export interface ListenerOptions {
     categoryID: string;
     emitter: string;
     name: string;
+};
+
+export interface Snipe {
+    content: string;
+    author: User;
+    channel: TextBasedChannels
+    image: string | null;
 };

@@ -54,11 +54,11 @@ export default class App extends Component {
                 {this.state.isLoading ? <Loader loading={this.state.isLoading} /> : <>
                     <this.props.Component {...this.props.pageProps} />
                     <ScrollTopButton />
-                    {this.state.hasMounted ? <MuteButton audioElement={this.state.audioElement}>
+                    {/*this.state.hasMounted ? <MuteButton audioElement={this.state.audioElement}>
                         <audio className="audio">
                             <source src="audio/BackgroundMusic.mp3" />
                         </audio>
-                    </MuteButton> : <></>}
+                    </MuteButton> : <></>*/}
                 </>}
             </>
         );

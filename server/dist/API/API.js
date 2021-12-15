@@ -5,7 +5,6 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 const express_1 = __importDefault(require("express"));
 const GuildRouter_1 = __importDefault(require("./routers/GuildRouter"));
-const InviteRouter_1 = __importDefault(require("./routers/InviteRouter"));
 const MemberRouter_1 = __importDefault(require("./routers/MemberRouter"));
 const OAuth2_1 = __importDefault(require("../structures/OAuth2"));
 const OAuth2Router_1 = __importDefault(require("./routers/OAuth2Router"));
@@ -25,7 +24,6 @@ class API {
             origin: true
         }));
         new GuildRouter_1.default(this.server, this.client);
-        new InviteRouter_1.default(this.server, this.client);
         new MemberRouter_1.default(this.server, this.client);
         new OAuth2Router_1.default(this.server, this.client, this.oauth);
         const port = process.env.PORT || 8080;

@@ -3,7 +3,7 @@ import { Entity, Column, PrimaryGeneratedColumn } from "typeorm";
 @Entity("disabled")
 export default class DisabledModel {
     @PrimaryGeneratedColumn()
-    id!: number
+    id!: number;
 
     @Column({ type: "boolean" })
     disabled!: boolean;

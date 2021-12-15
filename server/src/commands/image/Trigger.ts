@@ -34,8 +34,9 @@ export default class TriggerCommand extends Command {
             const member: GuildMember = message.mentions.members.first() || message.guild.members.cache.find(m => m.user.username.toLowerCase().includes(args[0].toLowerCase())) || message.guild.members.cache.find(m => m.user.id === args[0]) || message.guild.members.cache.find(m => m.user.tag.toLowerCase().includes(args[0].toLowerCase())) || message.member;
             const image: Buffer = await Canvacord.Canvacord.trigger(member.user.displayAvatarURL({ format: "png", dynamic: false }));
             const attachment: MessageAttachment = new MessageAttachment(image, `${member.id}-triggered.gif`);
+
             return message.reply({
-                attachments: [
+                files: [
                     attachment
                 ]
             });

@@ -1,5 +1,5 @@
-import { API, ClientWebhooks } from "../structures/Interfaces";
-import { Client, Message, WebhookClient } from "discord.js";
+import { API, ClientWebhooks, Snipe } from "../structures/Interfaces";
+import { Client, Collection, Message, Role, WebhookClient } from "discord.js";
 import { Connection, Repository } from "typeorm";
 
 import Command from "../structures/Command";
@@ -19,6 +19,8 @@ export default class MatrixClient extends Client {
     public config: Configuration;
     public db: Connection;
     public listenerHandler: ListenerHandler;
+    public savedRoles: Collection<string, Collection<string, Role>>;
+    public snipes: Collection<string, Snipe>;
     public util: Utilities; 
     public webhooks: ClientWebhooks;
 
@@ -60,8 +62,9 @@ export default class MatrixClient extends Client {
         });
 
         this.util = new Utilities(this);
-
         this.db = Database.get(this.config.databaseName);
+        this.savedRoles = new Collection();
+        this.snipes = new Collection();
 
         this.commandHandler = new CommandHandler(this, {
             allowDirectMessages: true,

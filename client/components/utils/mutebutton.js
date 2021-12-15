@@ -4,7 +4,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faVolumeMute } from "@fortawesome/free-solid-svg-icons";
 
 export default class MuteButton extends Component {
-    constructor({ children}) {
+    constructor({ children }) {
         super({ children });
 
         this.state = {

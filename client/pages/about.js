@@ -15,7 +15,7 @@ export default class About extends Component {
     };
 
     componentDidMount() {
-        fetch("https://matrixwebsite.cssudii.tk/api/v1/oauth/details", {
+        fetch("https://matrixdev.xyz/api/v1/oauth/details", {
             credentials: "include"
         })
             .then(res => res.json())

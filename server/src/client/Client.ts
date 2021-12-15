@@ -20,7 +20,7 @@ export default class MatrixClient extends Client {
     public db: Connection;
     public listenerHandler: ListenerHandler;
     public savedRoles: Collection<string, Collection<string, Role>>;
-    public snipes: Collection<string, Snipe>;
+    public snipes: Collection<string, Snipe[]>;
     public util: Utilities; 
     public webhooks: ClientWebhooks;
 

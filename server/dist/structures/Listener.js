@@ -21,7 +21,7 @@ class Listener {
         this.name = name;
     }
     ;
-    exec(_client) {
+    exec(_client, ...args) {
         return __awaiter(this, void 0, void 0, function* () {
             throw new Error_1.default("NOT_IMPLEMENTED", _client, this.constructor.name, this.exec.name);
         });

@@ -104,4 +104,5 @@ export interface Snipe {
     author: User;
     channel: TextBasedChannels
     image: string | null;
+    time: string;
 };

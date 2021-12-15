@@ -6,7 +6,7 @@ export default class SupervisorApplication extends Component {
         event.preventDefault(); 
         const message = `Supervisor Application submitted at ${new Date().toLocaleDateString()} ${new Date().toLocaleTimeString()}.\n\n**Email:** ${document.getElementById("email").value}\n**Discord:** ${document.getElementById("username").value}\n**What would you do if you see a staff member break a rule?:** ${document.getElementById("staffrulebreakanswer").value}\n**What would you do if you see a member breaking the rules?:** ${document.getElementById("partnershipreason").value}\n**How good is your grammar?:** ${document.getElementById("grammar").value}\n**Any questions?:** ${document.getElementById("questions").value || "N/A"}`;
 
-        fetch("https://matrixwebsite.cssudii.tk/api/v1/get/server/755687537753718815", {
+        fetch("https://matrixdev.xyz/api/v1/get/server/755687537753718815", {
             credentials: "include"
         })
         .then(res => res.json())

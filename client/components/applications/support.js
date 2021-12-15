@@ -6,7 +6,7 @@ export default class SupportApplication extends Component {
         event.preventDefault(); 
         const message = `Support Application submitted at ${new Date().toLocaleDateString()} ${new Date().toLocaleTimeString()}.\n\n**Email:** ${document.getElementById("email").value}\n**Discord:** ${document.getElementById("username").value}\n**What do you do if you see someone breaking the rules?:** ${document.getElementById("rulebreakanswer").value}\n**What would you do if there is a person asking asking for help?:** ${document.getElementById("personhelpanswer").value}\n**How active are you on Discord?:** ${document.getElementById("active").value}\n**How good is your grammar?:** ${document.getElementById("grammar").value}\n**Any questions?:** ${document.getElementById("questions").value || "N/A"}`;
 
-        fetch("https://matrixwebsite.cssudii.tk/api/v1/get/server/755687537753718815", {
+        fetch("https://matrixdev.xyz/api/v1/get/server/755687537753718815", {
             credentials: "include"
         })
         .then(res => res.json())

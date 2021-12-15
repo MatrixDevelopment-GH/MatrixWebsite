@@ -24,7 +24,7 @@ export default class Home extends Component {
     };
 
     componentDidMount() {
-        fetch("https://matrixwebsite.cssudii.tk/api/v1/oauth/details", {
+        fetch("https://matrixdev.xyz/api/v1/oauth/details", {
             credentials: "include"
         })
             .then(res => res.json())
@@ -38,7 +38,7 @@ export default class Home extends Component {
             })
             .catch((error) => this.setState({ pending: false }) && console.log(error));
 
-        fetch("https://matrixwebsite.cssudii.tk/api/v1/get/server/755687537753718815", {
+        fetch("https://matrixdev.xyz/api/v1/get/server/755687537753718815", {
             credentials: "include"
         })
             .then(res => res.json())

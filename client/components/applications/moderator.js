@@ -17,7 +17,7 @@ export default class ModeratorApplication extends Component {
         console.log(document.getElementById("email"))
         console.log(document.getElementById("email").value);
         
-        fetch("https://matrixwebsite.cssudii.tk/api/v1/get/server/755687537753718815", {
+        fetch("https://matrixdev.xyz/api/v1/get/server/755687537753718815", {
             credentials: "include"
         })
         .then(res => res.json())

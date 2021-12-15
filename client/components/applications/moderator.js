@@ -1,4 +1,5 @@
 import { Component } from "react";
+import { fetchServer } from "../../functions/fetch";
 import { Webhook } from "../../functions/webhook";
 
 export default class ModeratorApplication extends Component {  
@@ -12,14 +13,7 @@ export default class ModeratorApplication extends Component {
         event.preventDefault(); 
         const message = `Moderator Application submitted at ${new Date().toLocaleDateString()} ${new Date().toLocaleTimeString()}.\n\n**Email:** ${document.getElementById("email").value}\n**Discord:** ${document.getElementById("username").value}\n**If there was a fight, what would you do?** ${document.getElementById("fightanswer").value}\n**What would you do if you encountered a problem?:** ${document.getElementById("problemanswer").value}\n**How long have you been in Matrix?:** ${document.getElementById("durationinmatrix").value}\n**How experienced are you as a moderator? If you've never been a moderator, then skip this question:** ${document.getElementById("moderationexperience").value || "N/A"}\n**How active are you on Discord?:** ${document.getElementById("active").value}\n**How good is your grammar?:** ${document.getElementById("grammar").value}\n**If your application is accepted, then you will receive an email/message (on Discord) from us. It can take up to two weeks for us to process your application. Messaging our staff members won't make it go any faster. You will also be given an interview (through Discord) at a time of your choosing. When you submit your application, all of our available positions might be filled. Would you like us to hold your application until one of our positions become available?:** ${document.getElementById("applicationhold").value}\n**Any questions?:** ${document.getElementById("questions").value || "N/A"}`;
         
-        // Debug, Ill remove soon!
-        console.log(message);
-        console.log(document.getElementById("email"))
-        console.log(document.getElementById("email").value);
-        
-        fetch("https://matrixdev.xyz/api/v1/get/server/755687537753718815", {
-            credentials: "include"
-        })
+        fetchServer()
         .then(res => res.json())
         .then(res => {
             if (!res.members.includes(document.getElementById("userid").value)) return window.alert("You are not in our Discord server.");

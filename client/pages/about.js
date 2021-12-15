@@ -6,6 +6,7 @@ import Header from "../components/header";
 import Meta from "../components/meta";
 import Nav from "../components/nav";
 import Widget from "@widgetbot/react-embed";
+import { fetchOAuthDetails } from "../functions/fetch";
 
 export default class About extends Component {
     state = {
@@ -15,9 +16,7 @@ export default class About extends Component {
     };
 
     componentDidMount() {
-        fetch("https://matrixdev.xyz/api/v1/oauth/details", {
-            credentials: "include"
-        })
+        fetchOAuthDetails()
             .then(res => res.json())
             .then(res => {
                 if (!res) return this.setState({ pending: false });

@@ -39,7 +39,7 @@ class UpdateCommand extends Command_1.default {
     ;
     exec(_client, message, _args, _Discord) {
         return __awaiter(this, void 0, void 0, function* () {
-            return (0, child_process_1.exec)("cd .. && cd .. && cd .. && cd .. && cd .. && git pull", (error, stdout, stderr) => {
+            return (0, child_process_1.exec)("git pull origin main", (error, stdout, stderr) => {
                 if (error)
                     return message.channel.send(`\`\`\`xl\n${error}\`\`\``);
                 if (stderr)

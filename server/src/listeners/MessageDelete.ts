@@ -38,12 +38,13 @@ export default class MessageDeleteListener extends Listener {
                     name: `Recently deleted message by ${message.author.tag}`,
                     iconURL: message.author.displayAvatarURL({ dynamic: true })
                 },
-                description: `${message.author} recently deleted a message in ${message.channel} at ${time(new Date())}.\n\n> ${message.content || "No text content was found in the deleted message."}`
+                description: `${message.author} recently deleted a message in ${message.channel} at ${time(new Date())}.\n\n${message.content || "No text content was found in the deleted message."}`
             });
 
             if (message.attachments.first()) embed.setImage(message.attachments.first().proxyURL);
 
-            messageLoggingChannel.send({
+            if (message.author.bot) return
+            else messageLoggingChannel.send({
                 embeds: [
                     embed
                 ]

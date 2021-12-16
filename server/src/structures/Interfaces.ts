@@ -100,7 +100,7 @@ export interface ListenerOptions {
 };
 
 export interface Snipe {
-    content: string;
+    content: Message;
     author: User;
     channel: TextBasedChannels
     image: string | null;

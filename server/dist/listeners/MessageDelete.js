@@ -31,7 +31,7 @@ class MessageDeleteListener extends Listener_1.default {
                     client.snipes.set(message.channel.id, []);
                 const snipes = client.snipes.get(message.channel.id);
                 snipes.push({
-                    content: message.content,
+                    content: message,
                     author: message.author,
                     channel: message.channel,
                     image: message.attachments.first() ? message.attachments.first().proxyURL : null,
@@ -48,18 +48,15 @@ class MessageDeleteListener extends Listener_1.default {
                         name: `Recently deleted message by ${message.author.tag}`,
                         iconURL: message.author.displayAvatarURL({ dynamic: true })
                     },
-                    description: `${message.author} recently deleted a message in ${message.channel} at ${(0, builders_1.time)(new Date())}.\n\n${message.content || "No text content was found in the deleted message."}`
+                    description: `${message.author} recently deleted a message in ${message.channel} at ${(0, builders_1.time)(new Date())}.\n\n${message.embeds ? message.embeds[0].description : message.content || "No text content was found in the deleted message."}`
                 });
                 if (message.attachments.first())
                     embed.setImage(message.attachments.first().proxyURL);
-                if (message.author.bot)
-                    return;
-                else
-                    messageLoggingChannel.send({
-                        embeds: [
-                            embed
-                        ]
-                    });
+                messageLoggingChannel.send({
+                    embeds: [
+                        embed
+                    ]
+                });
             }
             catch (error) {
                 return console.log(`${client.util.getTime()} | [ Matrix Client ]: ${error.stack}`);

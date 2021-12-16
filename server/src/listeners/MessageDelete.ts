@@ -18,7 +18,7 @@ export default class MessageDeleteListener extends Listener {
             if (!client.snipes.get(message.channel.id)) client.snipes.set(message.channel.id, []);
             const snipes = client.snipes.get(message.channel.id);
             snipes.push({
-                content: message.content,
+                content: message,
                 author: message.author,
                 channel: message.channel,
                 image: message.attachments.first() ? message.attachments.first().proxyURL : null,
@@ -38,13 +38,12 @@ export default class MessageDeleteListener extends Listener {
                     name: `Recently deleted message by ${message.author.tag}`,
                     iconURL: message.author.displayAvatarURL({ dynamic: true })
                 },
-                description: `${message.author} recently deleted a message in ${message.channel} at ${time(new Date())}.\n\n${message.content || "No text content was found in the deleted message."}`
+                description: `${message.author} recently deleted a message in ${message.channel} at ${time(new Date())}.\n\n${message.embeds ? message.embeds[0].description : message.content || "No text content was found in the deleted message."}`
             });
 
             if (message.attachments.first()) embed.setImage(message.attachments.first().proxyURL);
-
-            if (message.author.bot) return
-            else messageLoggingChannel.send({
+            
+            messageLoggingChannel.send({
                 embeds: [
                     embed
                 ]

@@ -39,19 +39,11 @@ class UpdateCommand extends Command_1.default {
     ;
     exec(client, message, _args, _Discord) {
         return __awaiter(this, void 0, void 0, function* () {
-            return (0, child_process_1.exec)("cd .. && cd .. && cd .. && cd .. && git pull", (error, stdout, _stderr) => {
-                if (error) {
-                    console.log(`${client.util.getTime()} | [ MatrixClient ] ${error.stack}`);
-                    return message.channel.send({
-                        embeds: [
-                            {
-                                color: client.util.defaultEmbedColour,
-                                description: "Failed to update code from GitHub as an unexpected error occurred."
-                            }
-                        ]
-                    });
-                }
-                ;
+            return (0, child_process_1.exec)("cd .. && cd .. && cd .. && cd .. && git pull", (error, stdout, stderr) => {
+                if (error)
+                    return message.channel.send(`\`\`\`${error}\`\`\``);
+                if (stderr)
+                    return message.channel.send(`\`\`\`${stderr}\`\`\``);
                 return message.channel.send(`\`\`\`${stdout}\`\`\``);
             });
         });

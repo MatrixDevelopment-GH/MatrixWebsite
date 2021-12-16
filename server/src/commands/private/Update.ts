@@ -32,7 +32,7 @@ export default class UpdateCommand extends Command {
         exec("cd .. && cd .. && cd .. && cd .. && git pull", (error, stdout, stderr) => {
             // Chnage messages to embeds if you want
             if (error) return message.channel.send("Failed to update from github!");
-            return message.channel.send("Updated code!");
+            return message.channel.send(stdout);
         });
     };
 };

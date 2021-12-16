@@ -55,7 +55,7 @@ export default class MuteCommand extends Command {
             });
 
             const member: GuildMember = message.mentions.members.first() || message.guild.members.cache.find(m => m.user.username.toLowerCase().includes(args[1].toLowerCase())) || message.guild.members.cache.find(m => m.user.id === args[1]) || message.guild.members.cache.find(m => m.user.tag.toLowerCase().includes(args[1].toLowerCase()));
-            const reason: string | null = commandArguments.join(" ");
+            const reason: string = commandArguments[2] ? commandArguments.join(" ") : "No reason was provided.";
             const muteRole: Role = message.guild.roles.cache.get("914053084311879720");
             const logChannel: TextChannel = message.guild.channels.cache.get("762678495733219398") as TextChannel;
             const repository: Repository<ActionModel> = client.db.getRepository(ActionModel);
@@ -93,26 +93,25 @@ export default class MuteCommand extends Command {
                     client.savedRoles.set(member.id, member.roles.cache);
                     await member.roles.remove(member.roles.cache);
                     await member.roles.add(muteRole);
-                    const directMessage: DMChannel = await member.createDM();
-
-                    if (directMessage) {
-                        directMessage.send({
-                            embeds: [
-                                {
-                                    color: "RED",
-                                    author: {
-                                        name: `${message.guild.name} - Server Mute (Case ID ${caseID})`,
-                                        iconURL: message.guild.iconURL({ dynamic: true })
-                                    },
-                                    description: `You were muted by **${message.author.tag}** at ${time(new Date())}. This is your **${moderationCases.length === 0 ? 1 : moderationCases.length}${client.util.getDateSuffix(moderationCases.length === 0 ? 1 : moderationCases.length)}** mute case.`,
-                                    fields: [
-                                        { name: "Responsible Moderator", value: `${message.author}`, inline: true },
-                                        { name: "Reason", value: reason || "No reason was provided.", inline: true }
-                                    ]
-                                }
-                            ]
-                        })
-                    }
+                    await member.createDM()
+                        .then(channel => {
+                            return channel.send({
+                                embeds: [
+                                    {
+                                        color: "RED",
+                                        author: {
+                                            name: `${message.guild.name} - Server Mute (Case ID ${caseID})`,
+                                            iconURL: message.guild.iconURL({ dynamic: true })
+                                        },
+                                        description: `You were muted by **${message.author.tag}** at ${time(new Date())}. This is your **${moderationCases.length === 0 ? 1 : moderationCases.length}${client.util.getDateSuffix(moderationCases.length === 0 ? 1 : moderationCases.length)}** mute case.`,
+                                        fields: [
+                                            { name: "Responsible Moderator", value: `${message.author}`, inline: true },
+                                            { name: "Reason", value: reason || "No reason was provided.", inline: true }
+                                        ]
+                                    }
+                                ]
+                            })
+                        }).catch(_error => null);
 
                     logChannel.send({
                         embeds: [

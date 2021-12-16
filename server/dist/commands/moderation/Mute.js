@@ -54,8 +54,15 @@ class MuteCommand extends Command_1.default {
                             }
                         ]
                     });
+                const reasonArguments = [];
+                const commandArguments = args;
+                delete commandArguments[0];
+                delete commandArguments[1];
+                commandArguments.forEach((argument) => {
+                    reasonArguments.push(argument);
+                });
                 const member = message.mentions.members.first() || message.guild.members.cache.find(m => m.user.username.toLowerCase().includes(args[1].toLowerCase())) || message.guild.members.cache.find(m => m.user.id === args[1]) || message.guild.members.cache.find(m => m.user.tag.toLowerCase().includes(args[1].toLowerCase()));
-                const reason = args[2];
+                const reason = commandArguments[2] ? commandArguments.join(" ") : "No reason was provided.";
                 const muteRole = message.guild.roles.cache.get("914053084311879720");
                 const logChannel = message.guild.channels.cache.get("762678495733219398");
                 const repository = client.db.getRepository(ActionModel_1.default);
@@ -92,9 +99,9 @@ class MuteCommand extends Command_1.default {
                         client.savedRoles.set(member.id, member.roles.cache);
                         yield member.roles.remove(member.roles.cache);
                         yield member.roles.add(muteRole);
-                        const directMessage = yield member.createDM();
-                        if (directMessage) {
-                            directMessage.send({
+                        yield member.createDM()
+                            .then(channel => {
+                            return channel.send({
                                 embeds: [
                                     {
                                         color: "RED",
@@ -110,7 +117,7 @@ class MuteCommand extends Command_1.default {
                                     }
                                 ]
                             });
-                        }
+                        }).catch(_error => null);
                         logChannel.send({
                             embeds: [
                                 {

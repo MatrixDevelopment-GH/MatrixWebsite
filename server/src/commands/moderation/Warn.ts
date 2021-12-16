@@ -54,7 +54,7 @@ export default class WarnCommand extends Command {
             });
 
             const member: GuildMember = message.mentions.members.first() || message.guild.members.cache.find(m => m.user.username.toLowerCase().includes(args[1].toLowerCase())) || message.guild.members.cache.find(m => m.user.id === args[1]) || message.guild.members.cache.find(m => m.user.tag.toLowerCase().includes(args[1].toLowerCase()));
-            const reason: string | null = reasonArguments.join(" ");
+            const reason: string = commandArguments[2] ? commandArguments.join(" ") : "No reason was provided.";
             const logChannel: TextChannel = message.guild.channels.cache.get("762678495733219398") as TextChannel;
             const repository: Repository<ActionModel> = client.db.getRepository(ActionModel);
             const moderationCases: ActionModel[] = await repository.find({
@@ -88,26 +88,26 @@ export default class WarnCommand extends Command {
                     type: "warn",
                     active: "true"
                 }).then(async (): Promise<Message> => {
-                    const directMessage: DMChannel = await member.createDM(true);
-
-                    if (directMessage) {
-                        directMessage.send({
-                            embeds: [
-                                {
-                                    color: "RED",
-                                    author: {
-                                        name: `${message.guild.name} - Server Warn (Case ID ${caseID})`,
-                                        iconURL: message.guild.iconURL({ dynamic: true })
-                                    },
-                                    description: `You were warned by **${message.author.tag}** at ${time(new Date())}. This is your **${moderationCases.length === 0 ? 1 : moderationCases.length}${client.util.getDateSuffix(moderationCases.length === 0 ? 1 : moderationCases.length)}** warn case.`,
-                                    fields: [
-                                        { name: "Responsible Moderator", value: `${message.author}`, inline: true },
-                                        { name: "Reason", value: reason || "No reason was provided.", inline: true }
-                                    ]
-                                }
-                            ]
-                        });
-                    } else null;
+                    await member.createDM(true)
+                        .then(channel => {
+                            return channel.send({
+                                embeds: [
+                                    {
+                                        color: "RED",
+                                        author: {
+                                            name: `${message.guild.name} - Server Warn (Case ID ${caseID})`,
+                                            iconURL: message.guild.iconURL({ dynamic: true })
+                                        },
+                                        description: `You were warned by **${message.author.tag}** at ${time(new Date())}. This is your **${moderationCases.length === 0 ? 1 : moderationCases.length}${client.util.getDateSuffix(moderationCases.length === 0 ? 1 : moderationCases.length)}** warn case.`,
+                                        fields: [
+                                            { name: "Responsible Moderator", value: `${message.author}`, inline: true },
+                                            { name: "Reason", value: reason || "No reason was provided.", inline: true }
+                                        ]
+                                    }
+                                ]
+                            });
+                        })
+                        .catch(_error => null);
 
                     logChannel.send({
                         embeds: [

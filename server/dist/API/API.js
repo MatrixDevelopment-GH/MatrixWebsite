@@ -21,7 +21,7 @@ class API {
         this.server.use(express_1.default.json());
         this.server.use((0, cors_1.default)({
             credentials: true,
-            origin: true
+            origin: ["https://matrixdev.xyz", "https://stone.cssudii.tk"]
         }));
         new GuildRouter_1.default(this.server, this.client);
         new MemberRouter_1.default(this.server, this.client);

@@ -61,7 +61,7 @@ class WarnCommand extends Command_1.default {
                     reasonArguments.push(argument);
                 });
                 const member = message.mentions.members.first() || message.guild.members.cache.find(m => m.user.username.toLowerCase().includes(args[1].toLowerCase())) || message.guild.members.cache.find(m => m.user.id === args[1]) || message.guild.members.cache.find(m => m.user.tag.toLowerCase().includes(args[1].toLowerCase()));
-                const reason = reasonArguments.join(" ");
+                const reason = commandArguments[2] ? commandArguments.join(" ") : "No reason was provided.";
                 const logChannel = message.guild.channels.cache.get("762678495733219398");
                 const repository = client.db.getRepository(ActionModel_1.default);
                 const moderationCases = yield repository.find({
@@ -94,9 +94,9 @@ class WarnCommand extends Command_1.default {
                         type: "warn",
                         active: "true"
                     }).then(() => __awaiter(this, void 0, void 0, function* () {
-                        const directMessage = yield member.createDM(true);
-                        if (directMessage) {
-                            directMessage.send({
+                        yield member.createDM(true)
+                            .then(channel => {
+                            return channel.send({
                                 embeds: [
                                     {
                                         color: "RED",
@@ -112,9 +112,8 @@ class WarnCommand extends Command_1.default {
                                     }
                                 ]
                             });
-                        }
-                        else
-                            null;
+                        })
+                            .catch(_error => null);
                         logChannel.send({
                             embeds: [
                                 {

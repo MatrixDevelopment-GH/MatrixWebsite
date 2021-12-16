@@ -29,7 +29,7 @@ export default class UpdateCommand extends Command {
     };
 
     public async exec(client: MatrixClient, message: Message, _args: string[], _Discord: typeof import("discord.js")): Promise<ChildProcess> {
-        return exec("cd .. && cd .. && cd .. && cd .. && git pull", (error, stdout, stderr) => {
+        return exec("&& cd .. && cd .. && git pull", (error, stdout, stderr) => {
             if (error) return message.channel.send(`\`\`\`${error}\`\`\``);
             if (stderr) return message.channel.send(`\`\`\`${stderr}\`\`\``);
             return message.channel.send(`\`\`\`${stdout}\`\`\``);

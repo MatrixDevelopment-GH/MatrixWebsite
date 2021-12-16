@@ -12,6 +12,7 @@ import Nav from "../components/nav";
 import { faArrowRight, faCode, faUser, faDollarSign, faIdCard, faCheck, faUserFriends, faClipboard, faTools, faQuestionCircle } from "@fortawesome/free-solid-svg-icons";
 
 import styles from "../styles/utils.module.css";
+import { fetchOAuthDetails, fetchServer } from "../functions/fetch";
 
 export default class Home extends Component {
     state = {
@@ -22,9 +23,7 @@ export default class Home extends Component {
     };
 
     componentDidMount() {
-        fetch("https://matrixdev.xyz/api/v1/oauth/details", {
-            credentials: "include"
-        })
+        fetchOAuthDetails()
             .then(res => res.json())
             .then(res => {
                 if (!res) return this.setState({ pending: false });
@@ -35,9 +34,7 @@ export default class Home extends Component {
             })
             .catch(() => this.setState({ pending: false }));
 
-        fetch("https://matrixdev.xyz/api/v1/get/server/755687537753718815", {
-            credentials: "include"
-        })
+        fetchServer()
             .then(res => res.json())
             .then(res => {
                 if (!res) return this.setState({ guildData: null });

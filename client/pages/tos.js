@@ -7,6 +7,7 @@ import Link from "next/link";
 import Meta from "../components/meta";
 import Nav from "../components/nav";
 import Footer from "../components/footer";
+import { fetchOAuthDetails } from "../functions/fetch";
 
 export default class TermsOfService extends Component {
     state = {
@@ -16,9 +17,7 @@ export default class TermsOfService extends Component {
     };
 
     componentDidMount() {
-        fetch("https://matrixdev.xyz/api/v1/oauth/details", {
-            credentials: "include"
-        })
+        fetchOAuthDetails()
             .then(res => res.json())
             .then(res => {
                 if (!res) return this.setState({ pending: false });

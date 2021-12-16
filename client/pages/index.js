@@ -13,6 +13,7 @@ import Nav from "../components/nav";
 import { faCheck, faClipboard, faTools, faQuestionCircle, faUserFriends, faWrench, faSmile } from "@fortawesome/free-solid-svg-icons";
 
 import features from "../data/features";
+import { fetchOAuthDetails, fetchServer } from "../functions/fetch";
 
 export default class Home extends Component {
     state = {
@@ -24,9 +25,7 @@ export default class Home extends Component {
     };
 
     componentDidMount() {
-        fetch("https://matrixdev.xyz/api/v1/oauth/details", {
-            credentials: "include"
-        })
+        fetchOAuthDetails()
             .then(res => res.json())
             .then(res => {
                 if (!res) return this.setState({ pending: false });
@@ -38,9 +37,7 @@ export default class Home extends Component {
             })
             .catch((error) => this.setState({ pending: false }) && console.log(error));
 
-        fetch("https://matrixdev.xyz/api/v1/get/server/755687537753718815", {
-            credentials: "include"
-        })
+        fetchServer()
             .then(res => res.json())
             .then(res => {
                 if (!res) return this.setState({ 

@@ -1,4 +1,5 @@
 import { Component } from "react";
+import { fetchServer } from "../../functions/fetch";
 import { Webhook } from "../../functions/webhook";
 
 export default class DSAApplication extends Component {  
@@ -12,9 +13,7 @@ export default class DSAApplication extends Component {
         event.preventDefault(); 
         const message = `DSA Application submitted at ${new Date().toLocaleDateString()} ${new Date().toLocaleTimeString()}.\n\n**Email:** ${document.getElementById("email").value}\n**Discord:** ${document.getElementById("username").value}\n**Which rule(s) did you break?:** ${document.getElementById("rulesbroken").value}\n**Why did you break the rule(s)?:** ${document.getElementById("rulebreachanswer").value}\n**Any questions?:** ${document.getElementById("questions").value || "N/A"}`;
 
-        fetch("https://matrixdev.xyz/api/v1/get/server/755687537753718815", {
-            credentials: "include"
-        })
+        fetchServer()
         .then(res => res.json())
         .then(res => {
             if (!res.members.includes(document.getElementById("userid").value)) return window.alert("You are not in our Discord server.");

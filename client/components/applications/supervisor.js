@@ -1,4 +1,5 @@
 import { Component } from "react";
+import { fetchServer } from "../../functions/fetch";
 import { Webhook } from "../../functions/webhook";
 
 export default class SupervisorApplication extends Component { 
@@ -6,9 +7,7 @@ export default class SupervisorApplication extends Component {
         event.preventDefault(); 
         const message = `Supervisor Application submitted at ${new Date().toLocaleDateString()} ${new Date().toLocaleTimeString()}.\n\n**Email:** ${document.getElementById("email").value}\n**Discord:** ${document.getElementById("username").value}\n**What would you do if you see a staff member break a rule?:** ${document.getElementById("staffrulebreakanswer").value}\n**What would you do if you see a member breaking the rules?:** ${document.getElementById("partnershipreason").value}\n**How good is your grammar?:** ${document.getElementById("grammar").value}\n**Any questions?:** ${document.getElementById("questions").value || "N/A"}`;
 
-        fetch("https://matrixdev.xyz/api/v1/get/server/755687537753718815", {
-            credentials: "include"
-        })
+        fetchServer()
         .then(res => res.json())
         .then(res => {
             if (!res.members.includes(document.getElementById("userid").value)) return window.alert("You are not in our Discord server.");

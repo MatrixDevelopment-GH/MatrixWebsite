@@ -8,6 +8,7 @@ import PartnerCard from "../components/cards/partner";
 import Footer from "../components/footer";
 
 import partners from "../data/partners";
+import { fetchOAuthDetails } from "../functions/fetch";
 
 export default class Partners extends Component {
     state = {
@@ -17,9 +18,7 @@ export default class Partners extends Component {
     };
 
     componentDidMount() {
-        fetch("https://matrixwebsite.cssudii.tk/api/v1/oauth/details", {
-            credentials: "include"
-        })
+        fetchOAuthDetails()
             .then(res => res.json())
             .then(res => {
                 if (!res) return this.setState({ pending: false });

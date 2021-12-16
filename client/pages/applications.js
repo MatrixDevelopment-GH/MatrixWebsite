@@ -17,6 +17,7 @@ import SupportApplication from "../components/applications/support";
 import { faArrowRight, faCode, faClipboardCheck, faQuestionCircle, faHammer } from "@fortawesome/free-solid-svg-icons";
 
 import styles from "../styles/Applications.module.css";
+import { fetchOAuthDetails } from "../functions/fetch";
 
 export default class Applications extends Component {
     state = {
@@ -26,9 +27,7 @@ export default class Applications extends Component {
     };
 
     componentDidMount() {
-        fetch("https://matrixdev.xyz/api/v1/oauth/details", {
-            credentials: "include"
-        })
+        fetchOAuthDetails()
             .then(res => res.json())
             .then(res => {
                 if (!res) return this.setState({ pending: false });

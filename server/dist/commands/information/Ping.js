@@ -29,7 +29,7 @@ class PingCommand extends Command_1.default {
             },
             permissions: {
                 clientPermissions: ["SEND_MESSAGES", "USE_EXTERNAL_EMOJIS", "EMBED_LINKS", "MANAGE_MESSAGES"],
-                userPermissions: ["SEND_MESSAGES"]
+                userPermissions: []
             },
             ownerOnly: false,
             usage: "ping"

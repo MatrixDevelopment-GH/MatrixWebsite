@@ -1,6 +1,6 @@
 {
     "name": "server",
-    "version": "1.0.0",
+    "version": "1.0.9",
     "description": "The official website API and bot for Matrix Development.",
     "main": "server/dist/Index.js",
     "scripts": {

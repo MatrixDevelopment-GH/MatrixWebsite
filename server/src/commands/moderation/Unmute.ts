@@ -8,7 +8,7 @@ import MatrixClient from "../../client/Client";
 import { configOptions } from "../../client/Config";
 import { time } from "@discordjs/builders";
 
-export default class UnMuteCommand extends Command {
+export default class UnmuteCommand extends Command {
     public constructor() {
         super("unmute", {
             categoryID: "Moderation",

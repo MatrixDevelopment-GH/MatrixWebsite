@@ -23,7 +23,7 @@ export default class SetPrefixCommand extends Command {
             },
             permissions: {
                 clientPermissions: ["SEND_MESSAGES", "MANAGE_MESSAGES", "USE_EXTERNAL_EMOJIS"],
-                userPermissions: ["SEND_MESSAGES", "MANAGE_GUILD"]
+                userPermissions: ["MANAGE_GUILD"]
             },
             ownerOnly: false,
             usage: "setprefix <prefix>"

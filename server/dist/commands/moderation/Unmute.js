@@ -16,7 +16,7 @@ const ActionModel_1 = __importDefault(require("../../structures/database/models/
 const Command_1 = __importDefault(require("../../structures/Command"));
 const Config_1 = require("../../client/Config");
 const builders_1 = require("@discordjs/builders");
-class UnMuteCommand extends Command_1.default {
+class UnmuteCommand extends Command_1.default {
     constructor() {
         super("unmute", {
             categoryID: "Moderation",
@@ -139,5 +139,5 @@ class UnMuteCommand extends Command_1.default {
     }
     ;
 }
-exports.default = UnMuteCommand;
+exports.default = UnmuteCommand;
 ;

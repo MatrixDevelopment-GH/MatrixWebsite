@@ -6,7 +6,7 @@ import MatrixClient from "../../client/Client";
 
 import { configOptions } from "../../client/Config";
 
-export default class MuteCommand extends Command {
+export default class SnipeCommand extends Command {
     public constructor() {
         super("snipe", {
             categoryID: "Utility",
@@ -19,7 +19,7 @@ export default class MuteCommand extends Command {
                 "snipe 2"
             ],
             exceptions: {
-                ignoreCooldown: configOptions.owners,
+                ignoreCooldown: configOptions.owners,   
                 ignorePermissions: configOptions.owners
             },
             ownerOnly: false,
@@ -77,7 +77,7 @@ export default class MuteCommand extends Command {
                         name: `Recently deleted message by ${snipe.author.tag}`,
                         iconURL: snipe.author.displayAvatarURL({ dynamic: true })
                     },
-                    description: `${snipe.author} recently deleted a message in ${snipe.channel} at ${snipe.time}.\n\n*${snipe.content || "No text content was found in the deleted message."}*`
+                    description: `${snipe.author} recently deleted a message in ${snipe.channel} at ${snipe.time}.\n\n> ${snipe.content || "No text content was found in the deleted message."}`
                 });
 
                 if (snipe.image) embed.setImage(snipe.image);

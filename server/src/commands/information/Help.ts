@@ -20,7 +20,7 @@ export default class HelpCommand extends Command {
             },
             permissions: {
                 clientPermissions: ["SEND_MESSAGES", "MANAGE_MESSAGES", "USE_EXTERNAL_EMOJIS", "EMBED_LINKS"],
-                userPermissions: ["SEND_MESSAGES"]
+                userPermissions: []
             },
             ownerOnly: false,
             usage: "help [command | module]"

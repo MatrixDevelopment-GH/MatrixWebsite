@@ -45,8 +45,17 @@ export default class MuteCommand extends Command {
                 ]
             });
 
+            const reasonArguments: string[] = [];
+            const commandArguments: string[] = args;
+            delete commandArguments[0];
+            delete commandArguments[1];
+
+            commandArguments.forEach((argument: string): void => {
+                reasonArguments.push(argument);
+            });
+
             const member: GuildMember = message.mentions.members.first() || message.guild.members.cache.find(m => m.user.username.toLowerCase().includes(args[1].toLowerCase())) || message.guild.members.cache.find(m => m.user.id === args[1]) || message.guild.members.cache.find(m => m.user.tag.toLowerCase().includes(args[1].toLowerCase()));
-            const reason: string | null = args[2];
+            const reason: string | null = commandArguments.join(" ");
             const muteRole: Role = message.guild.roles.cache.get("914053084311879720");
             const logChannel: TextChannel = message.guild.channels.cache.get("762678495733219398") as TextChannel;
             const repository: Repository<ActionModel> = client.db.getRepository(ActionModel);
@@ -95,7 +104,7 @@ export default class MuteCommand extends Command {
                                         name: `${message.guild.name} - Server Mute (Case ID ${caseID})`,
                                         iconURL: message.guild.iconURL({ dynamic: true })
                                     },
-                                    description: `You were muted by **${message.author.tag}** at ${time(new Date())}. This is your **${moderationCases.length}${client.util.getDateSuffix(moderationCases.length)}** moderation case.`,
+                                    description: `You were muted by **${message.author.tag}** at ${time(new Date())}. This is your **${moderationCases.length === 0 ? 1 : moderationCases.length}${client.util.getDateSuffix(moderationCases.length === 0 ? 1 : moderationCases.length)}** mute case.`,
                                     fields: [
                                         { name: "Responsible Moderator", value: `${message.author}`, inline: true },
                                         { name: "Reason", value: reason || "No reason was provided.", inline: true }
@@ -116,7 +125,7 @@ export default class MuteCommand extends Command {
                                 /*thumbnail: {
                                     url: member.user.displayAvatarURL({ dynamic: true })
                                 },*/
-                                description: `${member.user.tag} (\`${member.id}\`) was muted by ${message.author.username} at ${time(new Date())}. This is their **${moderationCases.length}${client.util.getDateSuffix(moderationCases.length)}** moderation case.`,
+                                description: `${member.user.tag} (\`${member.id}\`) was muted by ${message.author.username} at ${time(new Date())}. This is their **${moderationCases.length === 0 ? 1 : moderationCases.length}${client.util.getDateSuffix(moderationCases.length === 0 ? 1 : moderationCases.length)}** mute case.`,
                                 fields: [
                                     { name: "User", value: `${member.user}`, inline: true },
                                     { name: "Responsible Moderator", value: `${message.author}`, inline: true },
@@ -137,7 +146,7 @@ export default class MuteCommand extends Command {
                                 /*thumbnail: {
                                     url: member.user.displayAvatarURL({ dynamic: true })
                                 },*/
-                                description: `${member.user.tag} (\`${member.id}\`) was muted by ${message.author.username} at ${time(new Date())}. This is their **${moderationCases.length}${client.util.getDateSuffix(moderationCases.length)}** moderation case.`,
+                                description: `${member.user.tag} (\`${member.id}\`) was muted by ${message.author.username} at ${time(new Date())}. This is their **${moderationCases.length === 0 ? 1 : moderationCases.length}${client.util.getDateSuffix(moderationCases.length === 0 ? 1 : moderationCases.length)}** moderation case.`,
                                 fields: [
                                     { name: "User", value: `${member.user}`, inline: true },
                                     { name: "Responsible Moderator", value: `${message.author}`, inline: true },

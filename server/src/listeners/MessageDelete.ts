@@ -1,4 +1,4 @@
-import { Message } from "discord.js";
+import { Message, MessageEmbed, TextChannel } from "discord.js";
 
 import Listener from "../structures/Listener";
 import MatrixClient from "../client/Client";
@@ -30,6 +30,24 @@ export default class MessageDeleteListener extends Listener {
             setTimeout((): void => {
                 delete client.snipes.get(message.channel.id)[0];
             }, 300000);
+
+            const messageLoggingChannel: TextChannel = message.guild.channels.cache.get("762679420606742538") as TextChannel;
+            const embed: MessageEmbed = new MessageEmbed({
+                color: client.util.defaultEmbedColour,
+                author: {
+                    name: `Recently deleted message by ${message.author.tag}`,
+                    iconURL: message.author.displayAvatarURL({ dynamic: true })
+                },
+                description: `${message.author} recently deleted a message in ${message.channel} at ${time(new Date())}.\n\n> ${message.content || "No text content was found in the deleted message."}`
+            });
+
+            if (message.attachments.first()) embed.setImage(message.attachments.first().proxyURL);
+
+            messageLoggingChannel.send({
+                embeds: [
+                    embed
+                ]
+            });
         } catch (error) {
             return console.log(`${client.util.getTime()} | [ Matrix Client ]: ${error.stack}`);
         };

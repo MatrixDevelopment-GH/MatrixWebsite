@@ -15,7 +15,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 const discord_js_1 = require("discord.js");
 const Command_1 = __importDefault(require("../../structures/Command"));
 const Config_1 = require("../../client/Config");
-class MuteCommand extends Command_1.default {
+class SnipeCommand extends Command_1.default {
     constructor() {
         super("snipe", {
             categoryID: "Utility",
@@ -85,7 +85,7 @@ class MuteCommand extends Command_1.default {
                             name: `Recently deleted message by ${snipe.author.tag}`,
                             iconURL: snipe.author.displayAvatarURL({ dynamic: true })
                         },
-                        description: `${snipe.author} recently deleted a message in ${snipe.channel} at ${snipe.time}.\n\n*${snipe.content || "No text content was found in the deleted message."}*`
+                        description: `${snipe.author} recently deleted a message in ${snipe.channel} at ${snipe.time}.\n\n> ${snipe.content || "No text content was found in the deleted message."}`
                     });
                     if (snipe.image)
                         embed.setImage(snipe.image);
@@ -102,5 +102,5 @@ class MuteCommand extends Command_1.default {
     }
     ;
 }
-exports.default = MuteCommand;
+exports.default = SnipeCommand;
 ;

@@ -32,7 +32,7 @@ class TriggerCommand extends Command_1.default {
             },
             permissions: {
                 clientPermissions: ["ATTACH_FILES", "SEND_MESSAGES"],
-                userPermissions: ["SEND_MESSAGES"]
+                userPermissions: []
             },
             ownerOnly: false,
             usage: "trigger [user]"

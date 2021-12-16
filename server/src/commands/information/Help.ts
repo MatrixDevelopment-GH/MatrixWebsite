@@ -115,8 +115,8 @@ export default class HelpCommand extends Command {
                         const secondLine = `**Command Description:** \`${cmd.description.length <= "Change Matrix Bot's prefix for the current server".length - "...".length ? cmd.description : `${cmd.description.slice(0, "Change Matrix Bot's prefix for the current server".length - "...".length)}...`}\``;
                         const thirdLine = !cmd.aliases || cmd.aliases.length < 2 ? `**Command Aliases:** ${cmd.aliases ? cmd.aliases.map(name => `\`${name}\``).join(", ") : "`N/A`"} **| Command Usage:** \`${prefix}${cmd.usage}\`` : `**Command Aliases:** ${cmd.aliases ? `\`${cmd.aliases[0]} +${cmd.aliases.length - 1} more\`` : "`None`"} **| Usage:** \`${prefix}${cmd.usage}\``;
                         const commandExamples = (await Promise.all(cmd.examples.map(async example => `\`${prefix}${example}\``))).join(", ");
-                        const userPermissions = (await Promise.all(cmd.permissions.userPermissions.map(async permission => `\`${client.util.permission(permission)}\``))).join(", ");
-                        const clientPermissions = (await Promise.all(cmd.permissions.clientPermissions.map(async permission => `\`${client.util.permission(permission)}\``))).join(", ");
+                        const userPermissions = cmd.permissions.userPermissions.length > 0 ? (await Promise.all(cmd.permissions.userPermissions.map(async permission => `\`${client.util.permission(permission)}\``))).join(", ") : "N/A";
+                        const clientPermissions = cmd.permissions.clientPermissions.length > 0 ? (await Promise.all(cmd.permissions.clientPermissions.map(async permission => `\`${client.util.permission(permission)}\``))).join(", ") : "N/A";
 
                         return message.channel.send({
                             embeds: [

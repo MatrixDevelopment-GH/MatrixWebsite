@@ -1,8 +1,8 @@
+import { ChildProcess, exec } from "child_process";
 import { Message } from "discord.js";
 
 import Command from "../../structures/Command";
 import MatrixClient from "../../client/Client";
-import { exec } from "child_process";
 
 import { configOptions } from "../../client/Config";
 
@@ -12,7 +12,7 @@ export default class UpdateCommand extends Command {
             categoryID: "Private",
             channel: "all",
             cooldown: 5,
-            description: "Updates the bot from github",
+            description: "Updates the bot from GitHub.",
             disabled: false,
             examples: ["update"],
             exceptions: {
@@ -20,19 +20,29 @@ export default class UpdateCommand extends Command {
                 ignorePermissions: configOptions.owners
             },
             permissions: {
-                clientPermissions: ["SEND_MESSAGES", "USE_EXTERNAL_EMOJIS", "EMBED_LINKS", "MANAGE_MESSAGES"],
-                userPermissions: ["SEND_MESSAGES"]
+                clientPermissions: [],
+                userPermissions: []
             },
             ownerOnly: true,
             usage: "update"
         });
     };
 
-    public async exec(client: MatrixClient, message: Message, args: string[], Discord: typeof import("discord.js")): Promise<void> {
-        exec("cd .. && cd .. && cd .. && cd .. && git pull", (error, stdout, stderr) => {
-            // Chnage messages to embeds if you want
-            if (error) return message.channel.send("Failed to update from github!");
-            return message.channel.send(stdout);
+    public async exec(client: MatrixClient, message: Message, _args: string[], _Discord: typeof import("discord.js")): Promise<ChildProcess> {
+        return exec("cd .. && cd .. && cd .. && cd .. && git pull", (error, stdout, _stderr) => {
+            if (error) {
+                console.log(`${client.util.getTime()} | [ MatrixClient ] ${error.stack}`);
+                return message.channel.send({
+                    embeds: [
+                        {
+                            color: client.util.defaultEmbedColour,
+                            description: "Failed to update code from GitHub as an unexpected error occurred."
+                        }
+                    ]
+                });
+            };
+
+            return message.channel.send(`\`\`\`${stdout}\`\`\``);
         });
     };
 };

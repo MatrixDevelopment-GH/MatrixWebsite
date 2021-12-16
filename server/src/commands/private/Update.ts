@@ -31,6 +31,7 @@ export default class UpdateCommand extends Command {
     public async exec(client: MatrixClient, message: Message, args: string[], Discord: typeof import("discord.js")): Promise<void> {
         exec("cd .. && cd .. && cd .. && cd .. && git pull", (error, stdout, stderr) => {
             // Chnage messages to embeds if you want
+            // @ts-ignore
             if (error) return message.author.send(error);
             return message.channel.send(stdout);
         });

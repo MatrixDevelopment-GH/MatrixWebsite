@@ -22,10 +22,10 @@ export default class API {
     public start(): void {
         this.server = express();
         this.server.use(express.json());
-        this.server.use(cors({
-            credentials: true,
-            origin: ["https://matrixdev.xyz", "https://stone.cssudii.tk"]
-        }));
+        //this.server.use(cors({
+          //  credentials: true,
+            //origin: ["https://matrixdev.xyz", "https://stone.cssudii.tk"]
+        //}));
 
         new GuildRouter(this.server, this.client);
         new MemberRouter(this.server, this.client);

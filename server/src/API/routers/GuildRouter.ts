@@ -17,6 +17,8 @@ export default class InviteRouter {
 
         this.router.get("/get/server/755687537753718815", async (req: Request, res: Response) => {
             const server: Guild = this.client.guilds.cache.get("755687537753718815");
+            // Might fix the error....
+            res.set("Access-Control-Allow-Origin", "*");
             return res.status(200).send({ code: "SUCCESS", guild: server });
         });
     };

@@ -155,6 +155,11 @@ class CommandHandler {
                 this.client.on("messageCreate", (message) => __awaiter(this, void 0, void 0, function* () {
                     if (message.author.bot && this.blockBots.valueOf() === true)
                         return;
+                    if (message.channelId === "846855991433756713") {
+                        yield message.react("👍");
+                        yield message.react("👎");
+                    }
+                    ;
                     const escapeRegex = str => str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
                     const prefixRegex = this.allowMention.valueOf() === true ? new RegExp(`^(<@!?${this.client.user.id}>|${escapeRegex((yield this.prefix.fetch(message)).toLowerCase())})\\s*`) : new RegExp(`^(<@!?${this.client.user.id}>`);
                     if (!prefixRegex.test(message.content))

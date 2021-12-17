@@ -4,7 +4,9 @@
     "description": "The official website API and bot for Matrix Development.",
     "main": "server/dist/Index.js",
     "scripts": {
-        "dev": "tsc && node dist/Index.js"
+        "dev": "tsc && node dist/Index.js",
+        "guide": "start https://discordjs.guide/#before-you-begin",
+        "docs": "start https://discord.js.org/#/docs/stable"
     },
     "repository": {
         "type": "git",

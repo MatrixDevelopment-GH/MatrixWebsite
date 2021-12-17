@@ -62,7 +62,7 @@ class UpdateCommand extends Command_1.default {
                 embeds: [
                     {
                         color: client.util.defaultEmbedColour,
-                        description: `${client.util.emojis.online} **[Success]** Successfully compiled changes and restarted client.`
+                        description: `**[Success]** Successfully compiled changes and restarted client.`
                     }
                 ]
             });

@@ -27,12 +27,14 @@ export default class API {
             origin: ["https://matrixdev.xyz", "https://stone.cssudii.tk"]
         }));
 
+        /**
         this.server.use((_req: Request, res: Response, next) => {
             res.append('Access-Control-Allow-Origin', ['*']);
             res.append('Access-Control-Allow-Methods', 'GET,PUT,POST,DELETE');
             res.append('Access-Control-Allow-Headers', 'Content-Type');
             next();
         });
+        */
 
         new GuildRouter(this.server, this.client);
         new MemberRouter(this.server, this.client);

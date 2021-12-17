@@ -85,7 +85,7 @@ class SnipeCommand extends Command_1.default {
                             name: `Recently deleted message by ${snipe.author.tag}`,
                             iconURL: snipe.author.displayAvatarURL({ dynamic: true })
                         },
-                        description: `${snipe.author} recently deleted a message in ${snipe.channel} at ${snipe.time}.\n\n${snipe.content.embeds ? snipe.content.embeds[0].description : snipe.content.content || "No text content was found in the deleted message."}`
+                        description: `${snipe.author} recently deleted a message in ${snipe.channel} at ${snipe.time}.\n\n${snipe.content}`
                     });
                     if (snipe.image)
                         embed.setImage(snipe.image);

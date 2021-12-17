@@ -14,6 +14,7 @@ export default class CommandHandler {
     private allowMention: boolean;
     private blockBots: boolean;
     public categories: Collection<string, Category>;
+    public cooldownChecksPassed: boolean;
     public client: MatrixClient;
     public commands: Collection<string, Command>
     private cooldowns: Collection<string, Collection<string, number>>;
@@ -24,8 +25,7 @@ export default class CommandHandler {
     };
     private warnings: CommandHandlerWarnings;
     
-
-    constructor(client: MatrixClient, { allowDirectMessages, allowMention, blockBots, directory, prefix, warnings }: CommandHandlerOptions) {
+    public constructor(client: MatrixClient, { allowDirectMessages, allowMention, blockBots, directory, prefix, warnings }: CommandHandlerOptions) {
         this.client = client; 
         this.aliases = new Collection();
         this.categories = new Collection();
@@ -39,10 +39,11 @@ export default class CommandHandler {
         this.prefix = prefix;
         this.warnings = warnings;
 
+        this.cooldownChecksPassed = false;
         this.permissionChecksPassed = false;
     };
 
-    private runPermissionChecks(command: Command, message: Message): Promise<Message> {
+    private runPermissionChecks(command: Command, message: Message): Promise<Message> | boolean {
         if (message.channel.type === "DM" && !this.allowDirectMessages === false && command.channel === "guild") {
             return message.channel.send(this.warnings.dmOnly(message));
         } else if (message.channel.type === "GUILD_TEXT" && command.channel === "dm") {
@@ -101,7 +102,35 @@ export default class CommandHandler {
                     })
                 ]
             });
-        } else this.permissionChecksPassed = true;
+        } else {
+            this.permissionChecksPassed = true;
+            return true;
+        }
+    };
+
+    private runCooldownChecks(command: Command, message: Message): void | Promise<Message> | boolean {
+        if (message.guild) {
+            if (!this.cooldowns.has(command.id)) this.cooldowns.set(command.id, new Collection()); 
+
+            const now: number = Date.now();
+            const timestamps: Collection<string, number> = this.cooldowns.get(command.id);
+            const cooldownAmount: number = (command.cooldown || 3) * 1000;
+            const expirationTime: number = timestamps.get(message.author.id) + cooldownAmount;
+            const timeLeft: number = (expirationTime - now) / 1000;
+    
+            if (timestamps.has(message.author.id) && !this.client.config.owners.includes(message.author.id) && (now < expirationTime) && !command.exceptions.ignoreCooldown.includes(message.author.id)) {
+                return message.channel.send(this.warnings.cooldownWarning(message, timeLeft.toFixed(1), command)); 
+            };
+    
+            timestamps.set(message.author.id, now);
+
+            setTimeout((): void => {
+                timestamps.delete(message.author.id);
+            }, cooldownAmount); 
+
+            this.cooldownChecksPassed = true;
+            return true;
+        };
     };
 
     public async load(): Promise<void> {
@@ -134,7 +163,6 @@ export default class CommandHandler {
 
             console.log(`${this.client.util.getTime()} | [ Command Handler ] Loaded ${this.commands.size} command(s)`); 
 
-
             this.client.on("messageCreate", async (message) => {
                 if (message.author.bot && this.blockBots.valueOf() === true) return;
 
@@ -149,28 +177,9 @@ export default class CommandHandler {
                 if (!command) return;
 
                 this.runPermissionChecks(command, message);
+                this.runCooldownChecks(command, message);
 
-                if (message.guild) {
-                    if (!this.cooldowns.has(command.id)) this.cooldowns.set(command.id, new Collection()); 
-
-                    const now: number = Date.now();
-                    const timestamps: Collection<string, number> = this.cooldowns.get(command.id);
-                    const cooldownAmount: number = (command.cooldown || 3) * 1000;
-                    const expirationTime: number = timestamps.get(message.author.id) + cooldownAmount;
-                    const timeLeft: number = (expirationTime - now) / 1000;
-            
-                    if (timestamps.has(message.author.id) && !this.client.config.owners.includes(message.author.id) && (now < expirationTime) && !command.exceptions.ignoreCooldown.includes(message.author.id)) {
-                        return message.channel.send(this.warnings.cooldownWarning(message, timeLeft.toFixed(1), command)); 
-                    };
-            
-                    timestamps.set(message.author.id, now);
-
-                    setTimeout((): void => {
-                        timestamps.delete(message.author.id);
-                    }, cooldownAmount); 
-                };
-
-                if (this.permissionChecksPassed) return command.exec(this.client, message, message.content.split(/ +/g), Discord);
+                if (this.permissionChecksPassed && this.permissionChecksPassed.valueOf() && this.cooldownChecksPassed && this.cooldownChecksPassed.valueOf()) return command.exec(this.client, message, message.content.split(/ +/g), Discord);
             });
 
             this.client.on("error", async (err) => {

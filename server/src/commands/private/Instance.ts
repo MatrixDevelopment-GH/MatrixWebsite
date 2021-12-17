@@ -34,7 +34,7 @@ export default class UpdateCommand extends Command {
             embeds: [
                 {
                     color: client.util.defaultEmbedColour,
-                    description: "This instance of Matrix Bot is running on **Ascendus#6316**'s device."
+                    description: "**[Dev Instance]** This instance of Matrix Bot is running on **Ascendus#6316**'s device."
                 }
             ]
         });
@@ -43,9 +43,9 @@ export default class UpdateCommand extends Command {
             embeds: [
                 {
                     color: client.util.defaultEmbedColour,
-                    description: "This instance of Matrix Bot is running on **lucaslah#9297**'s device."
+                    description: "**[Main Instance]**This instance of Matrix Bot is running on **lucaslah#9297**'s device. (Main instance)"
                 }
             ]
-        })
+        });
     };
 };

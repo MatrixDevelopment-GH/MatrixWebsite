@@ -70,14 +70,14 @@ export default class SnipeCommand extends Command {
                 };
 
                 const snipe: Snipe = index === 1 ? snipes.at(-1) : snipes.at(-1 + (index - 1));
-
+                
                 const embed: MessageEmbed = new MessageEmbed({
                     color: client.util.defaultEmbedColour,
                     author: {
                         name: `Recently deleted message by ${snipe.author.tag}`,
                         iconURL: snipe.author.displayAvatarURL({ dynamic: true })
                     },
-                    description: `${snipe.author} recently deleted a message in ${snipe.channel} at ${snipe.time}.\n\n${snipe.content.embeds ? snipe.content.embeds[0].description : snipe.content.content || "No text content was found in the deleted message."}`
+                    description: `${snipe.author} recently deleted a message in ${snipe.channel} at ${snipe.time}.\n\n${snipe.content}`
                 });
 
                 if (snipe.image) embed.setImage(snipe.image);

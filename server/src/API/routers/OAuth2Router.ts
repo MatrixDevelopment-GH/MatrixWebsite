@@ -34,18 +34,15 @@ export default class OAuth2Router {
         this.app.use("/api/v1", this.router);
 
         this.router.get("/oauth/login", (req: Request, res: Response) => {
-            res.set("Access-Control-Allow-Origin", "*");
             return res.redirect(`https://discord.com/api/oauth2/authorize?client_id=${this.client.user.id}&redirect_uri=${encodeURIComponent(this.client._api.urls.callbackURL)}&response_type=code&scope=${encodeURIComponent("identify guilds")}`);
         });
 
         this.router.get("/oauth/logout", (req: Request, res: Response) => {
-            res.set("Access-Control-Allow-Origin", "*");
             req.session.destroy(null);
             return res.redirect(this.client._api.urls.redirectURI);
         });
 
         this.router.get("/oauth/callback", (req: Request, res: Response) => {
-            res.set("Access-Control-Allow-Origin", "*");
             fetch("https://discord.com/api/oauth2/token", {
                 method: "POST",
                 headers: {
@@ -69,7 +66,6 @@ export default class OAuth2Router {
         });
 
         this.router.get("/oauth/details", async (req: Request, res: Response): Promise<Response> => {
-            res.set("Access-Control-Allow-Origin", "*");
             const details = await this.oauth.resolveInformation(req);
             return res.status(200).send({ code: "SUCCESS", user: details });
         });

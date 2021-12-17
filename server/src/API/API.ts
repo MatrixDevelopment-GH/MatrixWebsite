@@ -1,4 +1,4 @@
-import express, { Application } from "express";
+import express, { Application, Request, Response } from "express";
 
 import GuildRouter from "./routers/GuildRouter";
 import MatrixClient from "../client/Client";
@@ -22,10 +22,17 @@ export default class API {
     public start(): void {
         this.server = express();
         this.server.use(express.json());
-        //this.server.use(cors({
-          //  credentials: true,
-            //origin: ["https://matrixdev.xyz", "https://stone.cssudii.tk"]
-        //}));
+        this.server.use(cors({
+            credentials: true,
+            origin: ["https://matrixdev.xyz"]
+        }));
+
+        this.server.use((_req: Request, res: Response, next) => {
+            res.append('Access-Control-Allow-Origin', ['*']);
+            res.append('Access-Control-Allow-Methods', 'GET,PUT,POST,DELETE');
+            res.append('Access-Control-Allow-Headers', 'Content-Type');
+            next();
+        });
 
         new GuildRouter(this.server, this.client);
         new MemberRouter(this.server, this.client);

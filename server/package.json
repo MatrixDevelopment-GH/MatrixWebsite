@@ -1,6 +1,6 @@
 {
     "name": "server",
-    "version": "1.0.9",
+    "version": "2.0.1",
     "description": "The official website API and bot for Matrix Development.",
     "main": "server/dist/Index.js",
     "scripts": {
@@ -44,5 +44,11 @@
     "devDependencies": {
         "@types/express-session": "^1.17.4",
         "typescript": "^4.4.3"
-    }
+    },
+    "updates": [
+        {
+            "name": "",
+            "description": ""
+        }
+    ]
 }

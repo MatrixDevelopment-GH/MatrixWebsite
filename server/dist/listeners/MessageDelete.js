@@ -35,7 +35,7 @@ class MessageDeleteListener extends Listener_1.default {
                     author: message.author,
                     channel: message.channel,
                     image: message.attachments.first() ? message.attachments.first().proxyURL : null,
-                    time: (0, builders_1.time)(new Date())
+                    time: (0, builders_1.time)(message.createdAt)
                 });
                 client.snipes.set(message.channel.id, snipes);
                 setTimeout(() => {

@@ -58,6 +58,7 @@ class MatrixClient extends discord_js_1.Client {
         });
         this.util = new Utilities_1.default(this);
         this.db = Database_1.default.get(this.config.databaseName);
+        this.editSnipes = new discord_js_1.Collection();
         this.savedRoles = new discord_js_1.Collection();
         this.snipes = new discord_js_1.Collection();
         this.commandHandler = new CommandHandler_1.default(this, {

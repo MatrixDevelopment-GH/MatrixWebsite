@@ -1,4 +1,4 @@
-import { CommandChannel } from "./Types";
+import { CommandChannel, ListenerType } from "./Types";
 import { Message, MessageAttachment, PermissionString, TextBasedChannels, User, WebhookClient } from "discord.js";
 
 import Command from "../structures/Command";
@@ -96,7 +96,7 @@ export interface ErrorEmbedOptions {
 export interface ListenerOptions {
     categoryID: string;
     emitter: string;
-    name: string;
+    name: ListenerType;
 };
 
 export interface Snipe {
@@ -106,3 +106,31 @@ export interface Snipe {
     image: string | null;
     time: string;
 };
+
+export interface EditSnipe {
+    content: EditSnipeContent;
+    author: User;
+    channel: TextBasedChannels;
+    image: EditSnipeImage;
+    time: EditSnipeTime;
+};
+
+export interface EditSnipeContent {
+    before: string;
+    after: string;
+};
+
+export interface EditSnipeImage {
+    before: string;
+    after: string;
+};
+
+export interface EditSnipeTime {
+    before: string;
+    after: string;
+}
+
+export interface Update {
+    name: string;
+    description: string;
+}

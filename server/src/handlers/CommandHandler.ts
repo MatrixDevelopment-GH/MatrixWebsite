@@ -182,6 +182,25 @@ export default class CommandHandler {
                 if (this.permissionChecksPassed && this.permissionChecksPassed.valueOf() && this.cooldownChecksPassed && this.cooldownChecksPassed.valueOf()) return command.exec(this.client, message, message.content.split(/ +/g), Discord);
             });
 
+            this.client.on("messageUpdate", async (oldMessage: Message, newMessage: Message) => {
+                if (oldMessage.author.bot && this.blockBots.valueOf() === true) return;
+
+                const escapeRegex = str => str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); 
+                const prefixRegex = this.allowMention.valueOf() === true ? new RegExp(`^(<@!?${this.client.user.id}>|${escapeRegex((await this.prefix.fetch(newMessage)).toLowerCase())})\\s*`) : new RegExp(`^(<@!?${this.client.user.id}>`); 
+                if (!prefixRegex.test(newMessage.content)) return;
+
+                const [, matchedPrefix] = newMessage.content.match(prefixRegex);
+                const args = newMessage.content.slice(matchedPrefix.length).trim().split(/ +/g);
+                const commandName = args.shift().toLowerCase(); 
+                const command = this.commands.get(commandName) || this.aliases.get(commandName);
+                if (!command) return;
+
+                this.runPermissionChecks(command, newMessage);
+                this.runCooldownChecks(command, newMessage);
+
+                if (this.permissionChecksPassed && this.permissionChecksPassed.valueOf() && this.cooldownChecksPassed && this.cooldownChecksPassed.valueOf()) return command.exec(this.client, newMessage, newMessage.content.split(/ +/g), Discord);
+            });
+
             this.client.on("error", async (err) => {
                 console.log(`${this.client.util.getTime()} | [ MatrixClient ] ${err}`);
             });

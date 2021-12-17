@@ -19,8 +19,6 @@ export default class MemberRouter {
             const guild: Guild = this.client.guilds.cache.get("755687537753718815"); // Matrix Development server 
             if (!guild) return res.status(404).send({ code: this.client._api.errorCodes["guildNotFound"], user: null });
 
-            res.set("Access-Control-Allow-Origin", "*");
-
             await guild.members.fetch(req.params.id)
                 .then(member => {
                     return res.status(200).send({ code: "SUCCESS", user: member });

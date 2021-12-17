@@ -1,4 +1,5 @@
 import { Message, MessageEmbed, TextChannel } from "discord.js";
+import { Snipe } from "../structures/Interfaces";
 
 import Listener from "../structures/Listener";
 import MatrixClient from "../client/Client";
@@ -16,13 +17,13 @@ export default class MessageDeleteListener extends Listener {
     public async exec(client: MatrixClient, message: Message): Promise<void> {
         try {
             if (!client.snipes.get(message.channel.id)) client.snipes.set(message.channel.id, []);
-            const snipes = client.snipes.get(message.channel.id);
+            const snipes: Snipe[] = client.snipes.get(message.channel.id);
             snipes.push({
                 content: message.embeds[0] ? `${message.embeds[0].description} (embed)` : message.content || "No text content was found in the deleted message.",
                 author: message.author,
                 channel: message.channel,
                 image: message.attachments.first() ? message.attachments.first().proxyURL : null,
-                time: time(new Date())
+                time: time(message.createdAt)
             });
 
             client.snipes.set(message.channel.id, snipes);

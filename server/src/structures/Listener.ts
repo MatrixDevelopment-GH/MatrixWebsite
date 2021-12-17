@@ -2,6 +2,7 @@ import { ListenerOptions } from "../structures/Interfaces";
 
 import MatrixClient from "../client/Client";
 import MatrixError from "./Error";
+import { ListenerType } from "./Types";
 
 export default class Listener {
     public categoryID: string;
@@ -9,7 +10,7 @@ export default class Listener {
     public id: string;
     public name: string;
 
-    public constructor(id: string, { categoryID, emitter, name }: ListenerOptions) {
+    public constructor(id: ListenerType, { categoryID, emitter, name }: ListenerOptions) {
         this.categoryID = categoryID;
         this.emitter = emitter;
         this.id = id;

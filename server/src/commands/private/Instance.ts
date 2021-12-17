@@ -43,7 +43,7 @@ export default class UpdateCommand extends Command {
             embeds: [
                 {
                     color: client.util.defaultEmbedColour,
-                    description: "**[Main Instance]**This instance of Matrix Bot is running on **lucaslah#9297**'s device. (Main instance)"
+                    description: "**[Main Instance]** This instance of Matrix Bot is running on **lucaslah#9297**'s device."
                 }
             ]
         });

@@ -1,5 +1,5 @@
 import { Collection } from "discord.js";
-import { version } from "../package.json";
+// import { version } from "../package.json";
 import { Update } from "./structures/Interfaces";
 
 const updates = new Collection<string, Update[]>();
@@ -11,7 +11,7 @@ export class Changelogs {
 
     public constructor() {
         this.updates = updates.get("updates");
-        this.version = version;
+        // this.version = version;
     };
 
     public insert(update: Update): void {

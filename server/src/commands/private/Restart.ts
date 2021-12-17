@@ -28,20 +28,35 @@ export default class UpdateCommand extends Command {
         });
     };
 
-    public async exec(client: MatrixClient, message: Message, _args: string[], _Discord: typeof import("discord.js")): Promise<ChildProcess> {
-        return message.channel.send("Restarting...")
-            .then(() => {
-                client.destroy();
-            })
-            .then(() => {
-                return exec("cd .. && tsc", async (error, stdout, stderr) => {
-                    await client.login(configOptions.token)
-                        .then(() => {
-                            if (error) return message.channel.send(`\`\`\`xl\n${error}\`\`\``);
-                            if (stderr) return message.channel.send(`\`\`\`xl\n${stderr}\`\`\``);
-                            return message.channel.send(`\`\`\`xl\n${stdout}\`\`\``);
-                        });
-                });
-            });
+    public async exec(client: MatrixClient, message: Message, _args: string[], _Discord: typeof import("discord.js")): Promise<void | Message> {
+        exec("cd .. && tsc", async (error, stdout, stderr) => {
+            if (error) return message.channel.send(`\`\`\`xl\n${error}\`\`\``);
+            if (stderr) return message.channel.send(`\`\`\`xl\n${stderr}\`\`\``);
+            message.channel.send(`\`\`\`xl\n${stdout}\`\`\``);
+        });
+        
+        const restartingMessage = await message.channel.send({
+            embeds: [
+                {
+                    color: client.util.defaultEmbedColour,
+                    description: `${client.util.emojis.loading} **[Warning]** Compiling changes and restarting client, please wait...`
+                }
+            ]
+        });
+
+        const channel = restartingMessage.channel;
+        
+        client.destroy();
+
+        client.login(configOptions.token);
+        const msg = await channel.messages.cache.get(restartingMessage.id);
+        return msg.edit({
+            embeds: [
+                {
+                    color: client.util.defaultEmbedColour,
+                    description: `**[Success]** Successfully compiled changes and restarted client.`
+                }
+            ]
+        });
     };
 };

@@ -39,21 +39,32 @@ class UpdateCommand extends Command_1.default {
     ;
     exec(client, message, _args, _Discord) {
         return __awaiter(this, void 0, void 0, function* () {
-            return message.channel.send("Restarting...")
-                .then(() => {
-                client.destroy();
-            })
-                .then(() => {
-                return (0, child_process_1.exec)("cd .. && tsc", (error, stdout, stderr) => __awaiter(this, void 0, void 0, function* () {
-                    yield client.login(Config_1.configOptions.token)
-                        .then(() => {
-                        if (error)
-                            return message.channel.send(`\`\`\`xl\n${error}\`\`\``);
-                        if (stderr)
-                            return message.channel.send(`\`\`\`xl\n${stderr}\`\`\``);
-                        return message.channel.send(`\`\`\`xl\n${stdout}\`\`\``);
-                    });
-                }));
+            (0, child_process_1.exec)("cd .. && tsc", (error, stdout, stderr) => __awaiter(this, void 0, void 0, function* () {
+                if (error)
+                    return message.channel.send(`\`\`\`xl\n${error}\`\`\``);
+                if (stderr)
+                    return message.channel.send(`\`\`\`xl\n${stderr}\`\`\``);
+                message.channel.send(`\`\`\`xl\n${stdout}\`\`\``);
+            }));
+            const restartingMessage = yield message.channel.send({
+                embeds: [
+                    {
+                        color: client.util.defaultEmbedColour,
+                        description: `${client.util.emojis.loading} **[Warning]** Compiling changes and restarting client, please wait...`
+                    }
+                ]
+            });
+            const channel = restartingMessage.channel;
+            client.destroy();
+            client.login(Config_1.configOptions.token);
+            const msg = yield channel.messages.cache.get(restartingMessage.id);
+            return msg.edit({
+                embeds: [
+                    {
+                        color: client.util.defaultEmbedColour,
+                        description: `${client.util.emojis.online} **[Success]** Successfully compiled changes and restarted client.`
+                    }
+                ]
             });
         });
     }

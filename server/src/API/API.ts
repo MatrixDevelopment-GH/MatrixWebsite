@@ -24,7 +24,7 @@ export default class API {
         this.server.use(express.json());
         this.server.use(cors({
             credentials: true,
-            origin: ["https://matrixdev.xyz"]
+            origin: ["https://matrixdev.xyz", "https://stone.cssudii.tk"]
         }));
 
         this.server.use((_req: Request, res: Response, next) => {

@@ -1,2 +1,6 @@
 v2.0.0
- - Created commits log
+54ba27c Create commits.txt - Ascendus
+148875d Merge branch 'main' of https://github.com/Ascen... - Ascendus
+52671d8 Added discordjs link NPM scripts - Ascendus
+b59597a Added suggestion reactions - Ascendus
+e8d436f Added purge command - Ascendus

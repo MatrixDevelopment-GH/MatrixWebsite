@@ -19,7 +19,8 @@ class MatrixUtil {
             "Configuration": "The configuration module contains commands used for setting/editing server preferences for the bot, and only users with the \`Manage Server\` permission have access to these commands.",
             "Image": "The image module allows you to spice things up, equipped with various fun image tools that allow you to create memes and edit profile pictures.",
             "Moderation": "The moderation module contains moderator-exclusive commands for enforcing the rules within the server.",
-            "Utility": "The utility module contains commands equipped with several useful features to make things easier for users."
+            "Utility": "The utility module contains commands equipped with several useful features to make things easier for users.",
+            "Private": "The private module contains command exclusive to the developers, granting them access to developer features to improve development."
         };
     }
     ;

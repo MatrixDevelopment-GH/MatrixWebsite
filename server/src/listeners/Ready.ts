@@ -22,12 +22,6 @@ export default class ReadyListener extends Listener {
                 "invisible": "Offline"
             };
 
-            const platforms = {
-                "web": "Browser",
-                "mobile": "Mobile",
-                "desktop": "Desktop App"
-            };
-
             console.log(`${client.util.getTime()} | [ discord.js ] discord.js Version: ${version}`);
             client.user.setPresence({
                 activities: [

@@ -1,5 +1,5 @@
 import { time } from "@discordjs/builders";
-import { GuildChannel, GuildMember, TextChannel } from "discord.js";
+import { GuildChannel, GuildMember, Message, TextChannel } from "discord.js";
 
 import MatrixClient from "../client/Client";
 import Listener from "../structures/Listener";
@@ -13,7 +13,7 @@ export default class GuildMemberRemoveListener extends Listener {
         });
     };
 
-    public async exec(client: MatrixClient, member: GuildMember): Promise<void> {
+    public async exec(client: MatrixClient, member: GuildMember): Promise<Message | void> {
         try {
             const allMembers: GuildChannel = member.guild.channels.cache.get("821463761214242867") as GuildChannel;
             const members: GuildChannel = member.guild.channels.cache.get("821463764615561247") as GuildChannel;
@@ -49,7 +49,7 @@ export default class GuildMemberRemoveListener extends Listener {
                 ]
             });
 
-            logging.send({
+            return logging.send({
                 embeds: [
                     {
                         color: client.util.defaultEmbedColour,

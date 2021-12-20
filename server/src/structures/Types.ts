@@ -1,3 +1,15 @@
+import Command from "./Command";
+import MatrixClient from "../client/Client";
+
+import { Message, MessageCollectorOptions } from "discord.js";
+
+export type ArgumentOptions = MessageCollectorOptions & {
+    client: MatrixClient;
+    command: Command;
+    errorMessage: string;
+    message: Message;
+};
+
 export type ActionType = "mute" | "tempmute" | "warn" | "kick" | "ban" | "tempban";
 export type CommandChannel = "guild" | "dm" | "all";
 export type DefaultOptions = "true" | "false";

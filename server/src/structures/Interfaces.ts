@@ -1,5 +1,5 @@
 import { CommandChannel, ListenerType } from "./Types";
-import { Message, MessageAttachment, PermissionString, TextBasedChannels, User, WebhookClient } from "discord.js";
+import { Message, PermissionString, TextBasedChannels, User, WebhookClient } from "discord.js";
 
 import Command from "../structures/Command";
 import MatrixClient from "../client/Client";

@@ -2,6 +2,7 @@ import { API, ClientWebhooks, EditSnipe, Snipe } from "../structures/Interfaces"
 import { Client, Collection, Message, Role, WebhookClient } from "discord.js";
 import { Connection, Repository } from "typeorm";
 
+import Changelogs from "../structures/Changelog";
 import Command from "../structures/Command";
 import CommandHandler from "../handlers/CommandHandler";
 import Configuration from "../structures/Configuration";
@@ -15,6 +16,7 @@ import { join } from "path";
 
 export default class MatrixClient extends Client {
     public _api: API;
+    public changeLogs: Changelogs;
     public commandHandler: CommandHandler;
     public config: Configuration;
     public db: Connection;
@@ -62,6 +64,7 @@ export default class MatrixClient extends Client {
             }
         });
 
+        this.changeLogs = new Changelogs();
         this.util = new Utilities(this);
         this.db = Database.get(this.config.databaseName);
         this.editSnipes = new Collection<string, EditSnipe[]>();

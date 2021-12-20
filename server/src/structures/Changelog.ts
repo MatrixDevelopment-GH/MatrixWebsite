@@ -1,22 +1,21 @@
 import { Collection } from "discord.js";
-// import { version } from "../package.json";
-import { Update } from "./structures/Interfaces";
+import { Update } from "./Interfaces";
 
 const updates = new Collection<string, Update[]>();
 if (!updates.get("updates")) updates.set("updates", []);
 
-export class Changelogs {
+export default class Changelogs {
     public updates: Update[];
     public version: string;
 
     public constructor() {
         this.updates = updates.get("updates");
-        // this.version = version;
+        this.version = "2.0.0";
     };
 
     public insert(update: Update): void {
         this.updates.push(update);
-        updates.set("updates", this.updates);
+        updates.set("updates", this.updates);   
     };
 
     public delete(query: string): void {

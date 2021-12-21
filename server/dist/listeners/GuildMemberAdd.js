@@ -60,7 +60,7 @@ class GuildMemberAddListener extends Listener_1.default {
                 return logging.send({
                     embeds: [
                         {
-                            color: client.util.defaultEmbedColour,
+                            color: "GREEN",
                             author: {
                                 name: `${member.user.tag} (${member.id})`,
                                 iconURL: member.user.displayAvatarURL({ dynamic: true })

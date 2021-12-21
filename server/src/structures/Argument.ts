@@ -68,7 +68,10 @@ export default class Argument {
 
                         return collector.stop();
                     } else {
-                        await this.exec(m);
+                        await this.exec(m)
+                            .then(() => {
+                                return collector.stop();
+                            });
                     };
                 });
 
@@ -83,10 +86,12 @@ export default class Argument {
                             ]
                         });
                     };
+
+                    return collector.stop();
                 });
             })
             .catch(error => {
-                console.error(error);
+                console.error(`${this.client.util.getTime()} | [ MatrixClient ] ${error.stack}`);
                 return this.message.reply({
                     embeds: [
                         {

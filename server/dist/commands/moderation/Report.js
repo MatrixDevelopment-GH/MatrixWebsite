@@ -51,6 +51,9 @@ class ReportCommand extends Command_1.default {
                 commandArguments.forEach((argument) => {
                     reasonArguments.push(argument);
                 });
+                let member;
+                let reason = commandArguments.join(" ");
+                const reportChannel = message.guild.channels.cache.get("862529550495645766");
                 const memberArgument = new Argument_1.default({
                     client: client,
                     command: this,
@@ -58,12 +61,9 @@ class ReportCommand extends Command_1.default {
                     errorMessage: `${message.author.tag}, please provide a server member to report.`,
                     filter: (msg) => msg.author.id === message.author.id,
                     message: message,
-                    idle: 10000,
-                    time: 10000,
+                    idle: 15000,
+                    time: 15000,
                 });
-                let member;
-                const reportChannel = message.guild.channels.cache.get("862529550495645766");
-                let reason = commandArguments.join(" ");
                 const reasonArgument = new Argument_1.default({
                     client: client,
                     command: this,
@@ -71,8 +71,8 @@ class ReportCommand extends Command_1.default {
                     errorMessage: `${message.author.tag}, please provide a reason for warning this user.`,
                     filter: (msg) => msg.author.id === message.author.id,
                     message: message,
-                    idle: 10000,
-                    time: 10000,
+                    idle: 15000,
+                    time: 15000,
                 });
                 reasonArgument.exec = (collected) => __awaiter(this, void 0, void 0, function* () {
                     reason = collected.content;

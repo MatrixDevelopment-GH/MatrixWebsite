@@ -58,6 +58,7 @@ class Argument {
                         message.reply({
                             embeds: [
                                 {
+                                    color: this.client.util.defaultEmbedColour,
                                     description: `**Successfully cancelled the command prompt for the \`${this.command.id}\` command.**`
                                 }
                             ]
@@ -65,7 +66,10 @@ class Argument {
                         return collector.stop();
                     }
                     else {
-                        yield this.exec(m);
+                        yield this.exec(m)
+                            .then(() => {
+                            return collector.stop();
+                        });
                     }
                     ;
                 }));
@@ -81,10 +85,11 @@ class Argument {
                         });
                     }
                     ;
+                    return collector.stop();
                 }));
             }))
                 .catch(error => {
-                console.error(error);
+                console.error(`${this.client.util.getTime()} | [ MatrixClient ] ${error.stack}`);
                 return this.message.reply({
                     embeds: [
                         {

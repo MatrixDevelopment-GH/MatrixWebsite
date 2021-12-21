@@ -12,6 +12,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
+const builders_1 = require("@discordjs/builders");
 const Listener_1 = __importDefault(require("../structures/Listener"));
 class VoiceStateUpdateListener extends Listener_1.default {
     constructor() {
@@ -25,18 +26,40 @@ class VoiceStateUpdateListener extends Listener_1.default {
     exec(client, oldState, newState) {
         return __awaiter(this, void 0, void 0, function* () {
             try {
-                const logging = newState.guild.channels.cache.get("762678495733219398");
-                if (newState.member) {
+                const logging = oldState.guild.channels.cache.get("762678495733219398") || newState.guild.channels.cache.get("762678495733219398");
+                if (newState.member.voice.channel) {
                     return logging.send({
                         embeds: [
-                            {}
+                            {
+                                color: "GREEN",
+                                author: {
+                                    name: `${newState.member.user.tag} (${newState.member.id})`,
+                                    iconURL: newState.member.displayAvatarURL({ dynamic: true })
+                                },
+                                title: "Member joined voice channel",
+                                thumbnail: {
+                                    url: newState.member.displayAvatarURL({ dynamic: true })
+                                },
+                                description: `${newState.member} **joined** the ${newState.channel} voice channel at ${(0, builders_1.time)(new Date(), "T")}.`
+                            }
                         ]
                     });
                 }
-                else if (!newState.member) {
+                else if (!newState.member.voice.channel) {
                     return logging.send({
                         embeds: [
-                            {}
+                            {
+                                color: "RED",
+                                author: {
+                                    name: `${newState.member.user.tag} (${newState.member.id})`,
+                                    iconURL: newState.member.displayAvatarURL({ dynamic: true })
+                                },
+                                title: "Member left voice channel",
+                                thumbnail: {
+                                    url: newState.member.displayAvatarURL({ dynamic: true })
+                                },
+                                description: `${newState.member} **left** the ${oldState.channel} voice channel at ${(0, builders_1.time)(new Date(), "T")}.`
+                            }
                         ]
                     });
                 }

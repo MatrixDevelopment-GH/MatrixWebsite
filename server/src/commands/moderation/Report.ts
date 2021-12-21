@@ -43,25 +43,20 @@ export default class ReportCommand extends Command {
                 reasonArguments.push(argument);
             });
 
-            let member: GuildMember = message.mentions.members.first() || message.guild.members.cache.find(m => m.user.username.toLowerCase().includes(args[1].toLowerCase())) || message.guild.members.cache.find(m => m.user.id === args[1]) || message.guild.members.cache.find(m => m.user.tag.toLowerCase().includes(args[1].toLowerCase()));
-            let reason: string = commandArguments.join(" ");
-            const reportChannel: TextChannel = message.guild.channels.cache.get("862529550495645766") as TextChannel;
-
             const memberArgument: Argument = new Argument({
                 client: client,
                 command: this,
                 dispose: true,
-                errorMessage: `${message.author.tag}, please provide a server member to report..`,
+                errorMessage: `${message.author.tag}, please provide a server member to report.`,
                 filter: (msg: Message) => msg.author.id === message.author.id,
                 message: message,
                 idle: 10000,
                 time: 10000,
             });
 
-            memberArgument.exec = async (collected: Message) => {
-                let collectedMember = collected.mentions.members.first() || message.guild.members.cache.find(m => m.user.username.toLowerCase().includes(collected.content.toLowerCase())) || message.guild.members.cache.find(m => m.user.id === collected.content) || message.guild.members.cache.find(m => m.user.tag.toLowerCase().includes(collected.content.toLowerCase()));
-                member = collectedMember;
-            };
+            let member: GuildMember;
+            const reportChannel: TextChannel = message.guild.channels.cache.get("862529550495645766") as TextChannel;
+            let reason: string = commandArguments.join(" ");
 
             const reasonArgument: Argument = new Argument({
                 client: client,
@@ -79,12 +74,25 @@ export default class ReportCommand extends Command {
                 return this.sendReport(client, message, reportChannel, member, reason);
             };
 
-            if (!args[1]) {
+            memberArgument.exec = async (collected: Message) => {
+                let collectedMember = collected.mentions.members.first() || message.guild.members.cache.find(m => m.user.username.toLowerCase().includes(collected.content.toLowerCase())) || message.guild.members.cache.find(m => m.user.id === collected.content) || message.guild.members.cache.find(m => m.user.tag.toLowerCase().includes(collected.content.toLowerCase()));
+                member = collectedMember;
+
                 await reasonArgument.start();
+            };
+
+            if (!args[1]) {
+                return memberArgument.start();
+            }
+
+            member = message.mentions.members.first() || message.guild.members.cache.find(m => m.user.username.toLowerCase().includes(args[1].toLowerCase())) || message.guild.members.cache.find(m => m.user.id === args[1]) || message.guild.members.cache.find(m => m.user.tag.toLowerCase().includes(args[1].toLowerCase()));
+
+            if (!args[1]) {
+                await memberArgument.start();
             } else if (!reason || !commandArguments[2]) {
                 await reasonArgument.start();
             } else {
-
+                await this.sendReport(client, message, reportChannel, member, reason);
             };
         } catch (error) {
             return console.log(`${client.util.getTime()} | [ MatrixClient ] ${error.stack}`);

@@ -60,6 +60,7 @@ export default class Argument {
                         message.reply({
                             embeds: [
                                 {
+                                    color: this.client.util.defaultEmbedColour,
                                     description: `**Successfully cancelled the command prompt for the \`${this.command.id}\` command.**`
                                 }
                             ]

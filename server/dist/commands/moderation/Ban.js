@@ -92,7 +92,7 @@ class BanCommand extends Command_1.default {
                                             name: `${message.guild.name} - Server Ban (Case ID ${caseID})`,
                                             iconURL: message.guild.iconURL({ dynamic: true })
                                         },
-                                        description: `You were banned by **${message.author.tag}** at ${(0, builders_1.time)(new Date())}.`,
+                                        description: `You were banned by **${message.author.tag}** at ${(0, builders_1.time)(new Date(), "T")}.`,
                                         fields: [
                                             { name: "Responsible Moderator", value: `${message.author}`, inline: true },
                                             { name: "Reason", value: reason || "No reason was provided.", inline: true }
@@ -114,7 +114,7 @@ class BanCommand extends Command_1.default {
                                                 /*thumbnail: {
                                                     url: member.user.displayAvatarURL({ dynamic: true })
                                                 },*/
-                                                description: `${member.user.tag} (\`${member.id}\`) was banned by ${message.author.username} at ${(0, builders_1.time)(new Date())}.`,
+                                                description: `${member.user.tag} (\`${member.id}\`) was banned by ${message.author.username} at ${(0, builders_1.time)(new Date(), "T")}.`,
                                                 fields: [
                                                     { name: "User", value: `${member.user}`, inline: true },
                                                     { name: "Responsible Moderator", value: `${message.author}`, inline: true },
@@ -134,7 +134,7 @@ class BanCommand extends Command_1.default {
                                                 /*thumbnail: {
                                                     url: member.user.displayAvatarURL({ dynamic: true })
                                                 },*/
-                                                description: `${member.user.tag} (\`${member.id}\`) was banned by ${message.author.username} at ${(0, builders_1.time)(new Date())}.`,
+                                                description: `${member.user.tag} (\`${member.id}\`) was banned by ${message.author.username} at ${(0, builders_1.time)(new Date(), "T")}.`,
                                                 fields: [
                                                     { name: "User", value: `${member.user}`, inline: true },
                                                     { name: "Responsible Moderator", value: `${message.author}`, inline: true },

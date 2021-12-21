@@ -53,7 +53,7 @@ class GuildMemberAddListener extends Listener_1.default {
                             thumbnail: {
                                 url: member.user.displayAvatarURL({ dynamic: true })
                             },
-                            description: `${member.user} joined **${member.guild.name}** at ${(0, builders_1.time)(member.joinedAt)} and is the **${(yield member.guild.members.fetch()).size}${client.util.getDateSuffix((yield member.guild.members.fetch()).size)}** member to join. This account was created at ${(0, builders_1.time)(member.user.createdAt)}`
+                            description: `${member.user} joined **${member.guild.name}** at ${(0, builders_1.time)(member.joinedAt, "T")} and is the **${(yield member.guild.members.fetch()).size}${client.util.getDateSuffix((yield member.guild.members.fetch()).size)}** member to join. This account was created ${(0, builders_1.time)(member.user.createdAt, "R")}`
                         }
                     ]
                 });
@@ -68,7 +68,7 @@ class GuildMemberAddListener extends Listener_1.default {
                             thumbnail: {
                                 url: member.user.displayAvatarURL({ dynamic: true })
                             },
-                            description: `${member.user} joined **${member.guild.name}** at ${(0, builders_1.time)(member.joinedAt)} and is the **${(yield member.guild.members.fetch()).size}${client.util.getDateSuffix((yield member.guild.members.fetch()).size)}** member to join. This account was created at ${(0, builders_1.time)(member.user.createdAt)}`
+                            description: `${member.user} joined **${member.guild.name}** at ${(0, builders_1.time)(member.joinedAt, "T")} and is the **${(yield member.guild.members.fetch()).size}${client.util.getDateSuffix((yield member.guild.members.fetch()).size)}** member to join. This account was created ${(0, builders_1.time)(member.user.createdAt, "R")}`
                         }
                     ]
                 });

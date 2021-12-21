@@ -115,16 +115,16 @@ class ReportCommand extends Command_1.default {
                             name: `New report for ${member.user.tag}`,
                             iconURL: member.user.displayAvatarURL({ dynamic: true })
                         },
-                        description: `${member} was reported by ${message.author} at ${(0, builders_1.time)(new Date())}. [Click here](${message.url}) to jump to the message which was sent from ${message.channel}. The reason for the report was **${reason}**`,
+                        description: `${member} was reported by ${message.author} at ${(0, builders_1.time)(new Date(), "T")}. [Click here](${message.url}) to jump to the message which was sent from ${message.channel}. The reason for the report was **${reason}**`,
                         fields: [
                             {
                                 name: "User Information",
-                                value: `**Username:** ${message.author.tag}\n**Joined At:** ${(0, builders_1.time)(message.member.joinedAt)}\n**Created At:** ${(0, builders_1.time)(message.author.createdAt)}`,
+                                value: `**Username:** ${message.author.tag}\n**Joined:** ${(0, builders_1.time)(message.member.joinedAt, "R")}\n**Created:** ${(0, builders_1.time)(message.author.createdAt, "R")}`,
                                 inline: true
                             },
                             {
                                 name: "Reported User Information",
-                                value: `**Username:** ${member.user.tag}\n**Joined At:** ${(0, builders_1.time)(member.joinedAt)}\n**Created At:** ${(0, builders_1.time)(member.user.createdAt)}`,
+                                value: `**Username:** ${member.user.tag}\n**Joined:** ${(0, builders_1.time)(member.joinedAt, "R")}\n**Created:** ${(0, builders_1.time)(member.user.createdAt, "R")}`,
                                 inline: true
                             }
                         ]

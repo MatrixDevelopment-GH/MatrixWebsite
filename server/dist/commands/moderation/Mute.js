@@ -92,7 +92,7 @@ class MuteCommand extends Command_1.default {
                         moderatorID: message.author.id,
                         userID: member.id,
                         reason: reason ? reason : "No reason was provided.",
-                        timestamp: (0, builders_1.time)(new Date()),
+                        timestamp: (0, builders_1.time)(new Date(), "T"),
                         type: "mute",
                         active: "true"
                     }).then(() => __awaiter(this, void 0, void 0, function* () {
@@ -109,7 +109,7 @@ class MuteCommand extends Command_1.default {
                                             name: `${message.guild.name} - Server Mute (Case ID ${caseID})`,
                                             iconURL: message.guild.iconURL({ dynamic: true })
                                         },
-                                        description: `You were muted by **${message.author.tag}** at ${(0, builders_1.time)(new Date())}. This is your **${moderationCases.length === 0 ? 1 : moderationCases.length}${client.util.getDateSuffix(moderationCases.length === 0 ? 1 : moderationCases.length)}** mute case.`,
+                                        description: `You were muted by **${message.author.tag}** at ${(0, builders_1.time)(new Date(), "T")}. This is your **${moderationCases.length === 0 ? 1 : moderationCases.length}${client.util.getDateSuffix(moderationCases.length === 0 ? 1 : moderationCases.length)}** mute case.`,
                                         fields: [
                                             { name: "Responsible Moderator", value: `${message.author}`, inline: true },
                                             { name: "Reason", value: reason || "No reason was provided.", inline: true }
@@ -129,7 +129,7 @@ class MuteCommand extends Command_1.default {
                                     /*thumbnail: {
                                         url: member.user.displayAvatarURL({ dynamic: true })
                                     },*/
-                                    description: `${member.user.tag} (\`${member.id}\`) was muted by ${message.author.username} at ${(0, builders_1.time)(new Date())}. This is their **${moderationCases.length === 0 ? 1 : moderationCases.length}${client.util.getDateSuffix(moderationCases.length === 0 ? 1 : moderationCases.length)}** mute case.`,
+                                    description: `${member.user.tag} (\`${member.id}\`) was muted by ${message.author.username} at ${(0, builders_1.time)(new Date(), "T")}. This is their **${moderationCases.length === 0 ? 1 : moderationCases.length}${client.util.getDateSuffix(moderationCases.length === 0 ? 1 : moderationCases.length)}** mute case.`,
                                     fields: [
                                         { name: "User", value: `${member.user}`, inline: true },
                                         { name: "Responsible Moderator", value: `${message.author}`, inline: true },
@@ -149,7 +149,7 @@ class MuteCommand extends Command_1.default {
                                     /*thumbnail: {
                                         url: member.user.displayAvatarURL({ dynamic: true })
                                     },*/
-                                    description: `${member.user.tag} (\`${member.id}\`) was muted by ${message.author.username} at ${(0, builders_1.time)(new Date())}. This is their **${moderationCases.length === 0 ? 1 : moderationCases.length}${client.util.getDateSuffix(moderationCases.length === 0 ? 1 : moderationCases.length)}** moderation case.`,
+                                    description: `${member.user.tag} (\`${member.id}\`) was muted by ${message.author.username} at ${(0, builders_1.time)(new Date(), "T")}. This is their **${moderationCases.length === 0 ? 1 : moderationCases.length}${client.util.getDateSuffix(moderationCases.length === 0 ? 1 : moderationCases.length)}** moderation case.`,
                                     fields: [
                                         { name: "User", value: `${member.user}`, inline: true },
                                         { name: "Responsible Moderator", value: `${message.author}`, inline: true },

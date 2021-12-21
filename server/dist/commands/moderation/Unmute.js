@@ -102,7 +102,7 @@ class UnmuteCommand extends Command_1.default {
                                 /*thumbnail: {
                                     url: member.user.displayAvatarURL({ dynamic: true })
                                 },*/
-                                description: `${member.user.tag} (\`${member.id}\`) was unmuted by ${message.author.username} at ${(0, builders_1.time)(new Date())}`,
+                                description: `${member.user.tag} (\`${member.id}\`) was unmuted by ${message.author.username} at ${(0, builders_1.time)(new Date(), "T")}`,
                                 fields: [
                                     { name: "User", value: `${member.user}`, inline: true },
                                     { name: "Responsible Moderator", value: `${message.author}`, inline: true }
@@ -121,7 +121,7 @@ class UnmuteCommand extends Command_1.default {
                                 /*thumbnail: {
                                     url: member.user.displayAvatarURL({ dynamic: true })
                                 },*/
-                                description: `${member.user.tag} (\`${member.id}\`) was unmuted by ${message.author.username} at ${(0, builders_1.time)(new Date())}`,
+                                description: `${member.user.tag} (\`${member.id}\`) was unmuted by ${message.author.username} at ${(0, builders_1.time)(new Date(), "T")}`,
                                 fields: [
                                     { name: "User", value: `${member.user}`, inline: true },
                                     { name: "Responsible Moderator", value: `${message.author}`, inline: true }

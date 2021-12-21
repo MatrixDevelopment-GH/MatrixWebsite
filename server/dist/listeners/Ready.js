@@ -33,11 +33,6 @@ class ReadyListener extends Listener_1.default {
                     "dnd": "Do Not Disturb",
                     "invisible": "Offline"
                 };
-                const platforms = {
-                    "web": "Browser",
-                    "mobile": "Mobile",
-                    "desktop": "Desktop App"
-                };
                 console.log(`${client.util.getTime()} | [ discord.js ] discord.js Version: ${discord_js_1.version}`);
                 client.user.setPresence({
                     activities: [

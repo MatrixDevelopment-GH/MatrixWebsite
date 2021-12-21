@@ -30,7 +30,7 @@ export default class Argument {
         this.time = options.time;
     };
 
-    public async exec()  {
+    public async exec(collected: Message) {
         throw new MatrixError("NOT_IMPLEMENTED", this.client, this.constructor.name, this.exec.name);
     };
 
@@ -67,7 +67,7 @@ export default class Argument {
 
                         return collector.stop();
                     } else {
-                        await this.exec();
+                        await this.exec(m);
                     };
                 });
 
@@ -82,6 +82,17 @@ export default class Argument {
                             ]
                         });
                     };
+                });
+            })
+            .catch(error => {
+                console.error(error);
+                return this.message.reply({
+                    embeds: [
+                        {
+                            color: this.client.util.defaultEmbedColour,
+                            description: "**Whoops!** Looks like an unexpected error occurred. Please try again later."
+                        }
+                    ]
                 });
             });
     };

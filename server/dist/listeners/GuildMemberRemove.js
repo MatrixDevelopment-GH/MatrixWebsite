@@ -57,7 +57,7 @@ class GuildMemberRemoveListener extends Listener_1.default {
                         }
                     ]
                 });
-                logging.send({
+                return logging.send({
                     embeds: [
                         {
                             color: client.util.defaultEmbedColour,

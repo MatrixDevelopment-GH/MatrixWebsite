@@ -36,7 +36,7 @@ export default class GuildMemberAddListener extends Listener {
             lobby.send({
                 embeds: [
                     {
-                        color: client.util.defaultEmbedColour,
+                        color: "GREEN",
                         author: {
                             name: `${member.user.tag} (${member.id})`,
                             iconURL: member.user.displayAvatarURL({ dynamic: true })

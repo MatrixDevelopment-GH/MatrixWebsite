@@ -1,5 +1,6 @@
 import { GuildMember, Message, TextChannel } from "discord.js";
 
+import Argument from "../../structures/Argument";
 import Command from "../../structures/Command";
 import MatrixClient from "../../client/Client";
 
@@ -33,15 +34,6 @@ export default class ReportCommand extends Command {
 
     public async exec(client: MatrixClient, message: Message, args: string[], Discord: typeof import("discord.js")) {
         try {
-            if (!args[1]) return message.reply({
-                embeds: [
-                    {
-                        color: client.util.defaultEmbedColour,
-                        description: "The provided member was unable to be resolved. Please try again."
-                    }
-                ]
-            });
-
             const reasonArguments: string[] = [];
             const commandArguments: string[] = args;
             delete commandArguments[0];
@@ -51,56 +43,87 @@ export default class ReportCommand extends Command {
                 reasonArguments.push(argument);
             });
 
-            const member: GuildMember = message.mentions.members.first() || message.guild.members.cache.find(m => m.user.username.toLowerCase().includes(args[1].toLowerCase())) || message.guild.members.cache.find(m => m.user.id === args[1]) || message.guild.members.cache.find(m => m.user.tag.toLowerCase().includes(args[1].toLowerCase()));
-            const reason: string = commandArguments.join(" ");
+            let member: GuildMember = message.mentions.members.first() || message.guild.members.cache.find(m => m.user.username.toLowerCase().includes(args[1].toLowerCase())) || message.guild.members.cache.find(m => m.user.id === args[1]) || message.guild.members.cache.find(m => m.user.tag.toLowerCase().includes(args[1].toLowerCase()));
+            let reason: string = commandArguments.join(" ");
             const reportChannel: TextChannel = message.guild.channels.cache.get("862529550495645766") as TextChannel;
 
-            if (!reason || !commandArguments[2]) { 
-                return message.reply({
-                    embeds: [
-                        {
-                            color: client.util.defaultEmbedColour,
-                            description: "You cannot report a user without a valid reason. Please provide a reason."
-                        }
-                    ]
-                });
+            const memberArgument: Argument = new Argument({
+                client: client,
+                command: this,
+                dispose: true,
+                errorMessage: `${message.author.tag}, please provide a server member to report..`,
+                filter: (msg: Message) => msg.author.id === message.author.id,
+                message: message,
+                idle: 10000,
+                time: 10000,
+            });
+
+            memberArgument.exec = async (collected: Message) => {
+                let collectedMember = collected.mentions.members.first() || message.guild.members.cache.find(m => m.user.username.toLowerCase().includes(collected.content.toLowerCase())) || message.guild.members.cache.find(m => m.user.id === collected.content) || message.guild.members.cache.find(m => m.user.tag.toLowerCase().includes(collected.content.toLowerCase()));
+                member = collectedMember;
+            };
+
+            const reasonArgument: Argument = new Argument({
+                client: client,
+                command: this,
+                dispose: true,
+                errorMessage: `${message.author.tag}, please provide a reason for warning this user.`,
+                filter: (msg: Message) => msg.author.id === message.author.id,
+                message: message,
+                idle: 10000,
+                time: 10000,
+            });
+
+            reasonArgument.exec = async (collected: Message) => {
+                reason = collected.content;
+                return this.sendReport(client, message, reportChannel, member, reason);
+            };
+
+            if (!args[1]) {
+                await reasonArgument.start();
+            } else if (!reason || !commandArguments[2]) {
+                await reasonArgument.start();
             } else {
-                await reportChannel.send({
-                    embeds: [
-                        {
-                            color: "RED",
-                            author: {
-                                name: `New report for ${member.user.tag}`,
-                                iconURL: member.user.displayAvatarURL({ dynamic: true })
-                            },
-                            description: `${member} was reported by ${message.author} at ${time(new Date())}. [Click here](${message.url}) to jump to the message which was sent from ${message.channel}. The reason for the report was **${reason}**`,
-                            fields: [
-                                {
-                                    name: "User Information",
-                                    value: `**Username:** ${message.author.tag}\n**Joined At:** ${time(message.member.joinedAt)}\n**Created At:** ${time(message.author.createdAt)}`,
-                                    inline: true
-                                },
-                                {
-                                    name: "Reported User Information",
-                                    value: `**Username:** ${member.user.tag}\n**Joined At:** ${time(member.joinedAt)}\n**Created At:** ${time(member.user.createdAt)}`,
-                                    inline: true
-                                }
-                            ] 
-                        }
-                    ]
-                }).then(() => {
-                    return message.channel.send({
-                        embeds: [
-                            {
-                                color: client.util.defaultEmbedColour,
-                                description: `Successfully sent your report to the server moderators.`
-                            }
-                        ]
-                    })
-                });
+
             };
         } catch (error) {
             return console.log(`${client.util.getTime()} | [ MatrixClient ] ${error.stack}`);
         };
     };
+
+    public async sendReport(client: MatrixClient, message: Message, reportChannel: TextChannel, member: GuildMember, reason: string) {
+        await reportChannel.send({
+            embeds: [
+                {
+                    color: "RED",
+                    author: {
+                        name: `New report for ${member.user.tag}`,
+                        iconURL: member.user.displayAvatarURL({ dynamic: true })
+                    },
+                    description: `${member} was reported by ${message.author} at ${time(new Date())}. [Click here](${message.url}) to jump to the message which was sent from ${message.channel}. The reason for the report was **${reason}**`,
+                    fields: [
+                        {
+                            name: "User Information",
+                            value: `**Username:** ${message.author.tag}\n**Joined At:** ${time(message.member.joinedAt)}\n**Created At:** ${time(message.author.createdAt)}`,
+                            inline: true
+                        },
+                        {
+                            name: "Reported User Information",
+                            value: `**Username:** ${member.user.tag}\n**Joined At:** ${time(member.joinedAt)}\n**Created At:** ${time(member.user.createdAt)}`,
+                            inline: true
+                        }
+                    ]
+                }
+            ]
+        }).then(() => {
+            return message.channel.send({
+                embeds: [
+                    {
+                        color: client.util.defaultEmbedColour,
+                        description: `**Successfully sent your report to the server moderators.**`
+                    }
+                ]
+            })
+        });
+    }
 };

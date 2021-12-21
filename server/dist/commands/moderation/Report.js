@@ -12,6 +12,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
+const Argument_1 = __importDefault(require("../../structures/Argument"));
 const Command_1 = __importDefault(require("../../structures/Command"));
 const Config_1 = require("../../client/Config");
 const builders_1 = require("@discordjs/builders");
@@ -60,17 +61,56 @@ class ReportCommand extends Command_1.default {
                     reasonArguments.push(argument);
                 });
                 const member = message.mentions.members.first() || message.guild.members.cache.find(m => m.user.username.toLowerCase().includes(args[1].toLowerCase())) || message.guild.members.cache.find(m => m.user.id === args[1]) || message.guild.members.cache.find(m => m.user.tag.toLowerCase().includes(args[1].toLowerCase()));
-                const reason = commandArguments.join(" ");
+                let reason = commandArguments.join(" ");
                 const reportChannel = message.guild.channels.cache.get("862529550495645766");
-                if (!reason || !commandArguments[2]) {
-                    return message.reply({
+                const argument = new Argument_1.default({
+                    client: client,
+                    command: this,
+                    dispose: true,
+                    errorMessage: `${message.author.tag}, please provide a reason for warning this user.`,
+                    filter: (msg) => msg.author.id === message.author.id,
+                    message: message,
+                    idle: 10000,
+                    time: 10000,
+                });
+                argument.exec = (collected) => __awaiter(this, void 0, void 0, function* () {
+                    reason = collected.content;
+                    yield reportChannel.send({
                         embeds: [
                             {
-                                color: client.util.defaultEmbedColour,
-                                description: "You cannot report a user without a valid reason. Please provide a reason."
+                                color: "RED",
+                                author: {
+                                    name: `New report for ${member.user.tag}`,
+                                    iconURL: member.user.displayAvatarURL({ dynamic: true })
+                                },
+                                description: `${member} was reported by ${message.author} at ${(0, builders_1.time)(new Date())}. [Click here](${message.url}) to jump to the message which was sent from ${message.channel}. The reason for the report was **${reason}**`,
+                                fields: [
+                                    {
+                                        name: "User Information",
+                                        value: `**Username:** ${message.author.tag}\n**Joined At:** ${(0, builders_1.time)(message.member.joinedAt)}\n**Created At:** ${(0, builders_1.time)(message.author.createdAt)}`,
+                                        inline: true
+                                    },
+                                    {
+                                        name: "Reported User Information",
+                                        value: `**Username:** ${member.user.tag}\n**Joined At:** ${(0, builders_1.time)(member.joinedAt)}\n**Created At:** ${(0, builders_1.time)(member.user.createdAt)}`,
+                                        inline: true
+                                    }
+                                ]
                             }
                         ]
+                    }).then(() => {
+                        return message.channel.send({
+                            embeds: [
+                                {
+                                    color: client.util.defaultEmbedColour,
+                                    description: `**Successfully sent your report to the server moderators.**`
+                                }
+                            ]
+                        });
                     });
+                });
+                if (!reason || !commandArguments[2]) {
+                    return argument.start();
                 }
                 else {
                     yield reportChannel.send({
@@ -101,7 +141,7 @@ class ReportCommand extends Command_1.default {
                             embeds: [
                                 {
                                     color: client.util.defaultEmbedColour,
-                                    description: `Successfully sent your report to the server moderators.`
+                                    description: `**Successfully sent your report to the server moderators.**`
                                 }
                             ]
                         });

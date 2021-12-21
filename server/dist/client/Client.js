@@ -13,6 +13,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 const discord_js_1 = require("discord.js");
+const Changelog_1 = __importDefault(require("../structures/Changelog"));
 const CommandHandler_1 = __importDefault(require("../handlers/CommandHandler"));
 const Configuration_1 = __importDefault(require("../structures/Configuration"));
 const Database_1 = __importDefault(require("../structures/database/Database"));
@@ -56,6 +57,7 @@ class MatrixClient extends discord_js_1.Client {
                 botStatus: "https://discord.com/api/webhooks/896602529356468304/KhnflDEduyXjy3NgM3jBeCDnYVaZj3ye8pJh27ohaPho_1bQObW3jx4noy71YUKhGhpI"
             }
         });
+        this.changeLogs = new Changelog_1.default();
         this.util = new Utilities_1.default(this);
         this.db = Database_1.default.get(this.config.databaseName);
         this.editSnipes = new discord_js_1.Collection();

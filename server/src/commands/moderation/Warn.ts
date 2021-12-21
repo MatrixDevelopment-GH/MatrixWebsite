@@ -84,7 +84,7 @@ export default class WarnCommand extends Command {
                     moderatorID: message.author.id,
                     userID: member.id,
                     reason: reason ? reason : "No reason was provided.",
-                    timestamp: time(new Date()),
+                    timestamp: time(new Date(), "T"),
                     type: "warn",
                     active: "true"
                 }).then(async (): Promise<Message> => {
@@ -98,7 +98,7 @@ export default class WarnCommand extends Command {
                                             name: `${message.guild.name} - Server Warn (Case ID ${caseID})`,
                                             iconURL: message.guild.iconURL({ dynamic: true })
                                         },
-                                        description: `You were warned by **${message.author.tag}** at ${time(new Date())}. This is your **${moderationCases.length === 0 ? 1 : moderationCases.length}${client.util.getDateSuffix(moderationCases.length === 0 ? 1 : moderationCases.length)}** warn case.`,
+                                        description: `You were warned by **${message.author.tag}** at ${time(new Date(), "T")}. This is your **${moderationCases.length === 0 ? 1 : moderationCases.length}${client.util.getDateSuffix(moderationCases.length === 0 ? 1 : moderationCases.length)}** warn case.`,
                                         fields: [
                                             { name: "Responsible Moderator", value: `${message.author}`, inline: true },
                                             { name: "Reason", value: reason || "No reason was provided.", inline: true }
@@ -120,7 +120,7 @@ export default class WarnCommand extends Command {
                                 /*thumbnail: {
                                     url: member.user.displayAvatarURL({ dynamic: true })
                                 },*/
-                                description: `${member.user.tag} (\`${member.id}\`) was warned by ${message.author.username} at ${time(new Date())}. This is their **${moderationCases.length === 0 ? 1 : moderationCases.length}${client.util.getDateSuffix(moderationCases.length === 0 ? 1 : moderationCases.length)}** warn case.`,
+                                description: `${member.user.tag} (\`${member.id}\`) was warned by ${message.author.username} at ${time(new Date(), "T")}. This is their **${moderationCases.length === 0 ? 1 : moderationCases.length}${client.util.getDateSuffix(moderationCases.length === 0 ? 1 : moderationCases.length)}** warn case.`,
                                 fields: [
                                     { name: "User", value: `${member.user}`, inline: true },
                                     { name: "Responsible Moderator", value: `${message.author}`, inline: true },
@@ -141,7 +141,7 @@ export default class WarnCommand extends Command {
                                 /*thumbnail: {
                                     url: member.user.displayAvatarURL({ dynamic: true })
                                 },*/
-                                description: `${member.user.tag} (\`${member.id}\`) was warned by ${message.author.username} at ${time(new Date())}. This is their **${moderationCases.length === 0 ? 1 : moderationCases.length}${client.util.getDateSuffix(moderationCases.length === 0 ? 1 : moderationCases.length)}** warn case.`,
+                                description: `${member.user.tag} (\`${member.id}\`) was warned by ${message.author.username} at ${time(new Date(), "T")}. This is their **${moderationCases.length === 0 ? 1 : moderationCases.length}${client.util.getDateSuffix(moderationCases.length === 0 ? 1 : moderationCases.length)}** warn case.`,
                                 fields: [
                                     { name: "User", value: `${member.user}`, inline: true },
                                     { name: "Responsible Moderator", value: `${message.author}`, inline: true },

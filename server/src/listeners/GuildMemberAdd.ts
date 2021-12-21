@@ -44,7 +44,7 @@ export default class GuildMemberAddListener extends Listener {
                         thumbnail: {
                             url: member.user.displayAvatarURL({ dynamic: true })
                         },
-                        description: `${member.user} joined **${member.guild.name}** at ${time(member.joinedAt)} and is the **${(await member.guild.members.fetch()).size}${client.util.getDateSuffix((await member.guild.members.fetch()).size)}** member to join. This account was created at ${time(member.user.createdAt)}`
+                        description: `${member.user} joined **${member.guild.name}** at ${time(member.joinedAt, "T")} and is the **${(await member.guild.members.fetch()).size}${client.util.getDateSuffix((await member.guild.members.fetch()).size)}** member to join. This account was created ${time(member.user.createdAt, "R")}`
                     }
                 ]
             });
@@ -60,7 +60,7 @@ export default class GuildMemberAddListener extends Listener {
                         thumbnail: {
                             url: member.user.displayAvatarURL({ dynamic: true })
                         },
-                        description: `${member.user} joined **${member.guild.name}** at ${time(member.joinedAt)} and is the **${(await member.guild.members.fetch()).size}${client.util.getDateSuffix((await member.guild.members.fetch()).size)}** member to join. This account was created at ${time(member.user.createdAt)}`
+                        description: `${member.user} joined **${member.guild.name}** at ${time(member.joinedAt, "T")} and is the **${(await member.guild.members.fetch()).size}${client.util.getDateSuffix((await member.guild.members.fetch()).size)}** member to join. This account was created ${time(member.user.createdAt, "R")}`
                     }
                 ]
             });

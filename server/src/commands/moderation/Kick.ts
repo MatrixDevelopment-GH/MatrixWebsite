@@ -86,7 +86,7 @@ export default class KickCommand extends Command {
                                             name: `${message.guild.name} - Server Kick (Case ID ${caseID})`,
                                             iconURL: message.guild.iconURL({ dynamic: true })
                                         },
-                                        description: `You were kicked by **${message.author.tag}** at ${time(new Date())}.`,
+                                        description: `You were kicked by **${message.author.tag}** at ${time(new Date(), "T")}.`,
                                         fields: [
                                             { name: "Responsible Moderator", value: `${message.author}`, inline: true },
                                             { name: "Reason", value: reason || "No reason was provided.", inline: true }
@@ -106,7 +106,7 @@ export default class KickCommand extends Command {
                                                 /*thumbnail: {
                                                     url: member.user.displayAvatarURL({ dynamic: true })
                                                 },*/
-                                                description: `${member.user.tag} (\`${member.id}\`) was kicked by ${message.author.username} at ${time(new Date())}.`,
+                                                description: `${member.user.tag} (\`${member.id}\`) was kicked by ${message.author.username} at ${time(new Date(), "T")}.`,
                                                 fields: [
                                                     { name: "User", value: `${member.user}`, inline: true },
                                                     { name: "Responsible Moderator", value: `${message.author}`, inline: true },
@@ -127,7 +127,7 @@ export default class KickCommand extends Command {
                                                 /*thumbnail: {
                                                     url: member.user.displayAvatarURL({ dynamic: true })
                                                 },*/
-                                                description: `${member.user.tag} (\`${member.id}\`) was kicked by ${message.author.username} at ${time(new Date())}.`,
+                                                description: `${member.user.tag} (\`${member.id}\`) was kicked by ${message.author.username} at ${time(new Date(), "T")}.`,
                                                 fields: [
                                                     { name: "User", value: `${member.user}`, inline: true },
                                                     { name: "Responsible Moderator", value: `${message.author}`, inline: true },

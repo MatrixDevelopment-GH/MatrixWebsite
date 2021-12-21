@@ -30,8 +30,8 @@ export default class MessageEditListener extends Listener {
                     after: newMessage.attachments.first() ? newMessage.attachments.first().proxyURL : null,
                 },
                 time: {
-                    before: time(oldMessage.createdAt),
-                    after: time(oldMessage.editedAt)
+                    before: time(oldMessage.createdAt, "T"),
+                    after: time(oldMessage.editedAt, "T")
                 }
             });
 
@@ -48,7 +48,7 @@ export default class MessageEditListener extends Listener {
                     name: `Recently edited message by ${oldMessage.author.tag}`,
                     iconURL: oldMessage.author.displayAvatarURL({ dynamic: true })
                 },
-                description: `${oldMessage.author} recently edited a message in ${oldMessage.channel} at ${time(oldMessage.editedAt)}.\n\n**Before:** ${oldMessage.embeds[0] ? `${oldMessage.embeds[0].description} (embed)` : oldMessage.content || "No text content was found in the deleted message."}\n**After:** ${newMessage.embeds[0] ? `${newMessage.embeds[0].description} (embed)` : newMessage.content || "No text content was found in the deleted message."}`
+                description: `${oldMessage.author} recently edited a message in ${oldMessage.channel} at ${time(oldMessage.editedAt, "T")}.\n\n**Before:** ${oldMessage.embeds[0] ? `${oldMessage.embeds[0].description} (embed)` : oldMessage.content || "No text content was found in the deleted message."}\n**After:** ${newMessage.embeds[0] ? `${newMessage.embeds[0].description} (embed)` : newMessage.content || "No text content was found in the deleted message."}`
             });
 
             if (oldMessage.attachments.first()) embed.setImage(oldMessage.attachments.first().proxyURL);

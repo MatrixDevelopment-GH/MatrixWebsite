@@ -98,7 +98,7 @@ export default class UnmuteCommand extends Command {
                             /*thumbnail: {
                                 url: member.user.displayAvatarURL({ dynamic: true })
                             },*/
-                            description: `${member.user.tag} (\`${member.id}\`) was unmuted by ${message.author.username} at ${time(new Date())}`,
+                            description: `${member.user.tag} (\`${member.id}\`) was unmuted by ${message.author.username} at ${time(new Date(), "T")}`,
                             fields: [
                                 { name: "User", value: `${member.user}`, inline: true },
                                 { name: "Responsible Moderator", value: `${message.author}`, inline: true }
@@ -118,7 +118,7 @@ export default class UnmuteCommand extends Command {
                             /*thumbnail: {
                                 url: member.user.displayAvatarURL({ dynamic: true })
                             },*/
-                            description: `${member.user.tag} (\`${member.id}\`) was unmuted by ${message.author.username} at ${time(new Date())}`,
+                            description: `${member.user.tag} (\`${member.id}\`) was unmuted by ${message.author.username} at ${time(new Date(), "T")}`,
                             fields: [
                                 { name: "User", value: `${member.user}`, inline: true },
                                 { name: "Responsible Moderator", value: `${message.author}`, inline: true }

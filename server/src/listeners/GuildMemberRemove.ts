@@ -44,7 +44,7 @@ export default class GuildMemberRemoveListener extends Listener {
                         thumbnail: {
                             url: member.user.displayAvatarURL({ dynamic: true })
                         },
-                        description: `${member.user} left **${member.guild.name}** at ${time(new Date())}. This user joined at ${time(member.joinedAt)}.\n\n**Roles:** ${member.roles.cache.map(role => role).join(" ")}`
+                        description: `${member.user} left **${member.guild.name}** at ${time(new Date(), "T")}. This user joined ${time(member.joinedAt, "R")}.\n\n**Roles:** ${member.roles.cache.map(role => role).join(" ")}`
                     }
                 ]
             });
@@ -60,7 +60,7 @@ export default class GuildMemberRemoveListener extends Listener {
                         thumbnail: {
                             url: member.user.displayAvatarURL({ dynamic: true })
                         },
-                        description: `${member.user} left **${member.guild.name}** at ${time(new Date())}. This user joined at ${time(member.joinedAt)}.\n\n**Roles:** ${member.roles.cache.map(role => role).join(" ")}`
+                        description: `${member.user} left **${member.guild.name}** at ${time(new Date(), "T")}. This user joined at ${time(member.joinedAt, "R")}.\n\n**Roles:** ${member.roles.cache.map(role => role).join(" ")}`
                     }
                 ]
             });

@@ -26,7 +26,7 @@ export default class ReadyListener extends Listener {
             client.user.setPresence({
                 activities: [
                     {
-                        name: `${await (await client.guilds.fetch("755687537753718815")).memberCount} users | ${client.config.defaultPrefix}help`,
+                        name: `${(await client.guilds.fetch("755687537753718815")).memberCount} users | ${client.config.defaultPrefix}help`,
                         type: "WATCHING"
                     }
                 ],

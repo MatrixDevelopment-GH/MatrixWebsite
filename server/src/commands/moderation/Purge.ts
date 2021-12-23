@@ -68,12 +68,26 @@ export default class PurgeCommand extends Command {
             })
             else {
                 await (message.channel as TextChannel).bulkDelete(parseInt(args[1]))
-                    .then(() => {
+                    .then((messages) => {
+                        const loggingChannel: TextChannel = message.guild.channels.cache.get("762679420606742538") as TextChannel;
+
+                        loggingChannel.send({
+                            embeds: [
+                                {
+                                    author: {
+                                        name: `Recent bulkdelete in #${message.guild.channels.cache.get(message.channelId).name} by ${message.author.tag}`,
+                                        iconURL: message.author.displayAvatarURL({ dynamic: true })
+                                    },
+                                    description: `${message.author} recently bulkdeleted ${messages.size} messages in ${message.channel} at ${time(new Date(), "T")}`
+                                }
+                            ]
+                        })
+
                         return message.channel.send({
                             embeds: [
                                 {
                                     color: client.util.defaultEmbedColour,
-                                    description: `Successfully deleted ${parseInt(args[1])} messages in ${message.channel}.`
+                                    description: `Successfully deleted ${messages.size} messages in ${message.channel}.`
                                 }
                             ]
                         });

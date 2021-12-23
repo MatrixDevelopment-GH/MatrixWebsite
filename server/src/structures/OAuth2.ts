@@ -27,7 +27,7 @@ export default class OAuth2 {
                 "Authorization": `Bearer ${req.session.token}`
             }
         });
-
+ 
         const user: User = await userRequest.json(); 
         if (!user.id) return null;
 

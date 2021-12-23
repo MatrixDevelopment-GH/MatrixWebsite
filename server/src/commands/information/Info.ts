@@ -52,6 +52,7 @@ export default class InfoCommand extends Command {
             switch (type) {
                 case "user":
                     const member: GuildMember = message.mentions.members.first() || message.guild.members.cache.find(m => m.user.username.toLowerCase().includes(args[1].toLowerCase())) || message.guild.members.cache.find(m => m.user.id === args[1]) || message.guild.members.cache.find(m => m.user.tag.toLowerCase().includes(args[1].toLowerCase()));
+                    
                     if (!member || !args[1]) {
                         return message.channel.send({
                             embeds: [

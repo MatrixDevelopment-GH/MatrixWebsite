@@ -35,6 +35,15 @@ class GuildMemberAddListener extends Listener_1.default {
                 allMembers.setName(`All Members: ${member.guild.memberCount}`);
                 members.setName(`Members: ${(yield member.guild.members.fetch()).filter(member => !member.user.bot).size}`);
                 bots.setName(`Bots: ${(yield member.guild.members.fetch()).filter(member => member.user.bot).size}`);
+                client.user.setPresence({
+                    activities: [
+                        {
+                            name: `${(yield client.guilds.fetch("755687537753718815")).memberCount} users | ${client.config.defaultPrefix}help`,
+                            type: "WATCHING"
+                        }
+                    ],
+                    status: "online"
+                });
                 switch (member.guild.premiumTier) {
                     case "NONE": boostTier.setName(`Boost Tier: 0`);
                     case "TIER_1": boostTier.setName(`Boost Tier: 1`);

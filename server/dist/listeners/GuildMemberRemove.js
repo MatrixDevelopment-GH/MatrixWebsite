@@ -42,6 +42,15 @@ class GuildMemberRemoveListener extends Listener_1.default {
                     case "TIER_3": boostTier.setName(`Boost Tier: 3`);
                 }
                 ;
+                client.user.setPresence({
+                    activities: [
+                        {
+                            name: `${(yield client.guilds.fetch("755687537753718815")).memberCount} users | ${client.config.defaultPrefix}help`,
+                            type: "WATCHING"
+                        }
+                    ],
+                    status: "online"
+                });
                 lobby.send({
                     embeds: [
                         {

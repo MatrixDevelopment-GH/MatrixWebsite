@@ -14,6 +14,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 const Command_1 = __importDefault(require("../../structures/Command"));
 const Config_1 = require("../../client/Config");
+const builders_1 = require("@discordjs/builders");
 class PurgeCommand extends Command_1.default {
     constructor() {
         super("purge", {
@@ -81,12 +82,24 @@ class PurgeCommand extends Command_1.default {
                     });
                 else {
                     yield message.channel.bulkDelete(parseInt(args[1]))
-                        .then(() => {
+                        .then((messages) => {
+                        const loggingChannel = message.guild.channels.cache.get("762679420606742538");
+                        loggingChannel.send({
+                            embeds: [
+                                {
+                                    author: {
+                                        name: `Recent bulkdelete in #${message.guild.channels.cache.get(message.channelId).name} by ${message.author.tag}`,
+                                        iconURL: message.author.displayAvatarURL({ dynamic: true })
+                                    },
+                                    description: `${message.author} recently bulkdeleted ${messages.size} messages in ${message.channel} at ${(0, builders_1.time)(new Date(), "T")}`
+                                }
+                            ]
+                        });
                         return message.channel.send({
                             embeds: [
                                 {
                                     color: client.util.defaultEmbedColour,
-                                    description: `Successfully deleted ${parseInt(args[1])} messages in ${message.channel}.`
+                                    description: `Successfully deleted ${messages.size} messages in ${message.channel}.`
                                 }
                             ]
                         });

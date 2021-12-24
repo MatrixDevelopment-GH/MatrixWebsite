@@ -31,7 +31,7 @@ export default class TriggerCommand extends Command {
 
     public async exec(client: MatrixClient, message: Message, args: string[], Discord: typeof import("discord.js")) {
         try {   
-            const member: GuildMember = message.mentions.members.first() || message.guild.members.cache.find(m => m.user.username.toLowerCase().includes(args[0].toLowerCase())) || message.guild.members.cache.find(m => m.user.id === args[0]) || message.guild.members.cache.find(m => m.user.tag.toLowerCase().includes(args[0].toLowerCase())) || message.member;
+            const member: GuildMember = await client.util.getMember(["a", "b", "c"], args[1], message);
             const image: Buffer = await Canvacord.Canvacord.trigger(member.user.displayAvatarURL({ format: "png", dynamic: false }));
             const attachment: MessageAttachment = new MessageAttachment(image, `${member.id}-triggered.gif`);
 

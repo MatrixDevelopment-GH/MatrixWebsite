@@ -111,7 +111,7 @@ export default class MatrixUtil {
         }
     };
 
-    public async getMember(args: string[], query: string, message: Message): Promise < GuildMember > {
+    public async getMember(args: string[], query: string, message: Message): Promise <GuildMember> {
     return !args[2] ? message.member : message.mentions.members.first() || await (await message.guild.members.fetch({ query: query, limit: 1, withPresences: true })).sort((a, b) => b.roles.highest.position - a.roles.highest.position).first() || await message.guild.members.fetch().then(members => members.sort((a, b) => b.roles.highest.position - a.roles.highest.position).find(member => member.user.tag.toLowerCase().includes(query.toLowerCase()))) || await message.guild.members.fetch(args[2]) || await message.guild.members.fetch().then(members => members.sort((a, b) => b.roles.highest.position - a.roles.highest.position).find(member => member.nickname.toLowerCase().includes(query.toLowerCase())))
 };
 

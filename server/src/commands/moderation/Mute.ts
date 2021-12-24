@@ -54,7 +54,7 @@ export default class MuteCommand extends Command {
                 reasonArguments.push(argument);
             });
 
-            const member: GuildMember = message.mentions.members.first() || message.guild.members.cache.find(m => m.user.username.toLowerCase().includes(args[1].toLowerCase())) || message.guild.members.cache.find(m => m.user.id === args[1]) || message.guild.members.cache.find(m => m.user.tag.toLowerCase().includes(args[1].toLowerCase()));
+            const member: GuildMember = await client.util.getMember(["a", "b", "c"], args[1], message);
             const reason: string = commandArguments[2] ? commandArguments.join(" ") : "No reason was provided.";
             const muteRole: Role = message.guild.roles.cache.get("914053084311879720");
             const logChannel: TextChannel = message.guild.channels.cache.get("762678495733219398") as TextChannel;

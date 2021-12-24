@@ -75,7 +75,7 @@ export default class ReportCommand extends Command {
             };
 
             memberArgument.exec = async (collected: Message) => {
-                let collectedMember = collected.mentions.members.first() || message.guild.members.cache.find(m => m.user.username.toLowerCase().includes(collected.content.toLowerCase())) || message.guild.members.cache.find(m => m.user.id === collected.content) || message.guild.members.cache.find(m => m.user.tag.toLowerCase().includes(collected.content.toLowerCase()));
+                let collectedMember = await client.util.getMember(["a", "b", "c"], collected.content, collected);
                 member = collectedMember;
 
                 await reasonArgument.start();
@@ -85,7 +85,7 @@ export default class ReportCommand extends Command {
                 return memberArgument.start();
             }
 
-            member = message.mentions.members.first() || message.guild.members.cache.find(m => m.user.username.toLowerCase().includes(args[1].toLowerCase())) || message.guild.members.cache.find(m => m.user.id === args[1]) || message.guild.members.cache.find(m => m.user.tag.toLowerCase().includes(args[1].toLowerCase()));
+            member = await client.util.getMember(["a", "b", "c"], args[1], message);
 
             if (!args[1]) {
                 await memberArgument.start();

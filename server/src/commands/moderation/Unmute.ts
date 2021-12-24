@@ -36,7 +36,7 @@ export default class UnmuteCommand extends Command {
     public async exec(client: MatrixClient, message: Message, args: string[], Discord: typeof import("discord.js")) {
         try {
             const repository: Repository<ActionModel> = client.db.getRepository(ActionModel);
-            const member: GuildMember = message.mentions.members.first() || message.guild.members.cache.find(m => m.user.username.toLowerCase().includes(args[1].toLowerCase())) || message.guild.members.cache.find(m => m.user.id === args[1]) || message.guild.members.cache.find(m => m.user.tag.toLowerCase().includes(args[1].toLowerCase())) || message.guild.members.cache.get((await repository.findOne({
+            const member: GuildMember = await client.util.getMember(["a", "b", "c"], args[1], message) || message.guild.members.cache.get((await repository.findOne({
                 caseID: args[1]
             })).userID);
             const logChannel: TextChannel = message.guild.channels.cache.get("762678495733219398") as TextChannel;

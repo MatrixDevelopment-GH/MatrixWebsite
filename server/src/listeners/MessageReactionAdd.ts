@@ -12,10 +12,11 @@ export default class MessageReactionAddListener extends Listener {
         });
     };
 
-    public async exec(client: MatrixClient, reaction: MessageReaction, user: User): Promise<void> {
+    public async exec(client: MatrixClient, reaction: MessageReaction, user: User) {
         try {
-            if (reaction.message.id === "924067291304431636" && !(await reaction.message.guild.members.fetch(user.id)).roles.cache.has("924065404928806953") && reaction.emoji.name === "thumbsup") {
-                (await reaction.message.guild.members.fetch(user.id)).roles.add("924065404928806953");
+            const member = reaction.message.guild.members.cache.get(user.id);
+            if (reaction.message.id === "924067291304431636" && !member.roles.cache.has("924065404928806953") && reaction.emoji.name === "👍") {
+                await member.roles.add("924065404928806953");
             };
         } catch (error) {
             return console.log(`${client.util.getTime()} | [ Matrix Client ]: ${error.stack}`);

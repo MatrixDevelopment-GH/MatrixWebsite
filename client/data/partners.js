@@ -100,6 +100,7 @@ const partners = [
             "Chat with everyone on the server!",
             "Test all server bots on specific channels."
         ],
+        hyperlinks: [],
         imageSource: "https://cdn.discordapp.com/attachments/923299982751203338/923555713643593758/new2.png",
         url: "https://botlist.scarps.club/"
     }

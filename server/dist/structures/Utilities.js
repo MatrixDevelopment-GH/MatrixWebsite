@@ -95,9 +95,33 @@ class MatrixUtil {
         ;
     }
     ;
+    getTimeDifference(a, b) {
+        const timestampDifferences = b.getTime() - a.getTime();
+        return this.convertFromMs(timestampDifferences);
+    }
+    ;
+    convertFromMs(ms) {
+        const seconds = Math.floor((ms / 1000) % 60).toString();
+        const minutes = Math.floor((ms / (1000 * 60)) % 60).toString();
+        const hours = Math.floor((ms / (1000 * 60 * 60)) % 60).toString();
+        const days = Math.floor((ms / (1000 * 60 * 60 * 24)) % 60).toString();
+        if (hours === "0") {
+            return `${minutes.padStart(2, '0')}:${seconds.padStart(2, '0')}`;
+        }
+        else if (days === "0") {
+            return `${hours.padStart(2, '0')}:${minutes.padStart(2, '0')}:${seconds.padStart(2, '0')}`;
+        }
+        else if (days.length < 2) {
+            return `${days.padStart(1, '0')}:${hours.padStart(2, '0')}:${minutes.padStart(2, '0')}`;
+        }
+        else if (days.length >= 2) {
+            return `${days.padStart(2, '0')}:${hours.padStart(2, '0')}:${minutes.padStart(2, '0')}`;
+        }
+    }
+    ;
     getMember(args, query, message) {
         return __awaiter(this, void 0, void 0, function* () {
-            return !args[2] ? message.member : message.mentions.members.first() || (yield (yield message.guild.members.fetch({ query: query, limit: 1, withPresences: true })).first()) || (yield message.guild.members.fetch().then(members => members.find(member => member.user.tag.toLowerCase().includes(query.toLowerCase())))) || (yield message.guild.members.fetch(args[2])) || (yield message.guild.members.fetch().then(members => members.find(member => member.nickname.toLowerCase().includes(query.toLowerCase()))));
+            return !args[2] ? message.member : message.mentions.members.first() || (yield (yield message.guild.members.fetch({ query: query, limit: 1, withPresences: true })).sort((a, b) => b.roles.highest.position - a.roles.highest.position).first()) || (yield message.guild.members.fetch().then(members => members.sort((a, b) => b.roles.highest.position - a.roles.highest.position).find(member => member.user.tag.toLowerCase().includes(query.toLowerCase())))) || (yield message.guild.members.fetch(args[2])) || (yield message.guild.members.fetch().then(members => members.sort((a, b) => b.roles.highest.position - a.roles.highest.position).find(member => member.nickname.toLowerCase().includes(query.toLowerCase()))));
         });
     }
     ;

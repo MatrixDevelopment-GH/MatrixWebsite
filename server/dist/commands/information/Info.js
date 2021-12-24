@@ -72,7 +72,20 @@ class InfoCommand extends Command_1.default {
                             memberArguments.push(argument);
                         });
                         const memberArgument = memberArguments.join(" ");
-                        const member = yield client.util.getMember(args, memberArgument, message);
+                        let member;
+                        try {
+                            member = yield client.util.getMember(args, memberArgument, message);
+                        }
+                        catch (error) {
+                            return message.reply({
+                                embeds: [
+                                    {
+                                        color: client.util.defaultEmbedColour,
+                                        description: "The provided member was unable to be resolved. Please try again."
+                                    }
+                                ]
+                            });
+                        }
                         const repository = client.db.getRepository(ActionModel_1.default);
                         const moderationCases = yield repository.find({
                             userID: member.id,
@@ -161,10 +174,29 @@ class InfoCommand extends Command_1.default {
                             ;
                         }
                         ;
+                        let platform;
+                        if (member.presence && member.presence.status !== ("invisible" || "offline") && member.presence.clientStatus) {
+                            if (member.presence.clientStatus.desktop)
+                                platform = "Desktop";
+                            if (member.presence.clientStatus.mobile)
+                                platform = "Mobile";
+                            if (member.presence.clientStatus.web)
+                                platform = "Browser";
+                        }
+                        ;
+                        let status = "None";
+                        if (member.presence && member.presence.activities[0]) {
+                            status = `${client.util.capitalize(member.presence.activities[0].type.toLowerCase())} ${member.presence.activities[0].name}`;
+                            if (member.presence.activities[0].type === "LISTENING")
+                                status = `${client.util.capitalize(member.presence.activities[0].type.toLowerCase())} to ${member.presence.activities[0].name}`;
+                            if (member.presence.activities[0].type === "COMPETING")
+                                status = `${client.util.capitalize(member.presence.activities[0].type.toLowerCase())} in ${member.presence.activities[0].name}`;
+                        }
+                        ;
                         const flags = !member.user.flags ? "• None" : member.user.flags.toArray().join("")
-                            .replace("HOUSE_BRAVERY", `• ${client.util.emojis["bravery"]} HypeSquad Bravery`).replace("EARLY_SUPPORTER", `• ${client.util.emojis["earlySupporter"]} Early Supporter`).replace("VERIFIED_DEVELOPER", `• ${client.util.emojis["verifiedBotDeveloper"]} Verified Bot Developer`).replace("EARLY_VERIFIED_DEVELOPER", `• ${client.util.emojis["verifiedBotDeveloper"]} Early Verified Bot Developer`).replace("HOUSE_BRILLIANCE", `• ${client.util.emojis["brilliance"]} HypeSquad Brilliance`).replace("HOUSE_BALANCE", `• ${client.util.emojis["balance"]} HypeSquad Balance`).replace("PARTNERED_SERVER_OWNER", `• ${client.util.emojis["partner"]} Discord Partnered Server Owner`).replace("HYPESQUAD_EVENTS", `• ${client.util.emojis["hypesquadEvents"]} Hypesquad Events`).replace("DISCORD_CLASSIC", `• ${client.util.emojis["classicNitro"]} Discord Nitro Classic`);
+                            .replace("HOUSE_BRAVERY", `• ${client.util.emojis["bravery"]} HypeSquad Bravery`).replace("EARLY_SUPPORTER", `• ${client.util.emojis["earlySupporter"]} Early Supporter`).replace("VERIFIED_DEVELOPER", `• ${client.util.emojis["verifiedBotDeveloper"]} Verified Bot Developer`).replace("EARLY_VERIFIED_BOT_DEVELOPER", `• ${client.util.emojis["verifiedBotDeveloper"]} Early Verified Bot Developer`).replace("HOUSE_BRILLIANCE", `• ${client.util.emojis["brilliance"]} HypeSquad Brilliance`).replace("HOUSE_BALANCE", `• ${client.util.emojis["balance"]} HypeSquad Balance`).replace("PARTNERED_SERVER_OWNER", `• ${client.util.emojis["partner"]} Discord Partnered Server Owner`).replace("HYPESQUAD_EVENTS", `• ${client.util.emojis["hypesquadEvents"]} Hypesquad Events`).replace("DISCORD_CLASSIC", `• ${client.util.emojis["classicNitro"]} Discord Nitro Classic`);
                         const embed = new discord_js_1.MessageEmbed({
-                            color: (yield member.user.fetch(true)).accentColor || member.roles.highest.color,
+                            color: member.roles.hoist.color,
                             author: {
                                 name: `${member.user.tag}`,
                                 iconURL: member.user.displayAvatarURL({ dynamic: true })
@@ -199,23 +231,56 @@ class InfoCommand extends Command_1.default {
                                 {
                                     name: `« Permissions [${member.permissions.toArray().length}] »`,
                                     value: member.permissions.toArray().map(permission => client.util.permission(permission)).join(", ")
+                                },
+                                {
+                                    name: `« Miscellaneous »`,
+                                    value: `**• Avatar:** ${(0, builders_1.hyperlink)("png", member.user.displayAvatarURL({ dynamic: true, format: "png" }))} | ${(0, builders_1.hyperlink)("png", member.user.displayAvatarURL({ dynamic: true, format: "jpg" }))} | ${(0, builders_1.hyperlink)("png", member.user.displayAvatarURL({ dynamic: true, format: "jpeg" }))} | ${(0, builders_1.hyperlink)("png", member.user.displayAvatarURL({ dynamic: true, format: "webp" }))} | ${(0, builders_1.hyperlink)("png", member.user.displayAvatarURL({ dynamic: true, format: "gif" }))}\n**• Banner:** ${(0, builders_1.hyperlink)("Click here", (yield member.user.fetch(true)).bannerURL({ dynamic: true }) || `https://singlecolorimage.com/get/${(yield member.user.fetch(true)).accentColor.toString(16)}/600x200.png`)}\n**• Last Message:** )}`,
+                                    inline: true
                                 }
-                            ],
-                            image: {
-                                url: `attachment://${(yield member.user.fetch(true)).bannerURL({ dynamic: true })}`
-                            }
+                            ]
                         });
                         if (member.presence) {
-                            member.presence.activities.forEach(activity => {
-                                embed.addField(activity.id, activity.details);
+                            embed.addField("« Presence »", `**• Status:** ${member.presence.status.replace("online", "Online").replace("idle", "Idle").replace("dnd", "Do Not Disturb").replace("offline", "Offline").replace("invisible", "Invisible")}\n**• Platform:** ${platform}\n**• Custom Status:** ${member.presence.activities.find(activity => activity.type === "CUSTOM") ? member.presence.activities.find(activity => activity.id === "custom").state : status}\n**• Activities:** ${member.presence.activities.length}`, true);
+                        }
+                        else {
+                            embed.addField("« Presence »", `**• Status:** Offline`, true);
+                        }
+                        ;
+                        if (member.presence && member.presence.activities) {
+                            member.presence.activities.filter(activity => activity.type !== "CUSTOM").forEach(activity => {
+                                const details = [];
+                                if (activity.details)
+                                    details.push(`${activity.details}`);
+                                if (activity.state) {
+                                    //if (activity.party) details.push(`${activity.state} (${activity.party.size[0]} of ${activity.party.size[1]})`)
+                                    /*else*/
+                                    if (activity.name === "Spotify")
+                                        details.push(`by ${activity.state}`);
+                                    else
+                                        details.push(activity.state);
+                                }
+                                ;
+                                let activityStatus = `${client.util.capitalize(activity.type.toLowerCase())} ${activity.name}`;
+                                if (activity.type === "LISTENING")
+                                    activityStatus = `${client.util.capitalize(activity.type.toLowerCase())} to ${activity.name}`;
+                                if (activity.type === "COMPETING")
+                                    activityStatus = `${client.util.capitalize(activity.type.toLowerCase())} in ${activity.name}`;
+                                if (!activity.details && !activity.state)
+                                    details.push(activityStatus);
+                                if (activity.timestamps) {
+                                    if (activity.timestamps.end)
+                                        details.push(`${client.util.getTimeDifference(activity.timestamps.start, activity.timestamps.end)} left`);
+                                    else
+                                        details.push(`${client.util.getTimeDifference(activity.timestamps.start, new Date())} elapsed`);
+                                }
+                                ;
+                                embed.addField(activityStatus, details.join("\n"), true);
                             });
                         }
+                        ;
                         return message.channel.send({
                             embeds: [
                                 embed
-                            ],
-                            files: [
-                                new discord_js_1.MessageAttachment((yield member.user.fetch(true)).bannerURL({ dynamic: true }), `banner-${member.id}`)
                             ]
                         });
                 }

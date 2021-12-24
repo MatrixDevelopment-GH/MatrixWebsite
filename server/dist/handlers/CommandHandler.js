@@ -194,10 +194,10 @@ class CommandHandler {
                         return command.exec(this.client, newMessage, newMessage.content.split(/ +/g), discord_js_1.default);
                 }));
                 this.client.on("error", (err) => __awaiter(this, void 0, void 0, function* () {
-                    console.log(`${this.client.util.getTime()} | [ MatrixClient ] ${err}`);
+                    console.log(`${this.client.util.getTime()} | [ MatrixClient ] ${err.stack}`);
                 }));
                 process.on("unhandledRejection", (err) => __awaiter(this, void 0, void 0, function* () {
-                    console.log(`${this.client.util.getTime()} | [ MatrixClient ] Unhandled Rejection: ${err}`);
+                    console.log(`${this.client.util.getTime()} | [ MatrixClient ] Unhandled Rejection: ${err.stack}`);
                 }));
             }
             catch (err) {

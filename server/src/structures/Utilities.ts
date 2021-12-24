@@ -37,7 +37,7 @@ export default class MatrixUtil {
         };
     };
 
-    public embed(embedOptions: MessageEmbedOptions): MessageEmbed  {
+    public embed(embedOptions: MessageEmbedOptions): MessageEmbed {
         return new MessageEmbed(embedOptions);
     };
 
@@ -49,7 +49,7 @@ export default class MatrixUtil {
             case "MISSING_ARGS": return errorEmbed.missingAruments(embedOptions.client, embedOptions.command, embedOptions.message, embedOptions.errorMessage);
             case "CLIENT_PERMISSIONS_MISSING": return errorEmbed.clientPermissionsMissing(embedOptions.client, embedOptions.errorMessage, embedOptions.message);
             case "USER_PERMISSIONS_MISSING": return errorEmbed.userPermissionsMissing(embedOptions.client, embedOptions.errorMessage, embedOptions.message);
-            case "OWNER_ONLY": return errorEmbed.ownerOnly(embedOptions.client, embedOptions.errorMessage, embedOptions.message); 
+            case "OWNER_ONLY": return errorEmbed.ownerOnly(embedOptions.client, embedOptions.errorMessage, embedOptions.message);
         };
     };
 
@@ -64,7 +64,7 @@ export default class MatrixUtil {
     };
 
     public getDay(): Date {
-        return this.date; 
+        return this.date;
     };
 
     public getDate(): string {
@@ -76,31 +76,53 @@ export default class MatrixUtil {
     };
 
     public capitalize(string: string): string {
-        return string.charAt(0).toUpperCase() + string.slice(1); 
+        return string.charAt(0).toUpperCase() + string.slice(1);
     };
 
     public getDateSuffix(dayOfWeek: number): "th" | "st" | "nd" | "rd" {
-        if (dayOfWeek > 3 && dayOfWeek < 21) return "th"; 
+        if (dayOfWeek > 3 && dayOfWeek < 21) return "th";
         switch (dayOfWeek % 10) {
-            case 1: return "st"; 
-            case 2: return "nd"; 
-            case 3: return "rd"; 
+            case 1: return "st";
+            case 2: return "nd";
+            case 3: return "rd";
             default: return "th";
         };
     };
 
-    public async getMember(args: string[], query: string, message: Message): Promise<GuildMember> {
-        return !args[2] ? message.member : message.mentions.members.first() || await (await message.guild.members.fetch({ query: query, limit: 1, withPresences: true })).first() || await message.guild.members.fetch().then(members => members.find(member => member.user.tag.toLowerCase().includes(query.toLowerCase()))) || await message.guild.members.fetch(args[2]) || await message.guild.members.fetch().then(members => members.find(member => member.nickname.toLowerCase().includes(query.toLowerCase())))
+    public getTimeDifference(a: Date, b: Date): string {
+        const timestampDifferences: number = b.getTime() - a.getTime();
+        return this.convertFromMs(timestampDifferences);
     };
+
+    public convertFromMs(ms: number): string | undefined {
+        const seconds: string = Math.floor((ms / 1000) % 60).toString();
+        const minutes: string = Math.floor((ms / (1000 * 60)) % 60).toString();
+        const hours: string = Math.floor((ms / (1000 * 60 * 60)) % 60).toString();
+        const days: string = Math.floor((ms / (1000 * 60 * 60 * 24)) % 60).toString();
+
+        if (hours === "0") {
+            return `${minutes.padStart(2, '0')}:${seconds.padStart(2, '0')}`;
+        } else if (days === "0") {
+            return `${hours.padStart(2, '0')}:${minutes.padStart(2, '0')}:${seconds.padStart(2, '0')}`;
+        } else if (days.length < 2) {
+            return `${days.padStart(1, '0')}:${hours.padStart(2, '0')}:${minutes.padStart(2, '0')}`;
+        } else if (days.length >= 2) {
+            return `${days.padStart(2, '0')}:${hours.padStart(2, '0')}:${minutes.padStart(2, '0')}`;
+        }
+    };
+
+    public async getMember(args: string[], query: string, message: Message): Promise < GuildMember > {
+    return !args[2] ? message.member : message.mentions.members.first() || await (await message.guild.members.fetch({ query: query, limit: 1, withPresences: true })).sort((a, b) => b.roles.highest.position - a.roles.highest.position).first() || await message.guild.members.fetch().then(members => members.sort((a, b) => b.roles.highest.position - a.roles.highest.position).find(member => member.user.tag.toLowerCase().includes(query.toLowerCase()))) || await message.guild.members.fetch(args[2]) || await message.guild.members.fetch().then(members => members.sort((a, b) => b.roles.highest.position - a.roles.highest.position).find(member => member.nickname.toLowerCase().includes(query.toLowerCase())))
+};
 
     public pages(arr: any[], itemsPerPage: number, page: number = 1): any[] {
-        const maxPages = Math.ceil(arr.length / itemsPerPage);
-        if (page < 1 || page > maxPages) return;
-        return arr.slice((page - 1) * itemsPerPage, page * itemsPerPage);
-    };
+    const maxPages = Math.ceil(arr.length / itemsPerPage);
+    if (page < 1 || page > maxPages) return;
+    return arr.slice((page - 1) * itemsPerPage, page * itemsPerPage);
+};
 
     public permission(permission: string) {
-        const permissionString: string = permission.replace(/_/g, " ").toLowerCase().replace(/guild/g, "server").split(" ").map(word => word.charAt(0).toUpperCase() + word.substring(1)).join(" ");
-        return permissionString;
-    };
+    const permissionString: string = permission.replace(/_/g, " ").toLowerCase().replace(/guild/g, "server").split(" ").map(word => word.charAt(0).toUpperCase() + word.substring(1)).join(" ");
+    return permissionString;
+};
 };

@@ -1,4 +1,4 @@
-import { Activity, GuildMember, Message, MessageAttachment, MessageEmbed } from "discord.js";
+import { Activity, ClientPresenceStatusData, GuildMember, Message, MessageAttachment, MessageEmbed } from "discord.js";
 import { Repository } from "typeorm";
 
 import ActionModel from "../../structures/database/models/ActionModel";
@@ -6,7 +6,7 @@ import Command from "../../structures/Command";
 import MatrixClient from "../../client/Client";
 
 import { configOptions } from "../../client/Config";
-import { time } from "@discordjs/builders";
+import { hyperlink, time } from "@discordjs/builders";
 
 export default class InfoCommand extends Command {
     constructor() {
@@ -64,7 +64,20 @@ export default class InfoCommand extends Command {
                     });
 
                     const memberArgument: string = memberArguments.join(" ");
-                    const member: GuildMember = await client.util.getMember(args, memberArgument, message);
+                    let member: GuildMember;
+
+                    try {
+                        member = await client.util.getMember(args, memberArgument, message);
+                    } catch (error) {
+                        return message.reply({
+                            embeds: [
+                                {
+                                    color: client.util.defaultEmbedColour,
+                                    description: "The provided member was unable to be resolved. Please try again."
+                                }
+                            ]
+                        });
+                    }
 
                     const repository: Repository<ActionModel> = client.db.getRepository(ActionModel);
                     const moderationCases: ActionModel[] = await repository.find({
@@ -142,6 +155,20 @@ export default class InfoCommand extends Command {
                         };
                     };
 
+                    let platform: "Desktop" | "Mobile" | "Browser";
+                    if (member.presence && member.presence.status !== ("invisible" || "offline") && member.presence.clientStatus) {
+                        if (member.presence.clientStatus.desktop) platform = "Desktop";
+                        if (member.presence.clientStatus.mobile) platform = "Mobile";
+                        if (member.presence.clientStatus.web) platform = "Browser";
+                    };
+
+                    let status: string = "None";
+                    if (member.presence && member.presence.activities[0]) {
+                        status = `${client.util.capitalize(member.presence.activities[0].type.toLowerCase())} ${member.presence.activities[0].name}`;
+                        if (member.presence.activities[0].type === "LISTENING") status = `${client.util.capitalize(member.presence.activities[0].type.toLowerCase())} to ${member.presence.activities[0].name}`;
+                        if (member.presence.activities[0].type === "COMPETING") status = `${client.util.capitalize(member.presence.activities[0].type.toLowerCase())} in ${member.presence.activities[0].name}`;
+                    };
+
                     const flags: string = !member.user.flags ? "• None" : member.user.flags.toArray().join("")
                         .replace(
                             "HOUSE_BRAVERY",
@@ -153,7 +180,7 @@ export default class InfoCommand extends Command {
                             "VERIFIED_DEVELOPER",
                             `• ${client.util.emojis["verifiedBotDeveloper"]} Verified Bot Developer`
                         ).replace(
-                            "EARLY_VERIFIED_DEVELOPER",
+                            "EARLY_VERIFIED_BOT_DEVELOPER",
                             `• ${client.util.emojis["verifiedBotDeveloper"]} Early Verified Bot Developer`
                         ).replace(
                             "HOUSE_BRILLIANCE",
@@ -172,8 +199,8 @@ export default class InfoCommand extends Command {
                             `• ${client.util.emojis["classicNitro"]} Discord Nitro Classic`
                         );
 
-                    const embed: MessageEmbed = new MessageEmbed(                            {
-                        color: (await member.user.fetch(true)).accentColor || member.roles.highest.color,
+                    const embed: MessageEmbed = new MessageEmbed({
+                        color: member.roles.hoist.color,
                         author: {
                             name: `${member.user.tag}`,
                             iconURL: member.user.displayAvatarURL({ dynamic: true })
@@ -208,25 +235,49 @@ export default class InfoCommand extends Command {
                             {
                                 name: `« Permissions [${member.permissions.toArray().length}] »`,
                                 value: member.permissions.toArray().map(permission => client.util.permission(permission)).join(", ")
+                            },
+                            {
+                                name: `« Miscellaneous »`,
+                                value: `**• Avatar:** ${hyperlink("png", member.user.displayAvatarURL({ dynamic: true, format: "png" }))} | ${hyperlink("png", member.user.displayAvatarURL({ dynamic: true, format: "jpg" }))} | ${hyperlink("png", member.user.displayAvatarURL({ dynamic: true, format: "jpeg" }))} | ${hyperlink("png", member.user.displayAvatarURL({ dynamic: true, format: "webp" }))} | ${hyperlink("png", member.user.displayAvatarURL({ dynamic: true, format: "gif" }))}\n**• Banner:** ${hyperlink("Click here", (await member.user.fetch(true)).bannerURL({ dynamic: true }) || `https://singlecolorimage.com/get/${(await member.user.fetch(true)).accentColor.toString(16)}/600x200.png`)}\n**• Last Message:** )}`,
+                                inline: true
                             }
-                        ],
-                        image: {
-                            url: `attachment://${(await member.user.fetch(true)).bannerURL({ dynamic: true })}`
-                        }
+                        ]
                     });
 
                     if (member.presence) {
-                        member.presence.activities.forEach(activity => {
-                            embed.addField(activity.id, activity.details)
-                        })
-                    }
+                        embed.addField("« Presence »", `**• Status:** ${member.presence.status.replace("online", "Online").replace("idle", "Idle").replace("dnd", "Do Not Disturb").replace("offline", "Offline").replace("invisible", "Invisible")}\n**• Platform:** ${platform}\n**• Custom Status:** ${member.presence.activities.find(activity => activity.type === "CUSTOM") ? member.presence.activities.find(activity => activity.id === "custom").state : status}\n**• Activities:** ${member.presence.activities.length}`, true);
+                    } else {
+                        embed.addField("« Presence »", `**• Status:** Offline`, true);
+                    };
+
+                    if (member.presence && member.presence.activities) {
+                        member.presence.activities.filter(activity => activity.type !== "CUSTOM").forEach(activity => {
+                            const details = [];
+                            if (activity.details) details.push(`${activity.details}`);
+                            if (activity.state) {
+                                //if (activity.party) details.push(`${activity.state} (${activity.party.size[0]} of ${activity.party.size[1]})`)
+                                /*else*/
+                                if (activity.name === "Spotify") details.push(`by ${activity.state}`);
+                                else details.push(activity.state);
+                            };
+
+                            let activityStatus: string = `${client.util.capitalize(activity.type.toLowerCase())} ${activity.name}`;
+                            if (activity.type === "LISTENING") activityStatus = `${client.util.capitalize(activity.type.toLowerCase())} to ${activity.name}`;
+                            if (activity.type === "COMPETING") activityStatus = `${client.util.capitalize(activity.type.toLowerCase())} in ${activity.name}`;
+
+                            if (!activity.details && !activity.state) details.push(activityStatus);
+
+                            if (activity.timestamps) {
+                                if (activity.timestamps.end) details.push(`${client.util.getTimeDifference(activity.timestamps.start, activity.timestamps.end)} left`)
+                                else details.push(`${client.util.getTimeDifference(activity.timestamps.start, new Date())} elapsed`)
+                            };
+                            embed.addField(activityStatus, details.join("\n"), true)
+                        });
+                    };
 
                     return message.channel.send({
                         embeds: [
                             embed
-                        ],
-                        files: [
-                            new MessageAttachment((await member.user.fetch(true)).bannerURL({ dynamic: true }), `banner-${member.id}`)
                         ]
                     });
             }
@@ -234,4 +285,4 @@ export default class InfoCommand extends Command {
             return console.log(`${client.util.getTime()} | [ MatrixClient ] ${error.stack}`);
         };
     };
-};
+};  

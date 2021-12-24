@@ -1,9 +1,11 @@
 import { Collection } from "@discordjs/collection"
 import { CommandHandlerOptions, CommandHandlerWarnings } from "../structures/Interfaces";
 import Discord, { Message, TextChannel } from "discord.js";
+import { Repository } from "typeorm";
 
 import Category from "../structures/Category";
 import Command from "../structures/Command";
+import LevelModel from "../structures/database/models/LevelModel";
 import MatrixClient from "../client/Client";
 
 import { readdirSync } from "fs";
@@ -166,6 +168,14 @@ export default class CommandHandler {
             this.client.on("messageCreate", async (message) => {
                 if (message.author.bot && this.blockBots.valueOf() === true) return;
 
+                const repository: Repository<LevelModel> = this.client.db.getRepository(LevelModel);
+                
+                if (!this.client.db.getRepository(LevelModel).findOne({ userID: message.author.id })) repository.insert({
+                    userID: message.author.id,
+                    xp: "0",
+                    level: "1"
+                });
+
                 if (message.channelId === "846855991433756713") {
                     await message.react("👍");
                     await message.react("👎");
@@ -183,6 +193,41 @@ export default class CommandHandler {
 
                 this.runPermissionChecks(command, message);
                 this.runCooldownChecks(command, message);
+
+                const timestamps: Collection<string, number> = this.cooldowns.get(command.id);
+
+                if (!timestamps.has(message.author.id) || !(Date.now() - timestamps.get(message.author.id) > command.cooldown)) {
+                    const user: LevelModel = await repository.findOne({
+                        userID: message.author.id
+                    });
+
+                    const xpAmounts: number[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25];
+                    const xp: string = xpAmounts[Math.floor(Math.random() * xpAmounts.length)].toString();
+
+                    repository.update(user, {
+                        xp: xp
+                    });
+
+                    const level: string = Math.floor(0.3 * Math.sqrt(parseInt(xp))).toString();
+                    const lvl: string = user.level;
+
+                    if (level > lvl) {
+                        repository.update(user, {
+                            level: level
+                        });
+
+                        message.channel.send({
+                            embeds: [
+                                {
+                                    color: this.client.util.defaultEmbedColour,
+                                    description: `:tada: **Congratulations!** ${message.author.username}, you have just advanced to **level ${level}!**`
+                                }
+                            ]
+                        })
+                    };
+
+                    timestamps.set(message.author.id, Date.now());
+                };
 
                 if (this.permissionChecksPassed && this.permissionChecksPassed.valueOf() && this.cooldownChecksPassed && this.cooldownChecksPassed.valueOf()) return command.exec(this.client, message, message.content.split(/ +/g), Discord);
             });

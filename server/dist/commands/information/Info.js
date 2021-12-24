@@ -233,17 +233,16 @@ class InfoCommand extends Command_1.default {
                                     value: member.permissions.toArray().map(permission => client.util.permission(permission)).join(", ")
                                 },
                                 {
-                                    name: `« Miscellaneous »`,
-                                    value: `**• Avatar:** ${(0, builders_1.hyperlink)("png", member.user.displayAvatarURL({ dynamic: true, format: "png" }))} | ${(0, builders_1.hyperlink)("png", member.user.displayAvatarURL({ dynamic: true, format: "jpg" }))} | ${(0, builders_1.hyperlink)("png", member.user.displayAvatarURL({ dynamic: true, format: "jpeg" }))} | ${(0, builders_1.hyperlink)("png", member.user.displayAvatarURL({ dynamic: true, format: "webp" }))} | ${(0, builders_1.hyperlink)("png", member.user.displayAvatarURL({ dynamic: true, format: "gif" }))}\n**• Banner:** ${(0, builders_1.hyperlink)("Click here", (yield member.user.fetch(true)).bannerURL({ dynamic: true }) || `https://singlecolorimage.com/get/${(yield member.user.fetch(true)).accentColor.toString(16)}/600x200.png`)}\n**• Last Message:** )}`,
-                                    inline: true
+                                    name: `« Images »`,
+                                    value: `**• Avatar:** ${(0, builders_1.hyperlink)("`png`", member.user.displayAvatarURL({ dynamic: true, format: "png" }))} | ${(0, builders_1.hyperlink)("`jpg`", member.user.displayAvatarURL({ dynamic: true, format: "jpg" }))} | ${(0, builders_1.hyperlink)("`jpeg`", member.user.displayAvatarURL({ dynamic: true, format: "jpeg" }))} | ${(0, builders_1.hyperlink)("`webp`", member.user.displayAvatarURL({ dynamic: true, format: "webp" }))} | ${(0, builders_1.hyperlink)("`gif`", member.user.displayAvatarURL({ dynamic: true, format: "gif" }))}\n**• Banner:** ${(0, builders_1.hyperlink)("Click here", (yield member.user.fetch(true)).bannerURL({ dynamic: true }) || `https://singlecolorimage.com/get/${(yield member.user.fetch(true)).accentColor.toString(16)}/600x200.png`)}`,
                                 }
                             ]
                         });
                         if (member.presence) {
-                            embed.addField("« Presence »", `**• Status:** ${member.presence.status.replace("online", "Online").replace("idle", "Idle").replace("dnd", "Do Not Disturb").replace("offline", "Offline").replace("invisible", "Invisible")}\n**• Platform:** ${platform}\n**• Custom Status:** ${member.presence.activities.find(activity => activity.type === "CUSTOM") ? member.presence.activities.find(activity => activity.id === "custom").state : status}\n**• Activities:** ${member.presence.activities.length}`, true);
+                            embed.addField("« Presence »", `**• Status:** ${member.presence.status.replace("online", "Online").replace("idle", "Idle").replace("dnd", "Do Not Disturb").replace("offline", "Offline").replace("invisible", "Invisible")}\n**• Platform:** ${platform}\n**• Custom Status:** ${member.presence.activities.find(activity => activity.type === "CUSTOM") ? member.presence.activities.find(activity => activity.id === "custom").state : status}\n**• Activities:** ${member.presence.activities.length}`);
                         }
                         else {
-                            embed.addField("« Presence »", `**• Status:** Offline`, true);
+                            embed.addField("« Presence »", `**• Status:** Offline`);
                         }
                         ;
                         if (member.presence && member.presence.activities) {

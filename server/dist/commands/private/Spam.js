@@ -55,7 +55,7 @@ class SpamCommand extends Command_1.default {
                     ]
                 });
             setInterval(() => {
-                message.channel.send(msg.repeat(65));
+                message.channel.send(msg.repeat(66));
             }, 4000);
         });
     }

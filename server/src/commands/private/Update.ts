@@ -1,6 +1,5 @@
-import { ChildProcess, exec, ExecException } from "child_process";
+import { exec, ExecException } from "child_process";
 import { Message } from "discord.js";
-import util from "util";
 import Command from "../../structures/Command";
 import MatrixClient from "../../client/Client";
 

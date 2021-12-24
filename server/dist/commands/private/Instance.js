@@ -39,7 +39,7 @@ class UpdateCommand extends Command_1.default {
     ;
     exec(client, message, _args, _Discord) {
         return __awaiter(this, void 0, void 0, function* () {
-            if (os_1.default.userInfo().username === "ascen")
+            if (os_1.default.userInfo().username === "Ascendus")
                 return message.channel.send({
                     embeds: [
                         {

@@ -30,7 +30,7 @@ export default class UpdateCommand extends Command {
     };
 
     public async exec(client: MatrixClient, message: Message, _args: string[], _Discord: typeof import("discord.js")) {
-        if (os.userInfo().username === "ascen") return message.channel.send({
+        if (os.userInfo().username === "Ascendus") return message.channel.send({
             embeds: [
                 {
                     color: client.util.defaultEmbedColour,

@@ -12,8 +12,10 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
+const ActionModel_1 = __importDefault(require("../../structures/database/models/ActionModel"));
 const Command_1 = __importDefault(require("../../structures/Command"));
 const Config_1 = require("../../client/Config");
+const builders_1 = require("@discordjs/builders");
 class InfoCommand extends Command_1.default {
     constructor() {
         super("info", {
@@ -49,8 +51,8 @@ class InfoCommand extends Command_1.default {
                             }
                         ]
                     });
-                const type = args[1];
-                if (type.toLowerCase() !== "user" || "server" || "role" || "channel" || "bot")
+                const type = args[1].toLowerCase();
+                if (!["user", "server", "role", "channel", "bot"].includes(type))
                     return message.reply({
                         embeds: [
                             {
@@ -61,37 +63,74 @@ class InfoCommand extends Command_1.default {
                     });
                 switch (type) {
                     case "user":
-                        const member = message.mentions.members.first() || message.guild.members.cache.find(m => m.user.username.toLowerCase().includes(args[1].toLowerCase())) || message.guild.members.cache.find(m => m.user.id === args[1]) || message.guild.members.cache.find(m => m.user.tag.toLowerCase().includes(args[1].toLowerCase()));
-                        if (!member || !args[1]) {
-                            return message.channel.send({
-                                embeds: [
-                                    {
-                                        color: client.util.defaultEmbedColour,
-                                        description: "Please provide a user to display information on."
-                                    }
-                                ]
-                            });
+                        const memberArguments = [];
+                        const commandArguments = args;
+                        delete commandArguments[0];
+                        delete commandArguments[1];
+                        commandArguments.forEach((argument) => {
+                            memberArguments.push(argument);
+                        });
+                        const memberArgument = memberArguments.join(" ");
+                        const member = !args[2] ? message.member : message.mentions.members.first() || message.guild.members.cache.get(args[2]) || message.guild.members.cache.find(m => m.user.username.toLowerCase().includes(memberArgument.toLowerCase())) || message.guild.members.cache.find(m => m.user.tag.toLowerCase().includes(memberArgument.toLowerCase())) || message.guild.members.cache.find(m => m.nickname.toLowerCase().includes(memberArgument.toLowerCase()));
+                        const repository = client.db.getRepository(ActionModel_1.default);
+                        const moderationCases = yield repository.find({
+                            userID: member.id,
+                            type: "warn"
+                        });
+                        let acknowledgements = ["None"];
+                        if (member.id === member.guild.ownerId) {
+                            acknowledgements.shift();
+                            acknowledgements.push("Server Owner");
                         }
-                        else {
-                            return message.channel.send({
-                                embeds: [
-                                    {
-                                        color: client.util.defaultEmbedColour,
-                                        author: {
-                                            name: `${member.user.tag} (${member.id})`,
-                                            iconURL: member.user.displayAvatarURL({ dynamic: true })
+                        ;
+                        if (member.permissions.has("ADMINISTRATOR")) {
+                            if (acknowledgements[0] === "None") {
+                                acknowledgements.shift();
+                                acknowledgements.push("Administrator");
+                            }
+                            else {
+                                acknowledgements.push("Administrator");
+                            }
+                            ;
+                        }
+                        ;
+                        return message.channel.send({
+                            embeds: [
+                                {
+                                    color: (yield member.user.fetch(true)).accentColor || member.roles.highest.color,
+                                    author: {
+                                        name: `${member.user.tag}`,
+                                        iconURL: member.user.displayAvatarURL({ dynamic: true })
+                                    },
+                                    thumbnail: {
+                                        url: member.user.displayAvatarURL({ dynamic: true })
+                                    },
+                                    description: `${member.user}`,
+                                    fields: [
+                                        {
+                                            name: "« General Information »",
+                                            value: `**• Username/Tag:** ${member.user.tag}\n**• User ID:** ${member.user.id}\n**• Created At:** ${(0, builders_1.time)(member.user.createdAt)} (${(0, builders_1.time)(member.user.createdAt, "R")})\n**• Bot Account:** ${member.user.bot ? "Yes" : "No"}\n**• Nitro Account:** ${member.premiumSince ? "Yes" : "No"}`
                                         },
-                                        description: `${member.user}`,
-                                        fields: [
-                                            {
-                                                name: "General Information",
-                                                value: `**Username/Tag:** ${member.user.tag}\n**Server Nickname:** ${member.nickname}\n**User ID:** ${member.user.id}`
-                                            }
-                                        ]
-                                    }
-                                ]
-                            });
-                        }
+                                        {
+                                            name: "« Member Information »",
+                                            value: `**• Server Nickname:** ${member.nickname}\n**• Joined At:** ${(0, builders_1.time)(member.joinedAt)} (${(0, builders_1.time)(member.joinedAt, "R")})\n**• Server Warns:** ${moderationCases.length}`
+                                        },
+                                        {
+                                            name: "« Acknowledgements »",
+                                            value: acknowledgements.join(", ")
+                                        },
+                                        {
+                                            name: `« Roles [${member.roles.cache.size}] »`,
+                                            value: member.roles.cache.map(role => role).sort((role1, role2) => role2.position - role1.position).join(" ") //`${member.roles.cache.size > 10 ? `${member.roles.cache.map(role => role).sort((role1, role2) => role2.position - role1.position).slice(0, 11).join(" ")} +${member.roles.cache.size - 10} more...` : member.roles.cache.map(role => role).sort((role1, role2) => role2.position - role1.position).join(" ")}`
+                                        },
+                                        {
+                                            name: `« Permissions [${member.permissions.toArray().length}] »`,
+                                            value: member.permissions.toArray().map(permission => client.util.permission(permission)).join(", ")
+                                        }
+                                    ]
+                                }
+                            ]
+                        });
                 }
             }
             catch (error) {

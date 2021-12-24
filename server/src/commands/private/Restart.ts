@@ -29,12 +29,6 @@ export default class UpdateCommand extends Command {
     };
 
     public async exec(client: MatrixClient, message: Message, _args: string[], _Discord: typeof import("discord.js")): Promise<void | Message> {
-        exec("cd .. && tsc", async (error, stdout, stderr) => {
-            if (error) return message.channel.send(`\`\`\`xl\n${error}\`\`\``);
-            if (stderr) return message.channel.send(`\`\`\`xl\n${stderr}\`\`\``);
-            message.channel.send(`\`\`\`xl\n${stdout}\`\`\``);
-        });
-        
         const restartingMessage = await message.channel.send({
             embeds: [
                 {

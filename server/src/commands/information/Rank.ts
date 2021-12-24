@@ -7,7 +7,6 @@ import MatrixClient from "../../client/Client";
 
 import canvacord from "canvacord";
 import { configOptions } from "../../client/Config";
-import { ExtendedPresenceStatus } from "../../structures/Types";
 
 export default class PingCommand extends Command {
     data: {
@@ -21,7 +20,7 @@ export default class PingCommand extends Command {
         super("rank", {
             aliases: ["level", "r"],
             categoryID: "Information",
-            channel: "guild",
+            channel: "guild",   
             cooldown: 5,
             description: "Views the level and xp of a provided server member.",
             disabled: false,
@@ -41,6 +40,7 @@ export default class PingCommand extends Command {
 
     public async exec(client: MatrixClient, message: Message, args: string[], Discord: typeof import("discord.js")): Promise<void> {
         try {
+            /*
             const _arguments = [];
             const commandArguments = args;
             delete args[0];
@@ -51,6 +51,7 @@ export default class PingCommand extends Command {
 
             const member: GuildMember = await client.util.getMember(args, _arguments.join(" "), message);
             const repository: Repository<LevelModel> = client.db.getRepository(LevelModel);
+            const rank = await (await repository.find()).sort((a, b) => parseInt(b.level) - parseInt(a.level) && parseInt(b.xp) - parseInt(a.xp)).map(x => x.id).indexOf()
             const userData: LevelModel = await repository.findOne({
                 userID: member.user.id
             });
@@ -69,6 +70,7 @@ export default class PingCommand extends Command {
                 .setStatus(member.presence.status as any, false, 7)
                 .setAvatar(member.user.displayAvatarURL({ format: "png", size: 1024 }))
                 .renderEmojis(true)
+            */
         } catch (error) {
             return console.log(`${client.util.getTime()} | [ MatrixClient ] ${error.stack}`);
         };

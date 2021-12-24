@@ -1,6 +1,6 @@
-import { ChildProcess, exec } from "child_process";
+import { ChildProcess, exec, ExecException } from "child_process";
 import { Message } from "discord.js";
-
+import util from "util";
 import Command from "../../structures/Command";
 import MatrixClient from "../../client/Client";
 
@@ -28,11 +28,24 @@ export default class UpdateCommand extends Command {
         });
     };
 
-    public async exec(_client: MatrixClient, message: Message, _args: string[], _Discord: typeof import("discord.js")): Promise<ChildProcess> {
-        return exec("git pull origin main && cd server && yarn tsc", (error, stdout, stderr) => {
-            if (error) return message.channel.send(`\`\`\`xl\n${error}\`\`\``);
-            if (stderr) return message.channel.send(`\`\`\`xl\n${stderr}\`\`\``);
-            return message.channel.send(`\`\`\`xl\n${stdout}\`\`\``);
-        });
+    public async exec(_client: MatrixClient, message: Message, _args: string[], _Discord: typeof import("discord.js")): Promise<void> {
+        new Promise((resolve, reject) => {
+            resolve(
+                exec("git pull origin main", (error, stdout, stderr) => {
+                    if (error) return message.channel.send(`\`\`\`xl\n${error}\`\`\``);
+                    if (stderr) return message.channel.send(`\`\`\`xl\n${stderr}\`\`\``);
+                    return message.channel.send(`\`\`\`xl\n${stdout}\`\`\``);
+                })
+            )
+        
+            reject((_error: ExecException) => console.error)
+        })
+            .then(() => {
+                exec("cd server && yarn tsc", (error, stdout, stderr) => {
+                    if (error) return message.channel.send(`\`\`\`xl\n${error}\`\`\``);
+                    if (stderr) return message.channel.send(`\`\`\`xl\n${stderr}\`\`\``);
+                    return message.channel.send(`\`\`\`xl\n${stdout}\`\`\``);
+                });
+            })
     };
 };

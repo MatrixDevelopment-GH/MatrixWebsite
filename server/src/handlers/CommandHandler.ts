@@ -167,7 +167,7 @@ export default class CommandHandler {
 
             this.client.on("messageCreate", async (message) => {
                 if (message.author.bot && this.blockBots.valueOf() === true) return;
-
+/*
                 const repository: Repository<LevelModel> = this.client.db.getRepository(LevelModel);
                 
                 if (!this.client.db.getRepository(LevelModel).findOne({ userID: message.author.id })) repository.insert({
@@ -175,7 +175,7 @@ export default class CommandHandler {
                     xp: "0",
                     level: "1"
                 });
-
+*/
                 if (message.channelId === "846855991433756713") {
                     await message.react("👍");
                     await message.react("👎");
@@ -193,7 +193,7 @@ export default class CommandHandler {
 
                 this.runPermissionChecks(command, message);
                 this.runCooldownChecks(command, message);
-
+/*
                 const timestamps: Collection<string, number> = this.cooldowns.get(command.id);
 
                 if (!timestamps.has(message.author.id) || !(Date.now() - timestamps.get(message.author.id) > command.cooldown)) {
@@ -228,7 +228,7 @@ export default class CommandHandler {
 
                     timestamps.set(message.author.id, Date.now());
                 };
-
+*/
                 if (this.permissionChecksPassed && this.permissionChecksPassed.valueOf() && this.cooldownChecksPassed && this.cooldownChecksPassed.valueOf()) return command.exec(this.client, message, message.content.split(/ +/g), Discord);
             });
 

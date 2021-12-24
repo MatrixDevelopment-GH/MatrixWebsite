@@ -90,6 +90,18 @@ const partners = [
         hyperlinks: [],
         imageSource: "https://cdn.discordapp.com/attachments/789692672386138122/859222433755430912/Take_2.png",
         url: "https://discord.gg/5B8vFJDE36"
+    },
+    {
+        name: "SCARPS Discord Bot List",
+        description: "With our Discord bot list, you can find the finest Discord bots for your server. Examine each bot's details and cast your vote for your favorites. This web page contains a list of Discord bots that are publicly available. The bots on this page were created and maintained by members of the community, and they serve a variety of functions.",
+        features: [
+            "Submit Your Discord Bots!",
+            "Advertise Your Discord Bots!",
+            "Chat with everyone on the server!",
+            "Test all server bots on specific channels."
+        ],
+        imageSource: "https://cdn.discordapp.com/attachments/923299982751203338/923555713643593758/new2.png",
+        url: "https://botlist.scarps.club/"
     }
 ];
 export default partners;

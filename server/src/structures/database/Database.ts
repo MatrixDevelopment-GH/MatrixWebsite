@@ -2,6 +2,7 @@ import { ConnectionManager } from "typeorm";
 
 import ActionModel from "./models/ActionModel";
 import PrefixModel from "./models/PrefixModel";
+import LevelModel from "./models/LevelModel";
 
 import { configOptions } from "../../client/Config";
 
@@ -12,7 +13,8 @@ connectionManager.create({
     database: "./db.sqlite",
     entities: [
         ActionModel,
-        PrefixModel
+        PrefixModel,
+        LevelModel
     ]
 });
 

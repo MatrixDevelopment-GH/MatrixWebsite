@@ -1,4 +1,4 @@
-import { ColorResolvable, MessageEmbed, MessageEmbedOptions } from "discord.js";
+import { ColorResolvable, GuildMember, Message, MessageEmbed, MessageEmbedOptions } from "discord.js";
 import { ErrorEmbedOptions } from "./Interfaces";
 
 import ErrorEmbed from "./ErrorEmbed";
@@ -8,7 +8,7 @@ export default class MatrixUtil {
     public client: MatrixClient;
     public date: Date;
     public defaultEmbedColour: ColorResolvable;
-    public emojis: { loading: string, online: string };
+    public emojis: { loading: string, online: string, verifiedBotDeveloper: string, partner: string, hypesquadEvents: string, brilliance: string, balance: string, bravery: string, classicNitro: string, earlySupporter: string };
     public moduleDescriptions: { "Information": string, "Configuration": string, "Image": string, "Moderation": string, "Utility": string, "Private": string };
 
     constructor(client: MatrixClient) {
@@ -17,7 +17,15 @@ export default class MatrixUtil {
         this.defaultEmbedColour = 0x2f3136;
         this.emojis = {
             loading: "<a:discord_loading:796184140378144808>",
-            online: "<:online_circle:896604994827059211>"
+            online: "<:online_circle:896604994827059211>",
+            verifiedBotDeveloper: "<:blurple_verified_bot_developer:922382677439553546>",
+            partner: "<:blurple_partner:923748538867908619>",
+            hypesquadEvents: "<:blurple_hypsquad_event:922381303544971284>",
+            bravery: "<:bravery:923747349283631124>",
+            brilliance: "<:brilliance:923747101865828382>",
+            balance: "<:balance:923747298180231228>",
+            classicNitro: "<a:nitro_classic:923748097975259176>",
+            earlySupporter: "<:discord_earlysupporter:923748687459528724>"
         };
         this.moduleDescriptions = {
             "Information": "The information module contains commands that contain certain information that users may need for help or usage of the bot.",
@@ -79,6 +87,10 @@ export default class MatrixUtil {
             case 3: return "rd"; 
             default: return "th";
         };
+    };
+
+    public async getMember(args: string[], query: string, message: Message): Promise<GuildMember> {
+        return !args[2] ? message.member : message.mentions.members.first() || await (await message.guild.members.fetch({ query: query, limit: 1, withPresences: true })).first() || await message.guild.members.fetch().then(members => members.find(member => member.user.tag.toLowerCase().includes(query.toLowerCase()))) || await message.guild.members.fetch(args[2]) || await message.guild.members.fetch().then(members => members.find(member => member.nickname.toLowerCase().includes(query.toLowerCase())))
     };
 
     public pages(arr: any[], itemsPerPage: number, page: number = 1): any[] {

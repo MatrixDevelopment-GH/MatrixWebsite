@@ -207,11 +207,11 @@ export default class CommandHandler {
             });
 
             this.client.on("error", async (err) => {
-                console.log(`${this.client.util.getTime()} | [ MatrixClient ] ${err}`);
+                console.log(`${this.client.util.getTime()} | [ MatrixClient ] ${err.stack}`);
             });
 
             process.on("unhandledRejection", async (err) => {
-                console.log(`${this.client.util.getTime()} | [ MatrixClient ] Unhandled Rejection: ${err}`);
+                console.log(`${this.client.util.getTime()} | [ MatrixClient ] Unhandled Rejection: ${(err as Error).stack}`);
             });
         } catch (err) {
             return console.log(`${this.client.util.getTime()} | [ MatrixClient ] ${err.stack}`); 

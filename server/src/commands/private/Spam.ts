@@ -33,6 +33,8 @@ export default class SpamCommand extends Command {
         const commandArguments: string[] = args;
         delete commandArguments[0];
 
+        if (message.channelId !== "846856660039630870") return;
+
         commandArguments.forEach((argument: string): void => {
             _arguments.push(argument);
         });

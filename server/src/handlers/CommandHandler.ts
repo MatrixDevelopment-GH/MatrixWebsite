@@ -10,7 +10,7 @@ import MatrixClient from "../client/Client";
 
 import { readdirSync } from "fs";
 
-export default class CommandHandler { 
+export default class CommandHandler {
     public aliases: Collection<string, Command>;
     private allowDirectMessages: boolean;
     private allowMention: boolean;
@@ -22,13 +22,13 @@ export default class CommandHandler {
     private cooldowns: Collection<string, Collection<string, number>>;
     private directory: string;
     public permissionChecksPassed: boolean;
-    public prefix: { 
-        fetch(message: Message): Promise<string> 
+    public prefix: {
+        fetch(message: Message): Promise<string>
     };
     private warnings: CommandHandlerWarnings;
-    
+
     public constructor(client: MatrixClient, { allowDirectMessages, allowMention, blockBots, directory, prefix, warnings }: CommandHandlerOptions) {
-        this.client = client; 
+        this.client = client;
         this.aliases = new Collection();
         this.categories = new Collection();
         this.commands = new Collection();
@@ -56,7 +56,7 @@ export default class CommandHandler {
             return message.channel.send({
                 embeds: [
                     this.client.util.errorEmbed({
-                        type: "OWNER_ONLY",  
+                        type: "OWNER_ONLY",
                         client: this.client,
                         message: message,
                         errorMessage: missingPermissionsMessage
@@ -78,7 +78,7 @@ export default class CommandHandler {
             const missingPermissionsMessage = this.warnings.clientMissingPermissions(this.client, message, message.guild.me.permissions.missing(command.permissions.clientPermissions).length > 1 ?
                 `${message.guild.me.permissions.missing(command.permissions.clientPermissions).slice(0, -1).map(perm => `\`${perm}\``).join(', ')} and \`${message.guild.me.permissions.missing(command.permissions.clientPermissions).slice(-1)[0]}\`` :
                 `\`${message.guild.me.permissions.missing(command.permissions.clientPermissions)[0]}\``, command);
-            
+
             return message.channel.send({
                 embeds: [
                     this.client.util.errorEmbed({
@@ -111,27 +111,32 @@ export default class CommandHandler {
     };
 
     private runCooldownChecks(command: Command, message: Message): void | Promise<Message> | boolean {
-        if (message.guild) {
-            if (!this.cooldowns.has(command.id)) this.cooldowns.set(command.id, new Collection()); 
+        if (this.runPermissionChecks(command, message)) {
+            if (message.guild) {
+                if (!this.cooldowns.has(command.id)) this.cooldowns.set(command.id, new Collection());
 
-            const now: number = Date.now();
-            const timestamps: Collection<string, number> = this.cooldowns.get(command.id);
-            const cooldownAmount: number = (command.cooldown || 3) * 1000;
-            const expirationTime: number = timestamps.get(message.author.id) + cooldownAmount;
-            const timeLeft: number = (expirationTime - now) / 1000;
-    
-            if (timestamps.has(message.author.id) && !this.client.config.owners.includes(message.author.id) && (now < expirationTime) && !command.exceptions.ignoreCooldown.includes(message.author.id)) {
-                return message.channel.send(this.warnings.cooldownWarning(message, timeLeft.toFixed(1), command)); 
+                const now: number = Date.now();
+                const timestamps: Collection<string, number> = this.cooldowns.get(command.id);
+                const cooldownAmount: number = (command.cooldown || 3) * 1000;
+                const expirationTime: number = timestamps.get(message.author.id) + cooldownAmount;
+                const timeLeft: number = (expirationTime - now) / 1000;
+
+                if (timestamps.has(message.author.id) && !this.client.config.owners.includes(message.author.id) && (now < expirationTime) && !command.exceptions.ignoreCooldown.includes(message.author.id)) {
+                    return message.channel.send(this.warnings.cooldownWarning(message, timeLeft.toFixed(1), command));
+                } else {
+                    timestamps.set(message.author.id, now);
+
+                    setTimeout((): void => {
+                        timestamps.delete(message.author.id);
+                    }, cooldownAmount);
+
+                    this.cooldownChecksPassed = true;
+                    if (this.permissionChecksPassed && this.permissionChecksPassed.valueOf() && this.cooldownChecksPassed && this.cooldownChecksPassed.valueOf()) return command.exec(this.client, message, message.content.split(/ +/g), Discord)
+                        .catch(error => {
+                            return console.log(`${this.client.util.getTime()} | [ Matrix Client ] ${error.stack}`);
+                        });
+                };
             };
-    
-            timestamps.set(message.author.id, now);
-
-            setTimeout((): void => {
-                timestamps.delete(message.author.id);
-            }, cooldownAmount); 
-
-            this.cooldownChecksPassed = true;
-            return true;
         };
     };
 
@@ -140,7 +145,7 @@ export default class CommandHandler {
             const categories: string[] = [];
 
             for (const category of readdirSync(this.directory)) {
-                categories.push(category.toLowerCase()); 
+                categories.push(category.toLowerCase());
             };
 
             categories.forEach(async category => {
@@ -152,22 +157,22 @@ export default class CommandHandler {
                     const commandFile = require(`${this.directory}/${category}/${commandFileName}`).default;
                     const command: Command = new commandFile();
 
-                    this.commands.set(command.id, command); 
+                    this.commands.set(command.id, command);
 
                     if (command.aliases) for (const alias of command.aliases) {
-                        this.aliases.set(alias, command); 
+                        this.aliases.set(alias, command);
                     };
                 };
 
-                this.categories.set(this.client.util.capitalize(category), new Category(this.client.util.capitalize(category), this.commands.filter(cmd => cmd.categoryID.toLowerCase() === category.toLowerCase()), false)); 
-                console.log(`${this.client.util.getTime()} | [ ${this.client.util.capitalize(category)} Module ] Loaded ${readdirSync(`${this.directory}/${category}`).length} command(s)`); 
+                this.categories.set(this.client.util.capitalize(category), new Category(this.client.util.capitalize(category), this.commands.filter(cmd => cmd.categoryID.toLowerCase() === category.toLowerCase()), false));
+                console.log(`${this.client.util.getTime()} | [ ${this.client.util.capitalize(category)} Module ] Loaded ${readdirSync(`${this.directory}/${category}`).length} command(s)`);
             };
 
-            console.log(`${this.client.util.getTime()} | [ Command Handler ] Loaded ${this.commands.size} command(s)`); 
+            console.log(`${this.client.util.getTime()} | [ Command Handler ] Loaded ${this.commands.size} command(s)`);
 
             this.client.on("messageCreate", async (message) => {
                 if (message.author.bot && this.blockBots.valueOf() === true) return;
-/*
+                /*
                 const repository: Repository<LevelModel> = this.client.db.getRepository(LevelModel);
                 
                 if (!this.client.db.getRepository(LevelModel).findOne({ userID: message.author.id })) repository.insert({
@@ -175,25 +180,24 @@ export default class CommandHandler {
                     xp: "0",
                     level: "1"
                 });
-*/
+                */
                 if (message.channelId === "846855991433756713") {
                     await message.react("👍");
                     await message.react("👎");
                 };
 
-                const escapeRegex = str => str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); 
-                const prefixRegex = this.allowMention.valueOf() === true ? new RegExp(`^(<@!?${this.client.user.id}>|${escapeRegex((await this.prefix.fetch(message)).toLowerCase())})\\s*`) : new RegExp(`^(<@!?${this.client.user.id}>`); 
+                const escapeRegex = str => str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                const prefixRegex = this.allowMention.valueOf() === true ? new RegExp(`^(<@!?${this.client.user.id}>|${escapeRegex((await this.prefix.fetch(message)).toLowerCase())})\\s*`) : new RegExp(`^(<@!?${this.client.user.id}>`);
                 if (!prefixRegex.test(message.content)) return;
 
                 const [, matchedPrefix] = message.content.match(prefixRegex);
                 const args = message.content.slice(matchedPrefix.length).trim().split(/ +/g);
-                const commandName = args.shift().toLowerCase(); 
+                const commandName = args.shift().toLowerCase();
                 const command = this.commands.get(commandName) || this.aliases.get(commandName);
                 if (!command) return;
 
-                this.runPermissionChecks(command, message);
                 this.runCooldownChecks(command, message);
-/*
+                /*
                 const timestamps: Collection<string, number> = this.cooldowns.get(command.id);
 
                 if (!timestamps.has(message.author.id) || !(Date.now() - timestamps.get(message.author.id) > command.cooldown)) {
@@ -228,20 +232,19 @@ export default class CommandHandler {
 
                     timestamps.set(message.author.id, Date.now());
                 };
-*/
-                if (this.permissionChecksPassed && this.permissionChecksPassed.valueOf() && this.cooldownChecksPassed && this.cooldownChecksPassed.valueOf()) return command.exec(this.client, message, message.content.split(/ +/g), Discord);
+                */
             });
 
             this.client.on("messageUpdate", async (oldMessage: Message, newMessage: Message) => {
                 if (oldMessage.author.bot && this.blockBots.valueOf() === true) return;
 
-                const escapeRegex = str => str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); 
-                const prefixRegex = this.allowMention.valueOf() === true ? new RegExp(`^(<@!?${this.client.user.id}>|${escapeRegex((await this.prefix.fetch(newMessage)).toLowerCase())})\\s*`) : new RegExp(`^(<@!?${this.client.user.id}>`); 
+                const escapeRegex = str => str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                const prefixRegex = this.allowMention.valueOf() === true ? new RegExp(`^(<@!?${this.client.user.id}>|${escapeRegex((await this.prefix.fetch(newMessage)).toLowerCase())})\\s*`) : new RegExp(`^(<@!?${this.client.user.id}>`);
                 if (!prefixRegex.test(newMessage.content)) return;
 
                 const [, matchedPrefix] = newMessage.content.match(prefixRegex);
                 const args = newMessage.content.slice(matchedPrefix.length).trim().split(/ +/g);
-                const commandName = args.shift().toLowerCase(); 
+                const commandName = args.shift().toLowerCase();
                 const command = this.commands.get(commandName) || this.aliases.get(commandName);
                 if (!command) return;
 
@@ -259,14 +262,14 @@ export default class CommandHandler {
                 console.log(`${this.client.util.getTime()} | [ MatrixClient ] Unhandled Rejection: ${(err as Error).stack}`);
             });
         } catch (err) {
-            return console.log(`${this.client.util.getTime()} | [ MatrixClient ] ${err.stack}`); 
+            return console.log(`${this.client.util.getTime()} | [ MatrixClient ] ${err.stack}`);
         };
     };
 
     public reloadCommand(commandName: string): void {
         const cmd: Command = this.commands.get(commandName) || this.aliases.get(commandName);
         if (!cmd) throw new Error(`${this.client.util.getTime()} | [ MatrixClient ] Error: Command not found`);
-        const commandFile = require(`${this.directory}/${cmd.categoryID}/${cmd.id}`).default; 
+        const commandFile = require(`${this.directory}/${cmd.categoryID}/${cmd.id}`).default;
         const command: Command = new commandFile();
 
         this.commands.set(command.id, command);
@@ -281,17 +284,17 @@ export default class CommandHandler {
         if (!category) throw new Error(`${this.client.util.getTime()} | [ MatrixClient ] Error: Category not found`);
 
         for (const cmd of readdirSync(`${this.directory}/${category.id}`)) {
-            const commandFile = require(`${this.directory}/${category.id}/${cmd}`).default; 
+            const commandFile = require(`${this.directory}/${category.id}/${cmd}`).default;
             const command: Command = new commandFile();
 
-            this.commands.set(command.id, command); 
+            this.commands.set(command.id, command);
 
             if (command.aliases) for (const alias of command.aliases) {
                 this.aliases.set(alias, command);
             };
         };
 
-        return this.categories.set(category.id, new Category(category.id, this.commands.filter(cmd => cmd.categoryID.toLowerCase() === category.id.toLowerCase()), false)); 
+        return this.categories.set(category.id, new Category(category.id, this.commands.filter(cmd => cmd.categoryID.toLowerCase() === category.id.toLowerCase()), false));
     };
 
     public reloadCommands(): void {
@@ -300,17 +303,17 @@ export default class CommandHandler {
                 const commandFile = require(`${this.directory}/${cmd.categoryID}/${cmd}`).default;
                 const command: Command = new commandFile();
 
-                this.commands.set(command.id, command); 
+                this.commands.set(command.id, command);
 
                 if (command.aliases) for (const alias of command.aliases) {
-                    this.aliases.set(alias, command); 
+                    this.aliases.set(alias, command);
                 };
             };
         };
     };
 
     public fetchCommand(searchQuery: string): Command {
-        const command: Command = this.commands.get(searchQuery.toLowerCase()) || this.aliases.get(searchQuery.toLowerCase()); 
+        const command: Command = this.commands.get(searchQuery.toLowerCase()) || this.aliases.get(searchQuery.toLowerCase());
         if (!command) throw new Error(`${this.client.util.getTime()} | [ MatrixClient ] Error: Command not found`);
         return command;
     };
@@ -322,7 +325,7 @@ export default class CommandHandler {
 
     public fetchCategory(searchQuery: string): Category {
         const category: Category = this.categories.get(searchQuery.toLowerCase());
-        if (!category) throw new Error(`${this.client.util.getTime()} | [ MatrixClient ] Error: Command not found`); 
+        if (!category) throw new Error(`${this.client.util.getTime()} | [ MatrixClient ] Error: Command not found`);
         return category;
     };
 

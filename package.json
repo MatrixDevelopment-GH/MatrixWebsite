@@ -1,7 +1,7 @@
 {
-    "name": "client",
-    "version": "0.1.0",
-    "description": "The official website For Matrix Development.",
+    "name": "matrixwebsite",
+    "version": "2.0.1",
+    "description": "The official website for Matrix Development written in NextJS.",
     "private": true,
     "scripts": {
         "dev": "next dev -p 80",
@@ -16,16 +16,29 @@
         "url": "+https://github.com/MatrixDevelopment-GH/MatrixWebsite.git"
     },
     "keywords": [
-        "Matrix",
-        "Development"
+        "Matrix Developement",
+        "ReactJS",
+        "NodeJS",
+        "Tailwind CSS",
+        "Website",
+        "NextJS",
+        "JavaScript",
+        "JSX"
     ],
-    "author": "Ascendus",
     "contributors": [
-        "Ascendus",
-        "lucaslah"
+        {
+            "name": "Ascendus",
+            "email": "ascendus.dev@gmail.com",
+            "url": "https://discord.com/users/760995822120468511"
+        },
+        {
+            "name": "lucaslah",
+            "url": "https://discord.com/users/752114457202917436"
+        }
     ],
-    "license": "ISC",
+    "license": "GPL-3.0",
     "bugs": {
+        "email": "ascendus.dev@gmail.com",
         "url": "https://github.com/MatrixDevelopment-GH/MatrixWebsite/issues"
     },
     "dependencies": {

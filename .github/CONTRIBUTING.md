@@ -42,8 +42,6 @@ Any assets (images, fonts, audio files) can be placed under the `public` directo
 #### [Make changes in the UI](https://github.com/github/docs/blob/main/CONTRIBUTING.md#make-changes-in-the-ui)
 Click the edit icon at the top right of any file to edit the file. This takes you to the file where you can make your changes and [create a pull request](https://github.com/github/docs/blob/main/CONTRIBUTING.md#pull-request) for a review.
 
-[![](https://github.com/github/docs/raw/main/assets/images/contribution_cta.png)](https://github.com/github/docs/blob/main/assets/images/contribution_cta.png)
-
 #### [Make changes locally](https://github.com/github/docs/blob/main/CONTRIBUTING.md#make-changes-locally)
 
 1.  [Install Git LFS](https://docs.github.com/en/github/managing-large-files/versioning-large-files/installing-git-large-file-storage).
@@ -87,10 +85,6 @@ When you're finished with the changes, create a pull request, also known as a PR
 Congratulations 🎉🎉 The Matrix Development team thanks you ✨.
 
 Once your PR is merged, your contributions will be publicly visible on the  [Matrix Development website](https://matrixdev.xyz) and our Discord bot, Matrix Bot.
-
-## Creating bot commands/event listeners/API routes
-To get started, navigate to `server/src`. All command will be located under the `commands` folder, while all event listeners will be located under the `listeners` folder. If you want to create a new API router, they will be located in `API/routers`. Don't forget to register the routers in `API/API.ts` by importing the default router class and creating a new instance and passing the correct arguments to the constructor. Be sure to create a new instance in the `start()` function. When creating files, please remember to ensure they are TypeScript files and the first letter of each word is capitalized, and no file name must have spaces in them.
-
 
 ## Resources
 * [JavaScript documentation (MDN)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)

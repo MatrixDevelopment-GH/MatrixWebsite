@@ -10,4 +10,4 @@
 
 ## Reporting a Vulnerability
 
-If any vulnerabilities are found, please open a new issue in https://github.com/Ascendus/MatrixWebsite/issues and we'll take a look at it ASAP.
+If any vulnerabilities are found, please open a new issue in https://github.com/MatrixDevelopment-GH/MatrixWebsite/issues and we'll take a look at it ASAP.

@@ -1,0 +1,86 @@
+import React, { Component, Fragment } from "react";
+
+import Bacgkround1 from "../components/svg/backgrounds/background1";
+import Header from "../components/header";
+import LegalTab from "../components/tabs/legal";
+import Link from "next/link";
+import Meta from "../components/meta";
+import Nav from "../components/nav";
+import Footer from "../components/footer";
+import { fetchOAuthDetails } from "../functions/fetch";
+
+export default class Disclaimer extends Component {
+    state = {
+        hasMounted: false,
+        pending: true,
+        user: null
+    };
+
+    componentDidMount() {
+        fetchOAuthDetails()
+            .then(res => res.json())
+            .then(res => {
+                if (!res) return this.setState({ pending: false });
+                this.setState({
+                    pending: false,
+                    user: res.user
+                });
+            })
+            .catch(() => this.setState({ pending: false }));
+
+        this.setState(() => {
+            return {
+                hasMounted: true
+            };
+        });
+    };
+
+    render() {
+        return (
+            <Fragment>
+                <Meta page="Disclaimer" description="View Matrix Development's official disclaimer documentation." imageSource="https://cdn.discordapp.com/banners/755687537753718815/a_c8395a94703c418d17c1a709faa50842.gif?size=2048" />
+
+                <main>
+                    <Bacgkround1 />
+                    <Nav page="disclaimer" user={this.state.user} />
+                    <Header page="Disclaimer" startOfDescription="Matrix Development's official " highlightedText="disclaimer" endOfDescription=" documentation." />                  
+
+                    <div className="text-center text-3xl mt-10">
+                        <div style={{ borderBottom: "2px solid #eaeaea" }}>
+                            <LegalTab page="disclaimer" />
+
+                            <div className="text-xs text-left mt-10 ml-5">
+                                The information provided by Matrix Development on https://matrixdev.xyz is for general informational purposes only. All information on the Site is provided in good faith, however we make no representation or warranty of any kind, express or implied, regarding the accuracy, adequacy, validity, reliability, availability or completeness of any information on the Site. UNDER NO CIRCUMSTANCE SHALL WE HAVE ANY LIABILITY TO YOU FOR ANY LOSS OR DAMAGE OF ANY KIND INCURRED AS A RESULT OF THE USE OF THE SITE OR RELIANCE ON ANY INFORMATION PROVIDED ON THE SITE. YOUR USE OF THE SITE AND YOUR RELIANCE ON ANY INFORMATION ON THE SITE IS SOLELY AT YOUR OWN RISK.
+                                <br />
+                                <br />
+                                EXTERNAL LINKS DISCLAIMER
+                                <br />
+                                <br />
+                                The Site may contain (or you may be sent through the Site) links to other websites or content belonging to or originating from third parties or links to websites and features in banners or other advertising. Such external links are not investigated, monitored, or checked for accuracy, adequacy, validity, reliability, availability or completeness by us. WE DO NOT WARRANT, ENDORSE, GUARANTEE, OR ASSUME RESPONSIBILITY FOR THE ACCURACY OR RELIABILITY OF ANY INFORMATION OFFERED BY THIRD-PARTY WEBSITES LINKED THROUGH THE SITE OR ANY WEBSITE OR FEATURE LINKED IN ANY BANNER OR OTHER ADVERTISING. WE WILL NOT BE A PARTY TO OR IN ANY WAY BE RESPONSIBLE FOR MONITORING ANY TRANSACTION BETWEEN YOU AND THIRD-PARTY PROVIDERS OF PRODUCTS OR SERVICES.
+                                <br />  
+                                <br />
+                                TESTIMONIALS DISCLAIMER
+                                <br />
+                                <br />
+                                The Site may contain testimonials by users of our products and/or services. These testimonials reflect the real-life experiences and opinions of such users. However, the experiences are personal to those particular users, and may not necessarily be representative of all users of our products and/or services. We do not claim, and you should not assume, that all users will have the same experiences. YOUR INDIVIDUAL RESULTS MAY VARY.
+                                <br />
+                                <br />
+                                The testimonials on the Site are submitted in various forms such as text, audio and/or video, and are reviewed by us before being posted. They appear on the Site verbatim as given by the users, except for the correction of grammar or typing errors. Some testimonials may have been shortened for the sake of brevity where the full testimonial contained extraneous information not relevant to the general public.
+                                <br />
+                                <br />
+                                The views and opinions contained in the testimonials belong solely to the individual user and do not reflect our views and opinions. We are not affiliated with users who provide testimonials, and users are not paid or otherwise compensated for their testimonials.
+                                <br />
+                                <br />
+                                <br />
+                                <br />
+                                <br />
+                            </div>
+                        </div>
+                    </div>
+
+                    <Footer />
+                </main>
+            </Fragment>
+        );
+    };
+};

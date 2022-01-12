@@ -1,0 +1,179 @@
+.heading2Xl {
+    font-size: 2.5rem;
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: -0.05rem;
+    margin: 1rem 0;
+}
+  
+.headingXl {
+    font-size: 2rem;
+    line-height: 1.3;
+    font-weight: 800;
+    letter-spacing: -0.05rem;
+    margin: 1rem 0;
+}
+  
+.headingLg {
+    font-size: 1.5rem;
+    line-height: 1.4;
+    margin: 1rem 0;
+}
+  
+.headingMd {
+    font-size: 1.2rem;
+    line-height: 1.5;
+}
+  
+.borderCircle {
+    border-radius: 9999px;
+}
+  
+.colorInherit {
+    color: inherit;
+}
+  
+.padding1px {
+    padding-top: 1px;
+}
+  
+.list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+  
+.listItem {
+    margin: 0 0 1.25rem;
+}
+  
+.lightText {
+    color: #666;
+}
+
+.hoverItemHome:before {
+    content: "";
+    position: absolute;
+    width: 7.5%;
+    height: 0px;
+    border-bottom: 1.5px solid #33C5FF;
+    bottom: 4px;
+    -webkit-transform: scaleX(0);
+    -ms-transform: scaleX(0);
+    transform: scaleX(0);
+    -webkit-transition: -webkit-transform 0.2s ease-in-out;
+    transition: transform 0.2s ease-in;
+}
+
+.hoverItemHome:hover:before {
+    -webkit-transform: scaleX(1);
+    -ms-transform: scaleX(1);
+    transform: scaleX(1);
+}
+
+.hoverItemAbout:before {
+    content: "";
+    position: absolute;
+    width: 11.5%;
+    height: 0px;
+    border-bottom: 1.5px solid #33C5FF;
+    bottom: 4px;
+    -webkit-transform: scaleX(0);
+    -ms-transform: scaleX(0);
+    transform: scaleX(0);
+    -webkit-transition: -webkit-transform 0.2s ease-in-out;
+    transition: transform 0.2s ease-in;
+}
+
+.hoverItemAbout:hover:before {
+    -webkit-transform: scaleX(1);
+    -ms-transform: scaleX(1);
+    transform: scaleX(1);
+}
+
+.hoverItemApplications:before {
+    content: "";
+    position: absolute;
+    width: 14%;
+    height: 0px;
+    border-bottom: 1.5px solid #33C5FF;
+    bottom: 4px;
+    -webkit-transform: scaleX(0);
+    -ms-transform: scaleX(0);
+    transform: scaleX(0);
+    -webkit-transition: -webkit-transform 0.2s ease-in-out;
+    transition: transform 0.2s ease-in;
+}
+
+.hoverItemApplications:hover:before {
+    -webkit-transform: scaleX(1);
+    -ms-transform: scaleX(1);
+    transform: scaleX(1);
+}
+
+.hoverItemPartners:before {
+    content: "";
+    position: absolute;
+    width: 11.5%;
+    height: 0px;
+    border-bottom: 1.5px solid #33C5FF;
+    bottom: 4px;
+    -webkit-transform: scaleX(0);
+    -ms-transform: scaleX(0);
+    transform: scaleX(0);
+    -webkit-transition: -webkit-transform 0.2s ease-in-out;
+    transition: transform 0.2s ease-in;
+}
+
+.hoverItemPartners:hover:before {
+    -webkit-transform: scaleX(1);
+    -ms-transform: scaleX(1);
+    transform: scaleX(1);
+}
+
+.hoverItemResources:before {
+    content: "";
+    position: absolute;
+    width: 12.5%;
+    height: 0px;
+    border-bottom: 1.5px solid #33C5FF;
+    bottom: 4px;
+    -webkit-transform: scaleX(0);
+    -ms-transform: scaleX(0);
+    transform: scaleX(0);
+    -webkit-transition: -webkit-transform 0.2s ease-in-out;
+    transition: transform 0.2s ease-in;
+}
+
+.hoverItemResources:hover:before {
+    -webkit-transform: scaleX(1);
+    -ms-transform: scaleX(1);
+    transform: scaleX(1);
+}
+
+.typewriter {
+    overflow: hidden; 
+    border-right: .15em solid #2C2C2C;
+    white-space: nowrap; 
+    margin: 0.5 auto; 
+    animation-iteration-count: infinite;
+    animation: 
+        typing 2.5s steps(40, end),
+        blink-caret .75s step-end infinite;
+}
+  
+@keyframes typing {
+    from { width: 0% }
+    to { width: 100% }
+}
+  
+@keyframes blink-caret {
+    from, to { border-color: transparent }
+    50% { border-color: #2C2C2C; }
+}
+
+.typing {
+    border-right: .15em solid #2C2C2C;
+    animation: blink-caret .75s step-end infinite;
+    margin: 0.5 auto; 
+}

@@ -62,6 +62,14 @@ You can start editing pages (pages folder) and components (componenents folder).
 
 The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
 
+## Scripts
+* `npm run dev` - Starts the development server
+* `npm run deploy` - Script for deploying (ignore)
+* `npm run build` - Builds the website (ignore)
+* `npm run start` - Starts the website (ignore)
+* `npm run lint` - Runs ESLInt
+* `npm run init` - Ignore
+
 ## Learn More
 To learn more about Next.js, take a look at the following resources:
 

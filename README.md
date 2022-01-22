@@ -1,12 +1,12 @@
 <br />
 <br />
 <a href="https://github.com/MatrixDevelopment-GH/MatrixWebsite" align="center">
-    <img src="public/images/banner-2-transparent.png" alt="Matrix Website banner" width="70%" align="center">
+    <img src="public/images/banner-2-transparent.png" alt="Matrix Website banner" width="70%" style="max-width: 70%">
 </a>
 <br />
 <br />
 <br />
-<div align="center" align="center">
+<div align="center">
     <a href="https://github.com/MatrixDevelopment-GH/MatrixWebsite/releases">
     <img src="https://img.shields.io/badge/Release-v2.0.1-blue?style=for-the-badge&logo=github" alt="Version" />
     </a>

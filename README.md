@@ -1,20 +1,22 @@
 <br />
 <br />
-<a href="https://github.com/MatrixDevelopment-GH/MatrixWebsite" align="center">
-    <img src="public/images/banner-2-transparent.png" alt="Matrix Website banner" width="70%" style="max-width: 70%">
-</a>
+<div align="center">
+    <a href="https://github.com/MatrixDevelopment-GH/MatrixWebsite">
+        <img src="public/images/banner-2-transparent.png" alt="Matrix Website banner" width="70%" style="max-width: 70%">
+    </a>
+</div>
 <br />
 <br />
 <br />
 <div align="center">
     <a href="https://github.com/MatrixDevelopment-GH/MatrixWebsite/releases">
-    <img src="https://img.shields.io/badge/Release-v2.0.1-blue?style=for-the-badge&logo=github" alt="Version" />
+        <img src="https://img.shields.io/badge/Release-v2.0.1-blue?style=for-the-badge&logo=github" alt="Version" />
     </a>
     <a href="https://github.com/MatrixDevelopment-GH/MatrixWebsite/blob/main/LICENSE">
-    <img src="https://img.shields.io/badge/License-GPL--3.0-brightgreen?style=for-the-badge&logo=github" alt="License" />
+        <img src="https://img.shields.io/badge/License-GPL--3.0-brightgreen?style=for-the-badge&logo=github" alt="License" />
     </a>
     <a href="https://github.com/MatrixDevelopment-GH/MatrixWebsite/search?l=javascript">
-    <img src="https://img.shields.io/badge/Language-JavaScript-yellow?style=for-the-badge&logo=javascript" alt="Top Language" />
+        <img src="https://img.shields.io/badge/Language-JavaScript-yellow?style=for-the-badge&logo=javascript" alt="Top Language" />
     </a>
 </div>
 

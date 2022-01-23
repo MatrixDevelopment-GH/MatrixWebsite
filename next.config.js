@@ -6,8 +6,8 @@ module.exports = {
     async redirects() { 
         return [
             {
-                source: "/invite/server",
-                destination: "https://discord.gg/mtx",
+                source: "/discord",
+                destination: "https://discord.gg/Cv6bBuAGZa",
                 permanent: true
             },
             {

@@ -38,7 +38,7 @@ export default class CookiePolicy extends Component {
     render() {
         return (
             <Fragment>
-                <Meta page="Cookie Policy" description="View Matrix Development's official cookie policy." imageSource="images/banner.gif" />
+                <Meta page="Cookie Policy" description="View Matrix Development's official cookie policy." imageSource="/images/banner.gif" />
 
                 <main>
                     <Bacgkround1 />

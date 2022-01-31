@@ -54,7 +54,7 @@ export default class Home extends Component {
     render() {
         return (
             <Fragment>
-                <Meta page="Resources" description="Welcome to the Matrix Develpoment resources page!" imageSource="images/banner.gif" />
+                <Meta page="Resources" description="Welcome to the Matrix Develpoment resources page!" imageSource="/images/banner.gif" />
 
                 <main>
                     <Bacgkround1 />

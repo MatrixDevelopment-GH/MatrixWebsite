@@ -37,7 +37,7 @@ export default class About extends Component {
     render() {
         return (
             <Fragment>
-                <Meta page="About" description="Learn more about who we are and what we do as an organization. View our current development projects and meet the staff team who makes everything tick." imageSource="images/banner.gif" />
+                <Meta page="About" description="Learn more about who we are and what we do as an organization. View our current development projects and meet the staff team who makes everything tick." imageSource="/images/banner.gif" />
 
                 <main>
                     <Bacgkround1 />

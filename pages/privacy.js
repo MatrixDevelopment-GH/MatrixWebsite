@@ -38,7 +38,7 @@ export default class PrivacyPolicy extends Component {
     render() {
         return (
             <Fragment>
-                <Meta page="Privacy Policy" description="View Matrix Development's official privacy policy." imageSource="images/banner.gif" />
+                <Meta page="Privacy Policy" description="View Matrix Development's official privacy policy." imageSource="/images/banner.gif" />
 
                 <main>
                     <Bacgkround1 />

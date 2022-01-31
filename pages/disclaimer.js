@@ -38,7 +38,7 @@ export default class Disclaimer extends Component {
     render() {
         return (
             <Fragment>
-                <Meta page="Disclaimer" description="View Matrix Development's official disclaimer documentation." imageSource="images/banner.gif" />
+                <Meta page="Disclaimer" description="View Matrix Development's official disclaimer documentation." imageSource="/images/banner.gif" />
 
                 <main>
                     <Bacgkround1 />

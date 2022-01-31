@@ -38,7 +38,7 @@ export default class TermsOfService extends Component {
     render() {
         return (
             <Fragment>
-                <Meta page="Terms Of Service" description="Matrix Development's official terms of service." imageSource="images/banner.gif" />
+                <Meta page="Terms Of Service" description="Matrix Development's official terms of service." imageSource="/images/banner.gif" />
 
                 <main>
                     <Bacgkround1 />

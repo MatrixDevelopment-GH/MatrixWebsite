@@ -38,7 +38,7 @@ export default class Disclaimer extends Component {
     render() {
         return (
             <Fragment>
-                <Meta page="Disclaimer" description="View Matrix Development's official disclaimer documentation." imageSource="https://cdn.discordapp.com/banners/755687537753718815/a_c8395a94703c418d17c1a709faa50842.gif?size=2048" />
+                <Meta page="Disclaimer" description="View Matrix Development's official disclaimer documentation." imageSource="images/banner.gif" />
 
                 <main>
                     <Bacgkround1 />

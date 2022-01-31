@@ -48,7 +48,7 @@ export default class Applications extends Component {
     render() {
         return (
             <Fragment>
-                <Meta page="Applications" description="Want to be part our awesome team here at Matrix Development? Now here's your chance! We've got a diverse variety of roles to work in so you can contribute to our awesome organization and get to know fellow members better." imageSource="https://cdn.discordapp.com/banners/755687537753718815/a_c8395a94703c418d17c1a709faa50842.gif?size=2048" />
+                <Meta page="Applications" description="Want to be part our awesome team here at Matrix Development? Now here's your chance! We've got a diverse variety of roles to work in so you can contribute to our awesome organization and get to know fellow members better." imageSource="images/banner.gif" />
 
                 <main>
                     <Bacgkround1 />

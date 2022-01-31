@@ -37,7 +37,7 @@ export default class About extends Component {
     render() {
         return (
             <Fragment>
-                <Meta page="About" description="Learn more about who we are and what we do as an organization. View our current development projects and meet the staff team who makes everything tick." imageSource="https://cdn.discordapp.com/banners/755687537753718815/a_c8395a94703c418d17c1a709faa50842.gif?size=2048" />
+                <Meta page="About" description="Learn more about who we are and what we do as an organization. View our current development projects and meet the staff team who makes everything tick." imageSource="images/banner.gif" />
 
                 <main>
                     <Bacgkround1 />

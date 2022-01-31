@@ -21,7 +21,7 @@ export default class Footer extends Component {
                                 <div className="w-full lg:w-6/12 px-4">
                                     <Image src="https://matrix.anodyne8709.repl.co/assets/images/matrix-nobg.png" height={45} width={45} className="fill-current h-8 w-8 mr-2 text-black" alt="Matrix Development logo" />
                                     <h5 className="text-lg mt-2 text-blueGray-600">Matrix Development</h5>
-                                    <div className="text-xs mt-2 text-blueGray-600">Developed by Ascendus, Palentier, Lucaslah, JPG, .Z and Trxppy</div>
+                                    <div className="text-xs mt-2 text-blueGray-600">Developed by Ascendus, Lucaslah, ハインズ and Mouse</div>
 
                                     <div className="mt-6 lg:mb-0 mb-6">
                                         <a href="https://twitter.com/MatrixDevelopm3" target="_blank" rel="noreferrer">

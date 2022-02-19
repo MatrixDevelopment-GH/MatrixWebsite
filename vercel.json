@@ -6,7 +6,7 @@
         },
         {
             "src": "/api/(.*)",
-            "dest": "https://matrixwebsite.cssudii.tk/$1"
+            "dest": "https://matrixwebsite.cssudii.tk/api/$1"
         }
     ]
 }

@@ -94,7 +94,7 @@ export default class Footer extends Component {
                             <div className="flex flex-wrap flex-column items-center md:justify-between justify-center w-full">
                                 <div className="w-full md:w-4/12 px-4 mx-auto text-center">
                                     <div className="text-sm text-blueGray-500 font-semibold py-1">
-                                        Copyright ©2021 Matrix Development
+                                        Copyright ©{new Date().getFullYear()} Matrix Development
                                     </div>
                                 </div>
                                 <a href="//www.dmca.com/Protection/Status.aspx?ID=a1980356-4cb7-4a63-84e4-035363ad4545" title="DMCA.com Protection Status" className="dmca-badge absolute mr-auto md:ml-4 lg:ml-4 xl:ml-4 2xl:ml-4 mt-20 md:mt-auto lg:mt-auto xl:mt-auto 2xl:mt-auto">

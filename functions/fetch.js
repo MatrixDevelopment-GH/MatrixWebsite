@@ -1,5 +1,5 @@
 export const base = {
-    url: "https://horrible-dodo-87.telebit.io",
+    url: "https://matrixdev.xyz",
     headers: {
         "Access-Control-Allow-Origin": "matrixdev.xyz"
     }

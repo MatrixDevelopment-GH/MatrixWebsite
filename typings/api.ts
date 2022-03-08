@@ -1,5 +1,5 @@
 export type Response<T> = {
     code: number;
-    status: string;
-    data: T;
+    message: string;
+    data?: T;
 };

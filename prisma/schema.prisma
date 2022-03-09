@@ -8,7 +8,7 @@ datasource db {
 }
 
 model ApiUser {
-    id  Int    @id
+    id  String @id
     key String @unique
 }
 

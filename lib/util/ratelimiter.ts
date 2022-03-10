@@ -1,5 +1,5 @@
 import type { NextApiResponse } from "next";
-import type { RateLimiter } from "../../typings/api";
+import type { RateLimiter } from "../../types/api";
 import LRU from "lru-cache";
 
 type RateLimitOptions = {

@@ -1,5 +1,5 @@
 import type { NextApiRequest, NextApiResponse } from "next";
-import type { Response } from "../../typings/api";
+import type { Response } from "../../types/api";
 import { prisma } from "../client";
 
 export default async function validateCredentials(req: NextApiRequest, res: NextApiResponse<Response<unknown>>): Promise<boolean> {

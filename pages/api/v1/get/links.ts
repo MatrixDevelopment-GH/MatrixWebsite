@@ -1,5 +1,5 @@
 import type { NextApiRequest, NextApiResponse } from "next";
-import type { Response } from "../../../../typings/api";
+import type { Response } from "../../../../types/api";
 
 type LinkData = {
     website: string;

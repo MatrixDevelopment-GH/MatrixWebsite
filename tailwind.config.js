@@ -20,7 +20,7 @@ module.exports = {
 
             black: colors.black,
             white: colors.white,
-            gray: colors.coolGray,
+            gray: colors.gray,
             red: colors.red,
             yellow: colors.amber,
             green: colors.emerald,
@@ -28,6 +28,10 @@ module.exports = {
             indigo: colors.indigo,
             purple: colors.violet,
             pink: colors.pink,
+
+            mtxGray: "#1A1A1A",
+            mtxBlue: "#2B3BB5",
+            mtxWhite: "#FFFFFF"
         },
         spacing: {
             px: "1px",

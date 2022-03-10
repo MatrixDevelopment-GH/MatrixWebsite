@@ -13,6 +13,8 @@
     },
     "dependencies": {
         "@prisma/client": "^3.10.0",
+        "@types/lru-cache": "^7.4.0",
+        "lru-cache": "^7.4.2",
         "next": "12.1.0",
         "node-fetch": "^3.2.2",
         "prisma": "^3.10.0",

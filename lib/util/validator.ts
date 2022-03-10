@@ -1,5 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import type { Response } from "../../typings/api";
+import { prisma } from "../client";
 
 export default async function validateCredentials(req: NextApiRequest, res: NextApiResponse<Response<unknown>>): Promise<boolean> {
     if (req.headers && !req.headers.authorization) {

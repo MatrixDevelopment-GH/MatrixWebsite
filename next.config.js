@@ -5,6 +5,15 @@
  */
 const nextConfig = {
     reactStrictMode: true,
+    async redirects() {
+        return [
+            {
+                source: "/discord",
+                destination: "https://discord.com/invite/Cv6bBuAGZa",
+                permanent: true,
+            },
+        ];
+    }
 };
 
 module.exports = nextConfig;

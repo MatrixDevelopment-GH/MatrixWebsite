@@ -257,7 +257,7 @@ module.exports = {
                 "'Liberation Mono'",
                 "'Courier New'",
                 "monospace",
-            ],
+            ]
         },
         fontSize: {
             xs: ["0.75rem", { lineHeight: "1rem" }],

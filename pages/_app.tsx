@@ -9,7 +9,7 @@ function App({ Component, pageProps, router }: AppProps) {
     useEffect((): void => {
         load();
 
-        router.events.on("routeChangeComplete", (): void => load());
+        router.events.on("routeChangeStart", (): void => load());
     });
 
     return <Component {...pageProps} />;

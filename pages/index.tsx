@@ -45,9 +45,9 @@ const Home: NextPage = () => {
                         <div className="text-mtxWhite text-xs ml-5 mt-5 flex flex-row">
                             <div className="w-28"></div>
                             <div className="flex flex-row gap-x-10">
-                                <span className="hover:brightness-75">→ Create your reality</span>
+                                <span className="hover:brightness-75">» Create your reality</span>
                                 <Link href="/discord" passHref={true}>
-                                    <span className="hover:brightness-75">→ Join Our Community</span>
+                                    <span className="hover:brightness-75">» Join Our Community</span>
                                 </Link>
                             </div>
                         </div>

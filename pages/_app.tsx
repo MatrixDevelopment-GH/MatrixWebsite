@@ -12,27 +12,25 @@ function App({ Component, pageProps, router }: AppProps) {
     const [skipped, setSkipped]: [boolean, Dispatch<SetStateAction<boolean>>] = useState(false) as [boolean, Dispatch<SetStateAction<boolean>>];
 
     useEffect((): void => {
+        const skipButton: HTMLElement | null = document.getElementById("intro-skip");
+        if (skipButton) skipButton.addEventListener("click", (): void => {
+            setSkipped(true);
+            return load();
+        });
+
         fetch("https://ipapi.co/json")
             .then((response): Promise<IPResponse> => response.json())
             .then((data: IPResponse): void => {
                 if (!window.localStorage.getItem(data.ip)) {
                     window.localStorage.setItem(data.ip, data.ip);
-                    setNew(true);
-                } else {
-                    setNew(false);
-                    load();
+                    return setNew(true);
+                } else if (window.localStorage.getItem(data.ip) === data.ip) {
+                    router.events.on("routeChangeComplete", (): void => load());
+                    return load();
                 }
             })
             .catch((): void => setNew(false));
-
-        const skipButton: HTMLElement | null = document.getElementById("intro-skip");
-        if (skipButton) skipButton.addEventListener("click", (): void => {
-            setSkipped(true);
-            load();
-        });
-
-        router.events.on("routeChangeComplete", (): void => load());
-    }, [router.events, isNew]);
+    });
 
     return isNew ? skipped ? <Component {...pageProps} /> : <Introduction /> : <Component {...pageProps} />;
 }

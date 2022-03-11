@@ -1,18 +1,40 @@
 import type { AppProps } from "next/app";
+import { Dispatch, SetStateAction, useEffect, useState } from "react";
+import { Introduction } from "../components/Introduction";
+import type { IPResponse } from "../types/api";
 
 import load from "../lib/util/loader";
-import { useEffect } from "react";
 
 import "../styles/globals.css";
 
 function App({ Component, pageProps, router }: AppProps) {
+    const [isNew, setNew]: [boolean, Dispatch<SetStateAction<boolean>>] = useState(false) as [boolean, Dispatch<SetStateAction<boolean>>];
+    const [skipped, setSkipped]: [boolean, Dispatch<SetStateAction<boolean>>] = useState(false) as [boolean, Dispatch<SetStateAction<boolean>>];
+
     useEffect((): void => {
-        load();
+        fetch("https://ipapi.co/json")
+            .then((response): Promise<IPResponse> => response.json())
+            .then((data: IPResponse): void => {
+                if (!window.localStorage.getItem(data.ip)) {
+                    window.localStorage.setItem(data.ip, data.ip);
+                    setNew(true);
+                } else {
+                    setNew(false);
+                    load();
+                }
+            })
+            .catch((): void => setNew(false));
 
-        router.events.on("routeChangeStart", (): void => load());
-    });
+        const skipButton: HTMLElement | null = document.getElementById("intro-skip");
+        if (skipButton) skipButton.addEventListener("click", (): void => {
+            setSkipped(true);
+            load();
+        });
 
-    return <Component {...pageProps} />;
+        router.events.on("routeChangeComplete", (): void => load());
+    }, [router.events, isNew]);
+
+    return isNew ? skipped ? <Component {...pageProps} /> : <Introduction /> : <Component {...pageProps} />;
 }
 
 export default App;

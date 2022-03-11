@@ -22,7 +22,7 @@ const Home: NextPage = () => {
             <div id="loading-screen" className="w-full h-full fixed bg-mtxGray">
                 <div className="absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2 flex flex-row gap-x-5">
                     <Image src={meta.icon} alt="Matrix Development Logo" height={70} width={80} />
-                    <div className="h-27 border-2 bg-gray"></div>
+                    <div className="h-27 border-2 bg-white border-white"></div>
                     <span className="text-white text-xl top-1/2 self-center">Loading website...</span>
                 </div>
 
@@ -56,7 +56,7 @@ const Home: NextPage = () => {
                     <Pattern />
 
                     <div>
-                        <h1>Sup bois</h1>
+                        <h1 className="text-white">Sup bois</h1>
                     </div>
                 </div>
             </main>

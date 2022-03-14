@@ -10,7 +10,7 @@ type RateLimitOptions = {
 export default function rateLimiter(options: RateLimitOptions): RateLimiter {
     const tokenCache: LRU<unknown, unknown> = new LRU({
         max: parseInt((options.uniqueTokenPerInterval || 500).toString(), 10),
-        maxAge: parseInt((options.interval || 60000).toString(), 10),
+        ttl: parseInt((options.interval || 60000).toString(), 10)
     });
 
     return {

@@ -4,7 +4,7 @@ import { prisma } from "../client";
 
 export default async function validateCredentials(req: NextApiRequest, res: NextApiResponse<Response<unknown>>): Promise<boolean> {
     if (req.headers && !req.headers.authorization) {
-        res.statusMessage = "401: Unauthorized";
+        res.statusMessage = "Unauthorized";
         res.status(401).send({
             code: res.statusCode,
             message: res.statusMessage
@@ -16,7 +16,7 @@ export default async function validateCredentials(req: NextApiRequest, res: Next
             key: req.headers.authorization
         }
     })) {
-        res.statusMessage = "401: Unauthorized";
+        res.statusMessage = "Unauthorized";
         res.status(401).send({
             code: res.statusCode,
             message: res.statusMessage

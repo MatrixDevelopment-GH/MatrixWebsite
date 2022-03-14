@@ -15,9 +15,10 @@ const limiter: RateLimiter = rateLimiter({
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse<Response<GuildData>>): Promise<void> {
     if (req.method === "GET") {
+        if (!await validateCredentials(req, res as NextApiResponse<unknown>)) return;
+
         try {
             await limiter.check(res, 10, "CACHE_TOKEN");
-            if (!await validateCredentials(req, res as NextApiResponse<unknown>)) return;
 
             const data: unknown = await (await fetch("https://discord.com/api/v9/guilds/755687537753718815", {
                 headers: {
@@ -25,7 +26,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse<
                 }
             })).json();
     
-            res.statusMessage = "200: Success";
+            res.statusMessage = "Success";
     
             return res.status(200).send({
                 code: res.statusCode,
@@ -33,7 +34,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse<
                 data
             });
         } catch {
-            res.statusMessage = "429: Rate limit exceeded"
+            res.statusMessage = "Rate limit exceeded"
             return res.status(429).send({
                 code: res.statusCode,
                 message: res.statusMessage

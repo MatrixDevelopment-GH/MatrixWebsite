@@ -7,7 +7,7 @@ type LinkData = {
 };
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse<Response<LinkData>>): Promise<void> {
-    res.statusMessage = "200: Success";
+    res.statusMessage = "Success";
 
     return res.status(200).send({
         code: res.statusCode,

@@ -1,7 +1,11 @@
 import { NextComponent } from "../types/main";
 
-export const Pattern: NextComponent = (): JSX.Element => {
-    return (
+type PatternProps = {
+    screen: "small" | "large"
+};
+
+export const Pattern: NextComponent<PatternProps> = ({ screen }: PatternProps): JSX.Element => {
+    if (screen === "large") return (
         <svg xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" width="100vw" height="100vh" viewBox="0 0 1920 1000">
             <defs>
                 <clipPath id="clip-Web_1920_1">
@@ -71,4 +75,9 @@ export const Pattern: NextComponent = (): JSX.Element => {
             </g>
         </svg>
     );
+    else return (
+        <div>
+            
+        </div>
+    )
 };

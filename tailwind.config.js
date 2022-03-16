@@ -245,7 +245,7 @@ module.exports = {
         },
         fontFamily: {
             sans: [
-                "Acquire", "sans-serif"
+                "Roboto", "sans-serif"
             ],
             serif: ["ui-serif", "Georgia", "Cambria", "'Times New Roman'", "Times", "serif"],
             mono: [
@@ -257,6 +257,10 @@ module.exports = {
                 "'Liberation Mono'",
                 "'Courier New'",
                 "monospace",
+            ],
+            mtx: [
+                "Acquire",
+                "Segoe UI Bold" 
             ]
         },
         fontSize: {

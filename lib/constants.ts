@@ -5,3 +5,10 @@ export const meta = {
     iconType: "png",
     image: "/assets/img/rjTiRpRuVriELAec6MlBoYA4caG0dEQt.png"
 }
+
+export const channels = {
+    WEB_DEV: "https://discord.com/channels/755687537753718815/936007324710076437",
+    JAVASCRIPT_TYPESCRIPT: "https://discord.com/channels/755687537753718815/936007137111445524",
+    PYTHON: "https://discord.com/channels/755687537753718815/936007166307991553",
+    C_LANGS: "https://discord.com/channels/755687537753718815/936007201389166694"
+}

@@ -3,8 +3,10 @@ import { Dispatch, SetStateAction, useEffect, useState } from "react";
 import { Introduction } from "../components/Introduction";
 import type { IPResponse } from "../types/api";
 
+import AOS from "aos";
 import load from "../lib/util/loader";
 
+import "aos/dist/aos.css";
 import "../styles/globals.css";
 
 function App({ Component, pageProps, router }: AppProps) {
@@ -12,6 +14,9 @@ function App({ Component, pageProps, router }: AppProps) {
     const [skipped, setSkipped]: [boolean, Dispatch<SetStateAction<boolean>>] = useState(false) as [boolean, Dispatch<SetStateAction<boolean>>];
 
     useEffect((): void => {
+        AOS.init({
+            once: true
+        });
         const skipButton: HTMLElement | null = document.getElementById("intro-skip");
         if (skipButton) skipButton.addEventListener("click", (): void => {
             setSkipped(true);
@@ -30,7 +35,7 @@ function App({ Component, pageProps, router }: AppProps) {
                 }
             })
             .catch((): void => setNew(false));
-    });
+    }, [router.events]);
 
     return isNew ? skipped ? <Component {...pageProps} /> : <Introduction /> : <Component {...pageProps} />;
 }

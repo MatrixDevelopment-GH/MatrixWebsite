@@ -1,11 +1,11 @@
 import { MetaData } from "../components/MetaData";
-import { Icon, Image, Link } from "../lib/next/components";
+import { Image, Link } from "../lib/next/components";
 import { Pattern } from "../components/Pattern";
 import type { NextPage } from "next";
 
+import illustrations from "../components/illustrations/exports";
 import metadata from "../lib/data/meta.json";
 import { meta } from "../lib/constants";
-import { faSmile, faUserFriends, faWrench } from "@fortawesome/free-solid-svg-icons";
 
 const Home: NextPage = () => {
     return (
@@ -27,10 +27,10 @@ const Home: NextPage = () => {
                     <span className="text-white text-xl top-1/2 self-center">Loading website...</span>
                 </div>
 
-                <Pattern />
+                <Pattern screen="large" />
             </div>
 
-            <main className="bg-mtxGray hover:cursor-default" id="content" style={{
+            <main className="bg-mtxGray flex flex-col hover:cursor-default" id="content" style={{
                 opacity: 0
             }}>
                 <div className="min-h-screen flex flex-col" id="header">
@@ -69,7 +69,7 @@ const Home: NextPage = () => {
                                             const bar: HTMLElement = document.getElementById("link-bar-two") as HTMLElement;
                                             if (bar) bar.style.width = "1.25rem";
                                         }}
-                                        
+
                                         onMouseLeave={(): void => {
                                             const bar: HTMLElement = document.getElementById("link-bar-two") as HTMLElement;
                                             if (bar) bar.style.width = "0.75rem";
@@ -83,7 +83,29 @@ const Home: NextPage = () => {
                         </div>
                     </div>
 
-                    <Pattern />
+                    <Pattern screen="large" />
+                </div>
+
+                <div className="min-h-screen w-full bg-mtxWhite flex flex-row justify-center items-center content-center px-10 gap-x-16 gap-y-5 flex-wrap" id="intro">
+                    <div className="w-1/2 flex flex-row justify-center items-center content-center" data-aos="fade-right" data-aos-duration="1000"  data-aos-offset="200" data-aos-easing="ease-in-sine">
+                        <illustrations.Programming className="bg-transparent" />
+                    </div>
+
+                    <div className="flex flex-col gap-y-4 lg:w-2/5 font-segoe justify-center items-center content-center" data-aos="fade-right" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
+                        <h2 className="text-mtxGray text-5xl font-semibold">The <span className="text-mtxBlue">organization</span> creating reality as we know it.</h2>
+                        <p className="font-extrabold">We&apos;re a small collective of imaginative developers aiming high, inspired by our love for programming. We believe in assisting the growth and developers of developers all kind, new or experienced and pride ourselves on the things we can do in order to make a difference to people across the world.</p>
+                    </div>
+                </div>
+
+                <div className="min-h-screen w-full bg-mtxWhite flex flex-row justify-center items-center content-center px-10 gap-x-16 gap-y-5 flex-wrap" id="intro">
+                    <div className="flex flex-col gap-y-4 lg:w-2/5 font-segoe justify-center items-center content-center"  data-aos="fade-left" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
+                        <h2 className="text-mtxGray text-5xl font-semibold">Your <span className="text-mtxBlue">ultimate</span> Discord chillzone.</h2>
+                        <p className="font-extrabold">We believe that inclusion of all people is a must. That&apos;s why Matrix Development has decided to become not just an organization specific to developers, but to any ordinary Discord user. We&apos; created a welcoming, interactive and engaging community environment with giveaways, events, self roles and much more. So what are you waiting for? Come on in!</p>
+                    </div>
+
+                    <div className="w-1/2 flex flex-row justify-center items-center content-center"  data-aos="fade-left" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
+                        <illustrations.Programming className="bg-transparent" />
+                    </div>
                 </div>
             </main>
         </div>

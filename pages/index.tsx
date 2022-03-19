@@ -27,7 +27,7 @@ const Home: NextPage = () => {
                     <span className="text-white text-xl top-1/2 self-center">Loading website...</span>
                 </div>
 
-                <Pattern screen="large" />
+                <Pattern />
             </div>
 
             <main className="bg-mtxGray flex flex-col hover:cursor-default" id="content" style={{
@@ -83,21 +83,25 @@ const Home: NextPage = () => {
                         </div>
                     </div>
 
-                    <Pattern screen="large" />
+                    <Pattern />
                 </div>
 
                 <div className="min-h-screen w-full bg-mtxWhite flex flex-row justify-center items-center content-center px-8 py-20 lg:py-10 md:px-10 gap-x-16 gap-y-16 flex-wrap" id="intro">
-                    <div className="w-full lg:w-1/2" data-aos="fade-right" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
-                        <illustrations.Programming className="hidden md:block transition duration-1000 ease-in-out transform hover:scale-105 w-full h-full" />
-                    </div>
-
                     <div className="flex flex-col gap-y-4 lg:w-2/5 font-segoe justify-center items-center content-center" data-aos="fade-right" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
                         <h2 className="text-mtxGray text-5xl font-semibold">The <span className="text-mtxBlue">organization</span> creating reality as we know it.</h2>
                         <p className="font-extrabold">We&apos;re a small collective of imaginative developers aiming high, inspired by our love for programming. We believe in assisting the growth and developers of developers all kind, new or experienced and pride ourselves on the things we can do in order to make a difference to people across the world.</p>
                     </div>
+
+                    <div className="w-full lg:w-1/2" data-aos="fade-right" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
+                        <illustrations.Programming className="hidden md:block transition duration-1000 ease-in-out transform hover:scale-105 w-full h-full" />
+                    </div>
                 </div>
 
                 <div className="min-h-screen w-full bg-mtxWhite flex flex-row justify-center items-center content-center px-8 py-20 lg:py-10 md:px-10 gap-x-16 gap-y-16 flex-wrap" style={{ backgroundColor: "#f0efeb" }}>
+                    <div className="w-1/2 flex flex-row justify-center content-center items-center" data-aos="fade-left" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
+                        <illustrations.Hangout className="hidden md:block bg-transparent transition duration-1000 ease-in-out transform hover:scale-105 w-full h-full" />
+                    </div>
+
                     <div className="flex flex-col gap-y-4 lg:w-2/5 font-segoe" data-aos="fade-left" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
                         <h2 className="text-mtxGray text-5xl font-semibold">Your <span className="text-mtxBlue">ultimate</span> Discord chillzone.</h2>
                         <p className="font-extrabold">We believe that inclusion of all people is a must. That&apos;s why Matrix Development has decided to become not just an organization specific to developers, but to any ordinary Discord user. We&apos;ve created a welcoming, interactive and engaging community environment with giveaways, events, self roles and much more. So what are you waiting for? Come on in!
@@ -118,12 +122,8 @@ const Home: NextPage = () => {
                                         transition: "width 1s"
                                     }}></div>Join the community
                                 </span>
-                            </Link> 
-                        </p>   
-                    </div>
-
-                    <div className="w-1/2 flex flex-row justify-center content-center items-center" data-aos="fade-left" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
-                        <illustrations.Hangout className="hidden md:block bg-transparent transition duration-1000 ease-in-out transform hover:scale-105 w-full h-full" />
+                            </Link>
+                        </p>
                     </div>
                 </div>
             </main>

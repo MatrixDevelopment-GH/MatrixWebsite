@@ -11,7 +11,9 @@ export const Programming: NextComponent<ProgrammingProps> = ({ className }: Prog
     return (
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 688.56 345.51" className={className} >
             <defs>
-                <style dangerouslySetInnerHTML={{ __html: ".d{fill:#fff;}.e,.f,.g{fill:#bec0c2;}.e,.h{opacity:.99;}.i{fill:#262262;}.f{opacity:.74;}.j{fill:#8c8e90;font-family:BrushScriptMT, Brush Script MT;font-size:42.11px;}.h{fill:#9fa1a4;}.k{fill:#090039;}" }} />
+                <style>
+                    {".d{fill:#fff;}.e,.f,.g{fill:#bec0c2;}.e,.h{opacity:.99;}.i{fill:#262262;}.f{opacity:.74;}.j{fill:#8c8e90;font-family:BrushScriptMT, Brush Script MT;font-size:42.11px;}.h{fill:#9fa1a4;}.k{fill:#090039;}"}
+                </style>
             </defs>
             <g id="a" />
             <g id="b" >

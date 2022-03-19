@@ -2,7 +2,7 @@ import { Image } from "../../lib/next/components";
 import type { NextComponent } from "../../types/main";
 
 type HangoutProps = {
-    className: string;
+    className?: string;
 };
 
 export const Hangout: NextComponent<HangoutProps> = ({ className }: HangoutProps): JSX.Element => {

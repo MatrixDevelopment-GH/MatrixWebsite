@@ -258,8 +258,10 @@ module.exports = {
                 "'Courier New'",
                 "monospace",
             ],
-            mtx: [
+            acquire: [
                 "Acquire",
+            ],
+            segoe: [
                 "Segoe UI Bold" 
             ]
         },

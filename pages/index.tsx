@@ -86,9 +86,9 @@ const Home: NextPage = () => {
                     <Pattern screen="large" />
                 </div>
 
-                <div className="min-h-screen w-full bg-mtxWhite flex flex-row justify-center items-center content-center px-10 gap-x-16 gap-y-5 flex-wrap" id="intro">
-                    <div className="w-1/2 flex flex-row justify-center items-center content-center" data-aos="fade-right" data-aos-duration="1000"  data-aos-offset="200" data-aos-easing="ease-in-sine">
-                        <illustrations.Programming className="bg-transparent" />
+                <div className="min-h-screen w-full bg-mtxWhite flex flex-row justify-center items-center content-center px-8 py-20 lg:py-10 md:px-10 gap-x-16 gap-y-16 flex-wrap" id="intro">
+                    <div className="w-full lg:w-1/2" data-aos="fade-right" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
+                        <illustrations.Programming className="hidden md:block transition duration-1000 ease-in-out transform hover:scale-105 w-full h-full" />
                     </div>
 
                     <div className="flex flex-col gap-y-4 lg:w-2/5 font-segoe justify-center items-center content-center" data-aos="fade-right" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
@@ -97,14 +97,33 @@ const Home: NextPage = () => {
                     </div>
                 </div>
 
-                <div className="min-h-screen w-full bg-mtxWhite flex flex-row justify-center items-center content-center px-10 gap-x-16 gap-y-5 flex-wrap" id="intro">
-                    <div className="flex flex-col gap-y-4 lg:w-2/5 font-segoe justify-center items-center content-center"  data-aos="fade-left" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
+                <div className="min-h-screen w-full bg-mtxWhite flex flex-row justify-center items-center content-center px-8 py-20 lg:py-10 md:px-10 gap-x-16 gap-y-16 flex-wrap" style={{ backgroundColor: "#f0efeb" }}>
+                    <div className="flex flex-col gap-y-4 lg:w-2/5 font-segoe" data-aos="fade-left" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
                         <h2 className="text-mtxGray text-5xl font-semibold">Your <span className="text-mtxBlue">ultimate</span> Discord chillzone.</h2>
-                        <p className="font-extrabold">We believe that inclusion of all people is a must. That&apos;s why Matrix Development has decided to become not just an organization specific to developers, but to any ordinary Discord user. We&apos; created a welcoming, interactive and engaging community environment with giveaways, events, self roles and much more. So what are you waiting for? Come on in!</p>
+                        <p className="font-extrabold">We believe that inclusion of all people is a must. That&apos;s why Matrix Development has decided to become not just an organization specific to developers, but to any ordinary Discord user. We&apos;ve created a welcoming, interactive and engaging community environment with giveaways, events, self roles and much more. So what are you waiting for? Come on in!
+                            <br />
+                            <br />
+                            <Link href="/discord" passHref={true}>
+                                <span className="hover:brightness-75 text-mtxBlue text-sm flex flex-row items-center gap-x-1 w-44"
+                                    onMouseOver={(): void => {
+                                        const bar: HTMLElement = document.getElementById("link-bar-three") as HTMLElement;
+                                        if (bar) bar.style.width = "1.75rem";
+                                    }}
+
+                                    onMouseLeave={(): void => {
+                                        const bar: HTMLElement = document.getElementById("link-bar-three") as HTMLElement;
+                                        if (bar) bar.style.width = "1.25rem";
+                                    }}>
+                                    <div className="bg-mtxBlue w-5 h-0.5" id="link-bar-three" style={{
+                                        transition: "width 1s"
+                                    }}></div>Join the community
+                                </span>
+                            </Link> 
+                        </p>   
                     </div>
 
-                    <div className="w-1/2 flex flex-row justify-center items-center content-center"  data-aos="fade-left" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
-                        <illustrations.Programming className="bg-transparent" />
+                    <div className="w-1/2 flex flex-row justify-center content-center items-center" data-aos="fade-left" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
+                        <illustrations.Hangout className="hidden md:block bg-transparent transition duration-1000 ease-in-out transform hover:scale-105 w-full h-full" />
                     </div>
                 </div>
             </main>

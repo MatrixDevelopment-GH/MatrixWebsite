@@ -23,7 +23,7 @@ const NotFound: NextPage = () => {
                         <span className="text-white text-sm top-1/2 self-center cursor-pointer"><Link href="/" passHref>Return to home</Link></span>
                     </div>
 
-                    <Pattern />
+                    <Pattern screen="large" />
                 </div>
             </main>
         </div>

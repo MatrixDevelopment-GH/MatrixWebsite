@@ -14,9 +14,8 @@ function App({ Component, pageProps, router }: AppProps) {
     const [skipped, setSkipped]: [boolean, Dispatch<SetStateAction<boolean>>] = useState(false) as [boolean, Dispatch<SetStateAction<boolean>>];
 
     useEffect((): void => {
-        AOS.init({
-            once: true
-        });
+        AOS.init();
+        
         const skipButton: HTMLElement | null = document.getElementById("intro-skip");
         if (skipButton) skipButton.addEventListener("click", (): void => {
             setSkipped(true);

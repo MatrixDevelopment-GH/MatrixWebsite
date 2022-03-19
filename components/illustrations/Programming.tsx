@@ -9,18 +9,18 @@ type ProgrammingProps = {
 
 export const Programming: NextComponent<ProgrammingProps> = ({ className }: ProgrammingProps): JSX.Element => {
     return (
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 688.56 345.51" className={className} fill="none" stroke="none">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 688.56 345.51" className={className} >
             <defs>
                 <style dangerouslySetInnerHTML={{ __html: ".d{fill:#fff;}.e,.f,.g{fill:#bec0c2;}.e,.h{opacity:.99;}.i{fill:#262262;}.f{opacity:.74;}.j{fill:#8c8e90;font-family:BrushScriptMT, Brush Script MT;font-size:42.11px;}.h{fill:#9fa1a4;}.k{fill:#090039;}" }} />
             </defs>
-            <g id="a" className="bg-transparent" fill="none" stroke="none" />
-            <g id="b" className="bg-transparent" fill="none" stroke="none">
-                <g id="c" className="bg-transparent" fill="none" stroke="none">
-                    <g className="bg-transparent" fill="none" stroke="none">
+            <g id="a" />
+            <g id="b" >
+                <g id="c" >
+                    <g >
                         <rect className="i" x="100.78" y={0} width="587.78" height="345.51" rx="11.54" ry="11.54" />
                         <rect className="k" x="100.78" y={0} width="161.1" height="345.51" rx="11.54" ry="11.54" />
                         <rect className="k" x="113.94" width="161.1" height="345.51" />
-                        <g className="bg-transparent" fill="none" stroke="none">
+                        <g >
                             <path className="d" d="M340.11,35.79v9.96c0,2.91-.6,4.3-3.5,4.3-.25,0-.64-.02-.89-.04v-2.26c.09,0,.18,0,.27,0,.94,0,1.21-.34,1.21-1.44v-10.53h2.91Zm-2.91-1.66v-2.51h2.91v2.51h-2.91Z" />
                             <path className="d" d="M351.37,43.34c0,.97,.08,2.38,.14,2.63h-2.78c-.08-.2-.14-.74-.15-.99-.38,.57-1.1,1.23-2.96,1.23-2.54,0-3.61-1.61-3.61-3.19,0-2.32,1.92-3.39,5.01-3.39h1.5v-.62c0-.72-.27-1.43-1.62-1.43-1.23,0-1.5,.5-1.63,1.24h-2.77c.16-1.81,1.31-3.27,4.51-3.25,2.82,.02,4.35,1.08,4.35,3.5v4.28Zm-2.84-2h-1.19c-1.75,0-2.41,.52-2.41,1.5,0,.74,.47,1.36,1.51,1.36,1.85,0,2.08-1.24,2.08-2.59v-.27Z" />
                             <path className="d" d="M355.73,35.79c1,3.45,1.84,6.46,2.04,7.68h.02c.29-1.68,1.33-4.75,2.24-7.68h2.9l-3.72,10.17h-3.06l-3.56-10.17h3.14Z" />
@@ -47,12 +47,12 @@ export const Programming: NextComponent<ProgrammingProps> = ({ className }: Prog
                             <tspan x={0} y={0}>#</tspan>
                         </text>
                         <Link href={channels["WEB_DEV"]} passHref>
-                            <g className="bg-transparent transition duration-1000 ease-in-out transform hover:-translate-y-2 cursor-pointer" fill="none" stroke="none">
+                            <g className=" transition duration-1000 ease-in-out transform hover:-translate-y-2 cursor-pointer" >
                                 <rect className="i" x="71.95" y="33.34" width="144.82" height="52.06" rx="6.46" ry="6.46" />
                                 <text className="j" transform="translate(83.09 71.01) scale(1.03 1)">
                                     <tspan x={0} y={0}>#</tspan>
                                 </text>
-                                <g className="bg-transparent" fill="none" stroke="none">
+                                <g >
                                     <path className="g" d="M124.19,55.43c.95,4.08,1.47,6.4,1.66,7.67h.04c.22-1.13,.52-2.73,1.8-7.67h2.71c1.19,5,1.55,6.47,1.69,7.57h.02c.21-1.05,.54-2.57,1.76-7.57h2.88l-3.12,10.17h-3.12c-.87-3.86-1.36-5.89-1.6-7.23h-.02c-.17,1.27-.74,3.58-1.66,7.23h-3.13l-2.99-10.17h3.08Z" />
                                     <path className="g" d="M140.46,61.12c0,1.27,.66,2.52,2.11,2.52,1.21,0,1.56-.47,1.84-1.09h2.92c-.37,1.25-1.52,3.29-4.83,3.29s-4.97-2.51-4.97-5.17c0-3.19,1.69-5.47,5.07-5.47,3.61,0,4.84,2.53,4.84,5.07,0,.34,0,.57-.04,.86h-6.94Zm4.06-1.73c-.02-1.18-.51-2.18-1.93-2.18s-1.96,.93-2.07,2.18h4Z" />
                                     <path className="g" d="M149.42,51.26h2.91v5.25c.43-.65,1.3-1.32,3.01-1.32,2.86,0,4.29,2.29,4.29,5.14s-1.55,5.5-4.57,5.5c-1.56,0-2.25-.46-2.76-1.2,0,.33-.06,.71-.11,.96h-2.79c.02-1.1,.02-2.22,.02-3.33v-11.02Zm7.26,9.13c0-1.7-.65-2.94-2.22-2.94-1.66,0-2.25,1.05-2.25,3.12,0,1.71,.52,3.03,2.22,3.03,1.48,0,2.26-1.29,2.26-3.21Z" />
@@ -64,12 +64,12 @@ export const Programming: NextComponent<ProgrammingProps> = ({ className }: Prog
                             </g>
                         </Link>
                         <Link href={channels["JAVASCRIPT_TYPESCRIPT"]} passHref>
-                            <g className="bg-transparent transition duration-1000 ease-in-out transform hover:-translate-y-2 cursor-pointer" fill="none" stroke="none">
+                            <g className=" transition duration-1000 ease-in-out transform hover:-translate-y-2 cursor-pointer" >
                                 <rect className="i" y="104.66" width="261.88" height="52.06" rx="6.46" ry="6.46" />
                                 <text className="j" transform="translate(11.14 142.32) scale(1.03 1)">
                                     <tspan x={0} y={0}>#</tspan>
                                 </text>
-                                <g className="bg-transparent" fill="none" stroke="none">
+                                <g >
                                     <path className="d" d="M53.04,126.75v9.96c0,2.91-.6,4.3-3.5,4.3-.26,0-.64-.02-.89-.04v-2.26c.09,0,.18,0,.27,0,.94,0,1.21-.34,1.21-1.44v-10.53h2.91Zm-2.91-1.66v-2.51h2.91v2.51h-2.91Z" />
                                     <path className="d" d="M64.3,134.29c0,.97,.08,2.38,.14,2.63h-2.78c-.08-.2-.14-.74-.15-.99-.38,.57-1.1,1.23-2.96,1.23-2.54,0-3.61-1.61-3.61-3.19,0-2.32,1.92-3.39,5.01-3.39h1.5v-.62c0-.72-.27-1.43-1.62-1.43-1.23,0-1.5,.51-1.63,1.24h-2.77c.16-1.81,1.31-3.27,4.51-3.25,2.82,.02,4.35,1.08,4.35,3.5v4.28Zm-2.84-2h-1.19c-1.76,0-2.41,.52-2.41,1.5,0,.74,.47,1.36,1.51,1.36,1.85,0,2.08-1.24,2.08-2.59v-.27Z" />
                                     <path className="d" d="M68.66,126.75c1,3.45,1.84,6.46,2.04,7.68h.02c.29-1.68,1.33-4.75,2.24-7.68h2.9l-3.72,10.17h-3.06l-3.56-10.17h3.13Z" />
@@ -95,12 +95,12 @@ export const Programming: NextComponent<ProgrammingProps> = ({ className }: Prog
                             </g>
                         </Link>
                         <Link href={channels["PYTHON"]} passHref>
-                            <g className="bg-transparent transition duration-1000 ease-in-out transform hover:-translate-y-2 cursor-pointer" fill="none" stroke="none">
+                            <g className=" transition duration-1000 ease-in-out transform hover:-translate-y-2 cursor-pointer" >
                                 <rect className="i" x="84.73" y="175.97" width="133.26" height="52.06" rx="6.46" ry="6.46" />
                                 <text className="j" transform="translate(95.87 213.64) scale(1.03 1)">
                                     <tspan x={0} y={0}>#</tspan>
                                 </text>
-                                <g className="bg-transparent" fill="none" stroke="none">
+                                <g >
                                     <path className="g" d="M137.75,207.33v4.8h-2.9v-11.62c0-.82,0-1.64-.02-2.45h2.82c.04,.27,.09,.89,.09,1.27,.45-.75,1.39-1.5,3.06-1.5,2.36,0,4.19,1.91,4.19,5.07,0,3.59-2.04,5.58-4.59,5.58-1.48,0-2.26-.54-2.66-1.14Zm4.29-4.33c0-1.86-.78-2.92-2.17-2.92-1.65,0-2.24,1.03-2.24,3.08,0,1.94,.54,3.07,2.12,3.07s2.29-1.16,2.29-3.23Z" />
                                     <path className="g" d="M148.95,198.06c1.09,3.51,2.03,6.64,2.2,7.58h.02c.23-1.03,.84-3.31,2.1-7.58h2.9l-3.53,10.47c-1.01,2.93-1.84,3.8-4.37,3.8-.26,0-.86-.02-1.36-.08v-2.26c.2,.02,.52,.04,.75,.04,1.07,0,1.61-.36,2-1.48l-3.83-10.48h3.12Z" />
                                     <path className="g" d="M157.02,198.06h1.62v-2.75h2.91v2.75h2.06v2.12h-2.06v5.02c0,.77,.24,1.07,1.11,1.07,.16,0,.45,0,.66-.03v1.94c-.58,.19-1.37,.19-1.96,.19-2.05,0-2.73-1.06-2.73-2.84v-5.35h-1.62v-2.12Z" />
@@ -111,12 +111,12 @@ export const Programming: NextComponent<ProgrammingProps> = ({ className }: Prog
                             </g>
                         </Link>
                         <Link href={channels["C_LANGS"]} passHref>
-                            <g className="bg-transparent transition duration-1000 ease-in-out transform hover:-translate-y-2 cursor-pointer" fill="none" stroke="none">
+                            <g className=" transition duration-1000 ease-in-out transform hover:-translate-y-2 cursor-pointer" >
                                 <rect className="i" x="82.94" y="247.29" width="133.26" height="52.06" rx="6.46" ry="6.46" />
                                 <text className="j" transform="translate(94.08 284.95) scale(1.03 1)">
                                     <tspan x={0} y={0}>#</tspan>
                                 </text>
-                                <g className="bg-transparent" fill="none" stroke="none">
+                                <g >
                                     <path className="g" d="M142.17,276.26c-.36,1.7-1.6,3.52-4.73,3.52s-4.96-2.19-4.96-5.25,1.9-5.4,5.1-5.4c3.55,0,4.53,2.46,4.59,3.61h-2.84c-.18-.83-.67-1.41-1.8-1.41-1.33,0-2.09,1.13-2.09,3.1,0,2.17,.8,3.15,2.07,3.15,1,0,1.54-.57,1.8-1.34h2.86Z" />
                                     <path className="g" d="M149.7,273.27v2.45h-5.66v-2.45h5.66Z" />
                                     <path className="g" d="M152.1,279.55v-14.35h2.91v14.35h-2.91Z" />

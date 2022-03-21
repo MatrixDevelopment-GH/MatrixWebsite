@@ -18,9 +18,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse<
         if (!await validateCredentials(req, res as NextApiResponse<unknown>)) return;
 
         try {
-            await limiter.check(res, 10, "CACHE_TOKEN");
+            await limiter.check(req, res, 10, "CACHE_TOKEN");
 
-            const data: unknown = await (await fetch("https://discord.com/api/v9/guilds/755687537753718815", {
+            const data: unknown = await (await fetch("https://discord.com/api/v9/guilds/755687537753718815?with_counts=true", {
                 headers: {
                     "Authorization": `Bot ${process.env.TOKEN}`
                 }

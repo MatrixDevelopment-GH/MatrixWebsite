@@ -1,4 +1,4 @@
-import type { NextApiResponse } from "next";
+import type { NextApiRequest, NextApiResponse } from "next";
 import type { RateLimiter } from "../../types/api";
 import LRU from "lru-cache";
 
@@ -14,7 +14,7 @@ export default function rateLimiter(options: RateLimitOptions): RateLimiter {
     });
 
     return {
-        check: (res: NextApiResponse<any>, limit: number, token: string): Promise<void> =>
+        check: (req: NextApiRequest, res: NextApiResponse<any>, limit: number, token: string): Promise<void> =>
             new Promise((resolve: (value: void) => void, reject: (reason?: any) => void): void => {
                 const tokenCount: number[] = tokenCache.get(token) as number[] || [0];
                 if (tokenCount[0] === 0) {
@@ -30,7 +30,10 @@ export default function rateLimiter(options: RateLimitOptions): RateLimiter {
                     isRateLimited ? 0 : limit - currentUsage
                 );
 
-                return isRateLimited ? reject() : resolve();
+                if (req.headers.authorization) {
+                    if (req.headers.authorization === process.env.API_KEY) return resolve();
+                    return isRateLimited ? reject() : resolve();
+                } else isRateLimited ? reject() : resolve();
             }),
     };
 };

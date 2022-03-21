@@ -1,13 +1,29 @@
+import { Dispatch, SetStateAction, useEffect, useState } from "react";
+import { Icon, Image, Link } from "../lib/next/components";
 import { MetaData } from "../components/MetaData";
-import { Image, Link } from "../lib/next/components";
-import { Pattern } from "../components/Pattern";
 import type { NextPage } from "next";
+import { Pattern } from "../components/Pattern";
+import { Response as APIResponse } from "../types/api";
 
 import illustrations from "../components/illustrations/exports";
 import metadata from "../lib/data/meta.json";
+import { faSmile, faUserFriends, faWrench } from "@fortawesome/free-solid-svg-icons";
 import { meta } from "../lib/constants";
 
 const Home: NextPage = () => {
+    const [res, setResponse]: [APIResponse<any> | null, Dispatch<SetStateAction<null | APIResponse<any>>>] = useState(null) as [APIResponse<any> | null, Dispatch<SetStateAction<null | APIResponse<any>>>];
+
+    useEffect((): void => {
+        fetch("api/v1/get/guild", {
+            headers: {
+                authorization: "jkm1p4A8C0o0apcwVw80"
+            }
+        })
+            .then((res: Response): Promise<APIResponse<any>> => res.json())
+            .then((data: APIResponse<any>): void => setResponse(data))
+            .catch((): void => setResponse(null));
+    }, []);
+
     return (
         <>
             <MetaData title={metadata["home"].title} description={metadata["home"].description} />
@@ -31,17 +47,9 @@ const Home: NextPage = () => {
             <main className="bg-mtxWhite flex flex-col hover:cursor-default" id="content" style={{
                 opacity: 0
             }}>
-                <div className="min-h-screen" id="header">
-                    <div className="absolute top-1/2 -translate-y-1/2 p-5 md:p-24 font-segoe w-1/2">
-                        <h1 className="text-6xl md:text-7xl">Powering developers.</h1>
-                        {/*<div className="flex flex-row items-center gap-x-5">
-                            <div className="w-28 h-28" style={{ background: `url(${meta.icon}) no-repeat center`, backgroundSize: "110px 100px" }}></div>
-                            <div className="flex flex-col gap-y-2">
-                                <h1 className="text-mtxWhite text-4xl">Matrix Development</h1>
-                                <span className="text-mtxWhite text-xl">We don&apos;t shape reality, we create it.</span>
-                            </div>
-                        </div>
-                        </div> */}
+                <div className="min-h-screen" id="header" data-aos="fade-right" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
+                    <div className="w-full text-center absolute top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2 font-segoe flex flex-col justify-center items-center content-center">
+                        <h1 className="text-4xl md:text-5xl font-semibold">We don&apos;t shape reality, we create it.</h1>
 
                         <div className="flex flex-col lg:flex-row gap-y-3 text-mtxGray font-acquire text-xs pt-10 md:pt-5 w-max">
                             <div className="hover:brightness-75 flex flex-row items-center gap-x-1"
@@ -79,24 +87,88 @@ const Home: NextPage = () => {
                             </Link>
                         </div>
                     </div>
-
-                    <Pattern className="absolute top-1/2 -translate-y-1/2 right-24" style={{
-                        height: "100%"
-                    }} />
                 </div>
 
-                <div className="min-h-screen w-full bg-mtxWhite flex flex-row justify-center items-center content-center px-8 py-20 lg:py-10 md:px-10 gap-x-16 gap-y-16 flex-wrap" id="intro">
-                    <div className="flex flex-col gap-y-4 lg:w-2/5 font-segoe justify-center items-center content-center" data-aos="fade-right" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
-                        <h2 className="text-mtxGray text-5xl font-semibold">The <span className="text-mtxBlue">organization</span> creating reality as we know it.</h2>
-                        <p className="font-extrabold">We&apos;re a small collective of imaginative developers aiming high, inspired by our love for programming. We believe in assisting the growth and developers of developers all kind, new or experienced and pride ourselves on the things we can do in order to make a difference to people across the world.</p>
-                    </div>
+                <div className="min-h-screen w-full bg-gray-100 py-20 lg:py-10 font-segoe" id="introduction">
+                    <div className="container mx-auto px-4" data-aos="fade-right" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
+                        <div className="flex flex-wrap items-center">
+                            <div className="w-full lg:w-1/2 mb-12 lg:mb-0">
+                                <div className="max-w-md lg:mx-auto">
+                                    <h2 className="text-mtxGray text-5xl font-semibold">The <span className="text-mtxBlue">organization</span> creating reality as we know it.</h2>
+                                    <br />
+                                    <p className="mb-6 font-semibold leading-loose">We&apos;re a small collective of imaginative developers aiming high, inspired by our love for programming. We believe in assisting the growth and developers of developers all kind, new or experienced and pride ourselves on the things we can do in order to make a difference to people across the world.</p>
+                                    <ul className="text-mtxGray font-bold">
+                                        <li className="flex mb-4">
+                                            <svg className="mr-2 w-6 h-6 text-green-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                                                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                                            </svg>
+                                            <span>A community with user-interactive features</span>
+                                        </li>
+                                        <li className="flex mb-4">
+                                            <svg className="mr-2 w-6 h-6 text-green-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                                                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                                            </svg>
+                                            <span>Trusted, experienced server staff</span>
+                                        </li>
+                                        <li className="flex mb-4">
+                                            <svg className="mr-2 w-6 h-6 text-green-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                                                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                                            </svg>
+                                            <span>Cheap and flexible services</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div className="w-full lg:w-1/2 flex flex-wrap -mx-4">
+                                <div className="mb-8 lg:mb-0 w-full md:w-1/2 px-4">
+                                    <div className="mb-8 py-6 pl-6 pr-4 shadow-xl rounded bg-white transition duration-500 ease-in-out transform hover:-translate-y-3">
+                                        <span className="mb-4 inline-block p-3 rounded-lg bg-blue-100">
+                                            <svg className="w-10 h-10 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <Icon icon={faUserFriends} />
+                                            </svg>
+                                        </span>
+                                        <h4 className="mb-2 text-2xl font-bold font-heading">{res && res.data ? res.data["approximate_member_count"] : 2000} Members</h4>
+                                        <p className="text-gray-500">A welcoming, interactive and engaging community environment with giveaways, events, self roles and much more.</p>
+                                    </div>
 
-                    <div className="w-full lg:w-1/2" data-aos="fade-right" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
-                        <illustrations.Programming className="hidden md:block transition duration-1000 ease-in-out transform hover:scale-105 w-full h-full" />
+                                    <div className="py-6 pl-6 pr-4 shadow-xl rounded bg-white transition duration-500 ease-in-out transform hover:-translate-y-3">
+                                        <span className="mb-4 inline-block p-3 rounded-lg bg-blue-100">
+                                            <svg className="w-10 h-10 text-blue-600" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                                                <path d="M3 1a1 1 0 000 2h1.22l.305 1.222a.997.997 0 00.01.042l1.358 5.43-.893.892C3.74 11.846 4.632 14 6.414 14H15a1 1 0 000-2H6.414l1-1H14a1 1 0 00.894-.553l3-6A1 1 0 0017 3H6.28l-.31-1.243A1 1 0 005 1H3zM16 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM6.5 18a1.5 1.5 0 100-3 1.5 1.5 0 000 3z" />
+                                            </svg>
+                                        </span>
+                                        <h4 className="mb-2 text-2xl font-bold font-heading">Extensive Products</h4>
+                                        <p className="text-gray-500">We&apos;ve created several Discord bots for our members to use for free ranging from music to server management.</p>
+                                    </div>
+                                </div>
+
+                                <div className="w-full md:w-1/2 lg:mt-20 px-4">
+                                    <div className="mb-8 py-6 pl-6 pr-4 shadow-xl rounded-lg bg-white transition duration-500 ease-in-out transform hover:-translate-y-3">
+                                        <span className="mb-4 inline-block p-3 rounded bg-blue-100">
+                                            <svg className="w-10 h-10 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <Icon icon={faWrench} />
+                                            </svg>
+                                        </span>
+                                        <h4 className="mb-2 text-2xl font-bold font-heading">Various Services</h4>
+                                        <p className="text-gray-500">We offer services regarding front/backend, API&apos;s (web development) and Discord bot development.</p>
+                                    </div>
+
+                                    <div className="py-6 pl-6 pr-4 shadow-xl rounded-lg bg-white transition duration-500 ease-in-out transform hover:-translate-y-3">
+                                        <span className="mb-4 inline-block p-3 rounded bg-blue-100">
+                                            <svg className="w-10 h-10 text-blue-600" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                                                <Icon icon={faSmile} />
+                                            </svg>
+                                        </span>
+                                        <h4 className="mb-2 text-2xl font-bold font-heading">{res && res.data ? res.data["emojis"].length : 141} Emojis</h4>
+                                        <p className="text-gray-500">Stand out among the crowd with the wide variety of awesome, shiny emojis for you to use to express yourself!</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-                <div className="min-h-screen w-full bg-mtxWhite flex flex-row justify-center items-center content-center px-8 py-20 lg:py-10 md:px-10 gap-y-16 flex-wrap" style={{ backgroundColor: "#f0efeb" }}>
+                <div className="min-h-screen w-full bg-mtxWhite flex flex-row justify-center items-center content-center px-8 py-20 lg:py-10 md:px-10 gap-y-16 flex-wrap font-segoe" id="hangout">
                     <div className="w-1/2 flex flex-row justify-center content-center items-center" data-aos="fade-left" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
                         <illustrations.Hangout className="hidden md:block bg-transparent w-full h-full" />
                     </div>
@@ -126,11 +198,11 @@ const Home: NextPage = () => {
                     </div>
                 </div>
 
-                <div className="min-h-screen w-full bg-mtxWhite flex flex-row justify-center items-center content-center px-8 py-20 lg:py-10 md:px-10 gap-x-16 gap-y-16 flex-wrap" id="intro">
+                <div className="min-h-screen w-full bg-gray-100 flex flex-row justify-center items-center content-center px-8 py-20 lg:py-10 md:px-10 gap-x-16 gap-y-16 flex-wrap font-segoe" id="developers">
                     <div className="flex flex-col gap-y-4 lg:w-2/5 font-segoe justify-center items-center content-center" data-aos="fade-right" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
                         <h2 className="text-mtxGray text-5xl font-semibold">Providing the <span className="text-mtxBlue">support</span> developers need.</h2>
                         <p className="font-extrabold">Are you a developer needing help with those ambitious projects, school assignments or simply want to learn more? We&apos;ve got you covered with dedicated programming support channel consisting of several text channels covering an extensive variation of programming/scripting languages.
-                        <br />
+                            <br />
                             <br />
                             <Link href="/discord" passHref={true}>
                                 <span className="hover:brightness-75 text-mtxBlue text-sm flex flex-row items-center gap-x-2 w-44"

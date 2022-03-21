@@ -3,7 +3,7 @@ import type { Response } from "../../types/api";
 import { prisma } from "../client";
 
 export default async function validateCredentials(req: NextApiRequest, res: NextApiResponse<Response<unknown>>): Promise<boolean> {
-    if (req.headers && !req.headers.authorization) {
+    if (req.headers && typeof req.headers.authorization === "undefined") {
         res.statusMessage = "Unauthorized";
         res.status(401).send({
             code: res.statusCode,
@@ -11,11 +11,11 @@ export default async function validateCredentials(req: NextApiRequest, res: Next
         });
 
         return false;
-    } else if (req.headers && !await prisma.apiUser.findUnique({
+    } else if (typeof req.headers.authorization !== "undefined" && (!await prisma.apiUser.findUnique({
         where: {
             key: req.headers.authorization
         }
-    })) {
+    }) || req.headers.authorization !== process.env.API_KEY)) {
         res.statusMessage = "Unauthorized";
         res.status(401).send({
             code: res.statusCode,

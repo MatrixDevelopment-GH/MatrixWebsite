@@ -1,4 +1,4 @@
-import type { NextApiResponse } from "next";
+import type { NextApiRequest, NextApiResponse } from "next";
 
 export type IPResponse = {
     "ip": string,
@@ -30,7 +30,7 @@ export type IPResponse = {
 }
 
 export type RateLimiter = {
-    check: (res: NextApiResponse<Response>, limit: number, token: string) => Promise<void>;
+    check: (req: NextApiRequest, res: NextApiResponse<Response>, limit: number, token: string) => Promise<void>;
 }
 
 export type Response<T = any> = {

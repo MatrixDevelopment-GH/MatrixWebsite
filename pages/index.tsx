@@ -3,13 +3,13 @@ import { Dispatch, SetStateAction, useEffect, useState } from "react";
 import { Icon, Image, Link } from "../lib/next/components";
 import { MetaData } from "../components/layout/MetaData";
 import type { NextPage } from "next";
-import { Response as APIResponse } from "../types/api";
+import type { Response as APIResponse } from "../types/api";
+import { Footer } from "../components/layout/Footer";
 
 import illustrations from "../components/illustrations/exports";
 import metadata from "../lib/data/meta.json";
 import { faSmile, faUserFriends, faWrench } from "@fortawesome/free-solid-svg-icons";
 import { meta } from "../lib/constants";
-import Footer from "../components/layout/Footer";
 
 const Home: NextPage = () => {
     const [res, setResponse]: [APIResponse<any> | null, Dispatch<SetStateAction<null | APIResponse<any>>>] = useState(null) as [APIResponse<any> | null, Dispatch<SetStateAction<null | APIResponse<any>>>];
@@ -261,7 +261,7 @@ const Home: NextPage = () => {
                     </div>
                 </div>
 
-                <div className="text-center h-96 w-full bg-gray-100 flex flex-col gap-y-8 justify-center items-center content-center flex-wrap font-segoe" id="join">
+                <div className="text-center h-96 w-full bg-mtxWhite flex flex-col gap-y-8 justify-center items-center content-center flex-wrap font-segoe" id="join" data-aos="fade-up" data-aos-duration="1000">
                     <h1 className="text-3xl lg:text-5xl font-semibold px-5">Ready to join the crew?</h1>
                     <button className="flex flex-row gap-x-3 items-center inline-block px-8 py-4 text-base font-medium leading-6 text-center text-white transition bg-blue-700 rounded shadow ripple hover:shadow-lg hover:bg-blue-800 focus:outline-none font-segoe">
                         <Discord className="h-8" style={{ fill: "white" }} />

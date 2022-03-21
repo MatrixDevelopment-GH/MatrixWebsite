@@ -1,109 +1,136 @@
-import React, { Component, Fragment } from "react";
 import { meta } from "../../lib/constants";
 
 import { Head, Image, Link, Script } from "../../lib/next/components";
+import { NextComponent } from "../../types/main";
 
-export default class Footer extends Component {
-    render() {
-        return (
-            <Fragment>
+export const Footer: NextComponent = (): JSX.Element => {
+    return (
+        <>
                 <Head>
                     <link rel="stylesheet" href="https://demos.creative-tim.com/notus-js/assets/styles/tailwind.css" />
                     <link rel="stylesheet" href="https://demos.creative-tim.com/notus-js/assets/vendor/@fortawesome/fontawesome-free/css/all.min.css" />
                 </Head>
+            
+            <footer className="relative w-full h-full font-segoe">
+                <div className="w-full px-4 pt-10 py-5 bg-gray-100">
+                    <div className="flex flex-wrap flex-row text-left w-full">
+                        <div className="px-4">
+                            <h5 className="text-3xl mt-2 font-black w-3/5">We don&apos;t shape reality, we create it.</h5>
 
-                <main className="min-h-min overflow-hidden w-full p-0 font-segoe">
-                    <footer className="relative pt-8 pb-6 mt-32 w-full">
-                        <div className="w-full px-4 bg-white">
-                            <div className="flex flex-wrap text-left lg:text-left w-full">
-                                <div className="w-full lg:w-6/12 px-4">
-                                    <Image src={meta.icon} height={45} width={45} className="fill-current h-8 w-8 mr-2 text-black" alt="Matrix Development logo" />
-                                    <h5 className="text-lg mt-2 text-blueGray-600">Matrix Development</h5>
-                                    <div className="text-xs mt-2 text-blueGray-600">Developed by Ascendus, Lucaslah, ハインズ and Mouse</div>
-
-                                    <div className="mt-6 lg:mb-0 mb-6">
-                                        <a href="https://twitter.com/MatrixDevelopm3" target="_blank" rel="noreferrer">
-                                            <button className="transition duration-500 ease-in-out transform hover:-translate-y-3 bg-white text-lightBlue-400 shadow-lg font-normal h-10 w-10 items-center justify-center align-center rounded-full outline-none focus:outline-none mr-2" type="button">
-                                                <i className="fab fa-twitter"></i>
-                                            </button>
-                                        </a>
-                                        <a href="https://reddit.com/" target="_blank" rel="noreferrer">
-                                            <button className="transition duration-500 ease-in-out transform hover:-translate-y-3 bg-white text-lightBlue-600 shadow-lg font-normal h-10 w-10 items-center justify-center align-center rounded-full outline-none focus:outline-none mr-2" type="button">
-                                                <i className="fab fa-reddit"></i>
-                                            </button>
-                                        </a>
-                                        <a href="https://www.instagram.com/official_matrix_development/" target="_blank" rel="noreferrer">
-                                            <button className="transition duration-500 ease-in-out transform hover:-translate-y-3 bg-white text-pink-400 shadow-lg font-normal h-10 w-10 items-center justify-center align-center rounded-full outline-none focus:outline-none mr-2" type="button">
-                                                <i className="fab fa-instagram"></i>
-                                            </button>
-                                        </a>
-                                        <a href="https://github.com/MatrixDevelopment-GH" target="_blank" rel="noreferrer">
-                                            <button className="transition duration-500 ease-in-out transform hover:-translate-y-3 bg-white text-blueGray-800 shadow-lg font-normal h-10 w-10 items-center justify-center align-center rounded-full outline-none focus:outline-none mr-2" type="button">
-                                                <i className="fab fa-github"></i>
-                                            </button>
-                                        </a>
-                                    </div>
-                                </div>
-
-                                <div className="w-full lg:w-6/12">
-                                    <div className="flex flex-wrap items-top mb-6">
-                                        <div className="w-full lg:w-4/12 px-4 ml-auto">
-                                            <span className="block uppercase text-darkBlue text -sm font-semibold mb-2">Pages</span>
-                                            <ul className="list-unstyled">
-                                                <li>
-                                                    <Link href="/" passHref><p className="text-blueGray-600 hover:text-darkBlue font-semibold block pb-2 text-sm cursor-pointer">Home</p></Link>
-                                                </li>
-                                                <li>
-                                                    <Link href="/about" passHref><p className="text-blueGray-600 hover:text-darkBlue font-semibold block pb-2 text-sm cursor-pointer">About Us</p></Link>
-                                                </li>
-                                                <li>
-                                                    <Link href="/applications" passHref><p className="text-blueGray-600 hover:text-darkBlue font-semibold block pb-2 text-sm cursor-pointer">Applications</p></Link>
-                                                </li>
-                                                <li>
-                                                    <Link href="/partners" passHref><p className="text-blueGray-600 hover:text-darkBlue font-semibold block pb-2 text-sm cursor-pointer">Partners</p></Link>
-                                                </li>
-                                                <li>
-                                                    <Link href="/resources" passHref><p className="text-blueGray-600 hover:text-darkBlue font-semibold block pb-2 text-sm cursor-pointer">Resources</p></Link>
-                                                </li>
-                                            </ul>
-                                        </div>
-
-                                        <div className="w-full lg:w-4/12 px-4">
-                                            <span className="block uppercase text-darkBlue text-sm font-semibold mb-2">Legal</span>
-                                            <ul className="list-unstyled">
-                                                <li>
-                                                    <Link href="/cookies" passHref><p className="text-blueGray-600 hover:text-darkBlue font-semibold block pb-2 text-sm cursor-pointer">Cookie Policy</p></Link>
-                                                </li>
-                                                <li>
-                                                    <Link href="/tos" passHref><p className="text-blueGray-600 hover:text-darkBlue font-semibold block pb-2 text-sm cursor-pointer">Terms Of Service</p></Link>
-                                                </li>
-                                                <li>
-                                                    <Link href="/privacy" passHref><p className="text-blueGray-600 hover:text-darkBlue font-semibold block pb-2 text-sm cursor-pointer">Privacy Policy</p></Link>
-                                                </li>
-                                                <li>
-                                                    <Link href="/disclaimer" passHref><p className="text-blueGray-600 hover:text-darkBlue font-semibold block pb-2 text-sm cursor-pointer">Disclaimer</p></Link>
-                                                </li>
-                                            </ul>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <hr className="my-6 border-blueGray-300" />
-                            <div className="flex flex-wrap flex-column items-center md:justify-between justify-center w-full">
-                                <div className="w-full md:w-4/12 px-4 mx-auto text-center">
-                                    <div className="text-sm text-blueGray-500 font-semibold py-1">
-                                        Copyright ©{new Date().getFullYear()} Matrix Development
-                                    </div>
-                                </div>
-                                <a href="//www.dmca.com/Protection/Status.aspx?ID=a1980356-4cb7-4a63-84e4-035363ad4545" title="DMCA.com Protection Status" className="dmca-badge absolute mr-auto md:ml-4 lg:ml-4 xl:ml-4 2xl:ml-4 mt-20 md:mt-auto lg:mt-auto xl:mt-auto 2xl:mt-auto">
-                                    <Image src="https://images.dmca.com/Badges/dmca-badge-w100-5x1-02.png?ID=a1980356-4cb7-4a63-84e4-035363ad4545" alt="DMCA.com Protection Status" height="20%" width="100%" />
+                            <div className="mt-6 lg:mb-0 mb-6">
+                                <a href="https://twitter.com/MatrixDevelopm3" target="_blank" rel="noreferrer">
+                                    <button className="transition duration-500 ease-in-out transform hover:-translate-y-3 bg-white text-lightBlue-400 shadow-lg font-normal h-10 w-10 items-center justify-center align-center rounded-full outline-none focus:outline-none mr-2" type="button">
+                                        <i className="fab fa-twitter"></i>
+                                    </button>
                                 </a>
-                                <Script src="https://images.dmca.com/Badges/DMCABadgeHelper.min.js"></Script>
+                                <a href="https://reddit.com/" target="_blank" rel="noreferrer">
+                                    <button className="transition duration-500 ease-in-out transform hover:-translate-y-3 bg-white text-lightBlue-600 shadow-lg font-normal h-10 w-10 items-center justify-center align-center rounded-full outline-none focus:outline-none mr-2" type="button">
+                                        <i className="fab fa-reddit"></i>
+                                    </button>
+                                </a>
+                                <a href="https://www.instagram.com/official_matrix_development/" target="_blank" rel="noreferrer">
+                                    <button className="transition duration-500 ease-in-out transform hover:-translate-y-3 bg-white text-pink-400 shadow-lg font-normal h-10 w-10 items-center justify-center align-center rounded-full outline-none focus:outline-none mr-2" type="button">
+                                        <i className="fab fa-instagram"></i>
+                                    </button>
+                                </a>
+                                <a href="https://github.com/MatrixDevelopment-GH" target="_blank" rel="noreferrer">
+                                    <button className="transition duration-500 ease-in-out transform hover:-translate-y-3 bg-white text-blueGray-800 shadow-lg font-normal h-10 w-10 items-center justify-center align-center rounded-full outline-none focus:outline-none mr-2" type="button">
+                                        <i className="fab fa-github"></i>
+                                    </button>
+                                </a>
                             </div>
                         </div>
-                    </footer>
-                </main>
-            </Fragment>
-        );
-    };
+
+                        <div className="flex flex-row flex-wrap lg:flex-nowrap items-top mb-6 gap-y-5 gap-x-10 lg:ml-auto mr-5 mt-5 lg:mt-0">
+                            <div className="px-4">
+                                <span className="block text-mtxBlue text-sm font-bold mb-2">Pages</span>
+                                <ul className="list-unstyled font-thin">
+                                    <li>
+                                        <Link href="/" passHref><p className="hover:text-lightBlue font-semibold block pb-2 text-sm cursor-pointer">Home</p></Link>
+                                    </li>
+                                    <li>
+                                        <Link href="/about" passHref><p className="hover:text-lightBlue font-semibold block pb-2 text-sm cursor-pointer">About Us</p></Link>
+                                    </li>
+                                    <li>
+                                        <Link href="/applications" passHref><p className="hover:text-lightBlue font-semibold block pb-2 text-sm cursor-pointer">Applications</p></Link>
+                                    </li>
+                                    <li>
+                                        <Link href="/partners" passHref><p className="hover:text-lightBlue font-semibold block pb-2 text-sm cursor-pointer">Partners</p></Link>
+                                    </li>
+                                    <li>
+                                        <Link href="/resources" passHref><p className="hover:text-lightBlue font-semibold block pb-2 text-sm cursor-pointer">Resources</p></Link>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div className="px-4">
+                                <span className="block text-mtxBlue text-sm font-bold mb-2">Products</span>
+                                <ul className="list-unstyled">
+                                    <li>
+                                        <Link href="/cookies" passHref><p className="text-blueGray-600hover:text-lightBlue font-semibold block pb-2 text-sm cursor-pointer">Lynx</p></Link>
+                                    </li>
+                                    <li>
+                                        <Link href="/tos" passHref><p className="text-blueGray-600hover:text-lightBlue font-semibold block pb-2 text-sm cursor-pointer">Adix</p></Link>
+                                    </li>
+                                    <li>
+                                        <Link href="/privacy" passHref><p className="text-blueGray-600hover:text-lightBlue font-semibold block pb-2 text-sm cursor-pointer">Orion</p></Link>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div className="px-4">
+                                <span className="block text-mtxBlue text-sm font-bold mb-2">Applications</span>
+                                <ul className="list-unstyled">
+                                    <li>
+                                        <Link href="/cookies" passHref><p className="text-blueGray-600hover:text-lightBlue font-semibold block pb-2 text-sm cursor-pointer">Management</p></Link>
+                                    </li>
+                                    <li>
+                                        <Link href="/tos" passHref><p className="text-blueGray-600hover:text-lightBlue font-semibold block pb-2 text-sm cursor-pointer">Moderation</p></Link>
+                                    </li>
+                                    <li>
+                                        <Link href="/privacy" passHref><p className="text-blueGray-600hover:text-lightBlue font-semibold block pb-2 text-sm cursor-pointer">Support</p></Link>
+                                    </li>
+                                    <li>
+                                        <Link href="/disclaimer" passHref><p className="text-blueGray-600hover:text-lightBlue font-semibold block pb-2 text-sm cursor-pointer">Marketing</p></Link>
+                                    </li>
+                                    <li>
+                                        <Link href="/disclaimer" passHref><p className="text-blueGray-600hover:text-lightBlue font-semibold block pb-2 text-sm cursor-pointer">Public</p></Link>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div className="px-4">
+                                <span className="block text-mtxBlue text-sm font-bold mb-2">Legal</span>
+                                <ul className="list-unstyled">
+                                    <li>
+                                        <Link href="/cookies" passHref><p className="text-blueGray-600hover:text-lightBlue font-semibold block pb-2 text-sm cursor-pointer">Cookie Policy</p></Link>
+                                    </li>
+                                    <li>
+                                        <Link href="/tos" passHref><p className="text-blueGray-600hover:text-lightBlue font-semibold block pb-2 text-sm cursor-pointer">Terms Of Service</p></Link>
+                                    </li>
+                                    <li>
+                                        <Link href="/privacy" passHref><p className="text-blueGray-600hover:text-lightBlue font-semibold block pb-2 text-sm cursor-pointer">Privacy Policy</p></Link>
+                                    </li>
+                                    <li>
+                                        <Link href="/disclaimer" passHref><p className="text-blueGray-600hover:text-lightBlue font-semibold block pb-2 text-sm cursor-pointer">Disclaimer</p></Link>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr className="my-6 border-blueGray-900" />
+
+                    <div className="flex flex-wrap flex-column items-center md:justify-between justify-center w-full">  
+                        <div className="w-full md:w-4/12 px-4 mx-auto text-center flex flex-row gap-x-3">
+                            <Image src={meta.icon} height={20} width={30} className="fill-current h-8 w-8 mr-2 text-black" alt="Matrix Development logo" />
+                            <div className="text-sm font-semibold py-1">
+                                Copyright © {new Date().getFullYear()} Matrix Development
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </>
+    );
 };

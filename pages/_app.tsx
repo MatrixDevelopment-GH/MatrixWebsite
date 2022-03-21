@@ -16,6 +16,18 @@ function App({ Component, pageProps, router }: AppProps) {
     useEffect((): void => {
         AOS.init();
 
+        async function crate() {
+            const result: typeof import("@widgetbot/crate") = await import("@widgetbot/crate");
+            const Crate = await result.cdn();
+    
+            new Crate({
+                server: "755687537753718815",
+                channel: "846854591450185778"
+            });
+        };
+
+        crate();
+
         const skipButton: HTMLElement | null = document.getElementById("intro-skip");
         if (skipButton) skipButton.addEventListener("click", (): void => {
             setSkipped(true);
@@ -37,13 +49,13 @@ function App({ Component, pageProps, router }: AppProps) {
     }, [router.events]);
 
     return isNew ? skipped ? <>
-        <div className="fixed block text-xs md:text-sm flex flex-row items-center gap-x-2 text-mtxGray md:-rotate-90 left-5 md:-left-16 bottom-5 md:bottom-32" style={{ zIndex: 999 }}>
+        <div className="fixed block text-xs md:text-sm flex flex-row items-center gap-x-2 text-mtxGray md:-rotate-90 left-2 md:-left-16 bottom-5 md:bottom-32" style={{ zIndex: 999 }}>
             Matrix Development
             <div className="bg-mtxGray w-12 h-0.5"></div>
         </div>
         <Component {...pageProps} />
     </> : <Introduction /> : <>
-        <div className="fixed block text-xs md:text-sm flex flex-row items-center gap-x-2 text-mtxGray md:-rotate-90 left-5 md:-left-16 bottom-5 md:bottom-32">
+        <div className="fixed block text-xs md:text-sm flex flex-row items-center gap-x-2 text-mtxGray md:-rotate-90 left-2 md:-left-16 bottom-5 md:bottom-32">
             Matrix Development
             <div className="bg-mtxGray w-12 h-0.5"></div>
         </div>

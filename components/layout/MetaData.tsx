@@ -35,6 +35,8 @@ export const MetaData: NextComponent<MetaDataProps> = ({ title, description }: M
             <link rel="icon" type={meta.iconType} href={meta.icon} />
             <link rel="shortcut icon" type={meta.iconType} href={meta.icon} />
             <link rel="apple-touch-icon" type={meta.iconType} href={meta.icon} />
+
+            <script async={true} src="https://arc.io/widget.min.js#E47aGAEg" />
         </Head>
     );
 };

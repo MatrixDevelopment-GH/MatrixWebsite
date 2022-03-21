@@ -1,5 +1,5 @@
 import { CSSProperties } from "react";
-import { NextComponent } from "../types/main";
+import { NextComponent } from "../../types/main";
 
 type PatternProps = {
     className?: string;

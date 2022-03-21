@@ -2,7 +2,6 @@ import { Dispatch, SetStateAction, useEffect, useState } from "react";
 import { Icon, Image, Link } from "../lib/next/components";
 import { MetaData } from "../components/MetaData";
 import type { NextPage } from "next";
-import { Pattern } from "../components/Pattern";
 import { Response as APIResponse } from "../types/api";
 
 import illustrations from "../components/illustrations/exports";

@@ -46,9 +46,7 @@ const Home: NextPage = () => {
             </div>
 
             <main className="bg-mtxWhite flex flex-col hover:cursor-default opacity-0" id="content">
-                <div className="min-h-screen w-full font-segoe" id="header" data-aos="fade-right" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine" style={{
-                    background: "rgb(154,177,215) linear-gradient(180deg, rgba(154,177,215,1) 0%, rgba(191,205,230,1) 25%, rgba(255,255,255,1) 100%)"
-                }}>
+                <div className="min-h-screen w-full font-segoe" id="header" data-aos="fade-right" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
                     <div className="w-full text-center absolute top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2 font-segoe flex flex-col justify-center items-center content-center z-10">
                         <h1 className="text-4xl md:text-5xl font-semibold">We don&apos;t shape reality, we create it.</h1>
                         <div></div>
@@ -89,8 +87,6 @@ const Home: NextPage = () => {
                             </Link>
                         </div>
                     </div>
-
-                    <illustrations.Header className="absolute bottom-0 z-0" />
                 </div>
 
                 <div className="min-h-screen w-full bg-gray-100 py-20 lg:py-10 font-segoe" id="introduction">

@@ -38,14 +38,12 @@ const Home: NextPage = () => {
             <div id="loading-screen" className="w-full h-full fixed bg-mtxWhite">
                 <div className="absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2 flex flex-row gap-x-5">
                     <Image src={meta.icon} alt="Matrix Development Logo" height={70} width={80} />
-                    <div className="h-27 border-2 bg-white border-white"></div>
-                    <span className="text-white text-xl top-1/2 self-center">Loading website...</span>
+                    <div className="h-27 border-2 bg-white border-mtxGray"></div>
+                    <span className="text-mtxGray text-xl top-1/2 self-center">Loading website...</span>
                 </div>
             </div>
 
-            <main className="bg-mtxWhite flex flex-col hover:cursor-default" id="content" style={{
-                opacity: 0
-            }}>
+            <main className="bg-mtxWhite flex flex-col hover:cursor-default opacity-0" id="content">
                 <div className="min-h-screen" id="header" data-aos="fade-right" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
                     <div className="w-full text-center absolute top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2 font-segoe flex flex-col justify-center items-center content-center">
                         <h1 className="text-4xl md:text-5xl font-semibold">We don&apos;t shape reality, we create it.</h1>

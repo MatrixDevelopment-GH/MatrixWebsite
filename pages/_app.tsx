@@ -19,7 +19,7 @@ function App({ Component, pageProps, router }: AppProps) {
         const skipButton: HTMLElement | null = document.getElementById("intro-skip");
         if (skipButton) skipButton.addEventListener("click", (): void => {
             setSkipped(true);
-            return load();
+            // return load();
         });
 
         fetch("https://ipapi.co/json")
@@ -30,7 +30,7 @@ function App({ Component, pageProps, router }: AppProps) {
                     return setNew(true);
                 } else if (window.localStorage.getItem(data.ip) === data.ip) {
                     router.events.on("routeChangeComplete", (): void => load());
-                    return load();
+                    // return load();
                 }
             })
             .catch((): void => setNew(false));

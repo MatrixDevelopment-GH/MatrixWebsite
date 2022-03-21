@@ -29,7 +29,7 @@ const Home: NextPage = () => {
         <div className="flex flex-col flex-wrap gap-y-0">
             <MetaData title={metadata["home"].title} description={metadata["home"].description} />
 
-            <div id="loading-bar-container" className="h-3 absolute w-full overflow-hidden">
+            {/* <div id="loading-bar-container" className="h-3 absolute w-full overflow-hidden">
                 <div className="w-full h-full bg-mtxGray absolute"></div>
                 <div id="loading-bar" className="transition-all ease-out duration-1000 h-full relative w-0" style={{
                     background: "radial-gradient(circle, rgba(63,94,251,1) 0%, rgba(252,70,107,1) 100%)",
@@ -43,9 +43,9 @@ const Home: NextPage = () => {
                     <div className="h-27 border-2 bg-white border-mtxGray"></div>
                     <span className="text-mtxGray text-xl top-1/2 self-center">Loading website...</span>
                 </div>
-            </div>
+            </div> */}
 
-            <main className="bg-mtxWhite flex flex-col hover:cursor-default opacity-0" id="content">
+            <main className="bg-mtxWhite flex flex-col hover:cursor-default" id="content"> {/* Add opacity-0 for loader */}
                 <div className="min-h-screen w-full font-segoe" id="header" data-aos="fade-right" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
                     <div className="w-full text-center absolute top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2 font-segoe flex flex-col justify-center items-center content-center z-10">
                         <h1 className="text-4xl md:text-5xl font-semibold">We don&apos;t shape reality, we create it.</h1>

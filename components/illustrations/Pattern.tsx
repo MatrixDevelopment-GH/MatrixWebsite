@@ -1,12 +1,6 @@
-import { CSSProperties } from "react";
-import { NextComponent } from "../../types/main";
+import type { GenericProps, NextComponent } from "../../types/main";
 
-type PatternProps = {
-    className?: string;
-    style?: CSSProperties;
-};
-
-export const Pattern: NextComponent<PatternProps> = ({ className, style }: PatternProps): JSX.Element => {
+export const Pattern:  NextComponent<GenericProps> = ({ className, style }: GenericProps): JSX.Element => {
     return (
         <svg
             xmlns="http://www.w3.org/2000/svg"

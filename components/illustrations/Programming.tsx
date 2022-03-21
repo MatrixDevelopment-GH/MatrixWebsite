@@ -1,15 +1,11 @@
 import { Link } from "../../lib/next/components";
-import type { NextComponent } from "../../types/main";
+import type { GenericProps, NextComponent } from "../../types/main";
 
 import { channels } from "../../lib/constants";
 
-type ProgrammingProps = {
-    className?: string;
-};
-
-export const Programming: NextComponent<ProgrammingProps> = ({ className }: ProgrammingProps): JSX.Element => {
+export const Programming: NextComponent<GenericProps> = ({ className, style }: GenericProps): JSX.Element => {
     return (
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 688.56 345.51" className={className} >
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 688.56 345.51" className={className} style={style} >
             <defs>
                 <style>
                     {".d{fill:#fff;}.e,.f,.g{fill:#bec0c2;}.e,.h{opacity:.99;}.i{fill:#262262;}.f{opacity:.74;}.j{fill:#8c8e90;font-family:BrushScriptMT, Brush Script MT;font-size:42.11px;}.h{fill:#9fa1a4;}.k{fill:#090039;}"}

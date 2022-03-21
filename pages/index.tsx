@@ -1,6 +1,7 @@
+import { Discord } from "../components/icons/Discord";
 import { Dispatch, SetStateAction, useEffect, useState } from "react";
 import { Icon, Image, Link } from "../lib/next/components";
-import { MetaData } from "../components/MetaData";
+import { MetaData } from "../components/layout/MetaData";
 import type { NextPage } from "next";
 import { Response as APIResponse } from "../types/api";
 
@@ -8,6 +9,7 @@ import illustrations from "../components/illustrations/exports";
 import metadata from "../lib/data/meta.json";
 import { faSmile, faUserFriends, faWrench } from "@fortawesome/free-solid-svg-icons";
 import { meta } from "../lib/constants";
+import Footer from "../components/layout/Footer";
 
 const Home: NextPage = () => {
     const [res, setResponse]: [APIResponse<any> | null, Dispatch<SetStateAction<null | APIResponse<any>>>] = useState(null) as [APIResponse<any> | null, Dispatch<SetStateAction<null | APIResponse<any>>>];
@@ -24,7 +26,7 @@ const Home: NextPage = () => {
     }, []);
 
     return (
-        <>
+        <div className="flex flex-col flex-wrap gap-y-0">
             <MetaData title={metadata["home"].title} description={metadata["home"].description} />
 
             <div id="loading-bar-container" className="h-3 absolute w-full overflow-hidden">
@@ -44,12 +46,15 @@ const Home: NextPage = () => {
             </div>
 
             <main className="bg-mtxWhite flex flex-col hover:cursor-default opacity-0" id="content">
-                <div className="min-h-screen" id="header" data-aos="fade-right" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
-                    <div className="w-full text-center absolute top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2 font-segoe flex flex-col justify-center items-center content-center">
+                <div className="min-h-screen w-full font-segoe" id="header" data-aos="fade-right" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine" style={{
+                    background: "rgb(154,177,215) linear-gradient(180deg, rgba(154,177,215,1) 0%, rgba(191,205,230,1) 25%, rgba(255,255,255,1) 100%)"
+                }}>
+                    <div className="w-full text-center absolute top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2 font-segoe flex flex-col justify-center items-center content-center z-10">
                         <h1 className="text-4xl md:text-5xl font-semibold">We don&apos;t shape reality, we create it.</h1>
+                        <div></div>
 
-                        <div className="flex flex-col lg:flex-row gap-y-3 text-mtxGray font-acquire text-xs pt-10 md:pt-5 w-max">
-                            <div className="hover:brightness-75 flex flex-row items-center gap-x-1"
+                        <div className="flex flex-col lg:flex-row gap-y-3 gap-x-10 text-mtxGray font-acquire text-base pt-10 md:pt-5 w-max">
+                            <div className="hover:brightness-75 flex flex-row items-center gap-x-1 font-segoe"
                                 onClick={(): void => window.scrollTo({ top: document.getElementById("intro") ? (document.getElementById("intro") as HTMLElement).offsetTop : 0, behavior: "smooth" })}
                                 onMouseOver={(): void => {
                                     const bar: HTMLElement = document.getElementById("link-bar-one") as HTMLElement;
@@ -67,7 +72,7 @@ const Home: NextPage = () => {
                             </div>
 
                             <Link href="/discord" passHref={true}>
-                                <div className="lg:absolute hover:brightness-75 lg:ml-48 flex flex-row items-center gap-x-1"
+                                <div className="hover:brightness-75 flex flex-row items-center gap-x-1 font-segoe"
                                     onMouseOver={(): void => {
                                         const bar: HTMLElement = document.getElementById("link-bar-two") as HTMLElement;
                                         if (bar) bar.style.width = "1.25rem";
@@ -84,16 +89,18 @@ const Home: NextPage = () => {
                             </Link>
                         </div>
                     </div>
+
+                    <illustrations.Header className="absolute bottom-0 z-0" />
                 </div>
 
                 <div className="min-h-screen w-full bg-gray-100 py-20 lg:py-10 font-segoe" id="introduction">
-                    <div className="container mx-auto px-4" data-aos="fade-right" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
+                    <div className="py-24 container mx-auto px-4" data-aos="fade-right" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
                         <div className="flex flex-wrap items-center">
                             <div className="w-full lg:w-1/2 mb-12 lg:mb-0">
                                 <div className="max-w-md lg:mx-auto">
                                     <h2 className="text-mtxGray text-5xl font-semibold">The <span className="text-mtxBlue">organization</span> creating reality as we know it.</h2>
                                     <br />
-                                    <p className="mb-6 font-semibold leading-loose">We&apos;re a small collective of imaginative developers aiming high, inspired by our love for programming. We believe in assisting the growth and developers of developers all kind, new or experienced and pride ourselves on the things we can do in order to make a difference to people across the world.</p>
+                                    <p className="mb-6 font-semibold">We&apos;re a small collective of imaginative developers aiming high, inspired by our love for programming. We believe in assisting the growth and developers of developers all kind, new or experienced and pride ourselves on the things we can do in order to make a difference to people across the world.</p>
                                     <ul className="text-mtxGray font-bold">
                                         <li className="flex mb-4">
                                             <svg className="mr-2 w-6 h-6 text-green-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
@@ -116,7 +123,7 @@ const Home: NextPage = () => {
                                     </ul>
                                 </div>
                             </div>
-                            <div className="w-full lg:w-1/2 flex flex-wrap -mx-4">
+                            <div className="w-full lg:w-1/2 flex flex-wrap -mx-4 font-semibold">
                                 <div className="mb-8 lg:mb-0 w-full md:w-1/2 px-4">
                                     <div className="mb-8 py-6 pl-6 pr-4 shadow-xl rounded bg-white transition duration-500 ease-in-out transform hover:-translate-y-3">
                                         <span className="mb-4 inline-block p-3 rounded-lg bg-blue-100">
@@ -223,8 +230,48 @@ const Home: NextPage = () => {
                         <illustrations.Programming className="hidden md:block transition duration-1000 ease-in-out transform hover:scale-105 w-full h-full" />
                     </div>
                 </div>
+
+                <div className="min-h-screen w-full bg-mtxWhite flex flex-row justify-center items-center content-center px-8 py-20 lg:py-10 md:px-10 gap-y-16 flex-wrap font-segoe" id="updates">
+                    <div className="w-1/2 flex flex-row justify-center content-center items-center" data-aos="fade-left" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
+                        <illustrations.Hangout className="hidden md:block bg-transparent w-full h-full" />
+                    </div>
+
+                    <div className="flex flex-col gap-y-4 lg:w-2/5 font-segoe" data-aos="fade-left" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
+                        <h2 className="text-mtxGray text-5xl font-semibold">Keeping you up to date all in <span className="text-mtxBlue">one</span> place.</h2>
+                        <p className="font-extrabold">Server members can often feel overwhelmed by servers with several announcement/update-purposed channels scattered all over the place. That&apos;s why we&apos;ve decided to create a dedicated channel category and in-website blog to neatly organize the important updates in once place.
+                            <br />
+                            <br />
+                            <Link href="/discord" passHref={true}>
+                                <span className="hover:brightness-75 text-mtxBlue text-sm flex flex-row items-center gap-x-2 w-48"
+                                    onMouseOver={(): void => {
+                                        const bar: HTMLElement = document.getElementById("link-bar-five") as HTMLElement;
+                                        if (bar) bar.style.width = "1.75rem";
+                                    }}
+
+                                    onMouseLeave={(): void => {
+                                        const bar: HTMLElement = document.getElementById("link-bar-five") as HTMLElement;
+                                        if (bar) bar.style.width = "1.25rem";
+                                    }}>
+                                    <div className="bg-mtxBlue w-5 h-0.5" id="link-bar-five" style={{
+                                        transition: "width 1s"
+                                    }}></div>View the latest updates
+                                </span>
+                            </Link>
+                        </p>
+                    </div>
+                </div>
+
+                <div className="text-center h-96 w-full bg-gray-100 flex flex-col gap-y-8 justify-center items-center content-center flex-wrap font-segoe" id="join">
+                    <h1 className="text-3xl lg:text-5xl font-semibold px-5">Ready to join the crew?</h1>
+                    <button className="flex flex-row gap-x-3 items-center inline-block px-8 py-4 text-base font-medium leading-6 text-center text-white transition bg-blue-700 rounded shadow ripple hover:shadow-lg hover:bg-blue-800 focus:outline-none font-segoe">
+                        <Discord className="h-8" style={{ fill: "white" }} />
+                        Join us on Discord
+                    </button>
+                </div>
             </main>
-        </>
+
+            <Footer />
+        </div>
     );
 };
 

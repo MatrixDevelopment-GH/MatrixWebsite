@@ -1,7 +1,7 @@
-import { Head } from "../lib/next/components";
-import type { NextComponent } from "../types/main";
+import { Head } from "../../lib/next/components";
+import type { NextComponent } from "../../types/main";
 
-import { meta } from "../lib/constants";
+import { meta } from "../../lib/constants";
 
 type MetaDataProps = {
     title: string;

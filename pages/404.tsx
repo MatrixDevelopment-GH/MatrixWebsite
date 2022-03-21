@@ -1,4 +1,4 @@
-import { MetaData } from "../components/MetaData";
+import { MetaData } from "../components/layout/MetaData";
 import { Link } from "../lib/next/components";
 import { Pattern } from "../components/illustrations/Pattern";
 import type { NextPage } from "next";

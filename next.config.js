@@ -5,6 +5,11 @@
  */
 const nextConfig = {
     reactStrictMode: true,
+    images: {
+        domains: [
+            "images.dmca.com"
+        ]
+    },
     async redirects() {
         return [
             {

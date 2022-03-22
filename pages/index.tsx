@@ -1,6 +1,6 @@
 import { Discord } from "../components/icons/Discord";
 import { Dispatch, SetStateAction, useEffect, useState } from "react";
-import { Icon, Image, Link } from "../lib/next/components";
+import { Icon, Link } from "../lib/next/components";
 import { MetaData } from "../components/layout/MetaData";
 import type { NextPage } from "next";
 import type { Response as APIResponse } from "../types/api";
@@ -9,7 +9,6 @@ import { Footer } from "../components/layout/Footer";
 import illustrations from "../components/illustrations/exports";
 import metadata from "../lib/data/meta.json";
 import { faSmile, faUserFriends, faWrench } from "@fortawesome/free-solid-svg-icons";
-import { meta } from "../lib/constants";
 
 const Home: NextPage = () => {
     const [res, setResponse]: [APIResponse<any> | null, Dispatch<SetStateAction<null | APIResponse<any>>>] = useState(null) as [APIResponse<any> | null, Dispatch<SetStateAction<null | APIResponse<any>>>];

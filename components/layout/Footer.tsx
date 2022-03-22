@@ -125,9 +125,9 @@ export const Footer: NextComponent = (): JSX.Element => {
                     <hr className="my-6 border-blueGray-900" />
 
                     <div className="flex flex-wrap flex-column items-center md:justify-between justify-center w-full">
-                        <div className="w-full md:w-4/12 px-4 mx-auto text-center flex flex-row gap-x-3">
-                            <Image src={meta.icon} height={20} width={30} className="fill-current h-8 w-8 mr-2 text-black" alt="Matrix Development logo" />
-                            <div className="text-sm font-semibold py-1">
+                        <div className="w-full md:w-4/12 px-4 mx-auto text-center">
+                            <div className="text-sm font-semibold py-1 flex flex-row items-center justify-center gap-x-2 gap-y-2 w-full flex-wrap">
+                                <Image src={meta.icon} height={30} width={30} className="fill-current h-8 w-8 mr-2 text-black" alt="Matrix Development logo" />
                                 Copyright © {new Date().getFullYear()} Matrix Development
                             </div>
                         </div>

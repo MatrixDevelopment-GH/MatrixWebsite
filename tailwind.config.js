@@ -29,12 +29,14 @@ module.exports = {
             purple: colors.violet,
             pink: colors.pink,
 
+            mtxLightGray: "#2F3136",
             mtxGray: "#1A1A1A",
             mtxBlue: "#2B3BB5",
             mtxLightBlue: "#1D4ED8",
             mtxWhite: "#FFFFFF",
 
-            widgetBlue: "#5865f2"
+            widgetBlue: "#5865f2",
+            header: "#6666FF"
         },
         spacing: {
             px: "1px",

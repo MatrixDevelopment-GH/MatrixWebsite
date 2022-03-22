@@ -9,7 +9,7 @@ import { meta } from "../../lib/constants";
 
 export const Footer: NextComponent = (): JSX.Element => {
     return (
-        <footer className="relative w-full h-full font-segoe">
+        <footer className="relative w-full h-full font-segoe" style={{ zIndex: 1000  }}>
             <div className="w-full px-4 pt-10 py-5 bg-gray-100">
                 <div className="flex flex-wrap flex-row text-left w-full">
                     <div className="px-4">

@@ -45,46 +45,28 @@ const Home: NextPage = () => {
             </div> */}
 
             <main className="bg-mtxWhite flex flex-col hover:cursor-default" id="content"> {/* Add opacity-0 for loader */}
-                <div className="min-h-screen w-full font-segoe" id="header" data-aos="fade-right" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
-                    <div className="w-full text-center absolute top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2 font-segoe flex flex-col justify-center items-center content-center z-10">
-                        <h1 className="text-4xl md:text-5xl font-semibold">We don&apos;t shape reality, we create it.</h1>
-                        <div></div>
+                <div className="min-h-screen w-full font-segoe bg-header flex justify-center items-center" id="header">
+                    <div className="flex flex-col lg:flex-row justify-center items-center" data-aos="fade-right" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
+                        <div className="px-5 md:px-16 lg:px-5 text-white w-full pt-40 lg:pt-0 lg:w-1/2">
+                            <h1 className="text-4xl md:text-5xl font-semibold">We don&apos;t shape reality, we create it.</h1>
+                            <p className="pt-5">We believe in the power of our creativity, and the limitless possiblities and advancements it achieves. This is why we&apos;re commited to helping our community grow and thrive, both as developers and as people.</p>
 
-                        <div className="flex flex-col lg:flex-row gap-y-3 gap-x-10 text-mtxGray font-acquire text-base pt-10 md:pt-5 w-max">
-                            <div className="hover:brightness-75 flex flex-row items-center gap-x-1 font-segoe"
-                                onClick={(): void => window.scrollTo({ top: document.getElementById("intro") ? (document.getElementById("intro") as HTMLElement).offsetTop : 0, behavior: "smooth" })}
-                                onMouseOver={(): void => {
-                                    const bar: HTMLElement = document.getElementById("link-bar-one") as HTMLElement;
-                                    if (bar) bar.style.width = "1.25rem";
-                                }}
+                            <div className="flex flex-col lg:flex-row gap-y-3 gap-x-5 text-mtxGray text-base pt-10 md:pt-5 w-max">
+                                <button className="inline-block px-6 py-2 text-xs leading-6 text-center text-mtxGray font-extrabold transition bg-white rounded-full shadow ripple hover:shadow-lg hover:bg-white-800 hover:text-mtxBlue focus:outline-none"
+                                    onClick={(): void => window.scrollTo({ top: document.getElementById("introduction") ? (document.getElementById("introduction") as HTMLElement).offsetTop : 0, behavior: "smooth" })}
+                                >
+                                    Create your reality
+                                </button>
 
-                                onMouseLeave={(): void => {
-                                    const bar: HTMLElement = document.getElementById("link-bar-one") as HTMLElement;
-                                    if (bar) bar.style.width = "0.75rem";
-                                }}
-                            >
-                                <div className="bg-mtxGray h-0.5 w-3" id="link-bar-one" style={{
-                                    transition: "width 1s"
-                                }}></div>Create your reality
+                                <Link href="/discord" passHref>
+                                    <button className="inline-block px-6 py-2 text-xs leading-6 text-center text-white font-extrabold transition bg-mtxLightGray rounded-full shadow ripple hover:shadow-lg hover:bg-mtxLightGray-800 focus:outline-none">
+                                        Join the community
+                                    </button>
+                                </Link>
                             </div>
-
-                            <Link href="/discord" passHref={true}>
-                                <div className="hover:brightness-75 flex flex-row items-center gap-x-1 font-segoe"
-                                    onMouseOver={(): void => {
-                                        const bar: HTMLElement = document.getElementById("link-bar-two") as HTMLElement;
-                                        if (bar) bar.style.width = "1.25rem";
-                                    }}
-
-                                    onMouseLeave={(): void => {
-                                        const bar: HTMLElement = document.getElementById("link-bar-two") as HTMLElement;
-                                        if (bar) bar.style.width = "0.75rem";
-                                    }}>
-                                    <div className="bg-mtxGray w-3 h-0.5" id="link-bar-two" style={{
-                                        transition: "width 1s"
-                                    }}></div>Join Our Community
-                                </div>
-                            </Link>
                         </div>
+
+                        <illustrations.Header height={550} width={550} />
                     </div>
                 </div>
 
@@ -120,7 +102,7 @@ const Home: NextPage = () => {
                             </div>
                             <div className="w-full lg:w-1/2 flex flex-wrap -mx-4 font-semibold">
                                 <div className="mb-8 lg:mb-0 w-full md:w-1/2 px-4">
-                                    <div className="mb-8 py-6 pl-6 pr-4 shadow-xl rounded bg-white transition duration-500 ease-in-out transform hover:-translate-y-3">
+                                    <div className="mb-8 py-6 pl-6 pr-4 shadow-xl rounded-lg     bg-white transition duration-500 ease-in-out transform hover:-translate-y-3">
                                         <span className="mb-4 inline-block p-3 rounded-lg bg-blue-100">
                                             <svg className="w-10 h-10 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                 <Icon icon={faUserFriends} />

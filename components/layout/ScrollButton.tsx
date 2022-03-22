@@ -1,32 +1,34 @@
+import { Dispatch, SetStateAction, useEffect, useState } from "react";
 import { Icon } from "../../lib/next/components";
 import type { NextComponent } from "../../types/main";
 
 import { faArrowUp } from "@fortawesome/free-solid-svg-icons";
-import { useEffect, useState } from "react";
 
 export const ScrollButton: NextComponent = (): JSX.Element => {
-    const [visible, toggleVisbility] = useState(false);
+    const [visible, toggleVisbility]: [boolean, Dispatch<SetStateAction<boolean>>] = useState(false) as [boolean, Dispatch<SetStateAction<boolean>>];
+    const id: string = "_23rf4dqoE0PM";
 
     useEffect((): void => {
-        document.addEventListener("scroll", (e: Event) => {
+        const button: HTMLElement = document.getElementById(id) as HTMLElement;
+        if (button.style.opacity === "0") button.style.display = "none";
+        if (button.style.opacity === "1") button.style.display = "block";
+
+        document.addEventListener("scroll", (_e: Event): void => {
             if (window.pageYOffset > 300) {
                 toggleVisbility(true);
             } else {
                 toggleVisbility(false);
-            };
+            }
         });
     });
 
     return (
-        <>
-            {visible && (
-                <div className="right-4 bottom-24 lg:right-5 fixed flex items-center cursor-pointer rounded-full bg-widgetBlue w-14 h-14 transition duration-700 ease-in-out hover:brightness-50" style={{ zIndex: 998 }} onClick={(): void => window.scrollTo({
-                    top: 0,
-                    behavior: "smooth"
-                })}>
-                    <Icon icon={faArrowUp} className="m-auto p-auto h-4 text-white" />
-                </div>
-            )}
-        </>
+        <div className={`${visible ? "fade-in" : "fade-out"} right-4 bottom-24 lg:right-5 fixed flex items-center cursor-pointer rounded-full bg-widgetBlue w-14 h-14 transition duration-700 ease-in-out transform hover:brightness-50`} style={{ zIndex: 998 }} onClick={(): void => window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        })}
+            id={id}>
+            <Icon icon={faArrowUp} className="m-auto p-auto h-4 text-white" />
+        </div>
     );
 };

@@ -32,7 +32,9 @@ module.exports = {
             mtxGray: "#1A1A1A",
             mtxBlue: "#2B3BB5",
             mtxLightBlue: "#1D4ED8",
-            mtxWhite: "#FFFFFF"
+            mtxWhite: "#FFFFFF",
+
+            widgetBlue: "#5865f2"
         },
         spacing: {
             px: "1px",

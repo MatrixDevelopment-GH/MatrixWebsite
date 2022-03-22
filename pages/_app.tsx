@@ -2,6 +2,7 @@ import type { AppProps } from "next/app";
 import { Dispatch, SetStateAction, useEffect, useState } from "react";
 import { Introduction } from "../components/Introduction";
 import type { IPResponse } from "../types/api";
+import { ScrollButton } from "../components/layout/ScrollButton";
 
 import AOS from "aos";
 import load from "../lib/util/loader";
@@ -16,13 +17,22 @@ function App({ Component, pageProps, router }: AppProps) {
     useEffect((): void => {
         AOS.init();
 
-        async function crate() {
+        async function crate(): Promise<void> {
             const result: typeof import("@widgetbot/crate") = await import("@widgetbot/crate");
             const Crate = await result.cdn();
-    
+
             new Crate({
                 server: "755687537753718815",
-                channel: "846854591450185778"
+                channel: "846854591450185778",
+                css: `
+                    @media (max-width: 500px) {
+                        .css-1ig9tfq {
+                            border-bottom-right-radius: 100%;
+                            right: 1rem;
+                            bottom: 1rem;
+                        }
+                    }
+                `
             });
         };
 
@@ -49,17 +59,19 @@ function App({ Component, pageProps, router }: AppProps) {
     }, [router.events]);
 
     return isNew ? skipped ? <>
-        <div className="fixed block text-xs md:text-sm flex flex-row items-center gap-x-2 text-mtxGray md:-rotate-90 left-2 md:-left-16 bottom-5 md:bottom-32" style={{ zIndex: 999 }}>
+        <div className="fixed block text-xs md:text-sm flex flex-row items-center gap-x-2 text-mtxGray md:-rotate-90 left-5 md:-left-20 bottom-5 md:bottom-36" style={{ zIndex: 999 }}>
             Matrix Development
             <div className="bg-mtxGray w-12 h-0.5"></div>
         </div>
         <Component {...pageProps} />
+        <ScrollButton />
     </> : <Introduction /> : <>
-        <div className="fixed block text-xs md:text-sm flex flex-row items-center gap-x-2 text-mtxGray md:-rotate-90 left-2 md:-left-16 bottom-5 md:bottom-32">
+        <div className="fixed block text-xs md:text-sm flex flex-row items-center gap-x-2 text-mtxGray md:-rotate-90 left-5 md:-left-20 bottom-5 md:bottom-40">
             Matrix Development
             <div className="bg-mtxGray w-12 h-0.5"></div>
         </div>
         <Component {...pageProps} />
+        <ScrollButton />
     </>;
 }
 

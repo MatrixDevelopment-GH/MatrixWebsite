@@ -1,10 +1,11 @@
 import { Discord } from "../components/icons/Discord";
 import { Dispatch, SetStateAction, useEffect, useState } from "react";
+import { Footer } from "../components/layout/Footer";
 import { Icon, Link } from "../lib/next/components";
 import { MetaData } from "../components/layout/MetaData";
+import { Navigation } from "../components/layout/Navigation";
 import type { NextPage } from "next";
 import type { Response as APIResponse } from "../types/api";
-import { Footer } from "../components/layout/Footer";
 
 import illustrations from "../components/illustrations/exports";
 import metadata from "../lib/data/meta.json";
@@ -14,6 +15,11 @@ const Home: NextPage = () => {
     const [res, setResponse]: [APIResponse<any> | null, Dispatch<SetStateAction<null | APIResponse<any>>>] = useState(null) as [APIResponse<any> | null, Dispatch<SetStateAction<null | APIResponse<any>>>];
 
     useEffect((): void => {
+        fetch("api/oauth/callback")
+            .then((response): Promise<APIResponse<any>> => response.json())
+            .then((value) => console.log(value))
+            .catch(() => console.log(undefined));
+
         fetch("api/v1/get/guild", {
             headers: {
                 authorization: "jkm1p4A8C0o0apcwVw80"
@@ -44,30 +50,32 @@ const Home: NextPage = () => {
                 </div>
             </div> */}
 
+            <Navigation />
+
             <main className="bg-mtxWhite flex flex-col hover:cursor-default" id="content"> {/* Add opacity-0 for loader */}
-                <div className="min-h-screen w-full font-segoe bg-header flex justify-center items-center" id="header">
-                    <div className="flex flex-col lg:flex-row justify-center items-center" data-aos="fade-right" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
-                        <div className="px-5 md:px-16 lg:px-5 text-white w-full pt-40 lg:pt-0 lg:w-1/2">
+                <div className="min-h-screen w-full font-segoe flex justify-center items-center" id="header">
+                    <div className="flex flex-col lg:flex-row justify-center items-center gap-x-20 gap-y-10 pb-10 lg:pb-0 z-10" data-aos="fade-right" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
+                        <div className="px-5 md:px-16 lg:px-20 text-mtxGray w-full pt-40 lg:pt-0">
                             <h1 className="text-4xl md:text-5xl font-semibold">We don&apos;t shape reality, we create it.</h1>
-                            <p className="pt-5">We believe in the power of our creativity, and the limitless possiblities and advancements it achieves. This is why we&apos;re commited to helping our community grow and thrive, both as developers and as people.</p>
+                            <p className="pt-5 font-semibold">We believe in the power of our creativity, and the limitless possiblities and advancements it achieves. This is why we&apos;re commited to helping our community grow and thrive, both as developers and as people.</p>
 
                             <div className="flex flex-col lg:flex-row gap-y-3 gap-x-5 text-mtxGray text-base pt-10 md:pt-5 w-max">
-                                <button className="inline-block px-6 py-2 text-xs leading-6 text-center text-mtxGray font-extrabold transition bg-white rounded-full shadow ripple hover:shadow-lg hover:bg-white-800 hover:text-mtxBlue focus:outline-none"
+                                <button className="inline-block tracking-wide px-6 py-2 text-xs leading-6 text-center text-mtxGray font-extrabold transition bg-white rounded-full shadow ripple hover:shadow-lg hover:bg-white-800 hover:text-mtxBlue focus:outline-none"
                                     onClick={(): void => window.scrollTo({ top: document.getElementById("introduction") ? (document.getElementById("introduction") as HTMLElement).offsetTop : 0, behavior: "smooth" })}
                                 >
                                     Create your reality
                                 </button>
 
                                 <Link href="/discord" passHref>
-                                    <button className="inline-block px-6 py-2 text-xs leading-6 text-center text-white font-extrabold transition bg-mtxLightGray rounded-full shadow ripple hover:shadow-lg hover:bg-mtxLightGray-800 focus:outline-none">
+                                    <button className="inline-block tracking-wide px-6 py-2 text-xs leading-6 text-center text-white font-extrabold transition bg-mtxLightGray rounded-full shadow ripple hover:shadow-lg hover:bg-mtxLightGray-800 focus:outline-none">
                                         Join the community
                                     </button>
                                 </Link>
                             </div>
                         </div>
-
-                        <illustrations.Header height={550} width={550} />
                     </div>
+
+                    <illustrations.Header className="absolute flex justify-center items-center overflow-hidden w-full h-full z-9" />
                 </div>
 
                 <div className="min-h-screen w-full bg-gray-100 py-20 lg:py-10 font-segoe" id="introduction">

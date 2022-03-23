@@ -1,6 +1,5 @@
 import { MetaData } from "../components/layout/MetaData";
 import { Link } from "../lib/next/components";
-import { Pattern } from "../components/illustrations/Pattern";
 import type { NextPage } from "next";
 
 import metadata from "../lib/data/meta.json";
@@ -22,8 +21,6 @@ const NotFound: NextPage = () => {
 
                         <span className="text-white text-sm top-1/2 self-center cursor-pointer"><Link href="/" passHref>Return to home</Link></span>
                     </div>
-
-                    <Pattern />
                 </div>
             </main>
         </div>

@@ -7,6 +7,7 @@ import { ScrollButton } from "../components/layout/ScrollButton";
 import AOS from "aos";
 import load from "../lib/util/loader";
 
+import "css-doodle";
 import "aos/dist/aos.css";
 import "../styles/globals.css";
 

@@ -31,7 +31,7 @@ const Home: NextPage = () => {
     }, []);
 
     return (
-        <div className="flex flex-col flex-wrap gap-y-0">
+        <div className="flex flex-col flex-wrap gap-y-0" id="ctx">
             <MetaData title={metadata["home"].title} description={metadata["home"].description} />
 
             {/* <div id="loading-bar-container" className="h-3 absolute w-full overflow-hidden">
@@ -52,10 +52,10 @@ const Home: NextPage = () => {
 
             <Navigation />
 
-            <main className="bg-mtxWhite flex flex-col hover:cursor-default" id="content"> {/* Add opacity-0 for loader */}
+            <main className="bg-mtxWhite dark:bg-mtxGray flex flex-col hover:cursor-default" id="content"> {/* Add opacity-0 for loader */}
                 <div className="min-h-screen w-full font-segoe flex justify-center items-center" id="header">
                     <div className="flex flex-col lg:flex-row justify-center items-center gap-x-20 gap-y-10 pb-10 lg:pb-0 z-10" data-aos="fade-right" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
-                        <div className="px-5 md:px-16 lg:px-20 text-mtxGray w-full pt-40 lg:pt-0">
+                        <div className="px-5 md:px-16 lg:px-20 text-mtxGray dark:text-white w-full pt-40 lg:pt-0">
                             <h1 className="text-4xl md:text-5xl font-semibold">We don&apos;t shape reality, we create it.</h1>
                             <p className="pt-5 font-semibold">We believe in the power of our creativity, and the limitless possiblities and advancements it achieves. This is why we&apos;re commited to helping our community grow and thrive, both as developers and as people.</p>
 
@@ -78,15 +78,15 @@ const Home: NextPage = () => {
                     <illustrations.Header className="absolute flex justify-center items-center overflow-hidden w-full h-full z-9" />
                 </div>
 
-                <div className="min-h-screen w-full bg-gray-100 py-20 lg:py-10 font-segoe" id="introduction">
+                <div className="min-h-screen w-full bg-gray-100 dark:bg-mtxGray py-20 lg:py-10 font-segoe" id="introduction">
                     <div className="py-24 container mx-auto px-4" data-aos="fade-right" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
                         <div className="flex flex-wrap items-center">
                             <div className="w-full lg:w-1/2 mb-12 lg:mb-0">
                                 <div className="max-w-md lg:mx-auto">
-                                    <h2 className="text-mtxGray text-5xl font-semibold">The <span className="text-mtxBlue">organization</span> creating reality as we know it.</h2>
+                                    <h2 className="text-mtxGray dark:text-white text-5xl font-semibold">The <span className="text-mtxBlue dark:text-header">organization</span> creating reality as we know it.</h2>
                                     <br />
-                                    <p className="mb-6 font-semibold">We&apos;re a small collective of imaginative developers aiming high, inspired by our love for programming. We believe in assisting the growth and developers of developers all kind, new or experienced and pride ourselves on the things we can do in order to make a difference to people across the world.</p>
-                                    <ul className="text-mtxGray font-bold">
+                                    <p className="mb-6 font-semibold text-mtxGray dark:text-white">We&apos;re a small collective of imaginative developers aiming high, inspired by our love for programming. We believe in assisting the growth and developers of developers all kind, new or experienced and pride ourselves on the things we can do in order to make a difference to people across the world.</p>
+                                    <ul className="text-mtxGray dark:text-mtxWhite font-bold">
                                         <li className="flex mb-4">
                                             <svg className="mr-2 w-6 h-6 text-green-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
                                                 <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
@@ -110,7 +110,7 @@ const Home: NextPage = () => {
                             </div>
                             <div className="w-full lg:w-1/2 flex flex-wrap -mx-4 font-semibold">
                                 <div className="mb-8 lg:mb-0 w-full md:w-1/2 px-4">
-                                    <div className="mb-8 py-6 pl-6 pr-4 shadow-xl rounded-lg     bg-white transition duration-500 ease-in-out transform hover:-translate-y-3">
+                                    <div className="mb-8 py-6 pl-6 pr-4 shadow-xl rounded-lg bg-white dark:bg-gray transition duration-500 ease-in-out transform hover:-translate-y-3">
                                         <span className="mb-4 inline-block p-3 rounded-lg bg-blue-100">
                                             <svg className="w-10 h-10 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                 <Icon icon={faUserFriends} />
@@ -157,18 +157,18 @@ const Home: NextPage = () => {
                     </div>
                 </div>
 
-                <div className="min-h-screen w-full bg-mtxWhite flex flex-row justify-center items-center content-center px-8 py-20 lg:py-10 md:px-10 gap-y-16 flex-wrap font-segoe" id="hangout">
+                <div className="min-h-screen w-full bg-mtxWhite dark:bg-mtxGray flex flex-row justify-center items-center content-center px-8 py-20 lg:py-10 md:px-10 gap-y-16 flex-wrap font-segoe" id="hangout">
                     <div className="w-1/2 flex flex-row justify-center content-center items-center" data-aos="fade-left" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
                         <illustrations.Hangout className="hidden md:block bg-transparent w-full h-full" />
                     </div>
 
                     <div className="flex flex-col gap-y-4 lg:w-2/5 font-segoe" data-aos="fade-left" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
-                        <h2 className="text-mtxGray text-5xl font-semibold">Your <span className="text-mtxBlue">ultimate</span> Discord chillzone.</h2>
-                        <p className="font-extrabold">We believe that inclusion of all people is a must. That&apos;s why Matrix Development has decided to become not just an organization specific to developers, but to any ordinary Discord user. We&apos;ve created a welcoming, interactive and engaging community environment with giveaways, events, self roles and much more. So what are you waiting for? Come on in!
+                        <h2 className="text-mtxGray dark:text-white text-5xl font-semibold">Your <span className="text-mtxBlue dark:text-header">ultimate</span> Discord chillzone.</h2>
+                        <p className="font-extrabold dark:text-white">We believe that inclusion of all people is a must. That&apos;s why Matrix Development has decided to become not just an organization specific to developers, but to any ordinary Discord user. We&apos;ve created a welcoming, interactive and engaging community environment with giveaways, events, self roles and much more. So what are you waiting for? Come on in!
                             <br />
                             <br />
                             <Link href="/discord" passHref={true}>
-                                <span className="hover:brightness-75 text-mtxBlue text-sm flex flex-row items-center gap-x-2 w-44"
+                                <span className="hover:brightness-75 text-mtxBlue dark:text-mtxWhite text-sm flex flex-row items-center gap-x-2 w-44"
                                     onMouseOver={(): void => {
                                         const bar: HTMLElement = document.getElementById("link-bar-three") as HTMLElement;
                                         if (bar) bar.style.width = "1.75rem";
@@ -178,7 +178,7 @@ const Home: NextPage = () => {
                                         const bar: HTMLElement = document.getElementById("link-bar-three") as HTMLElement;
                                         if (bar) bar.style.width = "1.25rem";
                                     }}>
-                                    <div className="bg-mtxBlue w-5 h-0.5" id="link-bar-three" style={{
+                                    <div className="bg-mtxBlue dark:bg-mtxWhite w-5 h-0.5" id="link-bar-three" style={{
                                         transition: "width 1s"
                                     }}></div>Join the community
                                 </span>
@@ -187,14 +187,14 @@ const Home: NextPage = () => {
                     </div>
                 </div>
 
-                <div className="min-h-screen w-full bg-gray-100 flex flex-row justify-center items-center content-center px-8 py-20 lg:py-10 md:px-10 gap-x-16 gap-y-16 flex-wrap font-segoe" id="developers">
+                <div className="min-h-screen w-full bg-gray-100 dark:bg-mtxGray flex flex-row justify-center items-center content-center px-8 py-20 lg:py-10 md:px-10 gap-x-16 gap-y-16 flex-wrap font-segoe" id="developers">
                     <div className="flex flex-col gap-y-4 lg:w-2/5 font-segoe justify-center items-center content-center" data-aos="fade-right" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
-                        <h2 className="text-mtxGray text-5xl font-semibold">Providing the <span className="text-mtxBlue">support</span> developers need.</h2>
-                        <p className="font-extrabold">Are you a developer needing help with those ambitious projects, school assignments or simply want to learn more? We&apos;ve got you covered with dedicated programming support channel consisting of several text channels covering an extensive variation of programming/scripting languages.
+                        <h2 className="text-mtxGray dark:text-white text-5xl font-semibold">Providing the <span className="text-mtxBlue dark:text-header">support</span> developers need.</h2>
+                        <p className="font-extrabold dark:text-white">Are you a developer needing help with those ambitious projects, school assignments or simply want to learn more? We&apos;ve got you covered with dedicated programming support channel consisting of several text channels covering an extensive variation of programming/scripting languages.
                             <br />
                             <br />
                             <Link href="/discord" passHref={true}>
-                                <span className="hover:brightness-75 text-mtxBlue text-sm flex flex-row items-center gap-x-2 w-44"
+                                <span className="hover:brightness-75 text-mtxBlue dark:text-white text-sm flex flex-row items-center gap-x-2 w-44"
                                     onMouseOver={(): void => {
                                         const bar: HTMLElement = document.getElementById("link-bar-four") as HTMLElement;
                                         if (bar) bar.style.width = "1.75rem";
@@ -204,7 +204,7 @@ const Home: NextPage = () => {
                                         const bar: HTMLElement = document.getElementById("link-bar-four") as HTMLElement;
                                         if (bar) bar.style.width = "1.25rem";
                                     }}>
-                                    <div className="bg-mtxBlue w-5 h-0.5" id="link-bar-four" style={{
+                                    <div className="bg-mtxBlue dark:bg-mtxWhite w-5 h-0.5" id="link-bar-four" style={{
                                         transition: "width 1s"
                                     }}></div>Get started
                                 </span>
@@ -216,18 +216,18 @@ const Home: NextPage = () => {
                     </div>
                 </div>
 
-                <div className="min-h-screen w-full bg-mtxWhite flex flex-row justify-center items-center content-center px-8 py-20 lg:py-10 md:px-10 gap-y-16 flex-wrap font-segoe" id="updates">
+                <div className="min-h-screen w-full bg-mtxWhite dark:bg-mtxGray flex flex-row justify-center items-center content-center px-8 py-20 lg:py-10 md:px-10 gap-y-16 flex-wrap font-segoe" id="updates">
                     <div className="w-1/2 flex flex-row justify-center content-center items-center" data-aos="fade-left" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
                         <illustrations.Hangout className="hidden md:block bg-transparent w-full h-full" />
                     </div>
 
                     <div className="flex flex-col gap-y-4 lg:w-2/5 font-segoe" data-aos="fade-left" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
-                        <h2 className="text-mtxGray text-5xl font-semibold">Keeping you up to date all in <span className="text-mtxBlue">one</span> place.</h2>
-                        <p className="font-extrabold">Server members can often feel overwhelmed by servers with several announcement/update-purposed channels scattered all over the place. That&apos;s why we&apos;ve decided to create a dedicated channel category and in-website blog to neatly organize the important updates in once place.
+                        <h2 className="text-mtxGray dark:text-white text-5xl font-semibold">Keeping you up to date all in <span className="text-mtxBlue dark:text-header">one</span> place.</h2>
+                        <p className="font-extrabold dark:text-white">Server members can often feel overwhelmed by servers with several announcement/update-purposed channels scattered all over the place. That&apos;s why we&apos;ve decided to create a dedicated channel category and in-website blog to neatly organize the important updates in once place.
                             <br />
                             <br />
                             <Link href="/discord" passHref={true}>
-                                <span className="hover:brightness-75 text-mtxBlue text-sm flex flex-row items-center gap-x-2 w-48"
+                                <span className="hover:brightness-75 text-mtxBlue dark:text-white text-sm flex flex-row items-center gap-x-2 w-48"
                                     onMouseOver={(): void => {
                                         const bar: HTMLElement = document.getElementById("link-bar-five") as HTMLElement;
                                         if (bar) bar.style.width = "1.75rem";
@@ -237,7 +237,7 @@ const Home: NextPage = () => {
                                         const bar: HTMLElement = document.getElementById("link-bar-five") as HTMLElement;
                                         if (bar) bar.style.width = "1.25rem";
                                     }}>
-                                    <div className="bg-mtxBlue w-5 h-0.5" id="link-bar-five" style={{
+                                    <div className="bg-mtxBlue dark:bg-white w-5 h-0.5" id="link-bar-five" style={{
                                         transition: "width 1s"
                                     }}></div>View the latest updates
                                 </span>
@@ -246,8 +246,8 @@ const Home: NextPage = () => {
                     </div>
                 </div>
 
-                <div className="text-center h-96 w-full bg-mtxWhite flex flex-col gap-y-8 justify-center items-center content-center flex-wrap font-segoe" id="join" data-aos="fade-up" data-aos-duration="1000">
-                    <h1 className="text-3xl lg:text-5xl font-semibold px-5">Ready to join the crew?</h1>
+                <div className="text-center h-96 w-full bg-mtxWhite dark:bg-mtxGray flex flex-col gap-y-8 justify-center items-center content-center flex-wrap font-segoe" id="join" data-aos="fade-up" data-aos-duration="1000">
+                    <h1 className="text-3xl lg:text-5xl font-semibold px-5 dark:text-white">Ready to join the crew?</h1>
                     <button className="flex flex-row gap-x-3 items-center inline-block px-8 py-4 text-base font-medium leading-6 text-center text-white transition bg-blue-700 rounded shadow ripple hover:shadow-lg hover:bg-blue-800 focus:outline-none font-segoe">
                         <Discord className="h-8" style={{ fill: "white" }} />
                         Join us on Discord

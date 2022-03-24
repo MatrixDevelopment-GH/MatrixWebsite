@@ -9,11 +9,11 @@ import { meta } from "../../lib/constants";
 
 export const Footer: NextComponent = (): JSX.Element => {
     return (
-        <footer className="relative w-full h-full font-segoe" style={{ zIndex: 1000  }}>
-            <div className="w-full px-4 pt-10 py-5 bg-gray-100">
+        <footer className="relative w-full h-full font-segoe" style={{ zIndex: 1000  }} id="ctx">
+            <div className="w-full px-4 pt-10 py-5 bg-gray-100 dark:bg-mtxGray">
                 <div className="flex flex-wrap flex-row text-left w-full">
                     <div className="px-4">
-                        <h5 className="text-3xl mt-2 font-black w-3/5">We don&apos;t shape reality, we create it.</h5>
+                        <h5 className="text-3xl mt-2 font-black w-3/5 dark:text-white">We don&apos;t shape reality, we create it.</h5>
 
                         <div className="mt-6 lg:mb-0 mb-6 flex flex-row">
                             <a href="https://twitter.com/MatrixDevelopm3" target="_blank" rel="noreferrer">
@@ -41,79 +41,79 @@ export const Footer: NextComponent = (): JSX.Element => {
 
                     <div className="flex flex-row flex-wrap lg:flex-nowrap items-top mb-6 gap-y-5 gap-x-10 lg:ml-auto mr-5 mt-5 lg:mt-0">
                         <div className="px-4">
-                            <span className="block text-mtxBlue text-sm font-bold mb-2">Pages</span>
+                            <span className="block text-mtxBlue dark:text-header text-sm font-bold mb-2">Pages</span>
                             <ul className="list-unstyled font-thin">
                                 <li>
-                                    <Link href="/" passHref><p className="hover:text-lightBlue font-semibold block pb-2 text-sm cursor-pointer">Home</p></Link>
+                                    <Link href="/" passHref><p className="hover:text-lightBlue dark:text-white font-semibold block pb-2 text-sm cursor-pointer">Home</p></Link>
                                 </li>
                                 <li>
-                                    <Link href="/about" passHref><p className="hover:text-lightBlue font-semibold block pb-2 text-sm cursor-pointer">About Us</p></Link>
+                                    <Link href="/about" passHref><p className="hover:text-lightBlue dark:text-white font-semibold block pb-2 text-sm cursor-pointer">About Us</p></Link>
                                 </li>
                                 <li>
-                                    <Link href="/applications" passHref><p className="hover:text-lightBlue font-semibold block pb-2 text-sm cursor-pointer">Applications</p></Link>
+                                    <Link href="/applications" passHref><p className="hover:text-lightBlue dark:text-white font-semibold block pb-2 text-sm cursor-pointer">Applications</p></Link>
                                 </li>
                                 <li>
-                                    <Link href="/partners" passHref><p className="hover:text-lightBlue font-semibold block pb-2 text-sm cursor-pointer">Partners</p></Link>
+                                    <Link href="/partners" passHref><p className="hover:text-lightBlue dark:text-white font-semibold block pb-2 text-sm cursor-pointer">Partners</p></Link>
                                 </li>
                                 <li>
-                                    <Link href="/resources" passHref><p className="hover:text-lightBlue font-semibold block pb-2 text-sm cursor-pointer">Resources</p></Link>
-                                </li>
-                            </ul>
-                        </div>
-
-                        <div className="px-4">
-                            <span className="block text-mtxBlue text-sm font-bold mb-2">Products</span>
-                            <ul className="list-unstyled">
-                                <li>
-                                    <Link href="/products/lynx" passHref><p className="text-blueGray-600hover:text-lightBlue font-semibold block pb-2 text-sm cursor-pointer">Lynx</p></Link>
-                                </li>
-                                <li>
-                                    <Link href="/products/adix" passHref><p className="text-blueGray-600hover:text-lightBlue font-semibold block pb-2 text-sm cursor-pointer">Adix</p></Link>
-                                </li>
-                                <li>
-                                    <Link href="/products/orion" passHref><p className="text-blueGray-600hover:text-lightBlue font-semibold block pb-2 text-sm cursor-pointer">Orion</p></Link>
+                                    <Link href="/resources" passHref><p className="hover:text-lightBlue dark:text-white font-semibold block pb-2 text-sm cursor-pointer">Resources</p></Link>
                                 </li>
                             </ul>
                         </div>
 
                         <div className="px-4">
-                            <span className="block text-mtxBlue text-sm font-bold mb-2">Applications</span>
+                            <span className="block text-mtxBlue dark:text-header text-sm font-bold mb-2">Products</span>
                             <ul className="list-unstyled">
                                 <li>
-                                    <Link href="/applications/management" passHref><p className="text-blueGray-600hover:text-lightBlue font-semibold block pb-2 text-sm cursor-pointer">Management</p></Link>
+                                    <Link href="/products/lynx" passHref><p className="text-blueGray-600 hover:text-lightBlue dark:text-white font-semibold block pb-2 text-sm cursor-pointer">Lynx</p></Link>
                                 </li>
                                 <li>
-                                    <Link href="/applications/development" passHref><p className="text-blueGray-600hover:text-lightBlue font-semibold block pb-2 text-sm cursor-pointer">Development</p></Link>
+                                    <Link href="/products/adix" passHref><p className="text-blueGray-600 hover:text-lightBlue dark:text-white font-semibold block pb-2 text-sm cursor-pointer">Adix</p></Link>
                                 </li>
                                 <li>
-                                    <Link href="/applications/moderation" passHref><p className="text-blueGray-600hover:text-lightBlue font-semibold block pb-2 text-sm cursor-pointer">Moderation</p></Link>
-                                </li>
-                                <li>
-                                    <Link href="/applications/support" passHref><p className="text-blueGray-600hover:text-lightBlue font-semibold block pb-2 text-sm cursor-pointer">Support</p></Link>
-                                </li>
-                                <li>
-                                    <Link href="/applications/marketing" passHref><p className="text-blueGray-600hover:text-lightBlue font-semibold block pb-2 text-sm cursor-pointer">Marketing</p></Link>
-                                </li>
-                                <li>
-                                    <Link href="/applications/public" passHref><p className="text-blueGray-600hover:text-lightBlue font-semibold block pb-2 text-sm cursor-pointer">Public</p></Link>
+                                    <Link href="/products/orion" passHref><p className="text-blueGray-600 hover:text-lightBlue dark:text-white font-semibold block pb-2 text-sm cursor-pointer">Orion</p></Link>
                                 </li>
                             </ul>
                         </div>
 
                         <div className="px-4">
-                            <span className="block text-mtxBlue text-sm font-bold mb-2">Legal</span>
+                            <span className="block text-mtxBlue dark:text-header text-sm font-bold mb-2">Applications</span>
                             <ul className="list-unstyled">
                                 <li>
-                                    <Link href="/cookies" passHref><p className="text-blueGray-600hover:text-lightBlue font-semibold block pb-2 text-sm cursor-pointer">Cookie Policy</p></Link>
+                                    <Link href="/applications/management" passHref><p className="text-blueGray-600 hover:text-lightBlue dark:text-white font-semibold block pb-2 text-sm cursor-pointer">Management</p></Link>
                                 </li>
                                 <li>
-                                    <Link href="/tos" passHref><p className="text-blueGray-600hover:text-lightBlue font-semibold block pb-2 text-sm cursor-pointer">Terms Of Service</p></Link>
+                                    <Link href="/applications/development" passHref><p className="text-blueGray-600 hover:text-lightBlue dark:text-white font-semibold block pb-2 text-sm cursor-pointer">Development</p></Link>
                                 </li>
                                 <li>
-                                    <Link href="/privacy" passHref><p className="text-blueGray-600hover:text-lightBlue font-semibold block pb-2 text-sm cursor-pointer">Privacy Policy</p></Link>
+                                    <Link href="/applications/moderation" passHref><p className="text-blueGray-600 hover:text-lightBlue dark:text-white font-semibold block pb-2 text-sm cursor-pointer">Moderation</p></Link>
                                 </li>
                                 <li>
-                                    <Link href="/disclaimer" passHref><p className="text-blueGray-600hover:text-lightBlue font-semibold block pb-2 text-sm cursor-pointer">Disclaimer</p></Link>
+                                    <Link href="/applications/support" passHref><p className="text-blueGray-600 hover:text-lightBlue dark:text-white font-semibold block pb-2 text-sm cursor-pointer">Support</p></Link>
+                                </li>
+                                <li>
+                                    <Link href="/applications/marketing" passHref><p className="text-blueGray-600 hover:text-lightBlue dark:text-white font-semibold block pb-2 text-sm cursor-pointer">Marketing</p></Link>
+                                </li>
+                                <li>
+                                    <Link href="/applications/public" passHref><p className="text-blueGray-600 hover:text-lightBlue dark:text-white font-semibold block pb-2 text-sm cursor-pointer">Public</p></Link>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div className="px-4">
+                            <span className="block text-mtxBlue dark:text-header text-sm font-bold mb-2">Legal</span>
+                            <ul className="list-unstyled">
+                                <li>
+                                    <Link href="/cookies" passHref><p className="text-blueGray-600hover:text-lightBlue dark:text-white font-semibold block pb-2 text-sm cursor-pointer">Cookie Policy</p></Link>
+                                </li>
+                                <li>
+                                    <Link href="/tos" passHref><p className="text-blueGray-600hover:text-lightBlue dark:text-white font-semibold block pb-2 text-sm cursor-pointer">Terms Of Service</p></Link>
+                                </li>
+                                <li>
+                                    <Link href="/privacy" passHref><p className="text-blueGray-600hover:text-lightBlue dark:text-white font-semibold block pb-2 text-sm cursor-pointer">Privacy Policy</p></Link>
+                                </li>
+                                <li>
+                                    <Link href="/disclaimer" passHref><p className="text-blueGray-600hover:text-lightBlue dark:text-white font-semibold block pb-2 text-sm cursor-pointer">Disclaimer</p></Link>
                                 </li>
                             </ul>
                         </div>
@@ -122,7 +122,7 @@ export const Footer: NextComponent = (): JSX.Element => {
 
                 <hr className="my-6 border-blueGray-900" />
 
-                <div className="flex flex-wrap flex-column items-center md:justify-between justify-center w-full">
+                <div className="flex flex-wrap flex-column items-center md:justify-between justify-center w-full dark:text-white">
                     <div className="w-full md:w-4/12 px-4 mx-auto text-center">
                         <div className="text-sm font-semibold py-1 flex flex-row items-center justify-center gap-x-2 gap-y-2 w-full flex-wrap">
                             <Image src={meta.icon} height={30} width={30} className="fill-current h-8 w-8 mr-2 text-black" alt="Matrix Development logo" />

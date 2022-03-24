@@ -23,7 +23,7 @@ export const ScrollButton: NextComponent = (): JSX.Element => {
     });
 
     return (
-        <div className={`${visible ? "fade-in" : "fade-out"} right-4 bottom-24 lg:right-5 fixed flex items-center cursor-pointer rounded-full bg-widgetBlue w-14 h-14 transition duration-700 ease-in-out transform hover:brightness-50`} style={{ zIndex: 998 }} onClick={(): void => window.scrollTo({
+        <div className={`${visible ? "fade-in" : "fade-out"} right-4 bottom-24 lg:right-5 fixed flex items-center cursor-pointer rounded-full bg-widgetBlue w-14 h-14 transition duration-700 ease-in-out transform hover:brightness-50`} style={{ zIndex: 1005 }} onClick={(): void => window.scrollTo({
             top: 0,
             behavior: "smooth"
         })}

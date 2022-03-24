@@ -7,7 +7,7 @@ import metadata from "../lib/data/meta.json";
 
 const NotFound: NextPage = () => {
     return (
-        <div>
+        <div id="ctx">
             <MetaData title={metadata["404"].title} description={metadata["404"].description} />
 
             <main className="bg-mtxGray hover:cursor-default">

@@ -47,7 +47,7 @@ export const Navigation: NextComponent = (): JSX.Element => {
                 Matrix Development
             </div>
 
-            <ul className="inline list-none text-mtxGray dark:text-white">
+            <ul className="list-none text-mtxGray dark:text-white hidden lg:inline">
                 <Link href="/" passHref>
                     <li className="inline-block mr-10 cursor-pointer">Home</li>
                 </Link>
@@ -63,14 +63,14 @@ export const Navigation: NextComponent = (): JSX.Element => {
                 </Link>
             </ul>
 
-            <div className="flex flex-row gap-x-5 items-center">
+            <div className="hidden lg:flex flex-row gap-x-5 items-center">
                 <label className="switch">
                     <input type="checkbox" id={id} />
                     <span className="slider round" id="slider"></span>
                 </label>
 
                 <Link href="/api/oauth/login">
-                    <button className="inline-block tracking-wide px-6 py-2 text-xs leading-6 text-center text-mtxGray font-extrabold transition bg-white rounded-full shadow ripple hover:shadow-lg hover:bg-white-800 hover:text-mtxBlue focus:outline-none">
+                    <button className="tracking-wide px-6 py-2 text-xs leading-6 text-center text-mtxGray font-extrabold transition bg-white rounded-full shadow ripple hover:shadow-lg hover:bg-white-800 hover:text-mtxBlue focus:outline-none">
                         Login
                     </button>
                 </Link>

@@ -6,7 +6,7 @@ import { meta } from "../../lib/constants";
 
 export const Navigation: NextComponent = (): JSX.Element => {
     const [dark, toggleDark]: [boolean, Dispatch<SetStateAction<boolean>>] = useState(false) as [boolean, Dispatch<SetStateAction<boolean>>];
-    const [pageTop, setPageTop]: [boolean, Dispatch<SetStateAction<boolean>>] = useState(false) as [boolean, Dispatch<SetStateAction<boolean>>];
+    const [pageTop, setPageTop]: [boolean, Dispatch<SetStateAction<boolean>>] = useState(true) as [boolean, Dispatch<SetStateAction<boolean>>];
     const id: string = "_ATqzToarwp21s1QQTkfd25y08FNPhdxt";
 
     useEffect((): void => {

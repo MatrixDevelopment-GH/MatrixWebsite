@@ -42,8 +42,8 @@ export const Navigation: NextComponent = (): JSX.Element => {
         <nav className={pageTop ?
             "transition duration-700 ease-in-out fixed top-0 w-full px-7 py-5 flex flex-row justify-between items-center font-segoe" :
             "bg-white dark:bg-mtxGray transition duration-700 ease-in-out shadow-2xl fixed top-0 w-full px-7 py-5 flex flex-row justify-between items-center font-segoe"} style={{ zIndex: 1002 }} id="ctx">
-            <div className="flex flex-row justify-start items-center font-semibold text-mtxGray dark:text-mtxWhite gap-x-3">
-                <Image src={meta.icon} height={30} width={30} className="fill-current h-8 w-8 mr-2 text-black" alt="Matrix Development logo" />
+            <div className="flex flex-row justify-start items-center font-semibold text-mtxGray dark:text-mtxWhite gap-x-3 text-xl">
+                <Image src={meta.icon} height={40} width={40} className="fill-current h-8 w-8 mr-2" alt="Matrix Development logo" />
                 Matrix Development
             </div>
 

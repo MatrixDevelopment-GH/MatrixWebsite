@@ -64,7 +64,7 @@ export const Menu: NextComponent = () => {
 
                 <ul className="dark:text-mtxWhite">
                     <li>
-                        <Link href="/discord" passHref>Discord</Link>
+                        <Link href="/invite/discord" passHref>Discord</Link>
                     </li>
                     <li>
                         <Link href="https://status.matrixdev.xyz/" passHref>Status</Link>

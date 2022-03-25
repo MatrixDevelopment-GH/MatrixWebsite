@@ -104,16 +104,16 @@ export const Footer: NextComponent = (): JSX.Element => {
                             <span className="block text-mtxBlue dark:text-header text-sm font-bold mb-2">Legal</span>
                             <ul className="list-unstyled">
                                 <li>
-                                    <Link href="/cookies" passHref><p className="text-blueGray-600hover:text-lightBlue dark:text-white font-semibold block pb-2 text-sm cursor-pointer">Cookie Policy</p></Link>
+                                    <Link href="/legal/cookies" passHref><p className="text-blueGray-600hover:text-lightBlue dark:text-white font-semibold block pb-2 text-sm cursor-pointer">Cookie Policy</p></Link>
                                 </li>
                                 <li>
-                                    <Link href="/tos" passHref><p className="text-blueGray-600hover:text-lightBlue dark:text-white font-semibold block pb-2 text-sm cursor-pointer">Terms Of Service</p></Link>
+                                    <Link href="/legal/terms" passHref><p className="text-blueGray-600hover:text-lightBlue dark:text-white font-semibold block pb-2 text-sm cursor-pointer">Terms Of Service</p></Link>
                                 </li>
                                 <li>
-                                    <Link href="/privacy" passHref><p className="text-blueGray-600hover:text-lightBlue dark:text-white font-semibold block pb-2 text-sm cursor-pointer">Privacy Policy</p></Link>
+                                    <Link href="/legal/privacy" passHref><p className="text-blueGray-600hover:text-lightBlue dark:text-white font-semibold block pb-2 text-sm cursor-pointer">Privacy Policy</p></Link>
                                 </li>
                                 <li>
-                                    <Link href="/disclaimer" passHref><p className="text-blueGray-600hover:text-lightBlue dark:text-white font-semibold block pb-2 text-sm cursor-pointer">Disclaimer</p></Link>
+                                    <Link href="/legal/disclaimer" passHref><p className="text-blueGray-600hover:text-lightBlue dark:text-white font-semibold block pb-2 text-sm cursor-pointer">Disclaimer</p></Link>
                                 </li>
                             </ul>
                         </div>

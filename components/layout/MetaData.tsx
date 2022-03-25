@@ -3,7 +3,7 @@ import type { NextComponent } from "../../types/main";
 
 import { meta } from "../../lib/constants";
 
-type MetaDataProps = {
+export type MetaDataProps = {
     title: string;
     description: string;
 };

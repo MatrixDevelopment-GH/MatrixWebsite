@@ -14,7 +14,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse<
         message: res.statusMessage,
         data: {
             website: "https://matrixxdev.xyz",
-            server: "https://matrixdev.xyz/discord"
+            server: "https://matrixdev.xyz/invite/discord"
         }
     });
 }

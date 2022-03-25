@@ -1,14 +1,30 @@
 {
     "welcome": {
-        "title": "Welcome - Matrix Development",
+        "title": "Welcome | Matrix Development",
         "description": "Welcome to Matrix Development. We're a small group of developers inspired by our love for programming. We pride ourselves on the things we can do in order to make a difference to people across the world. We strive on becoming a popular development group, not for the money but for the reputation it can bring to us and the opportunities we can earn from this."
     },
     "home": {
-        "title": "Matrix Development - We don't shape reality, we create it",
+        "title": "Matrix Development | We don't shape reality, we create it",
         "description": "Welcome to Matrix Development. We're a small group of developers inspired by our love for programming. We pride ourselves on the things we can do in order to make a difference to people across the world. We strive on becoming a popular development group, not for the money but for the reputation it can bring to us and the opportunities we can earn from this."
     },
     "404": {
-        "title": "404 - Page not found",
+        "title": "404 | Page not found",
         "description": "The page you are looking for does not exist. Please check the URL and try again."
+    },
+    "cookies": {
+        "title": "Cookie Policy | Matrix Development",
+        "description": "View Matrix Development's official cookie policy. This Cookie Policy explains how Matrix Development uses cookies and similar technologies to recognize you when you visit our websites at https://matrixdev.xyz. It explains what these technologies are and why we use them, as well as your rights to control our use of them."
+    },
+    "terms": {
+        "title": "Terms of Service | Matrix Development",
+        "description": "View Matrix Development's official terms of service. These Terms of Use constitute a legally binding agreement made between you, whether personally or on behalf of an entity, and Matrix Development, doing business as Matrix, concerning your access to and use of the https://matrixdev.xyz website as well as any other media form, media channel, mobile website or mobile application related, linked, or otherwise connected thereto (collectively, the “Site”)."
+    },
+    "privacy": {
+        "title": "Privacy Policy | Matrix Development",
+        "description": "View Matrix Development's official privacy policy. Thank you for choosing to be part of our community at Matrix Development. We are committed to protecting your personal information and your right to privacy. If you have any questions or concerns about this privacy notice, or our practices with regards to your personal information, please contact us at legal@matrixdev.xyz."
+    },
+    "disclaimer": {
+        "title": "Disclaimer | Matrix Development",
+        "description": "View Matrix Development's official disclaimer."
     }
 }

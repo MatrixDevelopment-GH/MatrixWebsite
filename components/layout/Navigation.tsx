@@ -3,6 +3,7 @@ import { Image, Link } from "../../lib/next/components";
 import type { NextComponent } from "../../types/main";
 
 import { meta } from "../../lib/constants";
+import { Menu } from "./Menu";
 
 export const Navigation: NextComponent = (): JSX.Element => {
     const [dark, toggleDark]: [boolean, Dispatch<SetStateAction<boolean>>] = useState(false) as [boolean, Dispatch<SetStateAction<boolean>>];
@@ -75,6 +76,8 @@ export const Navigation: NextComponent = (): JSX.Element => {
                     </button>
                 </Link>
             </div>
+
+            <Menu />
         </nav>
     );
 };

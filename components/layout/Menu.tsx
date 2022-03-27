@@ -49,7 +49,7 @@ export const Menu: NextComponent = () => {
                         <Link href="/" passHref>Home</Link>
                     </li>
                     <li>
-                        <Link href="/about" passHref>About</Link>
+                        <Link href="/about" passHref>About Us</Link>
                     </li>
                     <li>
                         <Link href="/partners" passHref>Partners</Link>
@@ -64,13 +64,16 @@ export const Menu: NextComponent = () => {
 
                 <ul className="dark:text-mtxWhite">
                     <li>
-                        <Link href="/invite/discord" passHref>Discord</Link>
-                    </li>
-                    <li>
                         <Link href="https://status.matrixdev.xyz/" passHref>Status</Link>
                     </li>
                     <li>
                         <Link href="https://docs.matrixdev.xyz/" passHref>Documentation</Link>
+                    </li>
+                    <li>
+                        <Link href="https://support.matrixdev.xyz/" passHref>Support</Link>
+                    </li>
+                    <li>
+                        <Link href="/invite/discord" passHref>Discord</Link>
                     </li>
                 </ul>
 

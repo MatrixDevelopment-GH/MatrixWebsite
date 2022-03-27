@@ -9,7 +9,7 @@ import { meta } from "../../lib/constants";
 
 export const Footer: NextComponent = (): JSX.Element => {
     return (
-        <footer className="relative w-full h-full font-segoe" style={{ zIndex: 1000  }} id="ctx">
+        <footer className="relative w-full h-full font-segoe" style={{ zIndex: 1000 }} id="ctx">
             <div className="w-full px-4 pt-10 py-5 bg-gray-100 dark:bg-mtxGray">
                 <div className="flex flex-wrap flex-row text-left w-full">
                     <div className="px-4">
@@ -39,7 +39,7 @@ export const Footer: NextComponent = (): JSX.Element => {
                         </div>
                     </div>
 
-                    <div className="flex flex-row flex-wrap lg:flex-nowrap items-top mb-6 gap-y-5 gap-x-10 lg:ml-auto mr-5 mt-5 lg:mt-0">
+                    <div className="flex flex-row flex-wrap lg:flex-nowrap items-top mb-6 gap-y-5 gap-x-5 lg:ml-auto mr-5 mt-5 lg:mt-0">
                         <div className="px-4">
                             <span className="block text-mtxBlue dark:text-header text-sm font-bold mb-2">Pages</span>
                             <ul className="list-unstyled font-thin">
@@ -73,11 +73,16 @@ export const Footer: NextComponent = (): JSX.Element => {
                                 <li>
                                     <Link href="/products/orion" passHref><p className="text-blueGray-600 hover:text-lightBlue dark:text-white font-semibold block pb-2 text-sm cursor-pointer">Orion</p></Link>
                                 </li>
+                                <li>
+                                    <Link href="/products/matrix-bot" passHref><p className="text-blueGray-600 hover:text-lightBlue dark:text-white font-semibold block pb-2 text-sm cursor-pointer">Matrix Bot</p></Link>
+                                </li>
                             </ul>
                         </div>
 
                         <div className="px-4">
-                            <span className="block text-mtxBlue dark:text-header text-sm font-bold mb-2">Applications</span>
+                            <Link href="/applications">
+                                <span className="block text-mtxBlue dark:text-header text-sm font-bold mb-2">Applications</span>
+                            </Link>
                             <ul className="list-unstyled">
                                 <li>
                                     <Link href="/applications/management" passHref><p className="text-blueGray-600 hover:text-lightBlue dark:text-white font-semibold block pb-2 text-sm cursor-pointer">Management</p></Link>
@@ -114,6 +119,24 @@ export const Footer: NextComponent = (): JSX.Element => {
                                 </li>
                                 <li>
                                     <Link href="/legal/disclaimer" passHref><p className="text-blueGray-600hover:text-lightBlue dark:text-white font-semibold block pb-2 text-sm cursor-pointer">Disclaimer</p></Link>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div className="px-4">
+                            <span className="block text-mtxBlue dark:text-header text-sm font-bold mb-2">Extra</span>
+                            <ul className="list-unstyled">
+                                <li>
+                                    <Link href="https://status.matrixdev.xyz/" passHref><p className="text-blueGray-600hover:text-lightBlue dark:text-white font-semibold block pb-2 text-sm cursor-pointer">Status Page</p></Link>
+                                </li>
+                                <li>
+                                    <Link href="https://docs.matrixdev.xyz/" passHref><p className="text-blueGray-600hover:text-lightBlue dark:text-white font-semibold block pb-2 text-sm cursor-pointer">Documentation</p></Link>
+                                </li>
+                                <li>
+                                    <Link href="https://support.matrixdev.xyz/" passHref><p className="text-blueGray-600hover:text-lightBlue dark:text-white font-semibold block pb-2 text-sm cursor-pointer">Support</p></Link>
+                                </li>
+                                <li>
+                                    <Link href="/discord" passHref><p className="text-blueGray-600hover:text-lightBlue dark:text-white font-semibold block pb-2 text-sm cursor-pointer">Discord</p></Link>
                                 </li>
                             </ul>
                         </div>

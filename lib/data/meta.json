@@ -26,5 +26,9 @@
     "disclaimer": {
         "title": "Disclaimer | Matrix Development",
         "description": "View Matrix Development's official disclaimer."
+    },
+    "about": {
+        "title": "About | Matrix Development",
+        "description": "Learn more about who we are and what we do as an organization. View our current development projects and meet the staff team who makes everything tick."
     }
 }

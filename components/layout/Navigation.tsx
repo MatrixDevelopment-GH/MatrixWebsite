@@ -13,7 +13,7 @@ export const Navigation: NextComponent = (): JSX.Element => {
     useEffect((): void => {
         const container: HTMLBodyElement = document.querySelector("body") as HTMLBodyElement;
         const isDark: string | null = window.localStorage.getItem("mode");
-        const modeSwitch: HTMLElement = document.getElementById(id) as HTMLElement; 
+        const modeSwitch: HTMLElement = document.getElementById(id) as HTMLElement;
 
         document.body.onscroll = (): void => {
             if (document.body.scrollTop > 1 || document.documentElement.scrollTop > 1) {
@@ -21,7 +21,7 @@ export const Navigation: NextComponent = (): JSX.Element => {
             } else {
                 setPageTop(true);
             }
-        }
+        };
 
         if (!isDark) {
             window.localStorage.setItem("mode", dark.toString());
@@ -48,17 +48,80 @@ export const Navigation: NextComponent = (): JSX.Element => {
                 Matrix Development
             </div>
 
-            <ul className="list-none text-mtxGray dark:text-white hidden lg:inline">
+            <ul className="list-none text-mtxGray dark:text-white hidden lg:inline font-semibold" id="nav">
                 <Link href="/" passHref>
                     <li className="inline-block mr-10 cursor-pointer">Home</li>
                 </Link>
-                <Link href="/" passHref>
-                    <li className="inline-block mr-10 cursor-pointer">About</li>
-                </Link>
+                <li className="inline-block mr-10 cursor-pointer">
+                    <div className="group inline-block">
+                        <button className="outline-none focus:outline-none flex items-center">
+                            <Link href="/about">
+                                <span className="pr-1 font-semibold">About Us</span>
+                            </Link>
+                            <span>
+                                <svg className="dark:stroke-mtxWhite h-4 w-4 transform group-click:-rotate-180 transition duration-150 ease-in-out" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+                                    <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z" />
+                                </svg>
+                            </span>
+                        </button>
+                        <ul className="bg-white border rounded-lg shadow-2xl transform scale-0 group-click:scale-100 absolute transition duration-150 ease-in-out origin-top min-w-32 mt-3">
+                            <Link href="/about#who-we-are">
+                                <li className="rounded-sm px-4 py-3 hover:bg-gray-100 dark:text-mtxGray">Who we are</li>
+                            </Link>
+                            <Link href="/about#what-we-do">
+                                <li className="rounded-sm px-4 py-3 hover:bg-gray-100 dark:text-mtxGray">What we do</li>
+                            </Link>
+                            <Link href="/about#products">
+                                <li className="rounded-sm px-4 py-3 hover:bg-gray-100 dark:text-mtxGray">Products</li>
+                            </Link>
+                            <Link href="/about#evenets">
+                                <li className="rounded-sm px-4 py-3 hover:bg-gray-100 dark:text-mtxGray">Events</li>
+                            </Link>
+                            <Link href="/about#staff">
+                                <li className="rounded-sm px-4 py-3 hover:bg-gray-100 dark:text-mtxGray">Staff</li>
+                            </Link>
+                        </ul>
+                    </div>
+
+                </li>
+                <li className="inline-block mr-10 cursor-pointer">
+                    <div className="group inline-block">
+                        <button className="outline-none focus:outline-none flex items-center">
+                            <Link href="/applications">
+                                <span className="pr-1 font-semibold">Applications</span>
+                            </Link>
+                            <span>
+                                <svg className="dark:stroke-mtxWhite h-4 w-4 transform group-click:-rotate-180 transition duration-150 ease-in-out" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+                                    <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z" />
+                                </svg>
+                            </span>
+                        </button>
+                        <ul className="bg-white border rounded-lg shadow-2xl transform scale-0 group-click:scale-100 absolute transition duration-150 ease-in-out origin-top min-w-32 mt-3">
+                            <Link href="/applications/management">
+                                <li className="rounded-sm px-4 py-3 hover:bg-gray-100 dark:text-mtxGray">Management</li>
+                            </Link>
+                            <Link href="/applications/development">
+                                <li className="rounded-sm px-4 py-3 hover:bg-gray-100 dark:text-mtxGray">Development</li>
+                            </Link>
+                            <Link href="/applications/moderation">
+                                <li className="rounded-sm px-4 py-3 hover:bg-gray-100 dark:text-mtxGray">Moderation</li>
+                            </Link>
+                            <Link href="/applications/support">
+                                <li className="rounded-sm px-4 py-3 hover:bg-gray-100 dark:text-mtxGray">Support</li>
+                            </Link>
+                            <Link href="/applications/marketing">
+                                <li className="rounded-sm px-4 py-3 hover:bg-gray-100 dark:text-mtxGray">Marketing</li>
+                            </Link>
+                            <Link href="/applications/public">
+                                <li className="rounded-sm px-4 py-3 hover:bg-gray-100 dark:text-mtxGray">Public</li>
+                            </Link>
+                        </ul>
+                    </div>
+
+                </li>
                 <Link href="/" passHref>
                     <li className="inline-block mr-10 cursor-pointer">Partners</li>
                 </Link>
-                <li className="inline-block mr-10 cursor-pointer">Applications</li>
                 <Link href="/" passHref>
                     <li className="inline-block mr-10 cursor-pointer">Resources</li>
                 </Link>

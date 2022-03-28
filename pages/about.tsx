@@ -1,7 +1,8 @@
-import { Link } from "../lib/next/components";
+import { Image, Link } from "../lib/next/components";
 import { PageContainer } from "../components/layout/PageContainer";
 import type { NextPage } from "next";
 
+import { meta } from "../lib/constants";
 import illustrations from "../components/illustrations/exports";
 import metadata from "../lib/data/meta.json";
 
@@ -27,54 +28,33 @@ const About: NextPage = () => {
                 <illustrations.Header className="absolute flex justify-center items-center overflow-hidden w-full h-full z-9" />
             </div>
 
-            <div className="min-h-screen w-full bg-mtxWhite dark:bg-mtxGray flex flex-row justify-center items-center content-center px-8 py-20 lg:py-10 md:px-10 gap-y-16 flex-wrap font-segoe" id="hangout">
-                <div className="flex flex-col gap-y-4 font-segoe" data-aos="fade-left" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
-                    <h2 className="text-mtxGray dark:text-white text-5xl font-semibold">Who are as an <span className="text-mtxBlue dark:text-header">organization</span>.</h2>
-                    <p className="font-extrabold dark:text-white">Matrix Development is a development group. We&apos;re a group that <strong>develops</strong> things. These things can range from Discord bots to video games on different platforms. We&apos;re a development group striving to become one of the best development groups to ever exist. We are currently developing products on several platforms. Our only motive is reputation. That&apos;s practically the only thing we strive for. We were founded by a group of individuals influenced by their love for programming. We chose the name Matrix Development, because it&apos;s a combination of Cryptography and Software development which is what we do and what we aim to become better at to benefit others across the globe.
+            <div className="min-h-screen w-full bg-mtxWhite dark:bg-mtxGray flex flex-row justify-center items-center content-center px-8 py-20 lg:py-10 md:px-10 gap-y-16 font-segoe gap-x-10" id="who-we-are">
+                <div className="flex justify-center items-center ml-10" data-aos="fade-left" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
+                    <Image src={meta.icon} alt="Matrix Development logo" height={300} width={300} />
+                </div>
+
+                <div className="flex flex-col w-4/5 gap-y-4 font-segoe mr-10" data-aos="fade-left" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
+                    <h2 className="text-mtxGray dark:text-white text-5xl font-semibold">Who we are as an <span className="text-mtxBlue dark:text-header">organization</span>.</h2>
+                    <p className="font-extrabold dark:text-white">Matrix Development is a development group. We&apos;re a group that develops things. These things can range from Discord bots to video games on different platforms. We&apos;re a development group striving to become one of the best development groups to ever exist. We are currently developing products on several platforms. Our only motive is reputation. That&apos;s practically the only thing we strive for. We were founded by a group of individuals influenced by their love for programming. We chose the name Matrix Development, because it&apos;s a combination of Cryptography and Software development which is what we do and what we aim to become better at to benefit others across the globe.
                         <br />
                         <br />
                         <Link href="/invite/discord" passHref={true}>
                             <span className="hover:brightness-75 text-mtxBlue dark:text-mtxWhite text-sm flex flex-row items-center gap-x-2 w-44"
                                 onMouseOver={(): void => {
-                                    const bar: HTMLElement = document.getElementById("link-bar-three") as HTMLElement;
+                                    const bar: HTMLElement = document.getElementById("link-bar-six") as HTMLElement;
                                     if (bar) bar.style.width = "1.75rem";
                                 }}
 
                                 onMouseLeave={(): void => {
-                                    const bar: HTMLElement = document.getElementById("link-bar-three") as HTMLElement;
+                                    const bar: HTMLElement = document.getElementById("link-bar-six") as HTMLElement;
                                     if (bar) bar.style.width = "1.25rem";
                                 }}>
-                                <div className="bg-mtxBlue dark:bg-mtxWhite w-5 h-0.5" id="link-bar-three" style={{
+                                <div className="bg-mtxBlue dark:bg-mtxWhite w-5 h-0.5" id="link-bar-six" style={{
                                     transition: "width 1s"
                                 }}></div>Join the community
                             </span>
                         </Link>
                     </p>
-                </div>
-            </div>
-
-            <div className="min-h-screen w-full bg-gray-100 dark:bg-mtxGray flex flex-row justify-center items-center content-center px-8 py-20 lg:py-10 md:px-10 gap-x-16 gap-y-16 flex-wrap font-segoe" id="developers">
-                <div className="flex flex-col gap-y-4 font-segoe text-right px-5" data-aos="fade-right" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
-                    <h2 className="text-mtxGray dark:text-white text-5xl font-semibold">What we <span className="text-mtxBlue dark:text-header">do</span>.</h2>
-                    <p className="font-extrabold dark:text-white">We&apos;re currently only limited to the development of a couple Discord bots and a utility API for other Discord-based-developers to use. We plan on doing something with RPCs after our API is setup. We may expand to a completely different platform or develop something else developers can use in their programming journey.
-                        <br />
-                        <br />
-                        <Link href="/invite/discord" passHref={true}>
-                            <span className="hover:brightness-75 text-mtxBlue dark:text-white text-sm flex flex-row items-center gap-x-2 w-44"
-                                onMouseOver={(): void => {
-                                    const bar: HTMLElement = document.getElementById("link-bar-four") as HTMLElement;
-                                    if (bar) bar.style.width = "1.75rem";
-                                }}
-
-                                onMouseLeave={(): void => {
-                                    const bar: HTMLElement = document.getElementById("link-bar-four") as HTMLElement;
-                                    if (bar) bar.style.width = "1.25rem";
-                                }}>
-                                <div className="bg-mtxBlue dark:bg-mtxWhite w-5 h-0.5" id="link-bar-four" style={{
-                                    transition: "width 1s"
-                                }}></div>Get started
-                            </span>
-                        </Link></p>
                 </div>
             </div>
         </PageContainer>

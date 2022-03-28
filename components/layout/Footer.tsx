@@ -16,7 +16,7 @@ export const Footer: NextComponent = (): JSX.Element => {
                         <h5 className="text-3xl mt-2 font-black w-3/5 dark:text-white">We don&apos;t shape reality, we create it.</h5>
 
                         <div className="mt-6 lg:mb-0 mb-6 flex flex-row">
-                            <a href="https://twitter.com/MatrixDevelopm3" target="_blank" rel="noreferrer">
+                            <a href="https://twitter.com/Develop_Matrix" target="_blank" rel="noreferrer">
                                 <button className="transition duration-500 ease-in-out transform hover:-translate-y-3 bg-white text-lightBlue-400 shadow-lg font-normal h-10 w-10 flex items-center justify-center align-center rounded-full outline-none focus:outline-none mr-2 hover:brightness-50" type="button">
                                     <Twitter className="h-5 w-5" style={{ fill: "#1DA1F2" }} />
                                 </button>
@@ -26,7 +26,7 @@ export const Footer: NextComponent = (): JSX.Element => {
                                     <Reddit className="h-5 w-5" style={{ fill: "#FF4500" }} />
                                 </button>
                             </a>
-                            <a href="https://www.instagram.com/official_matrix_development/" target="_blank" rel="noreferrer">
+                            <a href="https://www.instagram.com/develop_matrix/" target="_blank" rel="noreferrer">
                                 <button className="transition duration-500 ease-in-out transform hover:-translate-y-3 bg-white text-pink-400 shadow-lg font-normal h-10 w-10 flex items-center justify-center align-center rounded-full outline-none focus:outline-none mr-2 hover:brightness-50" type="button">
                                     <Instagram className="h-5 w-5" style={{ fill: "#E4405F" }} />
                                 </button>

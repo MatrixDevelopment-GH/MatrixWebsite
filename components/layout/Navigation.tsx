@@ -50,13 +50,13 @@ export const Navigation: NextComponent = (): JSX.Element => {
 
             <ul className="list-none text-mtxGray dark:text-white hidden lg:inline font-semibold" id="nav">
                 <Link href="/" passHref>
-                    <li className="inline-block mr-10 cursor-pointer">Home</li>
+                    <li className="inline-block mr-10 cursor-pointer hover:text-mtxBlue">Home</li>
                 </Link>
                 <li className="inline-block mr-10 cursor-pointer">
                     <div className="group inline-block">
                         <button className="outline-none focus:outline-none flex items-center">
                             <Link href="/about">
-                                <span className="pr-1 font-semibold">About Us</span>
+                                <span className="pr-1 font-semibold hover:text-mtxBlue">About Us</span>
                             </Link>
                             <span>
                                 <svg className="dark:stroke-mtxWhite h-4 w-4 transform group-click:-rotate-180 transition duration-150 ease-in-out" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
@@ -74,7 +74,7 @@ export const Navigation: NextComponent = (): JSX.Element => {
                             <Link href="/about#products">
                                 <li className="rounded-sm px-4 py-3 hover:bg-gray-100 dark:text-mtxGray">Products</li>
                             </Link>
-                            <Link href="/about#evenets">
+                            <Link href="/about#events">
                                 <li className="rounded-sm px-4 py-3 hover:bg-gray-100 dark:text-mtxGray">Events</li>
                             </Link>
                             <Link href="/about#staff">
@@ -88,7 +88,7 @@ export const Navigation: NextComponent = (): JSX.Element => {
                     <div className="group inline-block">
                         <button className="outline-none focus:outline-none flex items-center">
                             <Link href="/applications">
-                                <span className="pr-1 font-semibold">Applications</span>
+                                <span className="pr-1 font-semibold hover:text-mtxBlue">Applications</span>
                             </Link>
                             <span>
                                 <svg className="dark:stroke-mtxWhite h-4 w-4 transform group-click:-rotate-180 transition duration-150 ease-in-out" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
@@ -120,10 +120,10 @@ export const Navigation: NextComponent = (): JSX.Element => {
 
                 </li>
                 <Link href="/" passHref>
-                    <li className="inline-block mr-10 cursor-pointer">Partners</li>
+                    <li className="inline-block mr-10 cursor-pointer hover:text-mtxBlue">Partners</li>
                 </Link>
                 <Link href="/" passHref>
-                    <li className="inline-block mr-10 cursor-pointer">Resources</li>
+                    <li className="inline-block mr-10 cursor-pointer hover:text-mtxBlue">Resources</li>
                 </Link>
             </ul>
 

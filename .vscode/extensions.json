@@ -1,0 +1,15 @@
+{
+    "recommendations": [
+        "dbaeumer.vscode-eslint",
+        "prisma.prisma",
+        "github.copilot",
+        "visualstudioexptteam.vscodeintellicode",
+        "christian-kohler.npm-intellisense",
+        "eg2.vscode-npm-script",
+        "ms-vsliveshare.vsliveshare",
+        "xabikos.javascriptsnippets"
+    ],
+    "unwantedRecommendations": [
+        "darkempire78.discord-tools"
+    ]
+}

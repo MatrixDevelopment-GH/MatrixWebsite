@@ -12,3 +12,16 @@ export const channels = {
     PYTHON: "https://discord.com/channels/755687537753718815/936007166307991553",
     C_LANGS: "https://discord.com/channels/755687537753718815/936007201389166694"
 }
+
+export const links = {
+    home: "https://matrixdev.xyz",
+    docs: "https://docs.matrixdev.xyz",
+    status: "https://status.matrixdev.xyz",
+    support: "https://support.matrixdev.xyz",
+    discord: "/discord",
+    lynx: "https://matrixdev.xyz/invite/lynx",
+    adix: "https://matrixdev.xyz/invite/adix",
+    twitter: "https://twitter.com/Develop_Matrix",
+    instagram: "https://www.instagram.com/develop_matrix/",
+    github: "https://github.com/MatrixDevelopment-GH"
+}

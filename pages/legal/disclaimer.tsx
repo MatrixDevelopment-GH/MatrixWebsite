@@ -23,7 +23,7 @@ const Disclaimer: NextPage = () => {
                     </div>
                 </div>
 
-                <illustrations.Header className="absolute flex justify-center items-center overflow-hidden w-full h-full z-9" />
+                <illustrations.Header className="absolute left-0 top-0 flex justify-center items-center overflow-hidden w-full h-full z-9" />
             </div>
 
             <div className="min-h-screen w-full font-segoe" id="policy">

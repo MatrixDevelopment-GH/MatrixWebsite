@@ -14,7 +14,7 @@ export const PageContainer: NextComponent<TypeUnion<GenericPropsWithChildren, Pa
         <div className={"flex flex-col flex-wrap gap-y-0" + " " + className} style={style} id="ctx">
             <MetaData {...metadata} />
             {nav && <Navigation />}
-            <main className="bg-mtxWhite dark:bg-mtxGray flex flex-col hover:cursor-default" id="content">
+            <main className="bg-mtxWhite dark:bg-mtxGray flex flex-col hover:cursor-default justify-center" id="content">
                 {children}
             </main>
             {footer && <Footer />}

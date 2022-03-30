@@ -52,7 +52,7 @@ const Home: NextPage = () => {
                     </div>
                 </div>
 
-                <illustrations.Header className="absolute flex justify-center items-center overflow-hidden w-full h-full z-9" />
+                <illustrations.Header className="absolute left-0 top-0 flex justify-center items-center overflow-hidden w-full h-full z-9" />
             </div>
 
             <div className="min-h-screen w-full bg-gray-100 dark:bg-mtxGray py-20 lg:py-10 font-segoe" id="introduction">

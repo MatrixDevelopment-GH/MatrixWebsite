@@ -30,5 +30,29 @@
     "about": {
         "title": "About | Matrix Development",
         "description": "Learn more about who we are and what we do as an organization. View our current development projects and meet the staff team who makes everything tick."
+    },
+    "development": {
+        "title": "Developer Application | Matrix Development",
+        "description": "Join our diverse team of experienced bot, app, website and game developers from across the world and learn new skills and languages along the way."
+    },
+    "management": {
+        "title": "Manager Application | Matrix Development",
+        "description": "Join our experienced and global management team and become a manager for the group. We'll definitely make it worth the time and effort you put in."
+    },
+    "support": {
+        "title": "Support Agent Application | Matrix Development",
+        "description": "Join our esteemed and kind support team, full of experienced individuals with training in helping people with any background."
+    },
+    "moderation": {
+        "title": "Moderator Application | Matrix Development",
+        "description": "Rules are rules, and people need to follow them. If you're interested in enforcing our rules, then check out our moderation department."
+    },
+    "marketing": {
+        "title": "Marketing Application | Matrix Development",
+        "description": "Marketing applications are currently closed. Keep an eye out in the announcements channels on Discord or this page for when marketing agent applications open!"
+    },
+    "public": {
+        "title": "Public Relations Manager Application | Matrix Development",
+        "description": "Public relations applications are currently closed. Keep an eye out in the announcements channels on Discord or this page for when marketing agent applications open!s"
     }
 }

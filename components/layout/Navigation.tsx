@@ -1,20 +1,19 @@
-import { Dispatch, SetStateAction, useEffect, useState } from "react";
+import { Dispatch, SetStateAction, useContext, useEffect, useState } from "react";
 import { Image, Link } from "../../lib/next/components";
 import type { NextComponent } from "../../types/main";
+import { ThemeContext } from "../contexts/ThemeContext";
 
 import { meta } from "../../lib/constants";
 import { Menu } from "./Menu";
 
 export const Navigation: NextComponent = (): JSX.Element => {
-    const [dark, toggleDark]: [boolean, Dispatch<SetStateAction<boolean>>] = useState(false) as [boolean, Dispatch<SetStateAction<boolean>>];
     const [pageTop, setPageTop]: [boolean, Dispatch<SetStateAction<boolean>>] = useState(true) as [boolean, Dispatch<SetStateAction<boolean>>];
-    const id: string = "_ATqzToarwp21s1QQTkfd25y08FNPhdxt";
+    const { theme, toggleTheme }: {
+        theme: "light" | "dark";
+        toggleTheme: () => void;
+    } = useContext(ThemeContext);
 
     useEffect((): void => {
-        const container: HTMLBodyElement = document.querySelector("body") as HTMLBodyElement;
-        const isDark: string | null = window.localStorage.getItem("mode");
-        const modeSwitch: HTMLElement = document.getElementById(id) as HTMLElement;
-
         document.body.onscroll = (): void => {
             if (document.body.scrollTop > 1 || document.documentElement.scrollTop > 1) {
                 setPageTop(false);
@@ -23,21 +22,10 @@ export const Navigation: NextComponent = (): JSX.Element => {
             }
         };
 
-        if (!isDark) {
-            window.localStorage.setItem("mode", dark.toString());
+        if (theme === "dark") {
+            (document.getElementById("_330d9j2d90fj") as HTMLInputElement).checked = true;
         }
-
-        if (dark) {
-            container.classList.add("dark");
-        } else if (!dark) {
-            if (container.classList.contains("dark")) container.classList.remove("dark");
-        }
-
-        modeSwitch.addEventListener("click", (): void => {
-            toggleDark(!dark);
-            window.localStorage.setItem("mode", (!dark).toString());
-        });
-    }, [dark]);
+    });
 
     return (
         <nav className={pageTop ?
@@ -120,7 +108,7 @@ export const Navigation: NextComponent = (): JSX.Element => {
 
                 </li>
                 <Link href="/" passHref>
-                    <li className="inline-block mr-10 cursor-pointer hover:text-mtxBlue">Partners</li>
+                    <li className="inline-block mr-10 cursor-pointer hover:text-mtxBlue">Affiliates</li>
                 </Link>
                 <Link href="/" passHref>
                     <li className="inline-block mr-10 cursor-pointer hover:text-mtxBlue">Resources</li>
@@ -129,7 +117,7 @@ export const Navigation: NextComponent = (): JSX.Element => {
 
             <div className="hidden lg:flex flex-row gap-x-5 items-center">
                 <label className="switch">
-                    <input type="checkbox" id={id} />
+                    <input type="checkbox" id="_330d9j2d90fj" onClick={toggleTheme} />
                     <span className="slider round" id="slider"></span>
                 </label>
 

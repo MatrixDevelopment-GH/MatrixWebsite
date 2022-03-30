@@ -52,7 +52,7 @@ export const Menu: NextComponent = () => {
                         <Link href="/about" passHref>About Us</Link>
                     </li>
                     <li>
-                        <Link href="/partners" passHref>Partners</Link>
+                        <Link href="/affiliates" passHref>Affiliates</Link>
                     </li>
                     <li>
                         <Link href="/applications" passHref>Applications</Link>

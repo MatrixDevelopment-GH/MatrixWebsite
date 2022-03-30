@@ -1,6 +1,6 @@
 import { Discord } from "../components/icons/Discord";
 import { Dispatch, SetStateAction, useEffect, useState } from "react";
-import { Icon, Link } from "../lib/next/components";
+import { Icon, Image, Link } from "../lib/next/components";
 import type { NextPage } from "next";
 import { PageContainer } from "../components/layout/PageContainer";
 import type { Response as APIResponse } from "../types/api";
@@ -193,9 +193,9 @@ const Home: NextPage = () => {
                 </div>
             </div>
 
-            <div className="min-h-screen w-full bg-mtxWhite dark:bg-mtxGray flex flex-row justify-center items-center content-center px-8 py-20 lg:py-10 md:px-10 gap-y-16 flex-wrap font-segoe" id="updates">
+            <div className="min-h-screen w-full bg-mtxWhite dark:bg-mtxGray flex flex-row justify-center items-center content-center px-8 py-20 lg:py-10 md:px-10 gap-x-16 gap-y-16 flex-wrap font-segoe" id="updates">
                 <div className="w-1/2 flex flex-row justify-center content-center items-center" data-aos="fade-left" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
-                    <illustrations.Hangout className="hidden md:block bg-transparent w-full h-full" />
+                    <illustrations.Announcements className="hidden md:block bg-transparent w-full h-full transition duration-1000 ease-in-out transform hover:scale-105 " />
                 </div>
 
                 <div className="flex flex-col gap-y-4 lg:w-2/5 font-segoe" data-aos="fade-left" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">

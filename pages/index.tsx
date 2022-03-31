@@ -15,8 +15,8 @@ const Home: NextPage = () => {
     useEffect((): void => {
         fetch("api/oauth/callback")
             .then((response): Promise<APIResponse<any>> => response.json())
-            .then((value) => console.log(value))
-            .catch(() => console.log(undefined));
+            .then((value: APIResponse<any>): void => console.log(value))
+            .catch((): void => console.log(undefined));
 
         fetch("api/v1/get/guild", {
             headers: {

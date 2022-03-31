@@ -1,6 +1,6 @@
 import { Discord } from "../components/icons/Discord";
 import { Dispatch, SetStateAction, useEffect, useState } from "react";
-import { Icon, Image, Link } from "../lib/next/components";
+import { Icon, Link } from "../lib/next/components";
 import type { NextPage } from "next";
 import { PageContainer } from "../components/layout/PageContainer";
 import type { Response as APIResponse } from "../types/api";
@@ -30,29 +30,69 @@ const Home: NextPage = () => {
 
     return (
         <PageContainer metadata={metadata["home"]} nav footer>
-            <div className="min-h-screen w-full font-segoe flex justify-center items-center" id="header">
-                <div className="flex flex-col lg:flex-row justify-center items-center gap-x-20 gap-y-10 pb-10 lg:pb-0 z-10" data-aos="fade-right" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
-                    <div className="px-5 md:px-16 lg:px-20 text-mtxGray dark:text-white w-full pt-40 lg:pt-0">
-                        <h1 className="text-4xl md:text-5xl font-semibold">We don&apos;t shape reality, we create it.</h1>
-                        <p className="pt-5 font-semibold">We believe in the power of our creativity, and the limitless possiblities and advancements it achieves. This is why we&apos;re commited to helping our community grow and thrive, both as developers and as people.</p>
-
-                        <div className="flex flex-col lg:flex-row gap-y-3 gap-x-5 text-mtxGray text-base pt-10 md:pt-5 w-max">
-                            <button className="inline-block tracking-wide px-6 py-2 text-xs leading-6 text-center text-mtxGray font-extrabold transition bg-white rounded-full shadow ripple hover:shadow-lg hover:bg-white-800 hover:text-mtxBlue focus:outline-none"
-                                onClick={(): void => window.scrollTo({ top: document.getElementById("introduction") ? (document.getElementById("introduction") as HTMLElement).offsetTop : 0, behavior: "smooth" })}
-                            >
-                                Create your reality
-                            </button>
-
+            <div className="min-h-screen w-full flex flex-col justify-center items-center content-center" id="header">
+                <div className="h-10"></div>
+                <div className="container max-w-lg px-4 py-32 mx-auto my-auto text-left md:max-w-none md:text-center" data-aos="fade-up" data-aos-duration="1000">
+                    <h1 className="w-full text-5xl font-black leading-10 tracking-tight lg:tracking-tighter text-left text-gray-900 md:text-center sm:leading-none md:text-6xl lg:text-7xl flex flex-col gap-y-2 md:gap-y-0">
+                        <span className="inline md:block">Enter the reality of the <span style={{
+                            backgroundImage: "linear-gradient(90deg, rgba(154,19,112,1) 0%, rgba(182,87,169,1) 43%, rgba(24,175,242,1) 100%)",
+                            backgroundClip: "text",
+                            color: "transparent",
+                            WebkitBackgroundClip: "text",
+                            WebkitTextFillColor: "transparent"
+                        }}>Matrix.</span></span>{" "}
+                    </h1>
+                    <div className="mx-auto mt-5 text-white md:mt-12 md:max-w-xl md:text-center lg:text-lg text-gray-700">
+                        Welcome to the homepage of the aspiring organization with big ideas. A passionate, engaging community. The next generation of developers.
+                    </div>
+                    <div className="flex flex-col md:flex-row justify-center items-center content-center gap-x-5 gap-y-5 mt-12 text-center">
+                        <span className="relative inline-flex w-full md:w-auto">
                             <Link href="/invite/discord" passHref>
-                                <button className="inline-block tracking-wide px-6 py-2 text-xs leading-6 text-center text-white font-extrabold transition bg-mtxLightGray rounded-full shadow ripple hover:shadow-lg hover:bg-mtxLightGray-800 focus:outline-none">
-                                    Join the community
-                                </button>
+                                <a
+                                    href="#_"
+                                    type="button"
+                                    className="drop-shadow-2xl inline-flex items-center justify-center w-full px-8 py-4 text-base font-bold leading-6 text-white bg-indigo-600 border border-transparent rounded-lg md:w-auto hover:bg-indigo-500 transition duration-500 ease-in-out transform hover:-translate-y-1"
+                                >
+                                    Join Us
+                                </a>
                             </Link>
-                        </div>
+                        </span>
+                        <span className="relative inline-flex w-full md:w-auto">
+                            <a
+                                href="#_"
+                                type="button"
+                                className="drop-shadow-2xl inline-flex items-center justify-center w-full px-8 py-4 text-base font-bold leading-6 text-mtxGray bg-white border border-transparent rounded-lg md:w-auto hover:bg-gray-200 transition duration-500 ease-in-out transform hover:-translate-y-1"
+                            >
+                                Learn More
+                            </a>
+                        </span>
                     </div>
                 </div>
+            </div>
 
-                <illustrations.Header className="absolute left-0 top-0 flex justify-center items-center overflow-hidden w-full h-full z-9" />
+            <div className="min-h-screen w-full flex flex-row justify-center items-center content-center" id="introduction">
+                <div className="w-1/2 h-full flex flex-col justify-start justify-items-start gap-y-8" data-aos="fade-right" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
+                    <span className="bg-gray-300 text-gray-700 font-bold rounded-full px-2 py-1 ml-20 uppercase w-max text-xs hover:text-mtxBlue">Welcome to Matrix Development</span>
+                    <h1 className="px-20 text-7xl font-black leading-10 tracking-tight leading-tightest lg:tracking-tighter text-left text-gray-900">
+                        Powering the developers.
+                    </h1>
+                    <p className="px-20 text-xl text-left font-medium tracking-tight">We&apos;re a small collective of imaginative developers aiming high, inspired by our love for programming. We believe in assisting the growth and developers of developers all kind, new or experienced and pride ourselves on the things we can do in order to make a difference to people across the world.</p>
+
+                    <span className="relative inline-flex w-full md:w-auto px-20">
+                        <a
+                            href="#_"
+                            type="button"
+                            className="drop-shadow-2xl inline-flex items-center justify-center w-full px-8 py-4 text-base font-bold leading-6 text-white bg-black border border-transparent rounded-lg md:w-auto hover:bg-gray-900 transition duration-500 ease-in-out transform hover:-translate-y-1"
+                        >
+                            Learn More
+                        </a>
+                    </span>
+                </div>
+
+                <div className="w-1/2 min-h-screen" style={{
+                    background: "url(https://wallpaperaccess.com/full/5506731.jpg) no-repeat center fixed",
+                    backgroundSize: "cover"
+                }}></div>
             </div>
 
             <div className="min-h-screen w-full bg-gray-100 dark:bg-mtxGray py-20 lg:py-10 font-segoe" id="introduction">

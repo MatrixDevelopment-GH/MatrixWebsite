@@ -11,10 +11,10 @@ type PageContainerProps = {
 
 export const PageContainer: NextComponent<TypeUnion<GenericPropsWithChildren, PageContainerProps>> = ({ children, className, style, metadata, nav, footer }: TypeUnion<GenericPropsWithChildren, PageContainerProps>): JSX.Element => {
     return (
-        <div className={"flex flex-col flex-wrap gap-y-0" + " " + className} style={style} id="ctx">
+        <div className={"flex flex-col flex-wrap gap-x-0 gap-y-0 w-full justify-center items-center" + " " + className} style={style} id="ctx">
             <MetaData {...metadata} />
-      
-            <main className="bg-mtxWhite dark:bg-mtxGray flex flex-col hover:cursor-default justify-center" id="content">
+            {nav && <Navigation />}      
+            <main className="bg-mtxWhite dark:bg-mtxGray flex flex-col hover:cursor-default w-full" id="content">
                 {children}
             </main>
             {footer && <Footer />}

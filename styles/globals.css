@@ -189,6 +189,10 @@ input:checked + .slider:before {
     transform: scale(0);
 }
 
+.leading-extratight {
+    line-height: 0.9;
+}
+
 .leading-tightest {
     line-height: 0.85;
 }

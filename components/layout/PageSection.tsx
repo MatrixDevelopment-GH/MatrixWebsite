@@ -1,0 +1,13 @@
+import type { GenericPropsWithChildren, NextComponent, TypeUnion } from "../../types/main";
+
+type PageSectionProps = TypeUnion<GenericPropsWithChildren, { id?: string, padding?: boolean; }>;
+
+export const PageSection: NextComponent<PageSectionProps> = ({ children, className, style, id, padding }: PageSectionProps): JSX.Element => {
+    return padding ?
+        <div className={"min-h-screen w-full bg-mtxWhite dark:bg-mtxGray flex flex-row justify-center items-center content-center py-20 lg:py-10 px-10 gap-y-16 flex-wrap" + " " + className} style={style} id={id}>
+            {children}
+        </div>
+        : <div className={"min-h-screen w-full flex flex-row justify-center items-center content-center" + " " + className} style={style} id={id}>
+            {children}
+        </div>;
+};

@@ -9,11 +9,11 @@ import { links, meta } from "../../lib/constants";
 
 export const Footer: NextComponent = (): JSX.Element => {
     return (
-        <footer className="relative w-full h-full font-segoe" style={{ zIndex: 1000 }} id="ctx">
+        <footer className="relative w-full h-full" style={{ zIndex: 1000 }} id="ctx">
             <div className="w-full px-4 pt-10 py-5 bg-gray-100 dark:bg-mtxGray">
                 <div className="flex flex-wrap flex-row text-left w-full">
                     <div className="px-4">
-                        <h5 className="text-3xl mt-2 font-black w-3/5 dark:text-white">We don&apos;t shape reality, we create it.</h5>
+                        <h5 className="text-3xl mt-2 font-black w-3/5 dark:text-white font-segoe">We don&apos;t shape reality, we create it.</h5>
 
                         <div className="mt-6 lg:mb-0 mb-6 flex flex-row">
                             <a href={links.twitter} target="_blank" rel="noreferrer">
@@ -39,9 +39,9 @@ export const Footer: NextComponent = (): JSX.Element => {
                         </div>
                     </div>
 
-                    <div className="flex flex-row flex-wrap lg:flex-nowrap items-top mb-6 gap-y-5 gap-x-5 lg:ml-auto mr-5 mt-5 lg:mt-0">
+                    <div className="flex flex-row flex-wrap lg:flex-nowrap items-top mb-6 gap-y-5 gap-x-4 lg:ml-auto mr-5 mt-5 lg:mt-0">
                         <div className="px-4">
-                            <span className="block text-mtxBlue dark:text-header text-sm font-bold mb-2">Pages</span>
+                            <span className="block text-indigo-500 text-sm font-bold mb-2">Pages</span>
                             <ul className="list-unstyled font-thin">
                                 <li>
                                     <Link href="/" passHref><p className="hover:text-lightBlue dark:text-white font-semibold block pb-2 text-sm cursor-pointer">Home</p></Link>
@@ -62,7 +62,7 @@ export const Footer: NextComponent = (): JSX.Element => {
                         </div>
 
                         <div className="px-4">
-                            <span className="block text-mtxBlue dark:text-header text-sm font-bold mb-2">Products</span>
+                            <span className="block text-indigo-500 text-sm font-bold mb-2">Products</span>
                             <ul className="list-unstyled">
                                 <li>
                                     <Link href="/products/lynx" passHref><p className="text-blueGray-600 hover:text-lightBlue dark:text-white font-semibold block pb-2 text-sm cursor-pointer">Lynx</p></Link>
@@ -81,7 +81,7 @@ export const Footer: NextComponent = (): JSX.Element => {
 
                         <div className="px-4">
                             <Link href="/applications">
-                                <span className="block text-mtxBlue dark:text-header text-sm font-bold mb-2">Applications</span>
+                                <span className="block text-indigo-500 text-sm font-bold mb-2">Applications</span>
                             </Link>
                             <ul className="list-unstyled">
                                 <li>
@@ -106,37 +106,37 @@ export const Footer: NextComponent = (): JSX.Element => {
                         </div>
 
                         <div className="px-4">
-                            <span className="block text-mtxBlue dark:text-header text-sm font-bold mb-2">Legal</span>
+                            <span className="block text-indigo-500 text-sm font-bold mb-2">Legal</span>
                             <ul className="list-unstyled">
                                 <li>
-                                    <Link href="/legal/cookies" passHref><p className="text-blueGray-600hover:text-lightBlue dark:text-white font-semibold block pb-2 text-sm cursor-pointer">Cookie Policy</p></Link>
+                                    <Link href="/legal/cookies" passHref><p className="text-blueGray-600 hover:text-lightBlue dark:text-white font-semibold block pb-2 text-sm cursor-pointer">Cookie Policy</p></Link>
                                 </li>
                                 <li>
-                                    <Link href="/legal/terms" passHref><p className="text-blueGray-600hover:text-lightBlue dark:text-white font-semibold block pb-2 text-sm cursor-pointer">Terms Of Service</p></Link>
+                                    <Link href="/legal/terms" passHref><p className="text-blueGray-600 hover:text-lightBlue dark:text-white font-semibold block pb-2 text-sm cursor-pointer">Terms Of Service</p></Link>
                                 </li>
                                 <li>
-                                    <Link href="/legal/privacy" passHref><p className="text-blueGray-600hover:text-lightBlue dark:text-white font-semibold block pb-2 text-sm cursor-pointer">Privacy Policy</p></Link>
+                                    <Link href="/legal/privacy" passHref><p className="text-blueGray-600 hover:text-lightBlue dark:text-white font-semibold block pb-2 text-sm cursor-pointer">Privacy Policy</p></Link>
                                 </li>
                                 <li>
-                                    <Link href="/legal/disclaimer" passHref><p className="text-blueGray-600hover:text-lightBlue dark:text-white font-semibold block pb-2 text-sm cursor-pointer">Disclaimer</p></Link>
+                                    <Link href="/legal/disclaimer" passHref><p className="text-blueGray-600 hover:text-lightBlue dark:text-white font-semibold block pb-2 text-sm cursor-pointer">Disclaimer</p></Link>
                                 </li>
                             </ul>
                         </div>
 
                         <div className="px-4">
-                            <span className="block text-mtxBlue dark:text-header text-sm font-bold mb-2">Extra</span>
+                            <span className="block text-indigo-500 text-sm font-bold mb-2">Extra</span>
                             <ul className="list-unstyled">
                                 <li>
-                                    <Link href={links.status} passHref><p className="text-blueGray-600hover:text-lightBlue dark:text-white font-semibold block pb-2 text-sm cursor-pointer">Status Page</p></Link>
+                                    <Link href={links.status} passHref><p className="text-blueGray-600 hover:text-lightBlue dark:text-white font-semibold block pb-2 text-sm cursor-pointer">Status Page</p></Link>
                                 </li>
                                 <li>
-                                    <Link href={links.docs} passHref><p className="text-blueGray-600hover:text-lightBlue dark:text-white font-semibold block pb-2 text-sm cursor-pointer">Documentation</p></Link>
+                                    <Link href={links.docs} passHref><p className="text-blueGray-600 hover:text-lightBlue dark:text-white font-semibold block pb-2 text-sm cursor-pointer">Documentation</p></Link>
                                 </li>
                                 <li>
-                                    <Link href={links.support} passHref><p className="text-blueGray-600hover:text-lightBlue dark:text-white font-semibold block pb-2 text-sm cursor-pointer">Support</p></Link>
+                                    <Link href={links.support} passHref><p className="text-blueGray-600 hover:text-lightBlue dark:text-white font-semibold block pb-2 text-sm cursor-pointer">Support</p></Link>
                                 </li>
                                 <li>
-                                    <Link href={links.discord} passHref><p className="text-blueGray-600hover:text-lightBlue dark:text-white font-semibold block pb-2 text-sm cursor-pointer">Discord</p></Link>
+                                    <Link href={links.discord} passHref><p className="text-blueGray-600 hover:text-lightBlue dark:text-white font-semibold block pb-2 text-sm cursor-pointer">Discord</p></Link>
                                 </li>
                             </ul>
                         </div>
@@ -147,7 +147,7 @@ export const Footer: NextComponent = (): JSX.Element => {
 
                 <div className="flex flex-wrap flex-column items-center md:justify-between justify-center w-full dark:text-white">
                     <div className="w-full md:w-4/12 px-4 mx-auto text-center">
-                        <div className="text-sm font-semibold py-1 flex flex-row items-center justify-center gap-x-2 gap-y-2 w-full flex-wrap">
+                        <div className="font-segoe text-sm font-semibold py-1 flex flex-row items-center justify-center gap-x-2 gap-y-2 w-full flex-wrap">
                             <Image src={meta.icon} height={30} width={30} className="fill-current h-8 w-8 mr-2 text-black" alt="Matrix Development logo" />
                             Copyright © {new Date().getFullYear()} Matrix Development
                         </div>

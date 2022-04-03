@@ -29,22 +29,22 @@ export const Navigation: NextComponent = (): JSX.Element => {
 
     return (
         <nav className={pageTop ?
-            "transition duration-700 ease-in-out fixed top-0 w-full px-7 py-5 flex flex-row justify-between items-center font-segoe" :
-            "bg-white dark:bg-mtxGray transition duration-700 ease-in-out shadow-2xl fixed top-0 w-full px-7 py-5 flex flex-row justify-between items-center font-segoe"} style={{ zIndex: 1002 }} id="ctx">
-            <div className="flex flex-row justify-start items-center font-semibold text-mtxGray dark:text-mtxWhite gap-x-3 text-xl">
+            "transition duration-700 ease-in-out fixed top-0 w-full px-7 py-5 flex flex-row justify-between items-center" :
+            "bg-white dark:bg-mtxGray transition duration-700 ease-in-out shadow-2xl fixed top-0 w-full px-7 py-5 flex flex-row justify-between items-center"} style={{ zIndex: 1002 }} id="ctx">
+            <div className="flex flex-row justify-start items-center font-semibold font-segoe text-mtxGray dark:text-mtxWhite gap-x-3 text-xl">
                 <Image src={meta.icon} height={40} width={40} className="fill-current h-8 w-8 mr-2" alt="Matrix Development logo" />
                 Matrix Development
             </div>
 
-            <ul className="list-none text-mtxGray dark:text-white hidden lg:inline font-semibold" id="nav">
+            <ul className="list-none text-mtxGray dark:text-white hidden lg:inline" id="nav">
                 <Link href="/" passHref>
-                    <li className="inline-block mr-10 cursor-pointer hover:text-mtxBlue">Home</li>
+                    <li className="inline-block mr-10 cursor-pointer hover:text-indigo-500">Home</li>
                 </Link>
                 <li className="inline-block mr-10 cursor-pointer">
                     <div className="group inline-block">
                         <button className="outline-none focus:outline-none flex items-center">
                             <Link href="/about">
-                                <span className="pr-1 font-semibold hover:text-mtxBlue">About Us</span>
+                                <span className="pr-1  hover:text-indigo-500">About Us</span>
                             </Link>
                             <span>
                                 <svg className="dark:stroke-mtxWhite h-4 w-4 transform group-click:-rotate-180 transition duration-150 ease-in-out" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
@@ -76,7 +76,7 @@ export const Navigation: NextComponent = (): JSX.Element => {
                     <div className="group inline-block">
                         <button className="outline-none focus:outline-none flex items-center">
                             <Link href="/applications">
-                                <span className="pr-1 font-semibold hover:text-mtxBlue">Applications</span>
+                                <span className="pr-1  hover:text-indigo-500">Applications</span>
                             </Link>
                             <span>
                                 <svg className="dark:stroke-mtxWhite h-4 w-4 transform group-click:-rotate-180 transition duration-150 ease-in-out" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
@@ -108,10 +108,10 @@ export const Navigation: NextComponent = (): JSX.Element => {
 
                 </li>
                 <Link href="/" passHref>
-                    <li className="inline-block mr-10 cursor-pointer hover:text-mtxBlue">Affiliates</li>
+                    <li className="inline-block mr-10 cursor-pointer  hover:text-indigo-500">Affiliates</li>
                 </Link>
                 <Link href="/" passHref>
-                    <li className="inline-block mr-10 cursor-pointer hover:text-mtxBlue">Resources</li>
+                    <li className="inline-block mr-10 cursor-pointer  hover:text-indigo-500">Resources</li>
                 </Link>
             </ul>
 
@@ -122,7 +122,7 @@ export const Navigation: NextComponent = (): JSX.Element => {
                 </label>
 
                 <Link href="/api/oauth/login">
-                    <button className="tracking-wide px-6 py-2 text-xs leading-6 text-center text-mtxGray font-extrabold transition bg-white rounded-full shadow ripple hover:shadow-lg hover:bg-white-800 hover:text-mtxBlue focus:outline-none">
+                    <button className="font-segoe tracking-wide px-6 py-2 text-xs leading-6 text-center text-mtxGray font-extrabold transition bg-white rounded-full shadow ripple hover:shadow-lg hover:bg-white-800  hover:text-indigo-500 focus:outline-none">
                         Login
                     </button>
                 </Link>

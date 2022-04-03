@@ -39,13 +39,13 @@ export const Menu: NextComponent = () => {
             <span className={styles.span + " " + "bg-mtxGray dark:bg-mtxWhite"} />
 
             <div className={styles.menu + " " + "dark:bg-mtxGray"}>
-                <div className={styles.header + " " + "dark:text-mtxWhite"}>
+                <div className={styles.header + " " + "dark:text-mtxWhite font-segoe font-bold"}>
                     <Image src={meta.icon} height={40} width={40} alt="Matrix Development logo" />
                     <h1>Matrix Development</h1>
                 </div>
 
                 <ul className="mt-10 md:mt-0 dark:text-mtxWhite">
-                    <li>
+                    <li className=" hover:text-indigo-500">
                         <Link href="/" passHref>Home</Link>
                     </li>
                     <li>
@@ -79,7 +79,7 @@ export const Menu: NextComponent = () => {
 
                 <div className="flex flex-row gap-x-5 items-center">
                     <Link href="/api/oauth/login">
-                        <button className="tracking-wide px-6 py-2 text-xs leading-6 text-center text-mtxGray font-extrabold transition bg-white rounded-full shadow ripple hover:shadow-lg hover:bg-white-800 hover:text-mtxBlue focus:outline-none">
+                        <button className="font-segoe tracking-wide px-6 py-2 text-xs leading-6 text-center text-mtxGray font-extrabold transition bg-white rounded-full shadow ripple hover:shadow-lg hover:bg-white-800  hover:text-indigo-500 focus:outline-none">
                             Login
                         </button>
                     </Link>

@@ -28,6 +28,7 @@ module.exports = {
             indigo: colors.indigo,
             purple: colors.violet,
             pink: colors.pink,
+            orange: colors.orange,
 
             mtxLightGray: "#2F3136",
             mtxGray: "#1A1A1A",

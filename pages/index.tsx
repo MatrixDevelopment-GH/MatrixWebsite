@@ -40,7 +40,7 @@ const Home: NextPage = () => {
                             color: "transparent",
                             WebkitBackgroundClip: "text",
                             WebkitTextFillColor: "transparent"
-                        }}>Matrix.</span></span>{" "}
+                        }}>Matrix.</span></span>
                     </h1>
                     <div className="mx-auto mt-5 dark:text-mtxWhite md:mt-12 md:max-w-xl md:text-center lg:text-lg text-gray-700">
                         Welcome to the homepage of the aspiring organization with big ideas. A passionate, engaging community. The next generation of developers.
@@ -70,18 +70,18 @@ const Home: NextPage = () => {
             </PageSection>
 
             <PageSection id="introduction">
-                <div className="lg:w-1/2 h-full flex flex-col justify-start justify-items-start gap-y-8" data-aos="fade-right" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
-                    <span className="bg-gray-300 text-gray-700 font-bold rounded-full px-2 py-1 ml-20 uppercase w-max text-xs hover:text-mtxBlue">Welcome to Matrix Development</span>
-                    <h1 className="px-20 text-7xl font-black leading-10 tracking-tight leading-tightest lg:tracking-tighter text-left text-gray-900">
+                <div className="w-full lg:w-1/2 h-full flex flex-col justify-center justify-items-center gap-y-8 px-10 md:px-20" data-aos="fade-right" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
+                    <span className="bg-gray-300 text-gray-700 font-bold rounded-full px-2 py-1 uppercase w-max text-xs hover:text-mtxBlue">Welcome to Matrix Development</span>
+                    <h1 className="text-6xl md:text-7xl font-black leading-10 tracking-tight leading-tightest lg:tracking-tighter text-gray-900 dark:text-mtxWhite">
                         Powering the developers.
                     </h1>
-                    <p className="px-20 text-left">We&apos;re a small collective of imaginative developers aiming high, inspired by our love for programming. We believe in assisting the growth and developers of developers all kind, new or experienced and pride ourselves on the things we can do in order to make a difference to people across the world.</p>
+                    <p className="dark:text-mtxWhite">We&apos;re a small collective of imaginative developers aiming high, inspired by our love for programming. We believe in assisting the growth and developers of developers all kind, new or experienced and pride ourselves on the things we can do in order to make a difference to people across the world.</p>
 
-                    <span className="relative inline-flex w-full md:w-auto px-20">
-                        <Link href="/discord" passHref>
+                    <span className="relative inline-flex w-auto">
+                        <Link href="/invite/discord" passHref>
                             <a
                                 type="button"
-                                className="drop-shadow-2xl inline-flex items-center justify-center w-full px-8 py-4 text-base font-bold leading-6 text-white bg-black border border-transparent rounded-lg md:w-auto hover:bg-gray-900 transition duration-500 ease-in-out transform hover:-translate-y-1"
+                                className="drop-shadow-2xl inline-flex items-center justify-center w-auto px-8 py-4 text-base font-bold leading-6 text-white dark:text-gray-900 bg-black dark:bg-mtxWhite border border-transparent rounded-lg md:w-auto hover:bg-gray-900 transition duration-500 ease-in-out transform hover:-translate-y-1"
                             >
                                 Get Started
                             </a>
@@ -184,7 +184,7 @@ const Home: NextPage = () => {
                 </div>
             </PageSection>
 
-            <CallToAction id="join">
+            <CallToAction className="px-40" id="join">
                 <h1 className="text-5xl md:text-6xl font-black leading-10 tracking-tight leading-extratight text-gray-900 dark:text-white">Ready to join the crew?</h1>
                 <button className="flex flex-row gap-x-3 items-center inline-block px-8 py-4 text-xs md:text-base font-medium leading-6 text-center text-white transition bg-blue-700 rounded shadow ripple hover:shadow-lg hover:bg-blue-800 focus:outline-none font-segoe">
                     <Discord className="h-4 md:h-8" style={{ fill: "white" }} />

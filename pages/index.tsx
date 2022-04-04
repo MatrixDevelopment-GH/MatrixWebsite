@@ -69,7 +69,7 @@ const Home: NextPage = () => {
                 </div>
             </PageSection>
 
-            <PageSection id="introduction">
+            <PageSection id="introduction" className="bg-gray-100 dark:bg-mtxGray">
                 <div className="w-full lg:w-1/2 h-full flex flex-col justify-center justify-items-center gap-y-8 px-10 md:px-20" data-aos="fade-right" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
                     <span className="bg-gray-300 text-gray-700 font-bold rounded-full px-2 py-1 uppercase w-max text-xs hover:text-mtxBlue">Welcome to Matrix Development</span>
                     <h1 className="text-6xl md:text-7xl font-black leading-10 tracking-tight leading-tightest lg:tracking-tighter text-gray-900 dark:text-mtxWhite">
@@ -125,7 +125,7 @@ const Home: NextPage = () => {
                 </div>
             </PageSection>
 
-            <PageSection className="gap-x-10" id="developers" padding>
+            <PageSection className="gap-x-10 bg-gray-100 dark:bg-mtxGray" id="developers" padding>
                 <div className="flex flex-col gap-y-4 lg:w-2/5 justify-center items-center content-center" data-aos="fade-right" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
                     <h2 className="md:px-24 lg:px-0 text-6xl font-black leading-10 tracking-tighter leading-extratight text-gray-900 dark:text-mtxWhite">Providing the <span className="text-indigo-500">support</span> developers need.</h2>
                     <p className="md:px-24 lg:px-0 dark:text-white">Are you a developer needing help with those ambitious projects, school assignments or simply want to learn more? We&apos;ve got you covered with dedicated programming support channel consisting of several text channels covering an extensive variation of programming/scripting languages.
@@ -184,7 +184,7 @@ const Home: NextPage = () => {
                 </div>
             </PageSection>
 
-            <CallToAction className="px-40" id="join">
+            <CallToAction className="px-40 bg-gray-100 dark:bg-mtxGray" id="join">
                 <h1 className="text-5xl md:text-6xl font-black leading-10 tracking-tight leading-extratight text-gray-900 dark:text-white">Ready to join the crew?</h1>
                 <button className="flex flex-row gap-x-3 items-center inline-block px-8 py-4 text-xs md:text-base font-medium leading-6 text-center text-white transition bg-blue-700 rounded shadow ripple hover:shadow-lg hover:bg-blue-800 focus:outline-none font-segoe">
                     <Discord className="h-4 md:h-8" style={{ fill: "white" }} />

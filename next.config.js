@@ -4,10 +4,21 @@
  * 
  */
 const nextConfig = {
+    env: {
+        TOKEN: process.env.TOKEN,
+        API_KEY: process.env.API_KEY,
+        CLIENT_ID: process.env.CLIENT_ID,
+        CLIENT_SECRET: process.env.CLIENT_SECRET,
+        CALLBACK_URL: process.env.CALLBACK_URL,
+        NEXTAUTH_SECRET: process.env.NEXTAUTH_SECRET,
+        NEXTAUTH_URL: process.env.NEXTAUTH_URL,
+        DATABASE_URL: process.env.DATABASE_URL
+    },
     reactStrictMode: true,
     images: {
         domains: [
-            "images.dmca.com"
+            "images.dmca.com",
+            "cdn.discordapp.com"
         ]
     },
     async redirects() {

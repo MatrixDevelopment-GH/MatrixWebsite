@@ -1,10 +1,11 @@
 import { Dispatch, SetStateAction, useContext, useEffect, useState } from "react";
 import { Image, Link } from "../../lib/next/components";
+import { Menu } from "./Menu";
 import type { NextComponent } from "../../types/main";
 import { ThemeContext } from "../contexts/ThemeContext";
 
 import { meta } from "../../lib/constants";
-import { Menu } from "./Menu";
+import { useSession, signIn, signOut } from "next-auth/react";
 
 export const Navigation: NextComponent = (): JSX.Element => {
     const [pageTop, setPageTop]: [boolean, Dispatch<SetStateAction<boolean>>] = useState(true) as [boolean, Dispatch<SetStateAction<boolean>>];
@@ -12,6 +13,8 @@ export const Navigation: NextComponent = (): JSX.Element => {
         theme: "light" | "dark";
         toggleTheme: () => void;
     } = useContext(ThemeContext);
+    const { data: session } = useSession();
+    let i: boolean = false;
 
     useEffect((): void => {
         document.body.onscroll = (): void => {
@@ -31,7 +34,7 @@ export const Navigation: NextComponent = (): JSX.Element => {
         <nav className={pageTop ?
             "transition duration-700 ease-in-out fixed top-0 w-full px-7 py-5 flex flex-row justify-between items-center" :
             "bg-white dark:bg-mtxGray transition duration-700 ease-in-out shadow-2xl fixed top-0 w-full px-7 py-5 flex flex-row justify-between items-center"} style={{ zIndex: 1002 }} id="ctx">
-            <div className="flex flex-row justify-start items-center font-semibold font-segoe text-mtxGray dark:text-mtxWhite gap-x-3 text-xl">
+            <div className="flex flex-row justify-start items-center font-semibold font-black tracking-tighter text-mtxGray dark:text-mtxWhite gap-x-3 text-xl">
                 <Image src={meta.icon} height={40} width={40} className="fill-current h-8 w-8 mr-2" alt="Matrix Development logo" />
                 Matrix Development
             </div>
@@ -121,11 +124,24 @@ export const Navigation: NextComponent = (): JSX.Element => {
                     <span className="slider round" id="slider"></span>
                 </label>
 
-                <Link href="/api/oauth/login">
-                    <button className="font-segoe tracking-wide px-6 py-2 text-xs leading-6 text-center text-mtxGray font-extrabold transition bg-white rounded-full shadow ripple hover:shadow-lg hover:bg-white-800  hover:text-indigo-500 focus:outline-none">
-                        Login
-                    </button>
-                </Link>
+                {!session ? <button className="px-6 py-2 text-xs text-mtxWhite leading-6 text-center text-mtxGray transition bg-indigo-500 rounded-full shadow ripple hover:shadow-lg hover:bg-indigo-400 focus:outline-none" onClick={(): Promise<undefined> => signIn()}>
+                    Login
+                </button> : <div className="flex flex-col gap-y-2">
+                    <div className="flex flex-row gap-x-2 items-center cursor-pointer dark:text-mtxWhite" onClick={(): void => {
+                        i = !i;
+            
+                        i ? (document.getElementById("menu-options") as HTMLElement).style.display = "block" : (document.getElementById("menu-options") as HTMLElement).style.display = "none";
+                    }}>
+                        <Image src={session.user?.image as string} alt="Profile picture" height={30} width={30} className="rounded-full" />
+                        {`${session.user?.name}`}
+                    </div>
+
+                    <ul className="hidden absolute top-20 bg-white border rounded-lg shadow-2xl transition duration-500 ease-in-out" id="menu-options">
+                        <li className="cursor-pointer hover:bg-gray-100 px-6 py-3">Settings</li>
+                        <li className="cursor-pointer hover:bg-gray-100 px-6 py-3">Profile</li>
+                        <li className="cursor-pointer hover:bg-gray-100 px-6 py-3" onClick={(): Promise<undefined> => signOut()}>Logout</li>
+                    </ul>
+                </div>}
             </div>
 
             <Menu />

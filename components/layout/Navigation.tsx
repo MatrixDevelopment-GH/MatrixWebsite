@@ -126,7 +126,7 @@ export const Navigation: NextComponent = (): JSX.Element => {
 
                 {!session ? <button className="px-6 py-2 text-xs text-mtxWhite leading-6 text-center text-mtxGray transition bg-indigo-500 rounded-full shadow ripple hover:shadow-lg hover:bg-indigo-400 focus:outline-none" onClick={(): Promise<undefined> => signIn()}>
                     Login
-                </button> : <div className="flex flex-col gap-y-2">
+                </button> : <div className="flex flex-col">
                     <div className="flex flex-row gap-x-2 items-center cursor-pointer dark:text-mtxWhite" onClick={(): void => {
                         i = !i;
             
@@ -136,7 +136,7 @@ export const Navigation: NextComponent = (): JSX.Element => {
                         {`${session.user?.name}`}
                     </div>
 
-                    <ul className="hidden absolute top-20 bg-white border rounded-lg shadow-2xl transition duration-500 ease-in-out" id="menu-options">
+                    <ul className="-mt-4 hidden absolute top-20 bg-white border rounded-lg shadow-2xl transition duration-500 ease-in-out" id="menu-options">
                         <li className="cursor-pointer hover:bg-gray-100 px-6 py-3">Settings</li>
                         <li className="cursor-pointer hover:bg-gray-100 px-6 py-3">Profile</li>
                         <li className="cursor-pointer hover:bg-gray-100 px-6 py-3" onClick={(): Promise<undefined> => signOut()}>Logout</li>

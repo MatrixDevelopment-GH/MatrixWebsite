@@ -48,8 +48,6 @@ function App({ Component, pageProps: { session, ...pageProps }, router }: AppPro
             // return load();
         });
 
-        const html: HTMLElement | null = document.querySelector("html");
-        const theme: string | null = window.localStorage.getItem("mode");
 
         fetch("https://ipapi.co/json")
             .then((response): Promise<IPResponse> => response.json())

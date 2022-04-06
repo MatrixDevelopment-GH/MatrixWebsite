@@ -3,6 +3,7 @@ import { Discord } from "../components/icons/Discord";
 import { Dispatch, SetStateAction, useEffect, useState } from "react";
 import { Icon, Link } from "../lib/next/components";
 import type { NextPage } from "next";
+import { PageBreak } from "../components/layout/PageBreak";
 import { PageContainer } from "../components/layout/PageContainer";
 import { PageSection } from "../components/layout/PageSection";
 import type { Response as APIResponse } from "../types/api";
@@ -11,7 +12,6 @@ import { faRocket, faSmile, faStarHalfStroke, faUserFriends, faWrench } from "@f
 
 import illustrations from "../components/illustrations/exports";
 import metadata from "../lib/data/meta.json";
-import { PageBreak } from "../components/layout/PageBreak";
 
 const Home: NextPage = () => {
     const [data, setData]: [any | null, Dispatch<SetStateAction<null | any>>] = useState(null) as [any | null, Dispatch<SetStateAction<null | any>>];
@@ -93,7 +93,9 @@ const Home: NextPage = () => {
                 </div>
 
                 <div className="w-1/2 min-h-screen hidden lg:block" style={{
-                    background: "url(https://wallpaperaccess.com/full/5506731.jpg) no-repeat center fixed",
+                    background: "url(/assets/img/EEkxT1z8FT3TkWgusOlMJFJU810UlX2c.gif)",
+                    backgroundPosition: "center",
+                    backgroundRepeat: "no-repeat",
                     backgroundSize: "cover"
                 }}></div>
             </PageSection>

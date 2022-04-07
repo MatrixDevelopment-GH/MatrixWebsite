@@ -1,4 +1,4 @@
-import { BuiltInProviderType, Provider } from "next-auth/providers";
+import { BuiltInProviderType } from "next-auth/providers";
 import { ClientSafeProvider, getProviders, LiteralUnion, useSession, signIn } from "next-auth/react";
 import { Link } from "../../lib/next/components";
 import type { NextPage } from "next";

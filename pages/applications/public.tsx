@@ -1,4 +1,3 @@
-import { Link } from "../../lib/next/components";
 import type { NextPage } from "next";
 import { PageContainer } from "../../components/layout/PageContainer";
 

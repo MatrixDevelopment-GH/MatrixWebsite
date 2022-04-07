@@ -1,4 +1,4 @@
-import { MetaData } from "../components/layout/MetaData";
+import { MetaData } from "../components/utils/MetaData";
 import { Link } from "../lib/next/components";
 import type { NextPage } from "next";
 
@@ -16,7 +16,7 @@ const NotFound: NextPage = () => {
                         <div className="flex flex-row items-center gap-x-5">
                             <span className="text-white text-xl top-1/2 self-center">404</span>
                             <div className="h-full pt-5 border-2 bg-white border-white"></div>
-                            <span className="text-white text-xl top-1/2 self-center">Page not found or is currently in development</span>
+                            <span className="text-white text-xl top-1/2 self-center">Page not found or in development</span>
                         </div>
 
                         <span className="text-white text-sm top-1/2 self-center cursor-pointer"><Link href="/" passHref>Return to home</Link></span>

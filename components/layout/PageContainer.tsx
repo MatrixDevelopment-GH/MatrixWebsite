@@ -1,6 +1,6 @@
 import { Footer } from "./Footer";
 import type { GenericPropsWithChildren, NextComponent, TypeUnion } from "../../types/main";
-import { MetaData, MetaDataProps } from "./MetaData";
+import { MetaData, MetaDataProps } from "../utils/MetaData";
 import { Navigation } from "./Navigation";
 
 type PageContainerProps = {

@@ -17,11 +17,6 @@ const Home: NextPage = () => {
     const [data, setData]: [any | null, Dispatch<SetStateAction<null | any>>] = useState(null) as [any | null, Dispatch<SetStateAction<null | any>>];
 
     useEffect((): void => {
-        fetch("api/oauth/callback")
-            .then((response): Promise<APIResponse<any>> => response.json())
-            .then((value: APIResponse<any>): void => console.log(value.data))
-            .catch((): void => console.log(undefined));
-
         fetch("api/v1/get/guild", {
             headers: {
                 authorization: "jkm1p4A8C0o0apcwVw80"
@@ -37,7 +32,7 @@ const Home: NextPage = () => {
             <PageSection id="header">
                 <div className="container max-w-lg px-4 py-32 mx-auto my-auto md:max-w-none text-center" data-aos="fade-up" data-aos-duration="1000">
                     <h1 className="dark:text-mtxWhite w-full text-5xl font-black leading-10 tracking-tight lg:tracking-tighter text-gray-900 sm:leading-none md:text-6xl lg:text-7xl flex flex-col gap-y-2 md:gap-y-0">
-                        <span className="inline md:block">Enter the reality of the <span style={{
+                        <span className="inline md:block hover:brightness-50">Enter the reality of the <span style={{
                             backgroundImage: "linear-gradient(90deg, rgba(154,19,112,1) 0%, rgba(182,87,169,1) 43%, rgba(24,175,242,1) 100%)",
                             backgroundClip: "text",
                             color: "transparent",
@@ -53,7 +48,7 @@ const Home: NextPage = () => {
                             <Link href="/invite/discord" passHref>
                                 <a
                                     type="button"
-                                    className="drop-shadow-2xl inline-flex items-center justify-center w-auto px-8 py-4 text-base font-bold leading-6 text-white bg-indigo-600 border border-transparent rounded-lg md:w-auto hover:bg-indigo-500 transition duration-500 ease-in-out transform hover:-translate-y-1"
+                                    className="drop-shadow-2xl inline-flex items-center justify-center w-auto px-8 py-4 text-base font-bold leading-6 text-white bg-indigo-600 border border-transparent rounded-lg md:w-auto hover:bg-indigo-500 transition duration-500 ease-in-out transform hover:-translate-y-1 focus-none"
                                 >
                                     Join Us
                                 </a>

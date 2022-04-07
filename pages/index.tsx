@@ -19,7 +19,7 @@ const Home: NextPage = () => {
     useEffect((): void => {
         fetch("api/v1/get/guild", {
             headers: {
-                authorization: "jkm1p4A8C0o0apcwVw80"
+                authorization: process.env.API_KEY
             }
         })
             .then((res: Response): Promise<APIResponse<any>> => res.json())

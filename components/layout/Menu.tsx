@@ -1,35 +1,11 @@
-import { Dispatch, SetStateAction, useEffect, useState } from "react";
 import { Image, Link } from "../../lib/next/components";
 import type { NextComponent } from "../../types/main";
+import { ThemeButton } from "./ThemeButton";
 
 import { meta } from "../../lib/constants";
 import styles from "../../styles/menu.module.css";
 
-export const Menu: NextComponent = () => {
-    const [dark, toggleDark]: [boolean, Dispatch<SetStateAction<boolean>>] = useState(false) as [boolean, Dispatch<SetStateAction<boolean>>];
-    const id: string = "_ATqzToarwp21s1QQTkfd25y08FNPhdxt2";
-
-    useEffect((): void => {
-        const container: HTMLBodyElement = document.querySelector("body") as HTMLBodyElement;
-        const isDark: string | null = window.localStorage.getItem("mode");
-        const modeSwitch: HTMLElement = document.getElementById(id) as HTMLElement;
-
-        if (!isDark) {
-            window.localStorage.setItem("mode", dark.toString());
-        }
-
-        if (dark) {
-            container.classList.add("dark");
-        } else if (!dark) {
-            if (container.classList.contains("dark")) container.classList.remove("dark");
-        }
-
-        modeSwitch.addEventListener("click", (): void => {
-            toggleDark(!dark);
-            window.localStorage.setItem("mode", (!dark).toString());
-        });
-    }, [dark]);
-
+export const Menu: NextComponent = () => {   
     return (
         <div className={styles.menuToggle}>
             <input className={styles.input} type="checkbox" />
@@ -84,10 +60,7 @@ export const Menu: NextComponent = () => {
                         </button>
                     </Link>
 
-                    <label className="switch">
-                        <input type="checkbox" id={id} />
-                        <span className="slider round" id="slider"></span>
-                    </label>
+                    <ThemeButton />
                 </div>
             </div>
         </div>

@@ -1,26 +1,32 @@
 import type { AppProps } from "next/app";
-import { useEffect } from "react";
+import { NextRouter, useRouter } from "next/router";
 import { Script } from "../lib/next/components";
 import { ScrollButton } from "../components/utils/ScrollButton";
 import { SessionProvider } from "next-auth/react";
-import { ThemeProvider } from "../components/contexts/ThemeContext";
+
+import { useEffect } from "react";
 
 import AOS from "aos";
 import NProgress from "nprogress";
-// import load from "../lib/util/loader";
-
-import { useRouter } from "next/router";
 
 import "css-doodle";
 import "aos/dist/aos.css";
 import "../lib/nprogress/nprogress.js";
 import "../lib/nprogress/nprogress.css";
 import "../styles/globals.css";
+import "../lib/css/animations.css";
+import "../lib/css/tailwind.css";
 
 function App({ Component, pageProps: { session, ...pageProps } }: AppProps) {
-    const router = useRouter();
+    const router: NextRouter = useRouter();
 
     useEffect((): (() => void) => {
+        if (localStorage.getItem("color-theme") === "dark" || (!("color-theme" in localStorage) && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+            document.documentElement.classList.add("dark");
+        } else {
+            document.documentElement.classList.remove("dark");
+        }
+    
         AOS.init();
 
         async function crate(): Promise<void> {
@@ -63,15 +69,13 @@ function App({ Component, pageProps: { session, ...pageProps } }: AppProps) {
     }, [router.events]);
 
     return <SessionProvider session={session}>
-        <ThemeProvider>
             <Script async src="https://arc.io/widget.min.js#E47aGAEg" />
-            <div className="side-bar fixed block dark:text-white text-xs lg:text-sm flex flex-row items-center gap-x-2 text-mtxGray lg:-rotate-90 left-14 md:left-14 lg:-left-20 bottom-5 lg:bottom-40" style={{ zIndex: 999 }}>
+            <div className="font-acquire fixed block dark:text-white text-xs lg:text-sm flex flex-row items-center gap-x-2 text-mtxGray lg:-rotate-90 left-14 md:left-14 lg:-left-20 bottom-5 lg:bottom-40" style={{ zIndex: 999 }}>
                 Matrix Development
                 <div className="bg-mtxGray dark:bg-mtxWhite w-12 h-0.5"></div>
             </div>
             <Component {...pageProps} />
             <ScrollButton />
-        </ThemeProvider>
     </SessionProvider>;
 }
 

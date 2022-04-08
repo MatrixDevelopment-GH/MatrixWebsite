@@ -1,8 +1,8 @@
-import { Dispatch, SetStateAction, useContext, useEffect, useState } from "react";
+import { Dispatch, SetStateAction, useEffect, useState } from "react";
 import { Icon, Image, Link } from "../../lib/next/components";
 import { Menu } from "./Menu";
 import type { NextComponent } from "../../types/main";
-import { ThemeContext } from "../contexts/ThemeContext";
+import { ThemeButton } from "./ThemeButton";
 
 import { faCog, faSignOut, faUser } from "@fortawesome/free-solid-svg-icons";
 import { meta } from "../../lib/constants";
@@ -10,14 +10,9 @@ import { useSession, signIn, signOut } from "next-auth/react";
 
 export const Navigation: NextComponent = (): JSX.Element => {
     const [pageTop, setPageTop]: [boolean, Dispatch<SetStateAction<boolean>>] = useState(true) as [boolean, Dispatch<SetStateAction<boolean>>];
-    const { theme, toggleTheme }: {
-        theme: "light" | "dark";
-        toggleTheme: () => void;
-    } = useContext(ThemeContext);
     const { data: session } = useSession();
-    let i: boolean = false;
 
-    useEffect((): void => {
+    useEffect((): void => {    
         document.body.onscroll = (): void => {
             if (document.body.scrollTop > 1 || document.documentElement.scrollTop > 1) {
                 setPageTop(false);
@@ -25,10 +20,6 @@ export const Navigation: NextComponent = (): JSX.Element => {
                 setPageTop(true);
             }
         };
-
-        if (theme === "dark") {
-            (document.getElementById("_330d9j2d90fj") as HTMLInputElement).checked = true;
-        }
     });
 
     return (
@@ -120,15 +111,12 @@ export const Navigation: NextComponent = (): JSX.Element => {
             </ul>
 
             <div className="hidden lg:flex flex-row gap-x-5 items-center">
-                <label className="switch">
-                    <input type="checkbox" id="_330d9j2d90fj" onClick={toggleTheme} />
-                    <span className="slider round" id="slider"></span>
-                </label>
+                <ThemeButton />
 
                 {!session ? <button className="px-6 py-2 text-xs text-mtxWhite leading-6 text-center text-mtxGray transition bg-indigo-500 rounded-full shadow ripple hover:shadow-lg hover:bg-indigo-400 focus:outline-none" onClick={(): Promise<undefined> => signIn()}>
                     Login
                 </button> : <div className="flex flex-col">
-                    <div className="flex flex-row gap-x-2 items-center cursor-pointer dark:text-mtxWhite" 
+                    <div className="flex flex-row gap-x-2 items-center cursor-pointer dark:text-mtxWhite"
                         onMouseEnter={(): string => (document.getElementById("menu-options") as HTMLElement).style.display = "block"}
                         onMouseLeave={(): string => (document.getElementById("menu-options") as HTMLElement).style.display = "none"}
                     >

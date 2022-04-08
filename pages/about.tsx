@@ -3,18 +3,18 @@ import { PageContainer } from "../components/layout/PageContainer";
 import { PageSection } from "../components/layout/PageSection";
 import type { NextPage } from "next";
 
-import { about } from "../lib/data/meta.json";
+import metadata from "../lib/data/meta.json";
 import { meta } from "../lib/constants";
 import { faClipboardCheck, faCode, faHammer, faQuestionCircle } from "@fortawesome/free-solid-svg-icons";
 
 const About: NextPage = () => {
     return (
-        <PageContainer metadata={about} nav footer>
+        <PageContainer metadata={metadata["about"]} nav footer>
             <PageSection id="header">
                 <div className="flex flex-col lg:flex-row justify-center items-center gap-x-20 gap-y-10 pb-10 lg:pb-0 z-10" data-aos="fade-right" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
                     <div className="px-5 md:px-16 lg:px-20 text-mtxGray dark:text-white w-full pt-40 lg:pt-0">
                         <h1 className="text-4xl md:text-5xl font-black tracking-tighter pr-24 md:pr-0">The organization powering developers.</h1>
-                        <p className="pt-5 pr-24 md:pr-0">{about.description}</p>
+                        <p className="pt-5 pr-24 md:pr-0">{metadata["about"].description}</p>
 
                         <div className="flex flex-col lg:flex-row gap-y-3 gap-x-5 text-mtxGray text-base pt-10 md:pt-5 w-max">
                             <button className="tracking-normal inline-block tracking-wide px-6 py-2 text-xs leading-6 text-center text-mtxGray transition bg-white rounded-full shadow ripple hover:shadow-lg hover:bg-white-800 hover:text-mtxBlue focus:outline-none"

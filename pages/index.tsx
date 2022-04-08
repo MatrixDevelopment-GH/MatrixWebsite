@@ -32,7 +32,7 @@ const Home: NextPage = () => {
             <PageSection id="header">
                 <div className="container max-w-lg px-4 py-32 mx-auto my-auto md:max-w-none text-center" data-aos="fade-up" data-aos-duration="1000">
                     <h1 className="dark:text-mtxWhite w-full text-5xl font-black leading-10 tracking-tight lg:tracking-tighter text-gray-900 sm:leading-none md:text-6xl lg:text-7xl flex flex-col gap-y-2 md:gap-y-0">
-                        <span className="inline md:block hover:brightness-50">Enter the reality of the <span style={{
+                        <span className="inline md:block">Enter the reality of the <span className="hover:brightness-50" style={{
                             backgroundImage: "linear-gradient(90deg, rgba(154,19,112,1) 0%, rgba(182,87,169,1) 43%, rgba(24,175,242,1) 100%)",
                             backgroundClip: "text",
                             color: "transparent",
@@ -89,9 +89,9 @@ const Home: NextPage = () => {
 
                 <div className="w-1/2 min-h-screen hidden lg:block" style={{
                     background: "url(/assets/img/EEkxT1z8FT3TkWgusOlMJFJU810UlX2c.gif)",
-                    backgroundPosition: "center",
                     backgroundRepeat: "no-repeat",
-                    backgroundSize: "cover"
+                    backgroundSize: "cover",
+                    backgroundPosition: "center" 
                 }}></div>
             </PageSection>
 
@@ -160,7 +160,7 @@ const Home: NextPage = () => {
                 </div>
 
                 <div className="flex flex-col gap-y-4 lg:w-2/5" data-aos="fade-left" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
-                    <h2 className="md:px-24 lg:px-0 text-6xl font-black leading-10 tracking-tighter leading-extratight text-gray-900 dark:text-mtxWhite">Keeping you up to date all in <span className="text-indigo-500">one</span> place.</h2>
+                    <h2 className="md:px-24 lg:px-0 text-6xl font-black tracking-tighter leading-tighter text-gray-900 dark:text-mtxWhite">Keeping you up to date all in <span className="text-indigo-500">one</span> place.</h2>
                     <p className="md:px-24 lg:px-0 dark:text-mtxWhite">Server members can often feel overwhelmed by servers with several announcement/update-purposed channels scattered all over the place. That&apos;s why we&apos;ve decided to create a dedicated channel category and in-website blog to neatly organize the important updates in once place.
                         <br />
                         <br />

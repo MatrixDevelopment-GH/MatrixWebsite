@@ -5,9 +5,6 @@
     align-items: center;
     column-gap: 0.5rem;
     top: 2.5rem;
-    font-weight: bolder;
-    font-size: 1.25rem;
-    line-height: 1.75rem; 
 }
 
 .menuToggle {
@@ -82,7 +79,6 @@
 }
 
 .menu ul li {
-    font-weight: bolder;
     padding: 10px 0;
     transition-delay: 2s;
 }

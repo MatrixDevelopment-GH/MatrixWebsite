@@ -1,9 +1,10 @@
 import { Dispatch, SetStateAction, useContext, useEffect, useState } from "react";
-import { Image, Link } from "../../lib/next/components";
+import { Icon, Image, Link } from "../../lib/next/components";
 import { Menu } from "./Menu";
 import type { NextComponent } from "../../types/main";
 import { ThemeContext } from "../contexts/ThemeContext";
 
+import { faCog, faSignOut, faUser } from "@fortawesome/free-solid-svg-icons";
 import { meta } from "../../lib/constants";
 import { useSession, signIn, signOut } from "next-auth/react";
 
@@ -41,13 +42,13 @@ export const Navigation: NextComponent = (): JSX.Element => {
 
             <ul className="list-none text-mtxGray dark:text-white hidden lg:inline" id="nav">
                 <Link href="/" passHref>
-                    <li className="inline-block mr-10 cursor-pointer hover:text-indigo-500">Home</li>
+                    <li className={`${typeof window !== "undefined" && window.location.pathname === "/" ? "text-indigo-500" : ""} inline-block mr-10 cursor-pointer hover:text-indigo-500`}>Home</li>
                 </Link>
                 <li className="inline-block mr-10 cursor-pointer">
                     <div className="group inline-block">
                         <button className="outline-none focus:outline-none flex items-center">
                             <Link href="/about">
-                                <span className="pr-1  hover:text-indigo-500">About Us</span>
+                                <span className={`${typeof window !== "undefined" && window.location.pathname === "/about" ? "text-indigo-500" : ""} pr-1 hover:text-indigo-500`}>About Us</span>
                             </Link>
                             <span>
                                 <svg className="dark:stroke-mtxWhite h-4 w-4 transform group-click:-rotate-180 transition duration-150 ease-in-out" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
@@ -55,9 +56,9 @@ export const Navigation: NextComponent = (): JSX.Element => {
                                 </svg>
                             </span>
                         </button>
-                        <ul className="bg-white border rounded-lg shadow-2xl transform scale-0 group-click:scale-100 absolute transition duration-150 ease-in-out origin-top min-w-32 mt-3">
+                        <ul className="bg-white border rounded-lg shadow-2xl transform scale-0 group-click:scale-100 absolute transition duration-150 ease-in-out origin-top min-w-32">
                             <Link href="/about#who-we-are">
-                                <li className="rounded-sm px-4 py-3 hover:bg-gray-100 dark:text-mtxGray">Who we are</li>
+                                <li className={`${typeof document !== "undefined" && (document.getElementById("who-we-are") as HTMLElement) && (document.getElementById("who-we-are") as HTMLElement).getBoundingClientRect().top < window.innerHeight && (document.getElementById("who-we-are") as HTMLElement).getBoundingClientRect().bottom >= 0 ? "text-indigo-500" : ""} rounded-sm px-4 py-3 hover:bg-gray-100 dark:text-mtxGray`}>Who we are</li>
                             </Link>
                             <Link href="/about#what-we-do">
                                 <li className="rounded-sm px-4 py-3 hover:bg-gray-100 dark:text-mtxGray">What we do</li>
@@ -79,7 +80,7 @@ export const Navigation: NextComponent = (): JSX.Element => {
                     <div className="group inline-block">
                         <button className="outline-none focus:outline-none flex items-center">
                             <Link href="/applications">
-                                <span className="pr-1  hover:text-indigo-500">Applications</span>
+                                <span className={`${typeof window !== "undefined" && window.location.pathname === "/applications" ? "text-indigo-500" : ""} pr-1 hover:text-indigo-500`}>Applications</span>
                             </Link>
                             <span>
                                 <svg className="dark:stroke-mtxWhite h-4 w-4 transform group-click:-rotate-180 transition duration-150 ease-in-out" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
@@ -87,34 +88,34 @@ export const Navigation: NextComponent = (): JSX.Element => {
                                 </svg>
                             </span>
                         </button>
-                        <ul className="bg-white border rounded-lg shadow-2xl transform scale-0 group-click:scale-100 absolute transition duration-150 ease-in-out origin-top min-w-32 mt-3">
+                        <ul className="bg-white border rounded-lg shadow-2xl transform scale-0 group-click:scale-100 absolute transition duration-150 ease-in-out origin-top min-w-32">
                             <Link href="/applications/management">
-                                <li className="rounded-sm px-4 py-3 hover:bg-gray-100 dark:text-mtxGray">Management</li>
+                                <li className={`${typeof window !== "undefined" && window.location.pathname === "/applications/management" ? "text-indigo-500" : ""} rounded-sm px-4 py-3 hover:bg-gray-100 dark:text-mtxGray`}>Management</li>
                             </Link>
                             <Link href="/applications/development">
-                                <li className="rounded-sm px-4 py-3 hover:bg-gray-100 dark:text-mtxGray">Development</li>
+                                <li className={`${typeof window !== "undefined" && window.location.pathname === "/applications/development" ? "text-indigo-500" : ""} rounded-sm px-4 py-3 hover:bg-gray-100 dark:text-mtxGray`}>Development</li>
                             </Link>
                             <Link href="/applications/moderation">
-                                <li className="rounded-sm px-4 py-3 hover:bg-gray-100 dark:text-mtxGray">Moderation</li>
+                                <li className={`${typeof window !== "undefined" && window.location.pathname === "/applications/moderation" ? "text-indigo-500" : ""} rounded-sm px-4 py-3 hover:bg-gray-100 dark:text-mtxGray`}>Moderation</li>
                             </Link>
                             <Link href="/applications/support">
-                                <li className="rounded-sm px-4 py-3 hover:bg-gray-100 dark:text-mtxGray">Support</li>
+                                <li className={`${typeof window !== "undefined" && window.location.pathname === "/applications/support" ? "text-indigo-500" : ""} rounded-sm px-4 py-3 hover:bg-gray-100 dark:text-mtxGray`}>Support</li>
                             </Link>
                             <Link href="/applications/marketing">
-                                <li className="rounded-sm px-4 py-3 hover:bg-gray-100 dark:text-mtxGray">Marketing</li>
+                                <li className={`${typeof window !== "undefined" && window.location.pathname === "/applications/marketing" ? "text-indigo-500" : ""} rounded-sm px-4 py-3 hover:bg-gray-100 dark:text-mtxGray`}>Marketing</li>
                             </Link>
                             <Link href="/applications/public">
-                                <li className="rounded-sm px-4 py-3 hover:bg-gray-100 dark:text-mtxGray">Public</li>
+                                <li className={`${typeof window !== "undefined" && window.location.pathname === "/applications/public" ? "text-indigo-500" : ""} rounded-sm px-4 py-3 hover:bg-gray-100 dark:text-mtxGray`}>Public</li>
                             </Link>
                         </ul>
                     </div>
 
                 </li>
                 <Link href="/" passHref>
-                    <li className="inline-block mr-10 cursor-pointer  hover:text-indigo-500">Affiliates</li>
+                    <li className={`${typeof window !== "undefined" && window.location.pathname === "/affiliates" ? "text-indigo-500" : ""} inline-block mr-10 cursor-pointer hover:text-indigo-500`}>Affiliates</li>
                 </Link>
                 <Link href="/" passHref>
-                    <li className="inline-block mr-10 cursor-pointer  hover:text-indigo-500">Resources</li>
+                    <li className={`${typeof window !== "undefined" && window.location.pathname === "/resources" ? "text-indigo-500" : ""} inline-block mr-10 cursor-pointer hover:text-indigo-500`}>Resources</li>
                 </Link>
             </ul>
 
@@ -127,19 +128,27 @@ export const Navigation: NextComponent = (): JSX.Element => {
                 {!session ? <button className="px-6 py-2 text-xs text-mtxWhite leading-6 text-center text-mtxGray transition bg-indigo-500 rounded-full shadow ripple hover:shadow-lg hover:bg-indigo-400 focus:outline-none" onClick={(): Promise<undefined> => signIn()}>
                     Login
                 </button> : <div className="flex flex-col">
-                    <div className="flex flex-row gap-x-2 items-center cursor-pointer dark:text-mtxWhite" onClick={(): void => {
-                        i = !i;
-            
-                        i ? (document.getElementById("menu-options") as HTMLElement).style.display = "block" : (document.getElementById("menu-options") as HTMLElement).style.display = "none";
-                    }}>
+                    <div className="flex flex-row gap-x-2 items-center cursor-pointer dark:text-mtxWhite" 
+                        onMouseEnter={(): string => (document.getElementById("menu-options") as HTMLElement).style.display = "block"}
+                        onMouseLeave={(): string => (document.getElementById("menu-options") as HTMLElement).style.display = "none"}
+                    >
                         <Image src={session.user?.image as string} alt="Profile picture" height={30} width={30} className="rounded-full" />
                         {`${session.user?.name}`}
                     </div>
 
                     <ul className="-mt-4 hidden absolute top-20 bg-white border rounded-lg shadow-2xl transition duration-500 ease-in-out" id="menu-options">
-                        <li className="cursor-pointer hover:bg-gray-100 px-6 py-3">Settings</li>
-                        <li className="cursor-pointer hover:bg-gray-100 px-6 py-3">Profile</li>
-                        <li className="cursor-pointer hover:bg-gray-100 px-6 py-3" onClick={(): Promise<undefined> => signOut()}>Logout</li>
+                        <li className="cursor-pointer hover:bg-gray-100 px-5 py-4 flex flex-row items-center gap-x-1.5">
+                            <Icon icon={faCog} className="h-4 text-gray-800" />
+                            Settings
+                        </li>
+                        <li className="cursor-pointer hover:bg-gray-100 px-5 py-4 flex flex-row items-center gap-x-1.5">
+                            <Icon icon={faUser} className="h-4 text-gray-800" />
+                            Profile
+                        </li>
+                        <li className="cursor-pointer hover:bg-gray-100 px-5 py-4 flex flex-row items-center gap-x-1.5" onClick={(): Promise<undefined> => signOut()}>
+                            <Icon icon={faSignOut} className="h-4 text-gray-800" />
+                            Logout
+                        </li>
                     </ul>
                 </div>}
             </div>

@@ -1,23 +1,23 @@
 import { Icon, Image, Link } from "../lib/next/components";
 import { PageContainer } from "../components/layout/PageContainer";
+import { PageSection } from "../components/layout/PageSection";
 import type { NextPage } from "next";
 
+import { about } from "../lib/data/meta.json";
 import { meta } from "../lib/constants";
-import illustrations from "../components/illustrations/exports";
-import metadata from "../lib/data/meta.json";
-import { faArrowRight, faClipboardCheck, faCode, faHammer, faQuestionCircle } from "@fortawesome/free-solid-svg-icons";
+import { faClipboardCheck, faCode, faHammer, faQuestionCircle } from "@fortawesome/free-solid-svg-icons";
 
 const About: NextPage = () => {
     return (
-        <PageContainer metadata={metadata["about"]} nav footer>
-            <div className="min-h-screen w-full font-segoe flex justify-center items-center" id="header">
+        <PageContainer metadata={about} nav footer>
+            <PageSection id="header">
                 <div className="flex flex-col lg:flex-row justify-center items-center gap-x-20 gap-y-10 pb-10 lg:pb-0 z-10" data-aos="fade-right" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
                     <div className="px-5 md:px-16 lg:px-20 text-mtxGray dark:text-white w-full pt-40 lg:pt-0">
-                        <h1 className="text-4xl md:text-5xl font-semibold pr-24 md:pr-0">The organization powering developers.</h1>
-                        <p className="pt-5 font-semibold pr-24 md:pr-0">{metadata["about"].description}</p>
+                        <h1 className="text-4xl md:text-5xl font-black tracking-tighter pr-24 md:pr-0">The organization powering developers.</h1>
+                        <p className="pt-5 pr-24 md:pr-0">{about.description}</p>
 
                         <div className="flex flex-col lg:flex-row gap-y-3 gap-x-5 text-mtxGray text-base pt-10 md:pt-5 w-max">
-                            <button className="inline-block tracking-wide px-6 py-2 text-xs leading-6 text-center text-mtxGray font-extrabold transition bg-white rounded-full shadow ripple hover:shadow-lg hover:bg-white-800 hover:text-mtxBlue focus:outline-none"
+                            <button className="tracking-normal inline-block tracking-wide px-6 py-2 text-xs leading-6 text-center text-mtxGray transition bg-white rounded-full shadow ripple hover:shadow-lg hover:bg-white-800 hover:text-mtxBlue focus:outline-none"
                                 onClick={(): void => window.scrollTo({ top: document.getElementById("who-we-are") ? (document.getElementById("who-we-are") as HTMLElement).offsetTop : 0, behavior: "smooth" })}
                             >
                                 Learn more
@@ -25,9 +25,7 @@ const About: NextPage = () => {
                         </div>
                     </div>
                 </div>
-
-                <illustrations.Header className="absolute left-0 top-0 flex justify-center items-center overflow-hidden w-full h-full z-9" />
-            </div>
+            </PageSection>
 
             <div className="min-h-screen w-full bg-mtxWhite dark:bg-mtxGray flex flex-row justify-center items-center content-center px-8 py-20 lg:py-10 md:px-10 gap-y-16 font-segoe gap-x-10" id="who-we-are">
                 <div className="hidden lg:block flex justify-center items-center ml-10" data-aos="fade-left" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
@@ -63,7 +61,7 @@ const About: NextPage = () => {
                 <div className="py-20 radius-for-skewed">
                     <div className="container mx-auto px-4" data-aos="fade-top" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
                         <div className="mb-16 md:mx-20 lg:mx-20 xl:mx-20 2xl:mx-20 text-center">
-                            <h2 className="dark:text-mtxWhite px-8 md:px-10 text-center text-5xl font-bold mt-5 md:mt-0 lg:mt-0 xl:mt-0 2xl:mt-0">What we do as an  <span className="text-mtxBlue dark:text-header">organization</span>.</h2>
+                            <h2 className="dark:text-mtxWhite px-8 md:px-10 text-center text-5xl font-black tracking-tighter mt-5 md:mt-0 lg:mt-0 xl:mt-0 2xl:mt-0">What we do as an  <span className="text-mtxBlue dark:text-header">organization</span>.</h2>
                         </div>
 
                         <div className="flex flex-col lg:flex-row mx-10 gap-x-5 gap-y-7 justify-center lg:justify-evenly">

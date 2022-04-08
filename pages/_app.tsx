@@ -44,6 +44,10 @@ function App({ Component, pageProps: { session, ...pageProps } }: AppProps) {
 
         crate();
 
+        NProgress.configure({
+            template: "<div class='bar' role='bar' style='height: 0.7rem; background: radial-gradient(circle, rgba(63,94,251,1) 0%, rgba(252,70,107,1) 100%);'></div>"
+        });
+
         const handleStart: (_url: string) => NProgress.NProgress = (_url: string): NProgress.NProgress => NProgress.start();
         const handleStop: () => NProgress.NProgress = (): NProgress.NProgress => NProgress.done();
 

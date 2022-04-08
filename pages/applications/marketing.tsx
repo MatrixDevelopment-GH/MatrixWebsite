@@ -1,24 +1,22 @@
-import { Link } from "../../lib/next/components";
+import { Form } from "../../components/layout/forms/Form";
 import type { NextPage } from "next";
 import { PageContainer } from "../../components/layout/PageContainer";
+import { Question } from "../../components/layout/forms/Question";
 
 import metadata from "../../lib/data/meta.json";
 
 const Marketing: NextPage = () => {
     return (
         <PageContainer metadata={metadata["marketing"]} nav footer>
-            <div className="flex items-center justify-center min-h-screen py-28 font-segoe">
-                <div className="w-full md:w-4/5 mx-42 px-12 pb-8 pt-16 bg-white rounded-3xl md:shadow-2xl">
-                    <div className="space-y-6">
-                        <form action="">
-                            <h2 className="text-2xl font-bold">Marketing applications are currently closed.</h2>
-                            <p className="my-4 font-semibold opacity-70 pb-10">
-                                Keep an eye out in the announcements channels on Discord or this page for when marketing agent applications open!
-                            </p>
-                        </form>
-                    </div>
-                </div>
-            </div>
+            <Form type="marketing agent" description={metadata["marketing"].description}>
+                <Question question="How reliable are you?*" required />
+                <Question question="How long have you been in the server?*" required />
+                <Question question="Do you have any experience as a marketing agent?*" required />
+                <Question question="Why do you want to become a marketing agent for Matrix?*" required />
+                <Question question="What methods would you use to get members to join our group/use our products?*" required />
+                <Question question="What would you do to spread our name across the platform?" required />
+
+            </Form>
         </PageContainer>
     );
 };

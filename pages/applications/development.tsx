@@ -1,85 +1,34 @@
-import { Link } from "../../lib/next/components";
+import { Dropdown } from "../../components/layout/forms/Dropdown";
+import { Form } from "../../components/layout/forms/Form";
 import type { NextPage } from "next";
 import { PageContainer } from "../../components/layout/PageContainer";
+import { Question } from "../../components/layout/forms/Question";
 
 import metadata from "../../lib/data/meta.json";
 
 const Development: NextPage = () => {
     return (
         <PageContainer metadata={metadata["development"]} nav footer>
-            <div className="flex items-center justify-center min-h-screen py-28 font-segoe">
-                <div className="w-full md:w-4/5 mx-42 px-12 pb-8 pt-16 bg-white rounded-3xl md:shadow-2xl">
-                    <div className="space-y-6">
-                        <form action="">
-                            <h2 className="text-2xl font-bold ">Submit your developer application</h2>
-                            <p className="my-4 font-semibold opacity-70 pb-10">
-                                {metadata["development"].description}
-                            </p>
-                            <label className="text-base font-bold opacity-70">Email*</label>
-                            <input
-                                type="email"
-                                className="p-3 mt-2 mb-4 w-full bg-slate-200 rounded border-2 border-slate-200 focus:border-slate-600 focus:outline-none"
-                                placeholder="E.g. admin@matrixdev.xyz"
-                                required
-                            />
-                            <label className="text-base font-bold opacity-70">Discord Username/Tag*</label>
-                            <input
-                                type="text"
-                                className="p-3 mt-2 mb-4 w-full bg-slate-200 rounded border-2 border-slate-200 focus:border-slate-600 focus:outline-none"
-                                placeholder="E.g. Trxppy#5537"
-                                required
-                                pattern="^.{3,32}#[0-9]{4}$"
-                            />
-                            <label className="text-base font-bold opacity-70">Discord User ID*</label>
-                            <input
-                                type="text"
-                                className="p-3 mt-2 mb-4 w-full bg-slate-200 rounded border-2 border-slate-200 focus:border-slate-600 focus:outline-none"
-                                placeholder="E.g. 599324888716804108"
-                                required
-                                minLength={18}
-                                maxLength={18}
-                            />
-                            <label className="text-base font-bold opacity-70">
-                                Language
-                            </label>
-                            <select className="w-full p-3 mt-2 mb-4 w-full bg-slate-200 rounded border-2 border-slate-200 focus:border-slate-600 focus:outline-none font-semibold text-sm opacity-70" required>
-                                <option value="">None</option>
-                                <option value="">JavaScript (Node.js)</option>
-                                <option value="">TypeScript (Node.js)</option>
-                                <option value="">Python</option>
-                                <option value="">HTML/CSS</option>
-                            </select>
-                            <label className="text-base font-bold opacity-70">
-                                Development Type (Next.js used for main website)
-                            </label>
-                            <select className="w-full p-3 mt-2 mb-4 w-full bg-slate-200 rounded border-2 border-slate-200 focus:border-slate-600 focus:outline-none font-semibold text-sm opacity-70" required>
-                                <option value="">None</option>
-                                <option value="">Discord Bot Development</option>
-                                <option value="">Front-end Website Development</option>
-                                <option value="">Back-end Website Development</option>
-                                <option value="">Full-stack Website Development</option>
-                                <option value="">Game Development</option>
-                                <option value="">Other</option>
-                            </select>
-                            <label className="text-base font-bold opacity-70">On a scale of 1-10, how active are you?*</label>
-                            <input type="range" min="0" max="10" name="active" required={true} className="w-full px-0 py-2 mt-2 mr-4 text-base transition duration-500 ease-in-out transform bg-gray-100 focus:none" />
-                            <label className="text-base font-bold opacity-70">
-                                Any other questions?
-                            </label>
-                            <textarea className="w-full p-3 mt-2 mb-4 w-full bg-slate-200 rounded border-2 border-slate-200 focus:border-slate-600 focus:outline-none font-semibold text-sm opacity-70" />
-                            <div className="my-2 font-medium opacity-70 flex flex-row gap-x-3 items-center justify-start">
-                                <input type="checkbox" required />
-                                Do you agree to our <Link href="/legal/terms" passHref><a className="underline p-0 m-0 -ml-1.5 -mr-2.5">terms</a></Link>?*
-                            </div>
-                            <input
-                                type="submit"
-                                className="py-3 px-6 my-2 bg-emerald-500 text-white font-medium rounded bg-indigo-500 cursor-pointer ease-in-out duration-300 hover:brightness-75   "
-                                defaultValue="Send"
-                            />
-                        </form>
-                    </div>
-                </div>
-            </div>
+            <Form type="developer" description={metadata["development"].description}>
+                <Question question="How reliable are you?*" required />
+                <Question question="How long have you been in the server?*" required />
+                <Question question="Why do you want to become a developer for Matrix?*" required />
+                <Question question="How many months/years of experience do you have as a developer?*" required />
+                <Question question="What languages, tools, and/or frameworks do you know and/or work with? Which one do you prefer using?" required />
+
+                <Dropdown question="Preferred development type (Next.js used for main website)*" options={[
+                    "Discord Bot Development",
+                    "ront-end Website Development",
+                    "Back-end Website Development",
+                    "Full-stack Website Development",
+                    "Game Development",
+                    "Other"
+                ]} required />
+
+                <Question question="How capable are you when it comes to maintaining a project?*" required />
+                <Question question="Do you have any previous work that you can show us?*" required />
+                <Question question="Do you have github? If you don't then find out what it is and get a Github account.*" required />
+            </Form>
         </PageContainer>
     );
 };

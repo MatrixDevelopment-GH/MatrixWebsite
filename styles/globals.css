@@ -1,7 +1,9 @@
+/* Tailwind */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* Generic Styling */
 html,
 body {
     padding: 0;
@@ -15,27 +17,20 @@ body {
     background: #1a1a1a;
 }
 
+* {
+    box-sizing: border-box;
+}
+
 a {
     color: inherit;
     text-decoration: none;
-}
-
-* {
-    box-sizing: border-box;
 }
 
 ::-webkit-scrollbar {
     display: none;
 }
 
-.edwfrgtyumj {
-    color: radial-gradient(
-        circle,
-        rgba(63, 94, 251, 1) 0%,
-        rgba(252, 70, 107, 1) 100%
-    );
-}
-
+/* Navigation */
 #nav li > #nav {
     transform: translatex(100%) scale(0);
 }

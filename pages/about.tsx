@@ -30,7 +30,7 @@ const About: NextPage = () => {
 
             <PageSection id="who-we-are">
                 <div className="flex flex-col md:flex-row justify-start py-20 lg:py-10 px-20 gap-y-5" data-aos="fade-left" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
-                    <h2 className="text-mtxGray dark:text-white text-5xl font-black tracking-tighter md:w-1/2">Matrix Development - who we are as an <span className="text-indigo-500">organization</span></h2>
+                    <h2 className="text-mtxGray dark:text-white text-5xl font-black tracking-tighter md:w-1/2">Matrix Development - who we are as an <span className="text-indigo-500">organization</span>.</h2>
                     <div className="flex flex-col flex-wrap gap-y-10 md:w-1/2">
                         <p className="dark:text-white">
                             Matrix Development is a development group. We&apos;re a group that develops things. These things can range from Discord bots to video games on different platforms. We&apos;re a development group striving to become one of the best development groups to ever exist. We are currently developing products on several platforms.
@@ -43,11 +43,11 @@ const About: NextPage = () => {
                 </div>
             </PageSection>
 
-            <div className="min-h-screen w-full bg-mtxWhite dark:bg-mtxGray flex flex-col justify-center items-center font-segoe" id="what-we-do">
+            <div className="min-h-screen w-full bg-mtxWhite dark:bg-mtxGray flex flex-col justify-center items-center" id="what-we-do">
                 <div className="py-20 radius-for-skewed">
                     <div className="container mx-auto px-4" data-aos="fade-top" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
                         <div className="mb-16 md:mx-20 lg:mx-20 xl:mx-20 2xl:mx-20 text-center">
-                            <h2 className="dark:text-mtxWhite px-8 md:px-10 text-center text-5xl font-black tracking-tighter mt-5 md:mt-0 lg:mt-0 xl:mt-0 2xl:mt-0">What we do as an  <span className="text-mtxBlue dark:text-header">organization</span>.</h2>
+                            <h2 className="dark:text-mtxWhite px-8 md:px-10 text-center text-5xl font-black tracking-tighter mt-5 md:mt-0 lg:mt-0 xl:mt-0 2xl:mt-0">What we do as an <span className="text-indigo-500">organization</span></h2>
                         </div>
 
                         <div className="flex flex-col lg:flex-row mx-10 gap-x-5 gap-y-7 justify-center lg:justify-evenly">
@@ -57,8 +57,8 @@ const About: NextPage = () => {
                                         <Icon icon={faCode} />
                                     </svg>
                                 </span>
-                                <h4 className="mb-4 text-2xl font-bold font-heading">Development</h4>
-                                <p className="text-gray-500 font-semibold">Join our diverse team of experienced bot, app, website and game developers from across the world and learn new skills and languages along the way.</p>
+                                <h4 className="mb-4 text-2xl font-black tracking-tighter">Development</h4>
+                                <p className="text-gray-500">Join our diverse team of experienced bot, app, website and game developers from across the world and learn new skills and languages along the way.</p>
                             </div>
 
                             <div className="bg-mtxWhite mb-12 lg:mb-0 w-full md:w-1/2 lg:w-1/4 px-6 py-8 transition duration-500 ease-in-out transform hover:-translate-y-3 shadow-2xl rounded-xl">

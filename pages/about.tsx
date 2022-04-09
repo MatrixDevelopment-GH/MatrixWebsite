@@ -1,11 +1,9 @@
-import { Icon } from "../lib/next/components";
 import { PageContainer } from "../components/layout/PageContainer";
 import { PageBreak } from "../components/layout/PageBreak";
 import { PageSection } from "../components/layout/PageSection";
 import type { NextPage } from "next";
 
 import metadata from "../lib/data/meta.json";
-import { faClipboardCheck, faCode, faHammer, faQuestionCircle } from "@fortawesome/free-solid-svg-icons";
 
 const About: NextPage = () => {
     return (
@@ -28,9 +26,9 @@ const About: NextPage = () => {
                 </div>
             </PageSection>
 
-            <PageSection id="who-we-are">
-                <div className="flex flex-col md:flex-row justify-start py-20 lg:py-10 px-20 gap-y-5" data-aos="fade-left" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
-                    <h2 className="text-mtxGray dark:text-white text-5xl font-black tracking-tighter md:w-1/2">Matrix Development - who we are as an <span className="text-indigo-500">organization</span>.</h2>
+            <PageSection className="px-10 bg-gray-100 dark:bg-mtxGray" id="who-we-are">
+                <div className="flex flex-col md:flex-row justify-start px-20 gap-y-5" data-aos="fade-left" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
+                    <h2 className="text-mtxGray dark:text-white text-5xl font-black tracking-tighter md:w-1/2">Matrix Development - as a community and <span className="text-indigo-500">organization</span></h2>
                     <div className="flex flex-col flex-wrap gap-y-10 md:w-1/2">
                         <p className="dark:text-white">
                             Matrix Development is a development group. We&apos;re a group that develops things. These things can range from Discord bots to video games on different platforms. We&apos;re a development group striving to become one of the best development groups to ever exist. We are currently developing products on several platforms.
@@ -42,57 +40,21 @@ const About: NextPage = () => {
                     </div>
                 </div>
             </PageSection>
+            
+            <PageSection className="px-10" id="what-we-do">
+                <div className="flex flex-col md:flex-row justify-start px-20 gap-y-5" data-aos="fade-left" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
+                    <h2 className="text-mtxGray dark:text-white text-5xl font-black tracking-tighter md:w-1/2">What we do as a community and <span className="text-indigo-500">organization</span></h2>
+                    <div className="flex flex-col flex-wrap gap-y-10 md:w-1/2">
+                        <p className="dark:text-white">
+                        As a development group, we&apos;re only developing a couple Discord bots and a utility API for other Discord-based-developers to use. We plan on doing something with RPCs after our API is setup. We may expand to a completely different platform or develop something else developers can use in their programming journey. However, we&apos;re not only a development group.
+                        </p>
 
-            <div className="min-h-screen w-full bg-mtxWhite dark:bg-mtxGray flex flex-col justify-center items-center" id="what-we-do">
-                <div className="py-20 radius-for-skewed">
-                    <div className="container mx-auto px-4" data-aos="fade-top" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
-                        <div className="mb-16 md:mx-20 lg:mx-20 xl:mx-20 2xl:mx-20 text-center">
-                            <h2 className="dark:text-mtxWhite px-8 md:px-10 text-center text-5xl font-black tracking-tighter mt-5 md:mt-0 lg:mt-0 xl:mt-0 2xl:mt-0">What we do as an <span className="text-indigo-500">organization</span></h2>
-                        </div>
-
-                        <div className="flex flex-col lg:flex-row mx-10 gap-x-5 gap-y-7 justify-center lg:justify-evenly">
-                            <div className="bg-mtxWhite mb-12 lg:mb-0 w-full md:w-1/2 lg:w-1/4 px-6 py-8 transition duration-500 ease-in-out transform hover:-translate-y-3 shadow-2xl rounded-xl">
-                                <span className="mb-4 md:mb-6 inline-block bg-blue-100 p-3 text-blue-600 rounded">
-                                    <svg className="w-8 h-8" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
-                                        <Icon icon={faCode} />
-                                    </svg>
-                                </span>
-                                <h4 className="mb-4 text-2xl font-black tracking-tighter">Development</h4>
-                                <p className="text-gray-500">Join our diverse team of experienced bot, app, website and game developers from across the world and learn new skills and languages along the way.</p>
-                            </div>
-
-                            <div className="bg-mtxWhite mb-12 lg:mb-0 w-full md:w-1/2 lg:w-1/4 px-6 py-8 transition duration-500 ease-in-out transform hover:-translate-y-3 shadow-2xl rounded-xl">
-                                <span className="mb-4 md:mb-6 inline-block bg-blue-100 p-3 text-blue-600 rounded">
-                                    <svg className="w-8 h-8" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
-                                        <Icon icon={faClipboardCheck} />
-                                    </svg>
-                                </span>
-                                <h4 className="mb-4 text-2xl font-bold font-heading">Supervision</h4>
-                                <p className="text-gray-500 font-semibold">Join our experienced and global management team and become a manager for the group. We&apos;ll definitely make it worth the time and effort you put in.</p>
-                            </div>
-
-                            <div className="bg-mtxWhite mb-12 lg:mb-0 w-full md:w-1/2 lg:w-1/4 px-6 py-8 transition duration-500 ease-in-out transform hover:-translate-y-3 shadow-2xl rounded-xl">
-                                <span className="mb-4 md:mb-6 inline-block bg-blue-100 p-3 text-blue-600 rounded">
-                                    <svg className="w-8 h-8" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <Icon icon={faQuestionCircle} />
-                                    </svg>
-                                </span>
-                                <h4 className="mb-4 text-2xl font-bold font-heading">Support</h4>
-                                <p className="text-gray-500 font-semibold">Join our esteemed and kind support team, full of experienced individuals with training in helping people with any background.</p>
-                            </div>
-                            <div className="bg-mtxWhite mb-12 lg:mb-0 w-full md:w-1/2 lg:w-1/4 px-6 py-8 transition duration-500 ease-in-out transform hover:-translate-y-3 shadow-2xl rounded-xl">
-                                <span className="mb-4 md:mb-6 inline-block bg-blue-100 p-3 text-blue-600 rounded">
-                                    <svg className="w-8 h-8" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
-                                        <Icon icon={faHammer} />
-                                    </svg>
-                                </span>
-                                <h4 className="mb-4 text-2xl font-bold font-heading">Moderation</h4>
-                                <p className="text-gray-500 font-semibold">Rules are rules, and people need to follow them. If you&apos;re interested in enforcing our rules, then check out our moderation department.</p>
-                            </div>
-                        </div>
+                        <p className="dark:text-white">
+                        We&apos;re also a community and as a community, we do events, we do giveaways, and we have a bunch of perks and rewards for those that participate and are active members within our discord community. We also have a bunch of features for people within our community to use.
+                        </p>
                     </div>
                 </div>
-            </div>
+            </PageSection>
         </PageContainer>
     );
 };

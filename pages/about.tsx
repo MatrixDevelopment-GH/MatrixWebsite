@@ -9,14 +9,14 @@ const About: NextPage = () => {
     return (
         <PageContainer metadata={metadata["about"]} nav footer>
             <PageBreak height="10" />
-            <PageSection id="header">
-                <div className="flex flex-col lg:flex-row justify-start items-center gap-x-20 gap-y-16 pb-10 lg:pb-0 z-10 dark:text-mtxWhite" data-aos="fade-right" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
-                    <div className="w-1/2">
-                        <h1 className="text-4xl md:text-5xl lg:text-6xl font-black tracking-tight pr-24 md:pr-0">The organization powering developers.</h1>
-                        <p className="pt-5 pr-24 md:pr-0">{metadata["about"].description}</p>
+            <PageSection className="py-20 md:py-0 px-20" id="header">
+                <div className="flex flex-row flex-wrap" data-aos="fade-right" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
+                    <div className="lg:w-1/2">
+                        <h1 className="text-5xl md:text-6xl lg:text-7xl font-black leading-10 tracking-tight lg:tracking-tighter">The organization powering developers.</h1>
+                        <p className="pt-5">{metadata["about"].description}</p>
 
                         <div className="flex flex-col lg:flex-row gap-y-3 gap-x-5 text-mtxGray text-base pt-10 md:pt-5 w-max">
-                            <button className="tracking-tight inline-block tracking-wide px-6 py-2 text-xs leading-6 text-center text-mtxGray transition bg-white rounded-full shadow ripple hover:shadow-lg hover:bg-white-800 hover:text-mtxBlue focus:outline-none"
+                            <button className="inline-block px-6 py-2 text-xs leading-6 text-center text-mtxGray transition bg-white rounded-full shadow ripple hover:shadow-lg hover:bg-white-800 hover:text-mtxBlue focus:outline-none"
                                 onClick={(): void => window.scrollTo({ top: document.getElementById("who-we-are") ? (document.getElementById("who-we-are") as HTMLElement).offsetTop : 0, behavior: "smooth" })}
                             >
                                 Learn more
@@ -26,8 +26,8 @@ const About: NextPage = () => {
                 </div>
             </PageSection>
 
-            <PageSection className="px-10 bg-gray-100 dark:bg-mtxGray" id="who-we-are">
-                <div className="flex flex-col md:flex-row justify-start px-20 gap-y-5" data-aos="fade-left" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
+            <PageSection className=" py-20 md:py-0 px-20 bg-gray-100 dark:bg-mtxGray" id="who-we-are">
+                <div className="flex flex-col md:flex-row justify-start xl:gap-x-10 gap-y-5" data-aos="fade-left" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
                     <h2 className="text-mtxGray dark:text-white text-5xl font-black tracking-tighter md:w-1/2">Matrix Development - as a community and <span className="text-indigo-500">organization</span></h2>
                     <div className="flex flex-col flex-wrap gap-y-10 md:w-1/2">
                         <p className="dark:text-white">
@@ -41,8 +41,8 @@ const About: NextPage = () => {
                 </div>
             </PageSection>
             
-            <PageSection className="px-10" id="what-we-do">
-                <div className="flex flex-col md:flex-row justify-start px-20 gap-y-5" data-aos="fade-left" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
+            <PageSection className="py-20 md:py-0 px-20" id="what-we-do">
+                <div className="flex flex-col md:flex-row justify-start xl:gap-x-10 gap-y-5" data-aos="fade-left" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
                     <h2 className="text-mtxGray dark:text-white text-5xl font-black tracking-tighter md:w-1/2">What we do as a community and <span className="text-indigo-500">organization</span></h2>
                     <div className="flex flex-col flex-wrap gap-y-10 md:w-1/2">
                         <p className="dark:text-white">

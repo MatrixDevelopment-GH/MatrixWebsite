@@ -4,7 +4,7 @@ import NextAuth from "next-auth";
 export default NextAuth({
     secret: process.env.NEXTAUTH_SECRET,
     pages: {
-        signIn: "/oauth/signin"
+        signIn: "/"
     },
     providers: [
         DiscordProvider({

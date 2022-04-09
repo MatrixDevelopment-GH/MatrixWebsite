@@ -7,7 +7,7 @@ export const ThemeButton: NextComponent = (): JSX.Element => {
         const themeToggleDarkIcon: HTMLElement | null = document.getElementById("theme-toggle-dark-icon");
         const themeToggleLightIcon: HTMLElement | null = document.getElementById("theme-toggle-light-icon");
 
-        if (localStorage.getItem("color-theme") === "dark" || (!("color-theme" in localStorage) && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+        if (localStorage.getItem("color-theme") === "dark" || (!("color-theme" in localStorage) && window.matchMedia("(prefers-color-scheme: light)").matches)) {
             themeToggleLightIcon?.classList.remove("hidden");
         } else {
             themeToggleDarkIcon?.classList.remove("hidden");

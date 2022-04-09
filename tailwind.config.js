@@ -269,6 +269,9 @@ module.exports = {
             ],
             segoe: [
                 "Segoe UI Bold" 
+            ],
+            myriad: [
+                "Myriad Pro Regular"
             ]
         },
         fontSize: {

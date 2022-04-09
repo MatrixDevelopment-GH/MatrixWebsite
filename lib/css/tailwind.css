@@ -11,6 +11,14 @@
         url("../../public/assets/fonts/SegoeUI.woff") format("woff");
 }
 
+@font-face {
+    font-family: "Myriad Pro Regular";
+    font-style: normal;
+    font-weight: normal;
+    src: url("../..//public/assets/fonts/MyraidProRegular.woff") format("woff");
+}
+
+
 .scale-0 {
     transform: scale(0);
 }   
@@ -29,4 +37,8 @@
 
 .font-acquire {
     font-family: "Acquire", sans-serif;
+}
+
+.font-myriad {
+    font-family: "Myriad Pro Regular";
 }

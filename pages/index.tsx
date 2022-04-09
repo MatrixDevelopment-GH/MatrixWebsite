@@ -1,12 +1,17 @@
+import { AnimatedContainer } from "../components/layout/AnimatedContainer";
 import { CallToAction } from "../components/layout/CallToAction";
 import { Discord } from "../components/icons/Discord";
 import { Dispatch, SetStateAction, useEffect, useState } from "react";
-import { Icon, Link } from "../lib/next/components";
+import { Icon, Image, Link } from "../lib/next/components";
+import { IllustrationContainer } from "../components/layout/IllustrationContainer";
 import type { NextPage } from "next";
 import { PageBreak } from "../components/layout/PageBreak";
 import { PageContainer } from "../components/layout/PageContainer";
 import { PageSection } from "../components/layout/PageSection";
 import type { Response as APIResponse } from "../types/api";
+import { TextContainer } from "../components/layout/TextContainer";
+import { TextContent } from "../components/layout/TextContent";
+import { TextHeader } from "../components/layout/TextHeader";
 
 import { faRocket, faSmile, faStarHalfStroke, faUserFriends, faWrench } from "@fortawesome/free-solid-svg-icons";
 
@@ -67,7 +72,7 @@ const Home: NextPage = () => {
                 </div>
             </PageSection>
 
-            <PageSection id="introduction" className="bg-gray-100 dark:bg-mtxGray">
+            <PageSection className="bg-gray-100 dark:bg-mtxGray" id="introduction">
                 <div className="w-full lg:w-1/2 h-full flex flex-col justify-center justify-items-center gap-y-8 px-10 md:px-20" data-aos="fade-right" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
                     <span className="bg-gray-300 text-gray-700 font-bold rounded-full px-2 py-1 uppercase w-max text-xs hover:text-mtxBlue">Welcome to Matrix Development</span>
                     <h1 className="text-6xl md:text-7xl font-black leading-10 tracking-tight leading-tightest lg:tracking-tighter text-gray-900 dark:text-mtxWhite">
@@ -91,18 +96,18 @@ const Home: NextPage = () => {
                     background: "url(/assets/img/EEkxT1z8FT3TkWgusOlMJFJU810UlX2c.gif)",
                     backgroundRepeat: "no-repeat",
                     backgroundSize: "cover",
-                    backgroundPosition: "center" 
+                    backgroundPosition: "center"
                 }}></div>
             </PageSection>
 
             <PageSection id="hangout" padding>
-                <div className="w-1/2 flex flex-row justify-center content-center items-center" data-aos="fade-left" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
-                    <illustrations.Hangout className="hidden md:block bg-transparent w-full h-full" />
-                </div>
+                <IllustrationContainer position="left" animated="left">
+                    <illustrations.Hangout className="hidden md:block h-full w-full" />
+                </IllustrationContainer>
 
-                <div className="flex flex-col gap-y-4 lg:w-2/5" data-aos="fade-left" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
-                    <h2 className="md:px-24 lg:px-0 text-6xl font-black leading-10 tracking-tight leading-tightest lg:tracking-tighter text-gray-900 dark:text-mtxWhite">Your <span className="text-indigo-500">ultimate</span> Discord chillzone.</h2>
-                    <p className="md:px-24 lg:px-0 dark:text-white">We believe that inclusion of all people is a must. That&apos;s why Matrix Development has decided to become not just an organization specific to developers, but to any ordinary Discord user. We&apos;ve created a welcoming, interactive and engaging community environment with giveaways, events, self roles and much more. So what are you waiting for? Come on in!
+                <TextContainer position="right" animated="left">
+                    <TextHeader>Your <span className="text-indigo-500">ultimate</span> Discord chillzone.</TextHeader>
+                    <TextContent>We believe that inclusion of all people is a must. That&apos;s why Matrix Development has decided to become not just an organization specific to developers, but to any ordinary Discord user. We&apos;ve created a welcoming, interactive and engaging community environment with giveaways, events, self roles and much more. So what are you waiting for? Come on in!
                         <br />
                         <br />
                         <Link href="/invite/discord" passHref={true}>
@@ -121,14 +126,14 @@ const Home: NextPage = () => {
                                 }}></div>Join the community
                             </span>
                         </Link>
-                    </p>
-                </div>
+                    </TextContent>
+                </TextContainer>
             </PageSection>
 
-            <PageSection className="gap-x-10 bg-gray-100 dark:bg-mtxGray" id="developers" padding>
-                <div className="flex flex-col gap-y-4 lg:w-2/5 justify-center items-center content-center" data-aos="fade-right" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
-                    <h2 className="md:px-24 lg:px-0 text-6xl font-black leading-10 tracking-tighter leading-extratight text-gray-900 dark:text-mtxWhite">Providing the <span className="text-indigo-500">support</span> developers need.</h2>
-                    <p className="md:px-24 lg:px-0 dark:text-white">Are you a developer needing help with those ambitious projects, school assignments or simply want to learn more? We&apos;ve got you covered with dedicated programming support channel consisting of several text channels covering an extensive variation of programming/scripting languages.
+            <PageSection className="bg-gray-100 dark:bg-mtxGray" id="developers" padding>
+                <TextContainer position="left" animated="right">
+                    <TextHeader>Providing the <span className="text-indigo-500">support</span> developers need.</TextHeader>
+                    <TextContent>Are you a developer needing help with those ambitious projects, school assignments or simply want to learn more? We&apos;ve got you covered with dedicated programming support channel consisting of several text channels covering an extensive variation of programming/scripting languages.
                         <br />
                         <br />
                         <Link href="/invite/discord" passHref={true}>
@@ -146,22 +151,23 @@ const Home: NextPage = () => {
                                     transition: "width 1s"
                                 }}></div>Get started
                             </span>
-                        </Link></p>
-                </div>
+                        </Link>
+                    </TextContent>
+                </TextContainer>
 
-                <div className="w-full lg:w-1/2" data-aos="fade-right" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
-                    <illustrations.Programming className="hidden md:block transition duration-1000 ease-in-out transform hover:scale-105 w-full h-full" />
-                </div>
+                <IllustrationContainer position="right" animated="right">
+                    <illustrations.Programming className="hidden md:block w-full h-full" />
+                </IllustrationContainer>
             </PageSection>
 
-            <PageSection className="gap-x-10" id="updates" padding>
-                <div className="w-1/2 flex flex-row justify-center content-center items-center" data-aos="fade-left" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
-                    <illustrations.Announcements className="hidden md:block bg-transparent w-full h-full transition duration-1000 ease-in-out transform hover:scale-105 " />
-                </div>
+            <PageSection id="updates" padding>
+                <IllustrationContainer position="left" animated="left">
+                    <illustrations.Announcements className="w-full h-full hidden md:block" />
+                </IllustrationContainer>
 
-                <div className="flex flex-col gap-y-4 lg:w-2/5" data-aos="fade-left" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
-                    <h2 className="md:px-24 lg:px-0 text-6xl font-black tracking-tighter leading-tighter text-gray-900 dark:text-mtxWhite">Keeping you up to date all in <span className="text-indigo-500">one</span> place.</h2>
-                    <p className="md:px-24 lg:px-0 dark:text-mtxWhite">Server members can often feel overwhelmed by servers with several announcement/update-purposed channels scattered all over the place. That&apos;s why we&apos;ve decided to create a dedicated channel category and in-website blog to neatly organize the important updates in once place.
+                <TextContainer position="right" animated="left">
+                    <TextHeader>Keeping you up to date all in <span className="text-indigo-500">one</span> place.</TextHeader>
+                    <TextContent>Server members can often feel overwhelmed by servers with several announcement/update-purposed channels scattered all over the place. That&apos;s why we&apos;ve decided to create a dedicated channel category and in-website blog to neatly organize the important updates in once place.
                         <br />
                         <br />
                         <Link href="/invite/discord" passHref={true}>
@@ -180,77 +186,79 @@ const Home: NextPage = () => {
                                 }}></div>View the latest updates
                             </span>
                         </Link>
-                    </p>
-                </div>
+                    </TextContent>
+                </TextContainer>
             </PageSection>
 
             <PageSection className="flex flex-col bg-gray-100 dark:bg-mtxGray" id="features" padding>
-                <div className="flex flex-col justify-start gap-y-5 w-full px-0 lg:px-20 pt-20" data-aos="fade-right" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
-                    <h2 className="lg:px-0 text-6xl font-black leading-10 tracking-tighter leading-extratight text-gray-900 dark:text-mtxWhite">Features</h2>
-                    <p className="dark:text-mtxWhite">Enjoy the following perks of being part of our awesome Discord community, and much more!</p>
-                </div>
+                <AnimatedContainer className="flex flex-col gap-y-20" fadeDirection="right">
+                    <div className="flex flex-col justify-start gap-y-5 w-full px-0 lg:px-20 pt-20">
+                        <h2 className="lg:px-0 text-6xl font-black leading-10 tracking-tighter leading-extratight text-gray-900 dark:text-mtxWhite">Features</h2>
+                        <p className="dark:text-mtxWhite">Enjoy the following perks of being part of our awesome Discord community, and much more!</p>
+                    </div>
 
-                <div className="flex flex-row flex-wrap justify-start gap-y-20 w-full px-0 lg:px-20 pb-20" data-aos="fade-right" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
-                    <div className="flex flex-col gap-y-1 w-full md:w-1/2 lg:w-1/3 hover:-translate-y-2 transition duration-1000 ease-in-out pr-12">
-                        <span className="mb-4 inline-block p-2 rounded-lg bg-orange-100 w-10 h-10 flex justify-center items-center">
-                             <svg className="w-max h-max text-orange-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <Icon icon={faUserFriends} />
-                            </svg>
-                        </span>
-                        <h1 className="font-black tracking-tighter text-xl text-gray-800 dark:text-mtxWhite">{data ? data["approximate_member_count"] : 2000} Members</h1>
-                        <p className="text-gray-500 dark:text-mtxWhite">A welcoming, interactive and engaging community environment with giveaways, events, self roles and much more.</p>
+                    <div className="flex flex-row flex-wrap justify-start gap-y-20 w-full px-0 lg:px-20 pb-20">
+                        <div className="flex flex-col gap-y-1 w-full md:w-1/2 lg:w-1/3 hover:-translate-y-2 transition duration-1000 ease-in-out pr-12">
+                            <span className="mb-4 inline-block p-2 rounded-lg bg-orange-100 w-10 h-10 flex justify-center items-center">
+                                <svg className="w-max h-max text-orange-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <Icon icon={faUserFriends} />
+                                </svg>
+                            </span>
+                            <h1 className="font-black tracking-tighter text-xl text-gray-800 dark:text-mtxWhite">{data ? data["approximate_member_count"] : 2000} Members</h1>
+                            <p className="text-gray-500 dark:text-mtxWhite">A welcoming, interactive and engaging community environment with giveaways, events, self roles and much more.</p>
+                        </div>
+                        <div className="flex flex-col gap-y-1 w-full md:w-1/2 lg:w-1/3 hover:-translate-y-2 transition duration-1000 ease-in-out pr-12">
+                            <span className="mb-4 inline-block p-2 rounded-lg bg-green-100 w-10 h-10 flex justify-center items-center">
+                                <svg className="w-max h-max text-green-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <Icon icon={faSmile} />
+                                </svg>
+                            </span>
+                            <h1 className="font-black tracking-tighter text-xl text-gray-800 dark:text-mtxWhite">{data ? data["emojis"].length : 141} Emojis</h1>
+                            <p className=" text-gray-500 dark:text-mtxWhite">Stand out among the crowd with the wide variety of awesome, shiny emojis for you to use to express yourself!</p>
+                        </div>
+                        <div className="flex flex-col gap-y-1 w-full md:w-1/2 lg:w-1/3 hover:-translate-y-2 transition duration-1000 ease-in-out pr-12">
+                            <span className="mb-4 inline-block p-2 rounded-lg bg-blue-100 w-10 h-10 flex justify-center items-center">
+                                <svg className="w-max h-max text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <Icon icon={faStarHalfStroke} />
+                                </svg>
+                            </span>
+                            <h1 className="font-black tracking-tighter text-xl text-gray-800 dark:text-mtxWhite">{data ? data.roles.length : 87} Roles</h1>
+                            <p className="text-gray-500 dark:text-mtxWhite">Assign yourself some shiny new roles to let us know who you are, or simply assign yourself notification roles to be notified when important updates are announced.</p>
+                        </div>
+                        <div className="flex flex-col gap-y-1 w-full md:w-1/2 lg:w-1/3 hover:-translate-y-2 transition duration-1000 ease-in-out pr-12">
+                            <span className="mb-4 inline-block p-2 rounded-lg bg-purple-100 w-10 h-10 flex justify-center items-center">
+                                <svg className="w-10 h-10 text-purple-600" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                                    <path d="M3 1a1 1 0 000 2h1.22l.305 1.222a.997.997 0 00.01.042l1.358 5.43-.893.892C3.74 11.846 4.632 14 6.414 14H15a1 1 0 000-2H6.414l1-1H14a1 1 0 00.894-.553l3-6A1 1 0 0017 3H6.28l-.31-1.243A1 1 0 005 1H3zM16 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM6.5 18a1.5 1.5 0 100-3 1.5 1.5 0 000 3z" />
+                                </svg>
+                            </span>
+                            <h1 className="font-black tracking-tighter text-xl text-gray-800 dark:text-mtxWhite">Extensive Products</h1>
+                            <p className="text-gray-500 dark:text-mtxWhite">We&apos;ve created several Discord bots for our members to use for free ranging from music to server management.</p>
+                        </div>
+                        <div className="flex flex-col gap-y-1 w-full md:w-1/2 lg:w-1/3 hover:-translate-y-2 transition duration-1000 ease-in-out pr-12">
+                            <span className="mb-4 inline-block p-2 rounded-lg bg-indigo-100 w-10 h-10 flex justify-center items-center">
+                                <svg className="w-max h-max text-indigo-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <Icon icon={faWrench} />
+                                </svg>
+                            </span>
+                            <h1 className="font-black tracking-tighter text-xl text-gray-800 dark:text-mtxWhite">Various Services</h1>
+                            <p className="text-gray-500 dark:text-mtxWhite">We offer services regarding front/backend, API&apos;s (web development) and Discord bot development.</p>
+                        </div>
+                        <div className="flex flex-col gap-y-1 w-full md:w-1/2 lg:w-1/3 hover:-translate-y-2 transition duration-1000 ease-in-out pr-12">
+                            <span className="mb-4 inline-block p-2 rounded-lg bg-pink-100 w-10 h-10 flex justify-center items-center">
+                                <svg className="w-max h-max text-pink-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <Icon icon={faRocket} />
+                                </svg>
+                            </span>
+                            <h1 className="font-black tracking-tighter text-xl text-gray-800 dark:text-mtxWhite">Level {data ? data["premium_tier"] : "2"} Boosted</h1>
+                            <p className="text-gray-500 dark:text-mtxWhite">Enjoy the Nitro perks of a level {data ? data["premium_tier"] : "2"} boosted Discord server, including a wider range of emojis, better audio quality and enhanced streaming quality.</p>
+                        </div>
                     </div>
-                    <div className="flex flex-col gap-y-1 w-full md:w-1/2 lg:w-1/3 hover:-translate-y-2 transition duration-1000 ease-in-out pr-12">
-                        <span className="mb-4 inline-block p-2 rounded-lg bg-green-100 w-10 h-10 flex justify-center items-center">
-                            <svg className="w-max h-max text-green-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <Icon icon={faSmile} />
-                            </svg>
-                        </span>
-                        <h1 className="font-black tracking-tighter text-xl text-gray-800 dark:text-mtxWhite">{data ? data["emojis"].length : 141} Emojis</h1>
-                        <p className=" text-gray-500 dark:text-mtxWhite">Stand out among the crowd with the wide variety of awesome, shiny emojis for you to use to express yourself!</p>
-                    </div>
-                    <div className="flex flex-col gap-y-1 w-full md:w-1/2 lg:w-1/3 hover:-translate-y-2 transition duration-1000 ease-in-out pr-12">
-                        <span className="mb-4 inline-block p-2 rounded-lg bg-blue-100 w-10 h-10 flex justify-center items-center">
-                            <svg className="w-max h-max text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <Icon icon={faStarHalfStroke} />
-                            </svg>
-                        </span>
-                        <h1 className="font-black tracking-tighter text-xl text-gray-800 dark:text-mtxWhite">{data ? data.roles.length : 87} Roles</h1>
-                        <p className="text-gray-500 dark:text-mtxWhite">Assign yourself some shiny new roles to let us know who you are, or simply assign yourself notification roles to be notified when important updates are announced.</p>
-                    </div>
-                    <div className="flex flex-col gap-y-1 w-full md:w-1/2 lg:w-1/3 hover:-translate-y-2 transition duration-1000 ease-in-out pr-12">
-                        <span className="mb-4 inline-block p-2 rounded-lg bg-purple-100 w-10 h-10 flex justify-center items-center">
-                            <svg className="w-10 h-10 text-purple-600" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
-                                <path d="M3 1a1 1 0 000 2h1.22l.305 1.222a.997.997 0 00.01.042l1.358 5.43-.893.892C3.74 11.846 4.632 14 6.414 14H15a1 1 0 000-2H6.414l1-1H14a1 1 0 00.894-.553l3-6A1 1 0 0017 3H6.28l-.31-1.243A1 1 0 005 1H3zM16 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM6.5 18a1.5 1.5 0 100-3 1.5 1.5 0 000 3z" />
-                            </svg>
-                        </span>
-                        <h1 className="font-black tracking-tighter text-xl text-gray-800 dark:text-mtxWhite">Extensive Products</h1>
-                        <p className="text-gray-500 dark:text-mtxWhite">We&apos;ve created several Discord bots for our members to use for free ranging from music to server management.</p>
-                    </div>
-                    <div className="flex flex-col gap-y-1 w-full md:w-1/2 lg:w-1/3 hover:-translate-y-2 transition duration-1000 ease-in-out pr-12">
-                        <span className="mb-4 inline-block p-2 rounded-lg bg-indigo-100 w-10 h-10 flex justify-center items-center">
-                        <svg className="w-max h-max text-indigo-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <Icon icon={faWrench} />
-                            </svg>
-                        </span>
-                        <h1 className="font-black tracking-tighter text-xl text-gray-800 dark:text-mtxWhite">Various Services</h1>
-                        <p className="text-gray-500 dark:text-mtxWhite">We offer services regarding front/backend, API&apos;s (web development) and Discord bot development.</p>
-                    </div>
-                    <div className="flex flex-col gap-y-1 w-full md:w-1/2 lg:w-1/3 hover:-translate-y-2 transition duration-1000 ease-in-out pr-12">
-                        <span className="mb-4 inline-block p-2 rounded-lg bg-pink-100 w-10 h-10 flex justify-center items-center">
-                            <svg className="w-max h-max text-pink-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <Icon icon={faRocket} />
-                            </svg>
-                        </span>
-                        <h1 className="font-black tracking-tighter text-xl text-gray-800 dark:text-mtxWhite">Level {data ? data["premium_tier"] : "2"} Boosted</h1>
-                        <p className="text-gray-500 dark:text-mtxWhite">Enjoy the Nitro perks of a level {data ? data["premium_tier"] : "2"} boosted Discord server, including a wider range of emojis, better audio quality and enhanced streaming quality.</p>
-                    </div>
-                </div>
+                </AnimatedContainer>
 
                 <PageBreak height="44" />
             </PageSection>
 
-            <CallToAction className="px-40" id="join">
+            <CallToAction className="px-40 bg-gray-100" id="join">
                 <h1 className="text-5xl md:text-6xl font-black leading-10 tracking-tight leading-extratight text-gray-900 dark:text-white" data-aos="fade-up" data-aos-duration="1000">Ready to join the crew?</h1>
                 <button className="flex flex-row gap-x-3 items-center inline-block px-8 py-4 text-xs md:text-base font-medium leading-6 text-center text-white transition bg-blue-700 rounded shadow ripple hover:shadow-lg hover:bg-blue-800 focus:outline-none font-segoe" data-aos="fade-up" data-aos-duration="1000">
                     <Discord className="h-4 md:h-8" style={{ fill: "white" }} />

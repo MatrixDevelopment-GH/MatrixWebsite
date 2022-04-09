@@ -21,7 +21,7 @@ function App({ Component, pageProps: { session, ...pageProps } }: AppProps) {
     const router: NextRouter = useRouter();
 
     useEffect((): (() => void) => {
-        if (localStorage.getItem("color-theme") === "dark" || (!("color-theme" in localStorage) && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+        if (localStorage.getItem("color-theme") === "dark" || (!("color-theme" in localStorage) && window.matchMedia("(prefers-color-scheme: light)").matches)) {
             document.documentElement.classList.add("dark");
         } else {
             document.documentElement.classList.remove("dark");

@@ -7,7 +7,8 @@ export type Feature = {
     icon?: IconDefinition;
     title: string;
     description: string;
-    color: FeatureColor;
+    color?: FeatureColor;
+    iconURL?: string;
 }
 
 export type FeatureColor = "orange" | "green" | "blue" | "purple" | "indigo" | "pink"; 

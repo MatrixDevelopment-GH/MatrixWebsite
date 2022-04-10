@@ -2,6 +2,7 @@ import { AnimatedContainer } from "../components/layout/AnimatedContainer";
 import { CallToAction } from "../components/layout/CallToAction";
 import { Discord } from "../components/icons/Discord";
 import { Dispatch, SetStateAction, useEffect, useState } from "react";
+import type { Feature } from "../types/main";
 import { FeatureCard } from "../components/layout/features/FeatureCard";
 import { FeatureContainer } from "../components/layout/features/FeatureContainer";
 import { Link } from "../lib/next/components";
@@ -15,10 +16,10 @@ import { TextContainer } from "../components/layout/TextContainer";
 import { TextContent } from "../components/layout/TextContent";
 import { TextHeader } from "../components/layout/TextHeader";
 
-import { faRocket, faSmile, faStarHalfStroke, faUserFriends, faWrench, IconDefinition } from "@fortawesome/free-solid-svg-icons";
-
 import illustrations from "../components/illustrations/exports";
 import metadata from "../lib/data/meta.json";
+
+import { getFeatures } from "../lib/util/features";
 
 const Home: NextPage = () => {
     const [data, setData]: [any | null, Dispatch<SetStateAction<null | any>>] = useState(null) as [any | null, Dispatch<SetStateAction<null | any>>];
@@ -33,44 +34,6 @@ const Home: NextPage = () => {
             .then((res: APIResponse<any>): void => setData(res.data))
             .catch((): void => setData(null));
     }, []);
-
-    const features: { icon?: IconDefinition, title: string, description: string, color: "orange" | "green" | "blue" | "purple" | "indigo" | "pink"; }[] = [
-        {
-            icon: faUserFriends,
-            title: `${data ? data["approximate_member_count"] : 2000} Members`,
-            description: "A welcoming, interactive and engaging community environment with giveaways, events, self roles and much more.",
-            color: "orange"
-        },
-        {
-            icon: faSmile,
-            title: `${data ? data["emojis"].length : 141} Emojis`,
-            description: "Stand out among the crowd with the wide variety of awesome, shiny emojis for you to use to express yourself!",
-            color: "green"
-        },
-        {
-            icon: faStarHalfStroke,
-            title: `${data ? data.roles.length : 87} Roles`,
-            description: "Assign yourself some shiny new roles to let us know who you are, or simply assign yourself notification roles to be notified when important updates are announced.",
-            color: "blue"
-        },
-        {
-            title: "Extensive Products",
-            description: "We've created several Discord bots for our members to use for free ranging from music to server management.",
-            color: "purple"
-        },
-        {
-            icon: faWrench,
-            title: "Various Services",
-            description: "We offer services regarding front/backend, API&apos;s (web development) and Discord bot development.",
-            color: "indigo"
-        },
-        {
-            icon: faRocket,
-            title: `Level ${data ? data["premium_tier"] : "2"} Boosted`,
-            description: `Enjoy the Nitro perks of a level ${data ? data["premium_tier"] : "2"} boosted Discord server, including a wider range of emojis, better audio quality and enhanced streaming quality.`,
-            color: "pink"
-        }
-    ];
 
     return (
         <PageContainer metadata={metadata["home"]} nav footer>
@@ -238,12 +201,7 @@ const Home: NextPage = () => {
                     </div>
 
                     <FeatureContainer>
-                        {features.map((feature: {
-                            icon?: IconDefinition | undefined;
-                            title: string;
-                            description: string;
-                            color: "orange" | "green" | "blue" | "purple" | "indigo" | "pink"; 
-                        }): JSX.Element =>
+                        {getFeatures(data).map((feature: Feature): JSX.Element =>
                             feature.icon ?
                                 <FeatureCard key={feature.title} icon={feature.icon} title={feature.title} description={feature.description} color={feature.color} /> :
                                 <FeatureCard key={feature.title} title={feature.title} description={feature.description} color={feature.color}>
@@ -258,7 +216,7 @@ const Home: NextPage = () => {
                 <PageBreak height="44" />
             </PageSection>
 
-            <CallToAction className="px-40 bg-gray-100" id="join">
+            <CallToAction className="bg-gray-100" id="join">
                 <h1 className="text-5xl md:text-6xl font-black leading-10 tracking-tight leading-extratight text-gray-900 dark:text-white" data-aos="fade-up" data-aos-duration="1000">Ready to join the crew?</h1>
                 <button className="flex flex-row gap-x-3 items-center inline-block px-8 py-4 text-xs md:text-base font-medium leading-6 text-center text-white transition bg-blue-700 rounded shadow ripple hover:shadow-lg hover:bg-blue-800 focus:outline-none font-segoe" data-aos="fade-up" data-aos-duration="1000">
                     <Discord className="h-4 md:h-8" style={{ fill: "white" }} />

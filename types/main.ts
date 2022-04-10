@@ -1,6 +1,16 @@
 import type { BaseContext } from "next/dist/shared/lib/utils";
 import type { CSSProperties, ReactNode } from "react";
+import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
 import type { NextComponentType } from "next";
+
+export type Feature = { 
+    icon?: IconDefinition;
+    title: string;
+    description: string;
+    color: FeatureColor;
+}
+
+export type FeatureColor = "orange" | "green" | "blue" | "purple" | "indigo" | "pink"; 
 
 export type GenericProps = {
     className?: string;

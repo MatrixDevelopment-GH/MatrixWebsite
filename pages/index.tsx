@@ -50,7 +50,7 @@ const Home: NextPage = () => {
         {
             icon: faStarHalfStroke,
             title: `${data ? data.roles.length : 87} Roles`,
-            description: ">Assign yourself some shiny new roles to let us know who you are, or simply assign yourself notification roles to be notified when important updates are announced.",
+            description: "Assign yourself some shiny new roles to let us know who you are, or simply assign yourself notification roles to be notified when important updates are announced.",
             color: "blue"
         },
         {

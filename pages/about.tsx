@@ -10,7 +10,7 @@ const About: NextPage = () => {
         <PageContainer metadata={metadata["about"]} nav footer>
             <PageBreak height="10" />
             <PageSection className="py-20 md:py-0 px-20" id="header">
-                <div className="flex flex-row flex-wrap" data-aos="fade-right" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
+                <div className="flex flex-row flex-wrap dark:text-mtxWhite" data-aos="fade-right" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
                     <div className="lg:w-1/2">
                         <h1 className="text-5xl md:text-6xl lg:text-7xl font-black leading-10 tracking-tight lg:tracking-tighter">The organization powering developers.</h1>
                         <p className="pt-5">{metadata["about"].description}</p>

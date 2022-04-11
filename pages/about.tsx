@@ -1,19 +1,43 @@
 import { AnimatedContainer } from "../components/layout/AnimatedContainer";
+import { Dispatch, SetStateAction, useEffect, useState } from "react";
 import type { Feature } from "../types/main";
 import { FeatureCard } from "../components/layout/features/FeatureCard";
 import { FeatureContainer } from "../components/layout/features/FeatureContainer";
-import { Image, Link } from "../lib/next/components";
+import type { Guild, GuildMember, Response as APIResponse, Role } from "../types/api";
+import { Link } from "../lib/next/components";
 import type { NextPage } from "next";
 import { PageContainer } from "../components/layout/PageContainer";
 import { PageBreak } from "../components/layout/PageBreak";
 import { PageSection } from "../components/layout/PageSection";
 
+import products from "../lib/data/products.json";
 import metadata from "../lib/data/meta.json";
-import { bots } from "../lib/data/products.json";
-import { faUser } from "@fortawesome/free-solid-svg-icons";
 import { links } from "../lib/constants";
 
 const About: NextPage = () => {
+    const [data, setData]: [GuildMember[] | null, Dispatch<SetStateAction<null | GuildMember[]>>] = useState(null) as [GuildMember[] | null, Dispatch<SetStateAction<null | GuildMember[]>>];
+    const [guild, setGuild]: [Guild | null, Dispatch<SetStateAction<null | any>>] = useState(null) as [Guild | null, Dispatch<SetStateAction<null | any>>];
+
+    useEffect((): void => {
+        fetch("/api/v1/get/members", {
+            headers: {
+                authorization: process.env.API_KEY
+            }
+        })
+            .then((res: Response): Promise<APIResponse<GuildMember[]>> => res.json())
+            .then((res: APIResponse<GuildMember[]>): void => res.data ? setData(res.data) : setData(null))
+            .catch((): void => setData(null));
+
+        fetch("api/v1/get/guild", {
+            headers: {
+                authorization: process.env.API_KEY
+            }
+        })
+            .then((res: Response): Promise<APIResponse<Guild>> => res.json())
+            .then((res: APIResponse<Guild>): void => setGuild(res.data))
+            .catch((): void => setData(null));
+    }, []);
+
     return (
         <PageContainer metadata={metadata["about"]} nav footer>
             <PageBreak height="10" />
@@ -76,9 +100,8 @@ const About: NextPage = () => {
                         <h2 className="lg:px-0 text-6xl font-black leading-10 tracking-tighter leading-extratight text-gray-900 dark:text-mtxWhite">Products</h2>
                         <p className="dark:text-mtxWhite">The following are the Discord bots we&apos;ve been working on for quite a while now. To view more information about each bot, visit our <span className="text-blue-400 underline"><Link href={links["docs"]}>documentation site.</Link></span></p>
                     </div>
-
                     <FeatureContainer>
-                        {(bots as Feature[]).map((feature: Feature, index: number): JSX.Element =>
+                        {(products.bots as Feature[]).map((feature: Feature, index: number): JSX.Element =>
                             <FeatureCard key={feature.title} title={feature.title} description={feature.description} color={feature.color} barName={`product-bar-${index}`}>
                                 <div className="h-12 w-12 rounded-full" style={{
                                     backgroundImage: `url(${feature.iconURL})`,
@@ -94,6 +117,12 @@ const About: NextPage = () => {
 
                 <PageBreak height="44" />
             </PageSection>
+            
+            <div className="p-96">
+            {data && guild && data.filter(member => member["roles"]?.includes("846824196847304755")).sort((a: GuildMember, b: GuildMember): number => (guild.roles.find((role: Role): boolean => role.id == (b.roles as string[])[0])?.position as number) - (guild.roles.find((role: Role): boolean => role.id == (a.roles as string[])[0])?.position as number)).map((member: GuildMember): JSX.Element => <p className="ml-20 text-xs" key={member.user.id}>
+                {member["nick"]}
+            </p>)}
+            </div>
         </PageContainer>
     );
 };

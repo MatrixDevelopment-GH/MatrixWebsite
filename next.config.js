@@ -24,11 +24,6 @@ const nextConfig = {
     async redirects() {
         return [
             {
-                source: "/invite/discord",
-                destination: "https://discord.com/invite/Cv6bBuAGZa",
-                permanent: true,
-            },
-            {
                 source: "/invite/lynx",
                 destination: "https://discord.com/oauth2/authorize?client_id=771621658741178368&scope=bot%20applications.commands&permissions=32767",
                 permanent: true
@@ -36,6 +31,26 @@ const nextConfig = {
             {
                 source: "/invite/adix",
                 destination: "https://discord.com/oauth2/authorize?client_id=853464071940603954&scope=bot%20applications.commands&permissions=32767",
+                permanent: true
+            },
+            {
+                source: "/discord",
+                destination: "https://discord.com/invite/Cv6bBuAGZa",
+                permanent: true,
+            },
+            {
+                source: "/twitter",
+                destination: "https://twitter.com/Develop_Matrix",
+                permanent: true
+            },
+            {
+                source: "/instagram",
+                destination: "https://www.instagram.com/develop_matrix/",
+                permanent: true
+            },
+            {
+                source: "/github",
+                destination: "https://github.com/MatrixDevelopment-GH",
                 permanent: true
             }
         ];

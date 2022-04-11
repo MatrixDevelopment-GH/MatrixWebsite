@@ -14,14 +14,14 @@ export const channels = {
 }
 
 export const links = {
-    home: "https://matrixdev.xyz",
-    docs: "https://docs.matrixdev.xyz",
-    status: "https://status.matrixdev.xyz",
-    support: "https://support.matrixdev.xyz",
+    home: "/",
+    docs: "/docs",
+    status: "/status",
+    support: "/support",
+    lynx: "/invite/lynx",
+    adix: "/invite/adix",
     discord: "/discord",
-    lynx: "https://matrixdev.xyz/invite/lynx",
-    adix: "https://matrixdev.xyz/invite/adix",
-    twitter: "https://twitter.com/Develop_Matrix",
-    instagram: "https://www.instagram.com/develop_matrix/",
-    github: "https://github.com/MatrixDevelopment-GH"
+    twitter: "/twitter",
+    instagram: "/instagram",
+    github: "/github"
 }

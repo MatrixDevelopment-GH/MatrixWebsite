@@ -13,6 +13,11 @@ export type Feature = {
 
 export type FeatureColor = "orange" | "green" | "blue" | "purple" | "indigo" | "pink"; 
 
+export type GuildData = {
+    guild: any | null;
+    members: any | null;
+}
+
 export type GenericProps = {
     className?: string;
     style?: CSSProperties;

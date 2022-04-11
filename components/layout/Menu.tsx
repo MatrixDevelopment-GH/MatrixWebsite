@@ -2,7 +2,7 @@ import { Image, Link } from "../../lib/next/components";
 import type { NextComponent } from "../../types/main";
 import { ThemeButton } from "./ThemeButton";
 
-import { meta } from "../../lib/constants";
+import { links, meta } from "../../lib/constants";
 import styles from "../../styles/menu.module.css";
 
 export const Menu: NextComponent = () => {   
@@ -40,16 +40,16 @@ export const Menu: NextComponent = () => {
 
                 <ul className="dark:text-mtxWhite">
                     <li>
-                        <Link href="https://status.matrixdev.xyz/" passHref>Status</Link>
+                        <Link href={links.status} passHref>Status</Link>
                     </li>
                     <li>
-                        <Link href="https://docs.matrixdev.xyz/" passHref>Documentation</Link>
+                        <Link href={links.docs} passHref>Documentation</Link>
                     </li>
                     <li>
-                        <Link href="https://support.matrixdev.xyz/" passHref>Support</Link>
+                        <Link href={links.support} passHref>Support</Link>
                     </li>
                     <li>
-                        <Link href="/invite/discord" passHref>Discord</Link>
+                        <Link href={links.discord} passHref>Discord</Link>
                     </li>
                 </ul>
 

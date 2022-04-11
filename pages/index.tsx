@@ -5,13 +5,13 @@ import { Dispatch, SetStateAction, useEffect, useState } from "react";
 import type { Feature } from "../types/main";
 import { FeatureCard } from "../components/layout/features/FeatureCard";
 import { FeatureContainer } from "../components/layout/features/FeatureContainer";
+import type { Guild, Response as APIResponse } from "../types/api";
 import { Link } from "../lib/next/components";
 import { IllustrationContainer } from "../components/layout/IllustrationContainer";
 import type { NextPage } from "next";
 import { PageBreak } from "../components/layout/PageBreak";
 import { PageContainer } from "../components/layout/PageContainer";
 import { PageSection } from "../components/layout/PageSection";
-import type { Response as APIResponse } from "../types/api";
 import { TextContainer } from "../components/layout/TextContainer";
 import { TextContent } from "../components/layout/TextContent";
 import { TextHeader } from "../components/layout/TextHeader";
@@ -22,7 +22,7 @@ import metadata from "../lib/data/meta.json";
 import { getFeatures } from "../lib/util/features";
 
 const Home: NextPage = () => {
-    const [data, setData]: [any | null, Dispatch<SetStateAction<null | any>>] = useState(null) as [any | null, Dispatch<SetStateAction<null | any>>];
+    const [data, setData]: [Guild | null, Dispatch<SetStateAction<null | any>>] = useState(null) as [Guild | null, Dispatch<SetStateAction<null | any>>];
 
     useEffect((): void => {
         fetch("api/v1/get/guild", {
@@ -30,8 +30,8 @@ const Home: NextPage = () => {
                 authorization: process.env.API_KEY
             }
         })
-            .then((res: Response): Promise<APIResponse<any>> => res.json())
-            .then((res: APIResponse<any>): void => setData(res.data))
+            .then((res: Response): Promise<APIResponse<Guild>> => res.json())
+            .then((res: APIResponse<Guild>): void => setData(res.data))
             .catch((): void => setData(null));
     }, []);
 
@@ -53,7 +53,7 @@ const Home: NextPage = () => {
                     </div>
                     <div className="flex flex-row justify-center items-center content-center gap-x-5 gap-y-5 mt-12 text-center">
                         <span className="relative inline-flex w-auto">
-                            <Link href="/invite/discord" passHref>
+                            <Link href="/discord" passHref>
                                 <a
                                     type="button"
                                     className="drop-shadow-2xl inline-flex items-center justify-center w-auto px-8 py-4 text-base font-bold leading-6 text-white bg-indigo-600 border border-transparent rounded-lg md:w-auto hover:bg-indigo-500 transition duration-500 ease-in-out transform hover:-translate-y-1 focus-none"
@@ -84,7 +84,7 @@ const Home: NextPage = () => {
                     <p className="dark:text-mtxWhite">We&apos;re a small collective of imaginative developers aiming high, inspired by our love for programming. We believe in assisting the growth and developers of developers all kind, new or experienced and pride ourselves on the things we can do in order to make a difference to people across the world.</p>
 
                     <span className="relative inline-flex w-auto">
-                        <Link href="/invite/discord" passHref>
+                        <Link href="/discord" passHref>
                             <a
                                 type="button"
                                 className="drop-shadow-2xl inline-flex items-center justify-center w-auto px-8 py-4 text-base font-bold leading-6 text-white dark:text-gray-900 bg-black dark:bg-mtxWhite border border-transparent rounded-lg md:w-auto hover:bg-gray-900 transition duration-500 ease-in-out transform hover:-translate-y-1"
@@ -113,7 +113,7 @@ const Home: NextPage = () => {
                     <TextContent>We believe that inclusion of all people is a must. That&apos;s why Matrix Development has decided to become not just an organization specific to developers, but to any ordinary Discord user. We&apos;ve created a welcoming, interactive and engaging community environment with giveaways, events, self roles and much more. So what are you waiting for? Come on in!
                         <br />
                         <br />
-                        <Link href="/invite/discord" passHref={true}>
+                        <Link href="/discord" passHref={true}>
                             <span className="hover:brightness-75 text-indigo-500 text-sm flex flex-row items-center gap-x-2 w-44"
                                 onMouseOver={(): void => {
                                     const bar: HTMLElement = document.getElementById("link-bar-three") as HTMLElement;
@@ -139,7 +139,7 @@ const Home: NextPage = () => {
                     <TextContent>Are you a developer needing help with those ambitious projects, school assignments or simply want to learn more? We&apos;ve got you covered with dedicated programming support channel consisting of several text channels covering an extensive variation of programming/scripting languages.
                         <br />
                         <br />
-                        <Link href="/invite/discord" passHref={true}>
+                        <Link href="/discord" passHref={true}>
                             <span className="hover:brightness-75 text-indigo-500 text-sm flex flex-row items-center gap-x-2 w-44"
                                 onMouseOver={(): void => {
                                     const bar: HTMLElement = document.getElementById("link-bar-four") as HTMLElement;
@@ -173,7 +173,7 @@ const Home: NextPage = () => {
                     <TextContent>Server members can often feel overwhelmed by servers with several announcement/update-purposed channels scattered all over the place. That&apos;s why we&apos;ve decided to create a dedicated channel category and in-website blog to neatly organize the important updates in once place.
                         <br />
                         <br />
-                        <Link href="/invite/discord" passHref={true}>
+                        <Link href="/discord" passHref={true}>
                             <span className="hover:brightness-75 text-indigo-500 text-sm flex flex-row items-center gap-x-2 w-48"
                                 onMouseOver={(): void => {
                                     const bar: HTMLElement = document.getElementById("link-bar-five") as HTMLElement;

@@ -1,7 +1,8 @@
+import type { Guild } from "../../types/api";
 import type { Feature } from "../../types/main";
 import { faRocket, faSmile, faStarHalfStroke, faUserFriends, faWrench } from "@fortawesome/free-solid-svg-icons";
 
-export const getFeatures = (data: any | null): Feature[] => {
+export const getFeatures = (data: Guild | null): Feature[] => {
     return [
         {
             icon: faUserFriends,

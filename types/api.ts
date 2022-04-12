@@ -55,7 +55,7 @@ export type Guild = {
 export type GuildMember = {
     roles: string[] | null;
     nick: string | null;
-    avatar: string | null[];
+    avatar: string | null;
     premium_since: string | null;
     joined_at: string;
     is_pending: boolean;

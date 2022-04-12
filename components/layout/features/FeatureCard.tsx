@@ -14,7 +14,7 @@ type FeatureCardProps = {
 
 export const FeatureCard: NextComponent<FeatureCardProps> = ({ icon, title, description, children, color, barName }: FeatureCardProps): JSX.Element => {
     return (
-        <div className="flex flex-col gap-y-1 w-full md:w-1/2 lg:w-1/3 hover:-translate-y-2 transition duration-1000 ease-in-out pr-12">
+        <div className="flex flex-col gap-y-1 w-full md:w-1/2 lg:w-1/3 ease-in-out pr-12">
             {!children && icon ? <span className={`mb-4 inline-block p-2 rounded-lg bg-${color}-100 w-10 h-10 flex justify-center items-center`}>
                 <svg className={`w-max h-max text-${color}-600`} xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <Icon icon={icon} />

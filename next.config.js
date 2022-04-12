@@ -52,6 +52,21 @@ const nextConfig = {
                 source: "/github",
                 destination: "https://github.com/MatrixDevelopment-GH",
                 permanent: true
+            },
+            {
+                source: "/docs",
+                destination: "https://docs.matrixdev.xyz",
+                permanent: true
+            },
+            {
+                source: "/status",
+                destination: "https://status.matrixdev.xyz",
+                permanent: true
+            },
+            {
+                source: "/support",
+                destination: "https://support.matrixdev.xyz",
+                permanent: true
             }
         ];
     }

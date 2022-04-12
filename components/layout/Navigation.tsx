@@ -111,10 +111,10 @@ export const Navigation: NextComponent = (): JSX.Element => {
                     </div>
 
                 </li>
-                <Link href="/" passHref>
+                <Link href="/affiliates" passHref>
                     <li className={`${typeof window !== "undefined" && window.location.pathname === "/affiliates" ? "text-indigo-500" : ""} inline-block mr-10 cursor-pointer hover:text-indigo-500`}>Affiliates</li>
                 </Link>
-                <Link href="/" passHref>
+                <Link href="/resources" passHref>
                     <li className={`${typeof window !== "undefined" && window.location.pathname === "/resources" ? "text-indigo-500" : ""} inline-block mr-10 cursor-pointer hover:text-indigo-500`}>Resources</li>
                 </Link>
             </ul>

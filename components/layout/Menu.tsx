@@ -28,10 +28,10 @@ export const Menu: NextComponent = () => {
                         <Link href="/about" passHref>About Us</Link>
                     </li>
                     <li>
-                        <Link href="/affiliates" passHref>Affiliates</Link>
+                        <Link href="/applications" passHref>Applications</Link>
                     </li>
                     <li>
-                        <Link href="/applications" passHref>Applications</Link>
+                        <Link href="/affiliates" passHref>Affiliates</Link>
                     </li>
                     <li>
                         <Link href="/resources" passHref>Resources</Link>

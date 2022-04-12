@@ -54,5 +54,13 @@
     "public": {
         "title": "Public Relations Manager Application | Matrix Development",
         "description": "Public relations applications are currently closed. Keep an eye out in the announcements channels on Discord or this page for when marketing agent applications open!s"
+    },
+    "affiliates": {
+        "title": "Affiliates | Matrix Development",
+        "description": "View the full lists of affiliates of Matrix Development, the communities helping to power us."
+    },
+    "resources": {
+        "title": "Resources | Matrix Development",
+        "description": "View the full list of public resources we have to offer for other developers including our very own public API."
     }
 }

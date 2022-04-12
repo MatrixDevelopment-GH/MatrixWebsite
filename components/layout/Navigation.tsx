@@ -11,7 +11,7 @@ import { useSession, signIn, signOut } from "next-auth/react";
 export const Navigation: NextComponent = (): JSX.Element => {
     const [menuVisible, toggleMenu]: [boolean, Dispatch<SetStateAction<boolean>>] = useState(false) as [boolean, Dispatch<SetStateAction<boolean>>];
     const [pageTop, setPageTop]: [boolean, Dispatch<SetStateAction<boolean>>] = useState(true) as [boolean, Dispatch<SetStateAction<boolean>>];
-    const { data: session } = useSession();
+    const { data: session, status } = useSession();
 
     useEffect((): void => {
         const menuOptions: HTMLElement | null = document.getElementById("menu-options");
@@ -122,9 +122,11 @@ export const Navigation: NextComponent = (): JSX.Element => {
             <div className="hidden lg:flex flex-row gap-x-5 items-center">
                 <ThemeButton />
 
-                {!session ? <button className="px-6 py-2 text-xs text-mtxWhite leading-6 text-center text-mtxGray transition bg-indigo-500 rounded-full shadow ripple hover:shadow-lg hover:bg-indigo-400 focus:outline-none" onClick={(): Promise<undefined> => signIn("discord")}>
+                {status === "unauthenticated" && <button className="px-6 py-2 text-xs text-mtxWhite leading-6 text-center text-mtxGray transition bg-indigo-500 rounded-full shadow ripple hover:shadow-lg hover:bg-indigo-400 focus:outline-none" onClick={(): Promise<undefined> => signIn("discord")}>
                     Login
-                </button> : <div className="flex flex-col">
+                </button>}
+                
+                {status === "authenticated" && <div className="flex flex-col">
                     <div className="flex flex-row gap-x-2 items-center cursor-pointer dark:text-mtxWhite"
                         onClick={(): void => toggleMenu(!menuVisible)}
                     >
@@ -137,10 +139,12 @@ export const Navigation: NextComponent = (): JSX.Element => {
                             <Icon icon={faCog} className="h-4 text-gray-800" />
                             Settings
                         </li>
-                        <li className="cursor-pointer hover:bg-gray-100 px-5 py-4 flex flex-row items-center gap-x-1.5">
-                            <Icon icon={faUser} className="h-4 text-gray-800" />
-                            Profile
-                        </li>
+                        <Link href={`/members/${session.user?.id}`}>
+                            <li className="cursor-pointer hover:bg-gray-100 px-5 py-4 flex flex-row items-center gap-x-1.5">
+                                <Icon icon={faUser} className="h-4 text-gray-800" />
+                                Profile
+                            </li>
+                        </Link>
                         <li className="rounded-b-lg cursor-pointer hover:bg-gray-100 px-5 py-4 flex flex-row items-center gap-x-1.5" onClick={(): Promise<undefined> => signOut()}>
                             <Icon icon={faSignOut} className="h-4 text-gray-800" />
                             Logout

@@ -2,11 +2,11 @@ import type { NextPage } from "next";
 import { PageContainer } from "../components/layout/PageContainer";
 import { PageSection } from "../components/layout/PageSection";
 
-import meta from "../lib/data/meta.json";
+import metadata from "../lib/data/meta.json";
 
 const Resources: NextPage = () => {
     return (
-        <PageContainer nav footer metadata={meta["resources"]}>
+        <PageContainer nav footer metadata={metadata["resources"]}>
             <PageSection padding>
                 <p className="text-3xl font-black tracking-tighter dark:text-mtxWhite">👀 Nothing to see here. Keep an eye out for updates on this page!</p>
             </PageSection>

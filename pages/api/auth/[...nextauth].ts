@@ -12,4 +12,10 @@ export default NextAuth({
             clientSecret: process.env.CLIENT_SECRET,
         })
     ],
+    callbacks: {
+        async session({ session, token, user }) {
+            session.user.id = token.sub;
+            return session;
+        }
+    }
 });

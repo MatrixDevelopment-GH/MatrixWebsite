@@ -53,7 +53,7 @@ export const Menu: NextComponent = () => {
                     </li>
                 </ul>
 
-                <div className="flex flex-row gap-x-5 items-center">
+                <div className="flex flex-row gap-x-5 items-center md:mb-5">
                     <Link href="/oauth/signin">
                         <button className="px-6 py-2 text-xs leading-6 text-center text-mtxGray transition bg-white rounded-full shadow ripple hover:shadow-lg hover:bg-white-800  hover:text-indigo-500 focus:outline-none">
                             Login

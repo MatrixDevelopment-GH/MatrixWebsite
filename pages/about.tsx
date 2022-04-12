@@ -5,11 +5,11 @@ import { FeatureCard } from "../components/layout/features/FeatureCard";
 import { FeatureContainer } from "../components/layout/features/FeatureContainer";
 import type { Guild, GuildMember, Response as APIResponse, Role } from "../types/api";
 import { Link } from "../lib/next/components";
+import { MemberCard } from "../components/layout/features/MemberCard";
 import type { NextPage } from "next";
 import { PageContainer } from "../components/layout/PageContainer";
 import { PageBreak } from "../components/layout/PageBreak";
 import { PageSection } from "../components/layout/PageSection";
-import { StaffCard } from "../components/layout/features/StaffCard";
 
 import products from "../lib/data/products.json";
 import metadata from "../lib/data/meta.json";
@@ -139,7 +139,7 @@ const About: NextPage = () => {
                         <p className="dark:text-mtxWhite">Meet the diligent, hard-working staff who dedicate their full commitment to Matrix Development.</p>
                     </div>
                     <FeatureContainer>
-                        {staff?.sort((a: GuildMember, b: GuildMember) => (guild?.roles?.find((role: Role): boolean => role.id === (b.roles as string[])[0])?.position as number) - (guild?.roles?.find((role: Role): boolean => role.id === (a.roles as string[])[0])?.position as number)).map((member: GuildMember): JSX.Element => <StaffCard key={member.user.id} member={member} /> )}
+                        {staff?.sort((a: GuildMember, b: GuildMember) => (guild?.roles?.find((role: Role): boolean => role.id === (b.roles as string[])[0])?.position as number) - (guild?.roles?.find((role: Role): boolean => role.id === (a.roles as string[])[0])?.position as number)).map((member: GuildMember): JSX.Element => <MemberCard key={member.user.id} member={member} nickname /> )}
                     </FeatureContainer>
                 </AnimatedContainer>
 

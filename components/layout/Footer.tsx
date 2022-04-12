@@ -21,11 +21,11 @@ export const Footer: NextComponent = (): JSX.Element => {
                                     <Twitter className="h-5 w-5" style={{ fill: "#1DA1F2" }} />
                                 </button>
                             </a>
-                            <a href="https://reddit.com/" target="_blank" rel="noreferrer">
+                            {/* <a href="https://reddit.com/" target="_blank" rel="noreferrer">
                                 <button className="transition duration-500 ease-in-out transform hover:-translate-y-3 bg-white text-lightBlue-600 shadow-lg font-normal h-10 w-10 flex items-center justify-center align-center rounded-full outline-none focus:outline-none mr-2 hover:brightness-50" type="button">
                                     <Reddit className="h-5 w-5" style={{ fill: "#FF4500" }} />
                                 </button>
-                            </a>
+                            </a> */}
                             <a href={links.instagram} target="_blank" rel="noreferrer">
                                 <button className="transition duration-500 ease-in-out transform hover:-translate-y-3 bg-white text-pink-400 shadow-lg font-normal h-10 w-10 flex items-center justify-center align-center rounded-full outline-none focus:outline-none mr-2 hover:brightness-50" type="button">
                                     <Instagram className="h-5 w-5" style={{ fill: "#E4405F" }} />
@@ -65,16 +65,19 @@ export const Footer: NextComponent = (): JSX.Element => {
                             <span className="block text-indigo-500 text-sm font-bold mb-2">Products</span>
                             <ul className="list-unstyled">
                                 <li>
+                                    <p className="text-blueGray-600 hover:text-lightBlue dark:text-white font-normal block pb-2 text-sm">Matrix Bot</p>
+                                </li>
+                                <li>
                                     <Link href="/products/lynx" passHref><p className="text-blueGray-600 hover:text-lightBlue dark:text-white font-normal block pb-2 text-sm cursor-pointer">Lynx</p></Link>
                                 </li>
                                 <li>
                                     <Link href="/products/adix" passHref><p className="text-blueGray-600 hover:text-lightBlue dark:text-white font-normal block pb-2 text-sm cursor-pointer">Adix</p></Link>
                                 </li>
                                 <li>
-                                    <Link href="/products/orion" passHref><p className="text-blueGray-600 hover:text-lightBlue dark:text-white font-normal block pb-2 text-sm cursor-pointer">Orion</p></Link>
+                                    <p className="text-blueGray-600 hover:text-lightBlue dark:text-white font-normal block pb-2 text-sm">Michibot</p>
                                 </li>
                                 <li>
-                                    <Link href="/products/matrix-bot" passHref><p className="text-blueGray-600 hover:text-lightBlue dark:text-white font-normal block pb-2 text-sm cursor-pointer">Matrix Bot</p></Link>
+                                    <p className="text-blueGray-600 hover:text-lightBlue dark:text-white font-normal block pb-2 text-sm">Atriox</p>
                                 </li>
                             </ul>
                         </div>

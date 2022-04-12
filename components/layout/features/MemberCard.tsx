@@ -1,11 +1,12 @@
 import type { GuildMember } from "../../../types/api";
 import type { NextComponent } from "../../../types/main";
 
-type StaffCardProps = {
+type MemberCardProps = {
     member: GuildMember;
+    nickname?: boolean;
 };
 
-export const StaffCard: NextComponent<StaffCardProps> = ({ member }: StaffCardProps): JSX.Element => {
+export const MemberCard: NextComponent<MemberCardProps> = ({ member, nickname }: MemberCardProps): JSX.Element => {
     return (
         <div className="flex flex-col gap-y-5 w-full md:w-1/2 lg:w-1/4 ease-in-out pr-12 justify-center text-center">
             <div className="h-full w-full">
@@ -19,7 +20,7 @@ export const StaffCard: NextComponent<StaffCardProps> = ({ member }: StaffCardPr
 
             <div className="h-full w-full flex flex-col justify-center">
                 <h2 className="font-black tracking-tighter text-xl text-gray-800 dark:text-mtxWhite">{member.user.username}#{member.user.discriminator}</h2>
-                <p className="dark:text-mtxWhite">{member.nick}</p>
+                {nickname && <p className="dark:text-mtxWhite">{member.nick}</p>}
             </div>
         </div>
     );

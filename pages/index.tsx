@@ -6,8 +6,9 @@ import type { Feature } from "../types/main";
 import { FeatureCard } from "../components/layout/features/FeatureCard";
 import { FeatureContainer } from "../components/layout/features/FeatureContainer";
 import type { Guild, GuildMember, Response as APIResponse } from "../types/api";
-import { Link } from "../lib/next/components";
 import { IllustrationContainer } from "../components/layout/IllustrationContainer";
+import { Link } from "../lib/next/components";
+import { MemberCard } from "../components/layout/features/MemberCard";
 import type { NextPage } from "next";
 import { PageBreak } from "../components/layout/PageBreak";
 import { PageContainer } from "../components/layout/PageContainer";
@@ -24,16 +25,37 @@ import { getFeatures } from "../lib/util/features";
 const Home: NextPage = () => {
     const [boosters, setBoosters]: [GuildMember[] | null, Dispatch<SetStateAction<null | GuildMember[]>>] = useState(null) as [GuildMember[] | null, Dispatch<SetStateAction<null | GuildMember[]>>];
     const [data, setData]: [Guild | null, Dispatch<SetStateAction<null | any>>] = useState(null) as [Guild | null, Dispatch<SetStateAction<null | any>>];
-    
+
     useEffect((): void => {
-        fetch("api/v1/get/guild", {
+        fetch("/api/v1/get/members", {
             headers: {
                 authorization: process.env.API_KEY
             }
         })
-            .then((res: Response): Promise<APIResponse<Guild>> => res.json())
-            .then((res: APIResponse<Guild>): void => setData(res.data))
-            .catch((): void => setData(null));
+            .then((res: Response): Promise<APIResponse<GuildMember[]>> => res.json())
+            .then((res: APIResponse<GuildMember[]>): void => {
+                fetch("api/v1/get/guild", {
+                    headers: {
+                        authorization: process.env.API_KEY
+                    }
+                })
+                    .then((response: Response): Promise<APIResponse<Guild>> => response.json())
+                    .then((response: APIResponse<Guild>): void => {
+                        setData(response.data);
+
+                        if (res.data) {
+                            const boosters: GuildMember[] = [];
+
+                            res.data.filter((member: GuildMember): boolean => member.roles ? member.roles.includes("764581469108043788") : false).forEach((member: GuildMember): void => {
+                                boosters.push(member);
+                            });
+
+                            setBoosters(boosters);
+                        }
+                    })
+                    .catch((): void => setData(null));
+            })
+            .catch((): null => null);
     }, []);
 
     return (
@@ -125,9 +147,9 @@ const Home: NextPage = () => {
                                     const bar: HTMLElement = document.getElementById("link-bar-three") as HTMLElement;
                                     if (bar) bar.style.width = "1.25rem";
                                 }}>
-                                <div className="bg-indigo-500 w-5 h-0.5" id="link-bar-three" style={{
+                                <span className="bg-indigo-500 w-5 h-0.5" id="link-bar-three" style={{
                                     transition: "width 1s"
-                                }}></div>Join the community
+                                }}></span>Join the community
                             </span>
                         </Link>
                     </TextContent>
@@ -151,9 +173,9 @@ const Home: NextPage = () => {
                                     const bar: HTMLElement = document.getElementById("link-bar-four") as HTMLElement;
                                     if (bar) bar.style.width = "1.25rem";
                                 }}>
-                                <div className="bg-indigo-500 w-5 h-0.5" id="link-bar-four" style={{
+                                <span className="bg-indigo-500 w-5 h-0.5" id="link-bar-four" style={{
                                     transition: "width 1s"
-                                }}></div>Get started
+                                }}></span>Get started
                             </span>
                         </Link>
                     </TextContent>
@@ -185,9 +207,9 @@ const Home: NextPage = () => {
                                     const bar: HTMLElement = document.getElementById("link-bar-five") as HTMLElement;
                                     if (bar) bar.style.width = "1.25rem";
                                 }}>
-                                <div className="bg-indigo-500 w-5 h-0.5" id="link-bar-five" style={{
+                                <span className="bg-indigo-500 w-5 h-0.5" id="link-bar-five" style={{
                                     transition: "width 1s"
-                                }}></div>View the latest updates
+                                }}></span>View the latest updates
                             </span>
                         </Link>
                     </TextContent>
@@ -219,7 +241,19 @@ const Home: NextPage = () => {
                 <PageBreak height="44" />
             </PageSection>
 
-            <CallToAction className="bg-gray-100" id="join">
+            <PageSection className="flex flex-col" id="staff" padding>
+                <AnimatedContainer className="flex flex-col gap-y-20" fadeDirection="right">
+                    <div className="flex flex-col justify-start gap-y-5 w-full px-0 lg:px-20 pt-20">
+                        <h2 className="lg:px-0 text-6xl font-black leading-10 tracking-tighter leading-extratight text-gray-900 dark:text-mtxWhite">Boosters</h2>
+                        <p className="dark:text-mtxWhite">A sepcial thanks to the awesome people powering an awesome community.</p>
+                    </div>
+                    <FeatureContainer>
+                        {boosters?.map((member: GuildMember): JSX.Element => <MemberCard key={member.user.id} member={member} />)}
+                    </FeatureContainer>
+                </AnimatedContainer>
+            </PageSection>
+
+            <CallToAction className="bg-gray-100 dark:bg-mtxGray" id="join">
                 <h1 className="text-5xl md:text-6xl font-black leading-10 tracking-tight leading-extratight text-gray-900 dark:text-white" data-aos="fade-up" data-aos-duration="1000">Ready to join the crew?</h1>
                 <button className="flex flex-row gap-x-3 items-center inline-block px-8 py-4 text-xs md:text-base font-medium leading-6 text-center text-white transition bg-blue-700 rounded shadow ripple hover:shadow-lg hover:bg-blue-800 focus:outline-none font-segoe" data-aos="fade-up" data-aos-duration="1000">
                     <Discord className="h-4 md:h-8" style={{ fill: "white" }} />

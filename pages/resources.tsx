@@ -8,7 +8,7 @@ const Resources: NextPage = () => {
     return (
         <PageContainer nav footer metadata={meta["resources"]}>
             <PageSection padding>
-                <p className="text-3xl font-black tracking-tighter">👀 Nothing to see here. Keep an eye out for updates on this page!</p>
+                <p className="text-3xl font-black tracking-tighter dark:text-mtxWhite">👀 Nothing to see here. Keep an eye out for updates on this page!</p>
             </PageSection>
         </PageContainer>
     );

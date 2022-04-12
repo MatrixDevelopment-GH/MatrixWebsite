@@ -1,3 +1,4 @@
+import { Discord } from "../icons/Discord";
 import { Github } from "../icons/Github";
 import { Image, Link } from "../../lib/next/components";
 import { Instagram } from "../icons/Instagram";
@@ -34,6 +35,11 @@ export const Footer: NextComponent = (): JSX.Element => {
                             <a href={links.github} target="_blank" rel="noreferrer">
                                 <button className="transition duration-500 ease-in-out transform hover:-translate-y-3 bg-white text-blueGray-800 shadow-lg font-normal h-10 w-10 flex items-center justify-center align-center rounded-full outline-none focus:outline-none mr-2 hover:brightness-50" type="button">
                                     <Github className="h-5 w-5" style={{ fill: "#181717" }} />
+                                </button>
+                            </a>
+                            <a href={links.discord} target="_blank" rel="noreferrer">
+                                <button className="transition duration-500 ease-in-out transform hover:-translate-y-3 bg-white text-blueGray-800 shadow-lg font-normal h-10 w-10 flex items-center justify-center align-center rounded-full outline-none focus:outline-none mr-2 hover:brightness-50" type="button">
+                                    <Discord className="h-5 w-5" style={{ fill: "#7289da" }} />
                                 </button>
                             </a>
                         </div>

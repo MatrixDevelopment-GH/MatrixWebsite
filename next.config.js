@@ -24,6 +24,16 @@ const nextConfig = {
     async redirects() {
         return [
             {
+                source: "/products/lynx",
+                destination: "https://docs.matrixdev.xyz/projects/our-discord-bots/lynx",
+                permanent: true
+            },
+            {
+                source: "/products/adix",
+                destination: "https://docs.matrixdev.xyz/projects/our-discord-bots/adix",
+                permanent: true
+            },
+            {
                 source: "/invite/lynx",
                 destination: "https://discord.com/oauth2/authorize?client_id=771621658741178368&scope=bot%20applications.commands&permissions=32767",
                 permanent: true

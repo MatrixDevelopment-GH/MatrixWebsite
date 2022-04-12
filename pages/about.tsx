@@ -9,13 +9,13 @@ import type { NextPage } from "next";
 import { PageContainer } from "../components/layout/PageContainer";
 import { PageBreak } from "../components/layout/PageBreak";
 import { PageSection } from "../components/layout/PageSection";
+import { StaffCard } from "../components/layout/features/StaffCard";
 
 import products from "../lib/data/products.json";
 import metadata from "../lib/data/meta.json";
 import { links } from "../lib/constants";
 
 const About: NextPage = () => {
-    const [data, setData]: [GuildMember[] | null, Dispatch<SetStateAction<null | GuildMember[]>>] = useState(null) as [GuildMember[] | null, Dispatch<SetStateAction<null | GuildMember[]>>];
     const [guild, setGuild]: [Guild | null, Dispatch<SetStateAction<null | any>>] = useState(null) as [Guild | null, Dispatch<SetStateAction<null | any>>];
     const [staff, setStaff]: [GuildMember[] | null, Dispatch<SetStateAction<null | GuildMember[]>>] = useState(null) as [GuildMember[] | null, Dispatch<SetStateAction<null | GuildMember[]>>];
 
@@ -27,7 +27,6 @@ const About: NextPage = () => {
         })
             .then((res: Response): Promise<APIResponse<GuildMember[]>> => res.json())
             .then((res: APIResponse<GuildMember[]>): void => {
-                res.data ? setData(res.data) : setData(null);
                 fetch("api/v1/get/guild", {
                     headers: {
                         authorization: process.env.API_KEY
@@ -50,9 +49,9 @@ const About: NextPage = () => {
                             setStaff(staff);
                         }
                     })
-                    .catch((): void => setData(null));
+                    .catch((): void => setGuild(null));
             })
-            .catch((): void => setData(null));
+            .catch((): void => setStaff(null));
     }, []);
 
     return (
@@ -119,7 +118,7 @@ const About: NextPage = () => {
                     </div>
                     <FeatureContainer>
                         {(products.bots as Feature[]).map((feature: Feature, index: number): JSX.Element =>
-                            <FeatureCard key={feature.title} title={feature.title} description={feature.description} color={feature.color} barName={feature.title !== ("Michibot" || "Atriox") ? `product-bar-${index}` : undefined}>
+                            <FeatureCard key={feature.title} title={feature.title} description={feature.description} color={feature.color} barName={feature.title === "Adix" || feature.title === "Lynx" ? `product-bar-${index}` : undefined}>
                                 <div className="h-12 w-12 rounded-full" style={{
                                     backgroundImage: `url(${feature.iconURL})`,
                                     backgroundRepeat: "no-repeat",
@@ -133,24 +132,14 @@ const About: NextPage = () => {
                 </AnimatedContainer>
             </PageSection>
 
-            <PageSection className="flex flex-col" id="products" padding>
+            <PageSection className="flex flex-col" id="staff" padding>
                 <AnimatedContainer className="flex flex-col gap-y-20" fadeDirection="right">
                     <div className="flex flex-col justify-start gap-y-5 w-full px-0 lg:px-20 pt-20">
                         <h2 className="lg:px-0 text-6xl font-black leading-10 tracking-tighter leading-extratight text-gray-900 dark:text-mtxWhite">Staff</h2>
                         <p className="dark:text-mtxWhite">Meet the diligent, hard-working staff who dedicate their full commitment to Matrix Development.</p>
                     </div>
                     <FeatureContainer>
-                        {staff?.sort((a: GuildMember, b: GuildMember) => (guild?.roles?.find((role: Role): boolean => role.id === (b.roles as string[])[0])?.position as number) - (guild?.roles?.find((role: Role): boolean => role.id === (a.roles as string[])[0])?.position as number)).map((member: GuildMember, index: number): JSX.Element =>
-                            <FeatureCard key={member.user.id} title={member.nick as string} description={"Staff"}>
-                                <div className="h-12 w-12 rounded-full" style={{
-                                    backgroundImage: `url(https://cdn.discordapp.com/avatars/${member.user.id}/${member.user.avatar}.png?size=4096)`,
-                                    backgroundRepeat: "no-repeat",
-                                    backgroundSize: "cover",
-                                    backgroundPosition: "center"
-                                }} />
-                                <PageBreak height="4" />
-                            </FeatureCard>
-                        )}
+                        {staff?.sort((a: GuildMember, b: GuildMember) => (guild?.roles?.find((role: Role): boolean => role.id === (b.roles as string[])[0])?.position as number) - (guild?.roles?.find((role: Role): boolean => role.id === (a.roles as string[])[0])?.position as number)).map((member: GuildMember): JSX.Element => <StaffCard key={member.user.id} member={member} /> )}
                     </FeatureContainer>
                 </AnimatedContainer>
 

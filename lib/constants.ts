@@ -10,7 +10,11 @@ export const channels = {
     WEB_DEV: "https://discord.com/channels/755687537753718815/936007324710076437",
     JAVASCRIPT_TYPESCRIPT: "https://discord.com/channels/755687537753718815/936007137111445524",
     PYTHON: "https://discord.com/channels/755687537753718815/936007166307991553",
-    C_LANGS: "https://discord.com/channels/755687537753718815/936007201389166694"
+    C_LANGS: "https://discord.com/channels/755687537753718815/936007201389166694",
+    ANNOUNCEMENTS: "https://discord.com/channels/755687537753718815/755711571530874920",
+    OFF_TOPIC_ANNOUNCEMENTS: "https://discord.com/channels/755687537753718815/932189166370951169",
+    GIVEAWAYS: "https://discord.com/channels/755687537753718815/846855905395736606",
+    EVENTS: "https://discord.com/channels/755687537753718815/941717186593058896"
 }
 
 export const links = {

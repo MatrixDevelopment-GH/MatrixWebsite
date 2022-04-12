@@ -5,7 +5,7 @@ import { Dispatch, SetStateAction, useEffect, useState } from "react";
 import type { Feature } from "../types/main";
 import { FeatureCard } from "../components/layout/features/FeatureCard";
 import { FeatureContainer } from "../components/layout/features/FeatureContainer";
-import type { Guild, Response as APIResponse } from "../types/api";
+import type { Guild, GuildMember, Response as APIResponse } from "../types/api";
 import { Link } from "../lib/next/components";
 import { IllustrationContainer } from "../components/layout/IllustrationContainer";
 import type { NextPage } from "next";
@@ -22,8 +22,9 @@ import metadata from "../lib/data/meta.json";
 import { getFeatures } from "../lib/util/features";
 
 const Home: NextPage = () => {
+    const [boosters, setBoosters]: [GuildMember[] | null, Dispatch<SetStateAction<null | GuildMember[]>>] = useState(null) as [GuildMember[] | null, Dispatch<SetStateAction<null | GuildMember[]>>];
     const [data, setData]: [Guild | null, Dispatch<SetStateAction<null | any>>] = useState(null) as [Guild | null, Dispatch<SetStateAction<null | any>>];
-
+    
     useEffect((): void => {
         fetch("api/v1/get/guild", {
             headers: {
@@ -159,13 +160,13 @@ const Home: NextPage = () => {
                 </TextContainer>
 
                 <IllustrationContainer position="right" animated="right">
-                    <illustrations.Programming className="hidden md:block w-full h-full" />
+                    <illustrations.Programming className="hidden md:block w-full h-full lg:scale-110" />
                 </IllustrationContainer>
             </PageSection>
 
             <PageSection id="updates" padding>
                 <IllustrationContainer position="left" animated="left">
-                    <illustrations.Announcements className="w-full h-full hidden md:block" />
+                    <illustrations.Announcements className="w-full h-full hidden md:block lg:scale-110" />
                 </IllustrationContainer>
 
                 <TextContainer position="right" animated="left">

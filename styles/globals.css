@@ -54,3 +54,16 @@ a {
 .group:hover .group-click\:-rotate-180 {
     transform: rotate(180deg);
 }
+
+.tooltip {
+    padding-top: 0.3rem !important;
+    padding-bottom: 0.3rem !important;
+    padding-right: 0.7rem !important;
+    padding-left: 0.7rem !important;
+    letter-spacing: normal;
+    font-weight: normal;
+    font-size: 0.75rem; 
+    line-height: 1rem;
+    text-align: center !important;
+    background-color: #1a1a1a !important;
+}

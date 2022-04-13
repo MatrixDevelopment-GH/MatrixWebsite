@@ -1,5 +1,7 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 
+export type Bits = 1 | 2 | 4 | 8 | 64 | 128 | 256 | 512 | 2014 | 16384 | 65536 | 131072 | 262144 | 524288;
+
 export type Emoji = {
     animated: boolean;
     available: boolean;
@@ -84,7 +86,7 @@ export type Role = {
     id: "755687537753718815";
     managed: boolean;
     mentionable: boolean;
-    name: boolean;
+    name: string;
     permissions: boolean;
     position: number;
     unicode_emoji: string | null;

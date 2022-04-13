@@ -110,7 +110,20 @@ const About: NextPage = () => {
                 </AnimatedContainer>
             </PageSection>
 
-            <PageSection className="flex flex-col bg-gray-100 dark:bg-mtxGray" id="products" padding>
+            <PageSection className="py-20 md:py-0 px-20 bg-gray-100 dark:bg-mtxGray" id="our-story">
+                <AnimatedContainer fadeDirection="left">
+                    <div className="flex flex-col md:flex-row justify-start xl:gap-x-10 gap-y-5">
+                        <h2 className="text-mtxGray dark:text-white text-5xl font-black tracking-tighter md:w-1/2">The story behind the development of our <span className="text-indigo-500">organization</span></h2>
+                        <div className="flex flex-col flex-wrap gap-y-10 md:w-1/2">
+                            <p className="dark:text-white">
+                            We started out as a small development group. We didn&apos;t have any products at the time, just a bunch of promises. Only a few people believed in us at the time but overtime, we grew. We continued to fight and we eventually saw some progress. Fast forward to the present, we&apos;ve had some amazing achievements and we&apos;ve got a decent reputation at the moment.
+                            </p>
+                        </div>
+                    </div>
+                </AnimatedContainer>
+            </PageSection>
+
+            <PageSection className="flex flex-col" id="products" padding>
                 <AnimatedContainer className="flex flex-col gap-y-20" fadeDirection="right">
                     <div className="flex flex-col justify-start gap-y-5 w-full px-0 lg:px-20 pt-20">
                         <h2 className="lg:px-0 text-6xl font-black leading-10 tracking-tighter leading-extratight text-gray-900 dark:text-mtxWhite">Products</h2>
@@ -132,7 +145,7 @@ const About: NextPage = () => {
                 </AnimatedContainer>
             </PageSection>
 
-            <PageSection className="flex flex-col" id="staff" padding>
+            <PageSection className="flex flex-col bg-gray-100 dark:bg-mtxGray" id="staff" padding>
                 <AnimatedContainer className="flex flex-col gap-y-20" fadeDirection="right">
                     <div className="flex flex-col justify-start gap-y-5 w-full px-0 lg:px-20 pt-20">
                         <h2 className="lg:px-0 text-6xl font-black leading-10 tracking-tighter leading-extratight text-gray-900 dark:text-mtxWhite">Staff</h2>

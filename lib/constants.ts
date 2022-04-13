@@ -29,3 +29,20 @@ export const links = {
     instagram: "/instagram",
     github: "/github"
 }
+
+export const flags = {
+    1: "STAFF", // Discord Employee
+    2: "PARTNER", // Partnered Server Owner
+    4: "HYPESQUAD", //	HypeSquad Events Member
+    8: "BUG_HUNTER_LEVEL_1", // Bug Hunter Level 1
+    64: "HYPESQUAD_ONLINE_HOUSE_1", // Hypesquad Bravery
+    128: "HYPESQUAD_ONLINE_HOUSE_2", // House Brilliance
+    256: "HYPESQUAD_ONLINE_HOUSE_3", // House Balance
+    512: "PREMIUM_EARLY_SUPPORTER", // Early Nitro Supporter
+    1024: "TEAM_PSEUDO_USER", // User is a team
+    16384: "BUG_HUNTER_LEVEL_2", // Bug Hunter Level 2
+    65536: "VERIFIED_BOT", // Verified Bot
+    131072: "VERIFIED_DEVELOPER", // Early Verified Bot Developer
+    262144: "CERTIFIED_MODERATOR", // Discord Certified Moderator
+    524288: "BOT_HTTP_INTERACTIONS" // Bot uses only HTTP interactions and is shown in the online member list
+}

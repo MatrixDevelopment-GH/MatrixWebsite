@@ -1,11 +1,22 @@
+import { Balance } from "../../components/icons/Balance";
+import type { Bits, GuildMember, Role } from "../../types/api";
+import { Booster } from "../../components/icons/Booster";
+import { Bravery } from "../../components/icons/Bravery";
+import { Brilliance } from "../../components/icons/Brilliance";
 import { Dispatch, SetStateAction, useEffect, useState } from "react";
-import type { GuildMember } from "../../types/api";
+import type { Guild } from "../../types/api";
+import { Image } from "../../lib/next/components";
 import type { NextPage } from "next";
 import { NextRouter, useRouter } from "next/router";
+import { PageContainer } from "../../components/layout/PageContainer";
+import { PageSection } from "../../components/layout/PageSection";
 import type { ParsedUrlQuery } from "querystring";
 import type { Response as APIResponse } from "../../types/api";
 
+import { flags } from "../../lib/constants";
+
 const Profile: NextPage = () => {
+    const [guild, setGuild]: [Guild | null, Dispatch<SetStateAction<null | any>>] = useState(null) as [Guild | null, Dispatch<SetStateAction<null | any>>];
     const [member, setMember]: [GuildMember | null, Dispatch<SetStateAction<GuildMember | null>>] = useState(null) as [GuildMember | null, Dispatch<SetStateAction<GuildMember | null>>];
     const router: NextRouter = useRouter();
     const { id }: ParsedUrlQuery = router.query;
@@ -17,14 +28,86 @@ const Profile: NextPage = () => {
             }
         })
             .then((res: Response): Promise<APIResponse<GuildMember>> => res.json())
-            .then((res: APIResponse<GuildMember>): void => res.data ? setMember(res.data) : setMember(null))
+            .then((res: APIResponse<GuildMember>): void => {
+                fetch("/api/v1/get/guild", {
+                    headers: {
+                        authorization: process.env.API_KEY
+                    }
+                })
+                    .then((response: Response): Promise<APIResponse<Guild>> => response.json())
+                    .then((response: APIResponse<Guild>): void => {
+                        setGuild(response.data);
+
+                        if (res.data) {
+                            if (res.data.roles) {
+                                res.data.roles = res.data.roles.sort((a: string, b: string): number => (response.data?.roles?.find((role: Role): boolean => role.id === b)?.position as number) - (response.data?.roles?.find((role: Role): boolean => role.id === a)?.position as number));
+                                setMember(res.data);
+                            } else setMember(res.data);
+                        } else setMember(null);
+                    })
+                    .catch((): void => setGuild(null));
+            })
             .catch((): void => setMember(null));
     }, [id]);
 
     return (
-        <div>
-            <h1 className="text-mtxWhite">Hi {member && member.user ? member.user.username : ""}</h1>
-        </div>
+        <PageContainer nav footer metadata={{
+            title: `${member ? member.user?.username + "'s" : "Unknown"} Profile | Matrix Development`,
+            description: `View ${member ? member.user?.username + "'s" : "Member"} Matrix Development profile.`,
+        }}>
+            <PageSection className="bg-mtxWhite dark:bg-mtxGray">
+                {member && member.user && <div className="flex flex-col bg-mtxWhite dark:bg-mtxGray rounded-lg w-5/6 absolute top-48 gap-y-10">
+                    <div className="w-full flex flex-row justify-between">
+                        <div className="flex flex-row gap-x-5 items-center dark:text-mtxWhite">
+                            <Image src={`https://cdn.discordapp.com/avatars/${member?.user.id}/${member?.user.avatar}.png?size=4096`} alt="Profile picture" height={130} width={130} className="rounded-full" />
+                            <div className="flex flex-col gap-y-1">
+                                <p className="text-4xl font-extrabold tracking-tighter w-full flex flex-row items-center">{member?.user.username}<span className="text-gray-600 font-black tracking-tighter">#{member?.user.discriminator}</span>{member.premium_since && <Booster className="text-pink-500 ml-2" tooltip />}</p>
+                                {member.nick && <p className="text-sm"><strong>AKA</strong> {member.nick}</p>}
+                            </div>
+                        </div>
+
+                        <div className="flex flex-row gap-x-3">
+                            {   // @ts-ignore
+                                flags[member?.user.public_flags as Bits] === "HYPESQUAD_ONLINE_HOUSE_1" && <Bravery tooltip />
+                            }
+                            {   // @ts-ignore
+                                flags[member?.user.public_flags as Bits] === "HYPESQUAD_ONLINE_HOUSE_2" && <Brilliance tooltip />
+                            }
+                            {   // @ts-ignore
+                                flags[member?.user.public_flags as Bits] === "HYPESQUAD_ONLINE_HOUSE_3" && <Balance tooltip />
+                            }
+                        </div>
+                    </div>
+
+                    <div className="flex flex-col gap-y-3">
+                        <h1 className="text-xl font-black tracking-tighter dark:text-mtxWhite">Roles</h1>
+                        <div className="w-full flex flex-row flex-wrap gap-x-1 gap-y-1">
+                            {member.roles?.map((r: string): JSX.Element => {
+                                const role: Role | undefined = guild?.roles.find((role: Role): boolean => role.id === r);
+                                // "#" + role?.color.toString(16),
+                                return <div key={r} className="flex flex-row gap-x-1 text-xs items-center text-mtxWhite" style={{
+                                    backgroundColor: "#292b2f",
+                                    paddingRight: "1rem",
+                                    paddingLeft: "1rem",
+                                    paddingTop: "0.5rem",
+                                    paddingBottom: "0.5rem",
+                                    width: "max-content",
+                                    borderRadius: "0.25rem"
+                                }}>
+                                    <div className="rounded-full h-2 w-2" style={{
+                                        backgroundColor: role?.color ? "#" + role?.color.toString(16) : "rgb(185, 187, 190)"
+                                    }} />
+                                    {role && role.icon && <Image src={`https://cdn.discordapp.com/role-icons/${role.id}/${role.icon}.webp?size=4096&quality=lossless`} alt={role.name} height={12} width={12} />}
+                                    <p>{role ? role.name : ""}</p>
+                                </div>;
+                            })}
+                        </div>
+                    </div>
+                </div>}
+            </PageSection>
+
+            <PageSection />
+        </PageContainer>
     );
 };
 

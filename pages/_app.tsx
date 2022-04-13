@@ -26,7 +26,7 @@ function App({ Component, pageProps: { session, ...pageProps } }: AppProps) {
         } else {
             document.documentElement.classList.remove("dark");
         }
-    
+
         AOS.init();
 
         async function crate(): Promise<void> {
@@ -69,13 +69,13 @@ function App({ Component, pageProps: { session, ...pageProps } }: AppProps) {
     }, [router.events]);
 
     return <SessionProvider session={session}>
-            <Script async src="https://arc.io/widget.min.js#E47aGAEg" />
-            <div className="font-acquire fixed block dark:text-white text-xs lg:text-sm flex flex-row items-center gap-x-2 text-mtxGray lg:-rotate-90 left-14 md:left-14 lg:-left-20 bottom-5 lg:bottom-40" style={{ zIndex: 999 }}>
-                Matrix Development
-                <div className="bg-mtxGray dark:bg-mtxWhite w-12 h-0.5"></div>
-            </div>
-            <Component {...pageProps} />
-            <ScrollButton />
+        <Script async src="https://arc.io/widget.min.js#E47aGAEg" />
+        <div className="font-acquire fixed block dark:text-white text-xs lg:text-sm flex flex-row items-center gap-x-2 text-mtxGray lg:-rotate-90 left-14 md:left-14 lg:-left-20 bottom-5 lg:bottom-40" style={{ zIndex: 999 }}>
+            Matrix Development
+            <div className="bg-mtxGray dark:bg-mtxWhite w-12 h-0.5"></div>
+        </div>
+        <Component {...pageProps} />
+        <ScrollButton />
     </SessionProvider>;
 }
 

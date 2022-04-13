@@ -57,11 +57,11 @@ export const Navigation: NextComponent = (): JSX.Element => {
                             <Link href="/about#who-we-are">
                                 <li className={`${typeof document !== "undefined" && (document.getElementById("who-we-are") as HTMLElement) && (document.getElementById("who-we-are") as HTMLElement).getBoundingClientRect().top < window.innerHeight && (document.getElementById("who-we-are") as HTMLElement).getBoundingClientRect().bottom >= 0 ? "text-indigo-500" : ""} rounded-t-lg px-4 py-3 hover:bg-gray-100 dark:text-mtxGray`}>Who we are</li>
                             </Link>
-                            <Link href="/about#our-story">
-                                <li className={`${typeof document !== "undefined" && (document.getElementById("our-story") as HTMLElement) && (document.getElementById("our-story") as HTMLElement).getBoundingClientRect().top < window.innerHeight && (document.getElementById("our-story") as HTMLElement).getBoundingClientRect().bottom >= 0 ? "text-indigo-500" : ""} px-4 py-3 hover:bg-gray-100 dark:text-mtxGray`}>Our story</li>
-                            </Link>
                             <Link href="/about#what-we-do">
                                 <li className="px-4 py-3 hover:bg-gray-100 dark:text-mtxGray">What we do</li>
+                            </Link>
+                            <Link href="/about#our-story">
+                                <li className={`${typeof document !== "undefined" && (document.getElementById("our-story") as HTMLElement) && (document.getElementById("our-story") as HTMLElement).getBoundingClientRect().top < window.innerHeight && (document.getElementById("our-story") as HTMLElement).getBoundingClientRect().bottom >= 0 ? "text-indigo-500" : ""} px-4 py-3 hover:bg-gray-100 dark:text-mtxGray`}>Our story</li>
                             </Link>
                             <Link href="/about#products">
                                 <li className="px-4 py-3 hover:bg-gray-100 dark:text-mtxGray">Products</li>
@@ -125,7 +125,7 @@ export const Navigation: NextComponent = (): JSX.Element => {
                 {status === "unauthenticated" && <button className="px-6 py-2 text-xs text-mtxWhite leading-6 text-center text-mtxGray transition bg-indigo-500 rounded-full shadow ripple hover:shadow-lg hover:bg-indigo-400 focus:outline-none" onClick={(): Promise<undefined> => signIn("discord")}>
                     Login
                 </button>}
-                
+
                 {status === "authenticated" && <div className="flex flex-col">
                     <div className="flex flex-row gap-x-2 items-center cursor-pointer dark:text-mtxWhite"
                         onClick={(): void => toggleMenu(!menuVisible)}

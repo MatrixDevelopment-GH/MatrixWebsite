@@ -1,32 +1,41 @@
 import type { NextPage } from "next";
 import { PageContainer } from "../../components/layout/PageContainer";
+import { PageSection } from "../../components/layout/PageSection";
 
-import illustrations from "../../components/illustrations/exports";
 import metadata from "../../lib/data/meta.json";
 
 const CookiePolicy: NextPage = () => {
     return (
         <PageContainer metadata={metadata["cookies"]} nav footer>
-            <div className="min-h-screen w-full font-segoe flex justify-center items-center" id="header">
-                <div className="flex flex-col lg:flex-row justify-center items-center gap-x-20 gap-y-10 pb-10 lg:pb-0 z-10" data-aos="fade-right" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
-                    <div className="px-5 md:px-16 lg:px-20 text-mtxGray dark:text-white w-full pt-40 lg:pt-0">
-                        <h1 className="text-4xl md:text-5xl font-semibold">Cookie Policy</h1>
-                        <p className="pt-5 font-semibold">This Cookie Policy explains how Matrix Development uses cookies and similar technologies to recognize you when you visit our websites at https://matrixdev.xyz. It explains what these technologies are and why we use them, as well as your rights to control our use of them.</p>
-
-                        <div className="flex flex-col lg:flex-row gap-y-3 gap-x-5 text-mtxGray text-base pt-10 md:pt-5 w-max">
-                            <button className="inline-block tracking-wide px-6 py-2 text-xs leading-6 text-center text-mtxGray font-extrabold transition bg-white rounded-full shadow ripple hover:shadow-lg hover:bg-white-800 hover:text-mtxBlue focus:outline-none"
+            <PageSection id="header">
+                <div className="container max-w-lg px-4 py-32 mx-auto my-auto md:max-w-none text-center" data-aos="fade-up" data-aos-duration="1000">
+                    <h1 className="dark:text-mtxWhite w-full text-5xl font-black leading-10 tracking-tight lg:tracking-tighter text-gray-900 sm:leading-none md:text-6xl lg:text-7xl flex flex-col gap-y-2 md:gap-y-0">
+                        <span className="inline md:block">Matrix&apos;s <span className="hover:brightness-50" style={{
+                            backgroundImage: "linear-gradient(90deg, rgba(154,19,112,1) 0%, rgba(182,87,169,1) 43%, rgba(24,175,242,1) 100%)",
+                            backgroundClip: "text",
+                            color: "transparent",
+                            WebkitBackgroundClip: "text",
+                            WebkitTextFillColor: "transparent"
+                        }}>Cookie Policy</span></span>
+                    </h1>
+                    <div className="mx-auto mt-5 dark:text-mtxWhite md:mt-12 md:max-w-5xl md:text-center lg:text-lg text-gray-700">
+                        This Cookie Policy explains how Matrix Development uses cookies and similar technologies to recognize you when you visit our websites at https://matrixdev.xyz. It explains what these technologies are and why we use them, as well as your rights to control our use of them.
+                    </div>
+                    <div className="flex flex-row justify-center items-center content-center gap-x-5 gap-y-5 mt-12 text-center">
+                        <span className="relative inline-flex w-auto">
+                            <a
                                 onClick={(): void => window.scrollTo({ top: document.getElementById("policy") ? (document.getElementById("policy") as HTMLElement).offsetTop : 0, behavior: "smooth" })}
+                                type="button"
+                                className="drop-shadow-2xl inline-flex items-center justify-center w-auto px-8 py-4 text-base font-bold leading-6 text-mtxGray bg-white border border-transparent rounded-lg md:w-auto hover:bg-gray-200 transition duration-500 ease-in-out transform hover:-translate-y-1"
                             >
-                                View policy
-                            </button>
-                        </div>
+                                Learn More
+                            </a>
+                        </span>
                     </div>
                 </div>
+            </PageSection>
 
-                <illustrations.Header className="absolute left-0 top-0 flex justify-center items-center overflow-hidden w-full h-full z-9" />
-            </div>
-
-            <div className="min-h-screen w-full font-segoe" id="policy">
+            <div className="min-h-screen w-full" id="policy">
                 <p className="font-semibold px-14 py-32 dark:text-mtxWhite" data-aos="fade-right" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
                     Lasted updated: Friday 25th March 2022
                     <br />

@@ -11,15 +11,18 @@ import { NextRouter, useRouter } from "next/router";
 import { PageContainer } from "../../components/layout/PageContainer";
 import { PageSection } from "../../components/layout/PageSection";
 import type { ParsedUrlQuery } from "querystring";
+import { ReactTooltip } from "../../lib/next/components"; 
 import type { Response as APIResponse } from "../../types/api";
 
 import { flags } from "../../lib/constants";
+import { formatDate, formatFullDate } from "../../lib/util/format";
 
 const Profile: NextPage = () => {
     const [guild, setGuild]: [Guild | null, Dispatch<SetStateAction<null | any>>] = useState(null) as [Guild | null, Dispatch<SetStateAction<null | any>>];
     const [member, setMember]: [GuildMember | null, Dispatch<SetStateAction<GuildMember | null>>] = useState(null) as [GuildMember | null, Dispatch<SetStateAction<GuildMember | null>>];
     const router: NextRouter = useRouter();
     const { id }: ParsedUrlQuery = router.query;
+    let timestamp: HTMLSpanElement | null;
 
     useEffect((): void => {
         fetch("/api/v1/get/members/" + id, {
@@ -61,7 +64,7 @@ const Profile: NextPage = () => {
                         <div className="flex flex-row gap-x-5 items-center dark:text-mtxWhite">
                             <Image src={`https://cdn.discordapp.com/avatars/${member?.user.id}/${member?.user.avatar}.png?size=4096`} alt="Profile picture" height={130} width={130} className="rounded-full" />
                             <div className="flex flex-col gap-y-1">
-                                <p className="text-4xl font-extrabold tracking-tighter w-full flex flex-row items-center">{member?.user.username}<span className="text-gray-600 font-black tracking-tighter">#{member?.user.discriminator}</span>{member.premium_since && <Booster className="text-pink-500 ml-2" tooltip />}</p>
+                                <p className="text-2xl md:text-4xl font-extrabold tracking-tighter w-full flex flex-row items-center">{member?.user.username}<span className="text-gray-600 font-black tracking-tighter">#{member?.user.discriminator}</span>{member.premium_since && <Booster className="text-pink-500 ml-2" tooltip />}</p>
                                 {member.nick && <p className="text-sm"><strong>AKA</strong> {member.nick}</p>}
                             </div>
                         </div>
@@ -80,11 +83,18 @@ const Profile: NextPage = () => {
                     </div>
 
                     <div className="flex flex-col gap-y-3">
+                        <div className="flex flex-col gap-y-5">
+                            <p>Joined at <span ref={(ref: HTMLSpanElement | null): HTMLSpanElement | null => timestamp = ref} className="bg-gray-300 rounded-sm px-1"
+                                data-tip={formatFullDate(new Date(Date.parse(member.joined_at)))} onMouseEnter={(): {} => ReactTooltip.show(timestamp as HTMLSpanElement)} 
+                                onMouseLeave={(): {} => ReactTooltip.hide(timestamp as HTMLSpanElement)}
+                            >{formatDate(new Date(Date.parse(member.joined_at)))}</span></p>
+                            <ReactTooltip class="tooltip" />
+                            <hr />
+                        </div>
                         <h1 className="text-xl font-black tracking-tighter dark:text-mtxWhite">Roles</h1>
                         <div className="w-full flex flex-row flex-wrap gap-x-1 gap-y-1">
                             {member.roles?.map((r: string): JSX.Element => {
                                 const role: Role | undefined = guild?.roles.find((role: Role): boolean => role.id === r);
-                                // "#" + role?.color.toString(16),
                                 return <div key={r} className="flex flex-row gap-x-1 text-xs items-center text-mtxWhite" style={{
                                     backgroundColor: "#292b2f",
                                     paddingRight: "1rem",
@@ -95,7 +105,7 @@ const Profile: NextPage = () => {
                                     borderRadius: "0.25rem"
                                 }}>
                                     <div className="rounded-full h-2 w-2" style={{
-                                        backgroundColor: role?.color ? "#" + role?.color.toString(16) : "rgb(185, 187, 190)"
+                                        backgroundColor: role?.color ? "#" + role?.color.toString(16).padStart(6, "0") : "rgb(185, 187, 190)"
                                     }} />
                                     {role && role.icon && <Image src={`https://cdn.discordapp.com/role-icons/${role.id}/${role.icon}.webp?size=4096&quality=lossless`} alt={role.name} height={12} width={12} />}
                                     <p>{role ? role.name : ""}</p>

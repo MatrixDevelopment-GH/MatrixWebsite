@@ -1,5 +1,4 @@
 import { AnimatedContainer } from "../components/layout/AnimatedContainer";
-import { CallToAction } from "../components/layout/CallToAction";
 import type { NextPage } from "next";
 import { PageBreak } from "../components/layout/PageBreak";
 import { PageContainer } from "../components/layout/PageContainer";

@@ -34,6 +34,8 @@ export type Illustrations = {
     Programming: NextComponent<GenericProps>;
 };
 
+export type Month = "January" | "February" | "March" | "April" | "May" | "June" | "July" | "August" | "September" | "October" | "November" | "December";
+
 export type NextComponent<Props = {}> = NextComponentType<BaseContext, {}, Props>;
 
 export type TypeUnion<FirstType, SecondType> = FirstType & SecondType;

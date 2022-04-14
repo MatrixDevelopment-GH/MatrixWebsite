@@ -1,6 +1,5 @@
-import type { GuildMember, RateLimiter } from "../../../../../types/api";
+import type { GuildMember, RateLimiter, Response } from "../../../../../types/api";
 import type { NextApiRequest, NextApiResponse } from "next";
-import type { Response } from "../../../../../types/api";
 
 import fetch from "node-fetch";
 import rateLimiter from "../../../../../lib/util/ratelimiter";
@@ -12,7 +11,7 @@ const limiter: RateLimiter = rateLimiter({
 });
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse<Response<GuildMember>>): Promise<void> {
-    const { memberId }: {
+    const { memberId, staff }: {
         [key: string]: string | string[];
     } = req.query;
 
@@ -22,7 +21,11 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse<
         try {
             await limiter.check(req, res, 10, "CACHE_TOKEN");
 
-            const data: GuildMember = await (await fetch(`https://discord.com/api/v9/guilds/755687537753718815/members/${memberId}`, {
+            const data: GuildMember = staff === "true" ? await (await fetch(`https://discord.com/api/v9/guilds/844417768555151362/members/${memberId}`, {
+                headers: {
+                    "Authorization": `Bot ${process.env.TOKEN}`
+                }
+            })).json() as GuildMember : await (await fetch(`https://discord.com/api/v9/guilds/755687537753718815/members/${memberId}`, {
                 headers: {
                     "Authorization": `Bot ${process.env.TOKEN}`
                 }

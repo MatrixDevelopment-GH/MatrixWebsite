@@ -31,14 +31,14 @@ const About: NextPage = () => {
             .then((res: APIResponse<GuildScheduledEvent[]>): void => res.data ? setEvents(res.data) : setEvents(null))
             .catch((): void => setEvents(null));
 
-        fetch("/api/v1/get/members", {
+        fetch("/api/v1/get/members?staff=true", {
             headers: {
                 authorization: process.env.API_KEY
             }
         })
             .then((res: Response): Promise<APIResponse<GuildMember[]>> => res.json())
             .then((res: APIResponse<GuildMember[]>): void => {
-                fetch("api/v1/get/guild", {
+                fetch("api/v1/get/staff/guild", {
                     headers: {
                         authorization: process.env.API_KEY
                     }
@@ -49,7 +49,7 @@ const About: NextPage = () => {
                         if (res.data) {
                             const staff: GuildMember[] = [];
 
-                            res.data.filter((member: GuildMember): boolean => member.roles ? member.roles.includes("846824196847304755") : false).forEach((member: GuildMember): void => {
+                            res.data.filter((member: GuildMember): boolean => !member.roles?.includes("933960562461782116")).forEach((member: GuildMember): void => {
                                 if (member.roles) {
                                     member.roles = member.roles?.sort((a: string, b: string): number => (response.data?.roles?.find((role: Role): boolean => role.id === b)?.position as number) - (response.data?.roles?.find((role: Role): boolean => role.id === a)?.position as number));
                                 }

@@ -1,6 +1,5 @@
-import type { GuildScheduledEvent, RateLimiter } from "../../../../types/api";
+import type { GuildScheduledEvent, RateLimiter, Response } from "../../../../types/api";
 import type { NextApiRequest, NextApiResponse } from "next";
-import type { Response } from "../../../../types/api";
 
 import fetch from "node-fetch";
 import rateLimiter from "../../../../lib/util/ratelimiter";

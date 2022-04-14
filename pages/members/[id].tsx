@@ -58,8 +58,8 @@ const Profile: NextPage = () => {
             title: member && member.user ? member.user.username + "'s Profile | Matrix Development" : "Member not found",
             description: member && member.user ? `View ${member.user.username}'s Matrix Development profile.` : `Member not found.`,
         }}>
-            {member && member.user ? <PageSection className="bg-mtxWhite dark:bg-mtxGray">
-                <div className="flex flex-col bg-mtxWhite dark:bg-mtxGray rounded-lg w-5/6 absolute top-48 gap-y-10">
+            {member && member.user ? <PageSection className="bg-mtxWhite dark:bg-mtxGray py-20 mt-10">
+                <div className="flex flex-col bg-mtxWhite dark:bg-mtxGray rounded-lg w-5/6 gap-y-10">
                     <div className="w-full flex flex-row justify-between">
                         <div className="flex flex-row gap-x-5 items-center dark:text-mtxWhite">
                             <Image src={`https://cdn.discordapp.com/avatars/${member?.user.id}/${member?.user.avatar}.png?size=4096`} alt="Profile picture" height={130} width={130} className="rounded-full" />

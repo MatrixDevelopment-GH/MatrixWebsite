@@ -8,8 +8,8 @@ const Terms: NextPage = () => {
     return (
         <PageContainer metadata={metadata["terms"]} nav footer>
             <PageSection id="header">
-                <div className="container max-w-lg px-4 py-32 mx-auto my-auto md:max-w-none text-center" data-aos="fade-up" data-aos-duration="1000">
-                    <h1 className="dark:text-mtxWhite w-full text-5xl font-black leading-10 tracking-tight lg:tracking-tighter text-gray-900 sm:leading-none md:text-6xl lg:text-7xl flex flex-col gap-y-2 md:gap-y-0">
+                <div className="container max-w-lg px-8 py-32 mx-auto my-auto md:max-w-none text-center" data-aos="fade-up" data-aos-duration="1000">
+                    <h1 className="dark:text-mtxWhite w-full text-5xl font-black leading-10 tracking-tighter text-gray-900 sm:leading-none md:text-6xl lg:text-7xl flex flex-col gap-y-2 md:gap-y-0">
                         <span className="inline md:block">Matrix&apos;s <span className="hover:brightness-50" style={{
                             backgroundImage: "linear-gradient(90deg, rgba(154,19,112,1) 0%, rgba(182,87,169,1) 43%, rgba(24,175,242,1) 100%)",
                             backgroundClip: "text",

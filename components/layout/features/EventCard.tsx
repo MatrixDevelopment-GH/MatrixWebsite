@@ -31,7 +31,7 @@ export const EventCard: NextComponent<EventCardProps> = ({ event }: EventCardPro
 
     return (
         <div className="w-full md:w-1/2 lg:w-1/2 pr-5 min-h-full">
-            <div className="flex flex-col gap-y-1 w-full h-full ease-in-out pt-5 pr-5 pl-5 pb-3 place-content-between rounded-lg cursor-pointer bg-mtxLightGray hover:bg-gray-900 hover:-translate-y-2 transition duration-500 ease-in-out">
+            <div className="flex flex-col gap-y-1 w-full h-full ease-in-out pt-5 pr-5 pl-5 pb-3 place-content-between rounded-lg cursor-pointer bg-mtxLightGray hover:bg-gray-900 -translate-y-10 transition duration-500 ease-in-out">
                 <div className="pb-2">
                     <div className="flex flex-row items-center justify-between">
                         <div className="flex flex-row items-center gap-x-1 text-gray-400 font-bold text-xs">

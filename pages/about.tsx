@@ -178,7 +178,7 @@ const About: NextPage = () => {
                     <FeatureContainer>
                         {events?.length === 0 ? <p className="font-black tracking-tighter">
                             No events to show here.
-                        </p> : events?.map((event: GuildScheduledEvent) => <EventCard event={event} key={event.id} />
+                        </p> : events && events.map((event: GuildScheduledEvent) => <EventCard event={event} key={event.id} />
                         )}
                     </FeatureContainer> 
                 </AnimatedContainer>

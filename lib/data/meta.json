@@ -11,6 +11,10 @@
         "title": "404 | Page not found",
         "description": "The page you are looking for does not exist. Please check the URL and try again."
     },
+    "500": {
+        "title": "500 | Internal server error",
+        "description": "An internal server error has occurred. Please try again later."
+    },
     "cookies": {
         "title": "Cookie Policy | Matrix Development",
         "description": "View Matrix Development's official cookie policy. This Cookie Policy explains how Matrix Development uses cookies and similar technologies to recognize you when you visit our websites at https://matrixdev.xyz. It explains what these technologies are and why we use them, as well as your rights to control our use of them."

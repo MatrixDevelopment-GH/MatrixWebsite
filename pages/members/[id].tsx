@@ -11,7 +11,7 @@ import { NextRouter, useRouter } from "next/router";
 import { PageContainer } from "../../components/layout/PageContainer";
 import { PageSection } from "../../components/layout/PageSection";
 import type { ParsedUrlQuery } from "querystring";
-import { ReactTooltip } from "../../lib/next/components"; 
+import { ReactTooltip } from "../../lib/next/components";
 import type { Response as APIResponse } from "../../types/api";
 
 import { flags } from "../../lib/constants";
@@ -55,11 +55,11 @@ const Profile: NextPage = () => {
 
     return (
         <PageContainer nav footer metadata={{
-            title: `${member ? member.user?.username + "'s" : "Unknown"} Profile | Matrix Development`,
-            description: `View ${member ? member.user?.username + "'s" : "Member"} Matrix Development profile.`,
+            title: member && member.user ? member.user.username + "'s Profile | Matrix Development" : "Member not found",
+            description: member && member.user ? `View ${member.user.username}'s Matrix Development profile.` : `Member not found.`,
         }}>
-            <PageSection className="bg-mtxWhite dark:bg-mtxGray">
-                {member && member.user && <div className="flex flex-col bg-mtxWhite dark:bg-mtxGray rounded-lg w-5/6 absolute top-48 gap-y-10">
+            {member && member.user ? <PageSection className="bg-mtxWhite dark:bg-mtxGray">
+                <div className="flex flex-col bg-mtxWhite dark:bg-mtxGray rounded-lg w-5/6 absolute top-48 gap-y-10">
                     <div className="w-full flex flex-row justify-between">
                         <div className="flex flex-row gap-x-5 items-center dark:text-mtxWhite">
                             <Image src={`https://cdn.discordapp.com/avatars/${member?.user.id}/${member?.user.avatar}.png?size=4096`} alt="Profile picture" height={130} width={130} className="rounded-full" />
@@ -84,8 +84,8 @@ const Profile: NextPage = () => {
 
                     <div className="flex flex-col gap-y-3">
                         <div className="flex flex-col gap-y-5">
-                            <p>Joined at <span ref={(ref: HTMLSpanElement | null): HTMLSpanElement | null => timestamp = ref} className="bg-gray-300 rounded-sm px-1"
-                                data-tip={formatFullDate(new Date(Date.parse(member.joined_at)))} onMouseEnter={(): {} => ReactTooltip.show(timestamp as HTMLSpanElement)} 
+                            <p className="dark:text-mtxWhite">Joined at <span ref={(ref: HTMLSpanElement | null): HTMLSpanElement | null => timestamp = ref} className="bg-gray-300 rounded-sm px-1 dark:text-mtxGray"
+                                data-tip={formatFullDate(new Date(Date.parse(member.joined_at)))} onMouseEnter={(): {} => ReactTooltip.show(timestamp as HTMLSpanElement)}
                                 onMouseLeave={(): {} => ReactTooltip.hide(timestamp as HTMLSpanElement)}
                             >{formatDate(new Date(Date.parse(member.joined_at)))}</span></p>
                             <ReactTooltip class="tooltip" effect="solid" />
@@ -113,10 +113,10 @@ const Profile: NextPage = () => {
                             })}
                         </div>
                     </div>
-                </div>}
-            </PageSection>
-
-            <PageSection />
+                </div>
+            </PageSection> : <PageSection className="dark:bg-mtxGray" padding>
+                <h1 className="text-2xl dark:text-mtxWhite">Member not found.</h1>
+            </PageSection>}
         </PageContainer>
     );
 };

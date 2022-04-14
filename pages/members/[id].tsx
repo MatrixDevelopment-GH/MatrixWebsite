@@ -88,7 +88,7 @@ const Profile: NextPage = () => {
                                 data-tip={formatFullDate(new Date(Date.parse(member.joined_at)))} onMouseEnter={(): {} => ReactTooltip.show(timestamp as HTMLSpanElement)} 
                                 onMouseLeave={(): {} => ReactTooltip.hide(timestamp as HTMLSpanElement)}
                             >{formatDate(new Date(Date.parse(member.joined_at)))}</span></p>
-                            <ReactTooltip class="tooltip" />
+                            <ReactTooltip class="tooltip" effect="solid" />
                             <hr />
                         </div>
                         <h1 className="text-xl font-black tracking-tighter dark:text-mtxWhite">Roles</h1>

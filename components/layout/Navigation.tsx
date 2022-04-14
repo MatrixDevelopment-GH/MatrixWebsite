@@ -66,11 +66,11 @@ export const Navigation: NextComponent = (): JSX.Element => {
                             <Link href="/about#products">
                                 <li className="px-4 py-3 hover:bg-gray-100 dark:text-mtxGray">Products</li>
                             </Link>
-                            <Link href="/about#events">
-                                <li className="px-4 py-3 hover:bg-gray-100 dark:text-mtxGray">Events</li>
-                            </Link>
                             <Link href="/about#staff">
-                                <li className="rounded-b-lg px-4 py-3 hover:bg-gray-100 dark:text-mtxGray">Staff</li>
+                                <li className="px-4 py-3 hover:bg-gray-100 dark:text-mtxGray">Staff</li>
+                            </Link>
+                            <Link href="/about#events">
+                                <li className="rounded-b-lg px-4 py-3 hover:bg-gray-100 dark:text-mtxGray">Events</li>
                             </Link>
                         </ul>
                     </div>

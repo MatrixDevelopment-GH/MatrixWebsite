@@ -1,9 +1,10 @@
 import { AnimatedContainer } from "../components/layout/AnimatedContainer";
 import { Dispatch, SetStateAction, useEffect, useState } from "react";
+import { EventCard } from "../components/layout/features/EventCard";
 import type { Feature } from "../types/main";
 import { FeatureCard } from "../components/layout/features/FeatureCard";
 import { FeatureContainer } from "../components/layout/features/FeatureContainer";
-import type { Guild, GuildMember, Response as APIResponse, Role } from "../types/api";
+import type { Guild, GuildMember, GuildScheduledEvent, Response as APIResponse, Role } from "../types/api";
 import { Link } from "../lib/next/components";
 import { MemberCard } from "../components/layout/features/MemberCard";
 import type { NextPage } from "next";
@@ -16,10 +17,20 @@ import metadata from "../lib/data/meta.json";
 import { links } from "../lib/constants";
 
 const About: NextPage = () => {
+    const [events, setEvents]: [GuildScheduledEvent[] | null, Dispatch<SetStateAction<GuildScheduledEvent[] | null>>] = useState(null) as [GuildScheduledEvent[] | null, Dispatch<SetStateAction<GuildScheduledEvent[] | null>>];
     const [guild, setGuild]: [Guild | null, Dispatch<SetStateAction<null | any>>] = useState(null) as [Guild | null, Dispatch<SetStateAction<null | any>>];
     const [staff, setStaff]: [GuildMember[] | null, Dispatch<SetStateAction<null | GuildMember[]>>] = useState(null) as [GuildMember[] | null, Dispatch<SetStateAction<null | GuildMember[]>>];
 
     useEffect((): void => {
+        fetch("/api/v1/get/events", {
+            headers: {
+                authorization: process.env.API_KEY
+            }
+        })
+            .then((res: Response): Promise<APIResponse<GuildScheduledEvent[]>> => res.json())
+            .then((res: APIResponse<GuildScheduledEvent[]>): void => res.data ? setEvents(res.data) : setEvents(null))
+            .catch((): void => setEvents(null));
+
         fetch("/api/v1/get/members", {
             headers: {
                 authorization: process.env.API_KEY
@@ -116,7 +127,7 @@ const About: NextPage = () => {
                         <h2 className="text-mtxGray dark:text-white text-5xl font-black tracking-tighter md:w-1/2">The story behind the development of our <span className="text-indigo-500">organization</span></h2>
                         <div className="flex flex-col flex-wrap gap-y-10 md:w-1/2">
                             <p className="dark:text-white">
-                            We started out as a small development group. We didn&apos;t have any products at the time, just a bunch of promises. Only a few people believed in us at the time but overtime, we grew. We continued to fight and we eventually saw some progress. Fast forward to the present, we&apos;ve had some amazing achievements and we&apos;ve got a decent reputation at the moment.
+                                We started out as a small development group. We didn&apos;t have any products at the time, just a bunch of promises. Only a few people believed in us at the time but overtime, we grew. We continued to fight and we eventually saw some progress. Fast forward to the present, we&apos;ve had some amazing achievements and we&apos;ve got a decent reputation at the moment.
                             </p>
                         </div>
                     </div>
@@ -152,11 +163,25 @@ const About: NextPage = () => {
                         <p className="dark:text-mtxWhite">Meet the diligent, hard-working staff who dedicate their full commitment to Matrix Development.</p>
                     </div>
                     <FeatureContainer>
-                        {staff?.sort((a: GuildMember, b: GuildMember) => (guild?.roles?.find((role: Role): boolean => role.id === (b.roles as string[])[0])?.position as number) - (guild?.roles?.find((role: Role): boolean => role.id === (a.roles as string[])[0])?.position as number)).map((member: GuildMember): JSX.Element => <MemberCard key={member.user.id} member={member} nickname /> )}
+                        {staff?.sort((a: GuildMember, b: GuildMember) => (guild?.roles?.find((role: Role): boolean => role.id === (b.roles as string[])[0])?.position as number) - (guild?.roles?.find((role: Role): boolean => role.id === (a.roles as string[])[0])?.position as number)).map((member: GuildMember): JSX.Element => <MemberCard key={member.user.id} member={member} nickname />)}
                     </FeatureContainer>
                 </AnimatedContainer>
+            </PageSection>
 
-                <PageBreak height="44" />
+            <PageSection className="flex flex-col" id="events" padding>
+                <AnimatedContainer className="flex flex-col gap-y-20" fadeDirection="right">
+                    <div className="flex flex-col justify-start gap-y-5 w-full px-0 lg:px-20 pt-20">
+                        <h2 className="lg:px-0 text-6xl font-black leading-10 tracking-tighter leading-extratight text-gray-900 dark:text-mtxWhite">Events</h2>
+                        <p className="dark:text-mtxWhite">View the latest events going on at Matrix Development.</p>
+                    </div>
+
+                    <FeatureContainer>
+                        {events?.length === 0 ? <p className="font-black tracking-tighter">
+                            No events to show here.
+                        </p> : events?.map((event: GuildScheduledEvent) => <EventCard event={event} key={event.id} />
+                        )}
+                    </FeatureContainer> 
+                </AnimatedContainer>
             </PageSection>
         </PageContainer>
     );

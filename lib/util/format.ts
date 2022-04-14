@@ -53,6 +53,18 @@ export const formatDate = (date: Date): string => {
     return `${month} ${day}, ${year} ${hour}:${minutes} ${ampm}`;
 };
 
+export const formatShortDate = (date: Date): string => {
+    const shortDayOfWeek: string = date.toLocaleString("en-US", { weekday: "short" });
+    const shortMonth: string = date.toLocaleString("en-US", { month: "short" });
+    const day: number = date.getDate();
+    const dateSuffix: string = getDateSuffix(date);
+    const hour: number = date.getHours() <= 12 ? date.getHours() : date.getHours() - 12;
+    const minutes: string = date.getMinutes().toString().padStart(2, "0");
+    const ampm: string = date.getHours() >= 12 ? "PM" : "AM";
+
+    return `${shortDayOfWeek} ${shortMonth} ${day}${dateSuffix} · ${hour}:${minutes} ${ampm}`;
+};
+
 export const formatFullDate = (date: Date): string => {
     const dayOfWeek: string = date.toLocaleString("en-US", { weekday: "long" });
     const day: number = date.getDate();
@@ -105,4 +117,23 @@ export const formatFullDate = (date: Date): string => {
     }
 
     return `${dayOfWeek}, ${month} ${day}, ${year} ${hour}:${minutes} ${ampm}`;
-}
+};
+
+export const getDateSuffix = (date: Date): string => {
+    const day: number = date.getDate();
+
+    if (day >= 11 && day <= 13) {
+        return "th";
+    }
+
+    switch (day % 10) {
+        case 1:
+            return "st";
+        case 2:
+            return "nd";
+        case 3:
+            return "rd";
+        default:
+            return "th";
+    }
+};

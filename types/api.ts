@@ -69,6 +69,28 @@ export type GuildMember = {
     deaf: false;
 };
 
+export type GuildScheduledEvent = {
+    channel_id: string | null;
+    creator: User;
+    creator_id: string;
+    description: string;
+    entity_id: string | null;
+    entity_metadata: {
+        location: string | null;
+    };
+    entity_type: number;
+    id: string;
+    guild_id: string;
+    image: string | null;
+    name: string;
+    privacy_level: number;
+    scheduled_end_time: string;
+    scheduled_start_time: string;
+    sku_ids: any[];
+    status: number;
+    user_count?: number;
+}
+
 export type RateLimiter = {
     check: (req: NextApiRequest, res: NextApiResponse<Response>, limit: number, token: string) => Promise<void>;
 };

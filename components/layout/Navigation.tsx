@@ -1,4 +1,5 @@
 import { Dispatch, SetStateAction, useEffect, useState } from "react";
+import type { GuildMember, Response as APIResponse } from "../../types/api";
 import { Icon, Image, Link } from "../../lib/next/components";
 import { Menu } from "./Menu";
 import type { NextComponent } from "../../types/main";
@@ -11,6 +12,7 @@ import { useSession, signIn, signOut } from "next-auth/react";
 export const Navigation: NextComponent = (): JSX.Element => {
     const [menuVisible, toggleMenu]: [boolean, Dispatch<SetStateAction<boolean>>] = useState(false) as [boolean, Dispatch<SetStateAction<boolean>>];
     const [pageTop, setPageTop]: [boolean, Dispatch<SetStateAction<boolean>>] = useState(true) as [boolean, Dispatch<SetStateAction<boolean>>];
+    const [member, setMember]: [GuildMember | null, Dispatch<SetStateAction<GuildMember | null>>] = useState(null) as [GuildMember | null, Dispatch<SetStateAction<GuildMember | null>>];
     const { data: session, status } = useSession();
 
     useEffect((): void => {
@@ -24,7 +26,18 @@ export const Navigation: NextComponent = (): JSX.Element => {
                 setPageTop(true);
             }
         };
-    }, [menuVisible]);
+
+        session && fetch("/api/v1/get/members/" + session.user.id, {
+            headers: {
+                authorization: process.env.API_KEY
+            }
+        })
+            .then((res: Response): Promise<APIResponse<GuildMember>> => res.json())
+            .then((res: APIResponse<GuildMember>): void => {
+                res.data ? setMember(res.data) : setMember(null);
+            })
+            .catch((): void => setMember(null));
+    }, [menuVisible, session]);
 
     return (
         <nav className={pageTop ?
@@ -135,17 +148,19 @@ export const Navigation: NextComponent = (): JSX.Element => {
                     </div>
 
                     <ul className="-mt-4 hidden absolute top-20 bg-white rounded-lg shadow-2xl transition duration-500 ease-in-out" id="menu-options">
-                        <li className="rounded-t-lg cursor-pointer hover:bg-gray-100 px-5 py-4 flex flex-row items-center gap-x-1.5">
-                            <Icon icon={faCog} className="h-4 text-gray-800" />
-                            Settings
-                        </li>
-                        <Link href={`/members/${session.user?.id}`}>
-                            <li className="cursor-pointer hover:bg-gray-100 px-5 py-4 flex flex-row items-center gap-x-1.5">
-                                <Icon icon={faUser} className="h-4 text-gray-800" />
-                                Profile
+                        {member && <>
+                            <li className="rounded-t-lg cursor-pointer hover:bg-gray-100 px-5 py-4 flex flex-row items-center gap-x-1.5">
+                                <Icon icon={faCog} className="h-4 text-gray-800" />
+                                Settings
                             </li>
-                        </Link>
-                        <li className="rounded-b-lg cursor-pointer hover:bg-gray-100 px-5 py-4 flex flex-row items-center gap-x-1.5" onClick={(): Promise<undefined> => signOut()}>
+                            <Link href={`/members/${session.user?.id}`}>
+                                <li className="cursor-pointer hover:bg-gray-100 px-5 py-4 flex flex-row items-center gap-x-1.5">
+                                    <Icon icon={faUser} className="h-4 text-gray-800" />
+                                    Profile
+                                </li>
+                            </Link>
+                        </>}
+                        <li className={`${member ? "rounded-b-lg" : "rounded-lg"} cursor-pointer hover:bg-gray-100 px-5 py-4 flex flex-row items-center gap-x-1.5`} onClick={(): Promise<undefined> => signOut()}>
                             <Icon icon={faSignOut} className="h-4 text-gray-800" />
                             Logout
                         </li>

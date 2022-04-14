@@ -45,7 +45,7 @@ export const EventCard: NextComponent<EventCardProps> = ({ event }: EventCardPro
                                 <ReactTooltip class="tooltip w-max" place="top" effect="solid" />
                             </div>
 
-                            <div className="flex flex-row gap-x-1 items-center bg-mtxGray text-gray-400 rounded-full text-xs px-1" ref={(ref: HTMLDivElement | null): HTMLDivElement | null => pill = ref} data-tip={`${event.user_count} interested`}>
+                            <div className="flex flex-row gap-x-1 items-center bg-mtxGray text-gray-400 rounded-full text-xs px-1" ref={(ref: HTMLDivElement | null): HTMLDivElement | null => pill = ref} data-tip={`${event.user_count} people are interested`}>
                                 <Icon icon={faUser} className="h-2 " />
                                 {event.user_count}
                                 <ReactTooltip class="tooltip w-max" place="top" effect="solid" />

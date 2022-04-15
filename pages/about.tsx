@@ -73,7 +73,7 @@ const About: NextPage = () => {
                 <AnimatedContainer fadeDirection="right">
                     <div className="flex flex-row dark:text-mtxWhite items-center">
                         <div className="lg:w-1/2 h-full pr-10">
-                            <h1 className="text-5xl md:text-6xl lg:text-7xl font-black leading-10 tracking-tight lg:tracking-tighter">The organisation and community.</h1>
+                            <h1 className="text-5xl md:text-6xl lg:text-6xl font-black leading-10 tracking-tight lg:tracking-tighter">The organisation and community.</h1>
                             <p className="pt-5">{metadata["about"].description}</p>
 
                             <div className="flex flex-col lg:flex-row gap-y-3 gap-x-5 text-mtxGray text-base pt-10 md:pt-5 w-max">

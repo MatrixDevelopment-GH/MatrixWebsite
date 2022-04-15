@@ -18,7 +18,7 @@ export const Form: NextComponent<FormProps> = ({ type, description, children }: 
                         e.preventDefault();
                         window.alert("Applications are currently not open.");
                     }}>
-                        <h2 className="text-2xl font-black tracking-tighter">Submit your {type} application</h2>
+                        <h2 className="text-2xl font-black tracking-tight">Submit your {type} application</h2>
                         <p className="my-4 opacity-70 pb-10">
                             {description}
                         </p>

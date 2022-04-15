@@ -64,8 +64,8 @@ const Profile: NextPage = () => {
                         <div className="flex flex-row gap-x-5 items-center dark:text-mtxWhite">
                             <Image src={`https://cdn.discordapp.com/avatars/${member?.user.id}/${member?.user.avatar}.png?size=4096`} alt="Profile picture" height={130} width={130} className="rounded-full" />
                             <div className="flex flex-col gap-y-1">
-                                <p className="text-2xl md:text-4xl font-extrabold tracking-tighter w-full flex flex-row items-center">{member?.user.username}<span className="text-gray-600 font-black tracking-tighter">#{member?.user.discriminator}</span>{member.premium_since && <Booster className="text-pink-500 ml-2" tooltip />}</p>
-                                {member.nick && <p className="text-sm"><strong>AKA</strong> {member.nick}</p>}
+                                <p className="text-2xl md:text-4xl font-extrabold tracking-tighter w-full flex flex-row items-center xl:text-6xl">{member?.user.username}<span className="text-gray-600 font-black tracking-tighter">#{member?.user.discriminator}</span>{member.premium_since && <Booster className="text-pink-500 ml-2" tooltip />}</p>
+                                {member.nick && <p className="text-sm xl:text-lg"><strong>AKA</strong> {member.nick}</p>}
                             </div>
                         </div>
 

@@ -93,10 +93,10 @@ const Home: NextPage = () => {
             <PageSection className="bg-gray-100 dark:bg-mtxGray" id="introduction">
                 <div className="w-full lg:w-1/2 h-full flex flex-col justify-center justify-items-center gap-y-8 px-10 md:px-20" data-aos="fade-right" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
                     <span className="bg-gray-300 text-gray-700 font-bold rounded-full px-2 py-1 uppercase w-max text-xs hover:text-mtxBlue">Welcome to Matrix Development</span>
-                    <h1 className="text-6xl md:text-7xl font-black leading-10 tracking-tight leading-tightest lg:tracking-tighter text-gray-900 dark:text-mtxWhite">
+                    <h1 className="text-6xl md:text-7xl font-black leading-10 tracking-tight leading-tightest lg:tracking-tighter text-gray-900 dark:text-mtxWhite xl:text-7xl">
                         Powering the developers.
                     </h1>
-                    <p className="dark:text-mtxWhite">We&apos;re a small collective of imaginative developers aiming high, inspired by our love for programming. We believe in assisting the growth and developers of developers all kind, new or experienced and pride ourselves on the things we can do in order to make a difference to people across the world.</p>
+                    <p className="dark:text-mtxWhite xl:text-xl">We&apos;re a small collective of imaginative developers aiming high, inspired by our love for programming. We believe in assisting the growth and developers of developers all kind, new or experienced and pride ourselves on the things we can do in order to make a difference to people across the world.</p>
 
                     <span className="relative inline-flex w-auto">
                         <Link href="/discord" passHref>
@@ -129,7 +129,7 @@ const Home: NextPage = () => {
                         <br />
                         <br />
                         <Link href="/discord" passHref={true}>
-                            <span className="hover:brightness-75 text-indigo-500 text-sm flex flex-row items-center gap-x-2 w-44"
+                            <span className="hover:brightness-75 text-indigo-500 text-sm flex flex-row items-center gap-x-2 w-max xl:text-xl"
                                 onMouseOver={(): void => {
                                     const bar: HTMLElement = document.getElementById("link-bar-three") as HTMLElement;
                                     if (bar) bar.style.width = "1.75rem";
@@ -155,7 +155,7 @@ const Home: NextPage = () => {
                         <br />
                         <br />
                         <Link href="/discord" passHref={true}>
-                            <span className="hover:brightness-75 text-indigo-500 text-sm flex flex-row items-center gap-x-2 w-44"
+                            <span className="hover:brightness-75 text-indigo-500 text-sm flex flex-row items-center gap-x-2 w-max xl:text-xl"
                                 onMouseOver={(): void => {
                                     const bar: HTMLElement = document.getElementById("link-bar-four") as HTMLElement;
                                     if (bar) bar.style.width = "1.75rem";
@@ -189,7 +189,7 @@ const Home: NextPage = () => {
                         <br />
                         <br />
                         <Link href="/discord" passHref={true}>
-                            <span className="hover:brightness-75 text-indigo-500 text-sm flex flex-row items-center gap-x-2 w-48"
+                            <span className="hover:brightness-75 text-indigo-500 text-sm flex flex-row items-center gap-x-2 w-48 xl:text-xl"
                                 onMouseOver={(): void => {
                                     const bar: HTMLElement = document.getElementById("link-bar-five") as HTMLElement;
                                     if (bar) bar.style.width = "1.75rem";
@@ -211,8 +211,8 @@ const Home: NextPage = () => {
             <PageSection className="flex flex-col bg-gray-100 dark:bg-mtxGray" id="features" padding>
                 <AnimatedContainer className="flex flex-col gap-y-20" fadeDirection="right">
                     <div className="flex flex-col justify-start gap-y-5 w-full px-0 lg:px-20 pt-20">
-                        <h2 className="lg:px-0 text-6xl font-black leading-10 tracking-tighter leading-extratight text-gray-900 dark:text-mtxWhite">Features</h2>
-                        <p className="dark:text-mtxWhite">Enjoy the following perks of being part of our awesome Discord community, and much more!</p>
+                        <h2 className="lg:px-0 text-6xl font-black leading-10 tracking-tighter leading-extratight text-gray-900 dark:text-mtxWhite xl:text-7xl">Features</h2>
+                        <p className="dark:text-mtxWhite xl:text-xl">Enjoy the following perks of being part of our awesome Discord community, and much more!</p>
                     </div>
 
                     <FeatureContainer>
@@ -236,8 +236,8 @@ const Home: NextPage = () => {
             <PageSection className="flex flex-col" id="staff" padding>
                 <AnimatedContainer className="flex flex-col gap-y-20" fadeDirection="right">
                     <div className="flex flex-col justify-start gap-y-5 w-full px-0 lg:px-20 pt-20">
-                        <h2 className="lg:px-0 text-6xl font-black leading-10 tracking-tighter leading-extratight text-gray-900 dark:text-mtxWhite">Boosters</h2>
-                        <p className="dark:text-mtxWhite">A sepcial thanks to the awesome people powering an awesome community.</p>
+                        <h2 className="lg:px-0 text-6xl font-black leading-10 tracking-tighter leading-extratight text-gray-900 dark:text-mtxWhite xl:text-7xl">Boosters</h2>
+                        <p className="dark:text-mtxWhite xl:text-xl">A sepcial thanks to the awesome people powering an awesome community.</p>
                     </div>
                     <FeatureContainer>
                         {boosters?.map((member: GuildMember): JSX.Element => <MemberCard key={member.user.id} member={member} linkToProfile className="cursor-pointer" />)}

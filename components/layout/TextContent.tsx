@@ -6,7 +6,7 @@ type TextContentProps = {
 }
 
 export const TextContent: NextComponent<TextContentProps> = ({ children }: TextContentProps): JSX.Element => {
-    return <div className="dark:text-white">
+    return <div className="dark:text-white xl:text-xl">
         {children}
     </div>
 }

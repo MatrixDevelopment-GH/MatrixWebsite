@@ -28,7 +28,8 @@ export type GenericPropsWithChildren = GenericProps & {
 };
 
 export type Illustrations = {
-    Announcements: NextComponent<GenericProps>
+    About: NextComponent<GenericProps>;
+    Announcements: NextComponent<GenericProps>;
     Hangout: NextComponent<GenericProps>;
     Header: NextComponent<GenericProps>;
     Programming: NextComponent<GenericProps>;

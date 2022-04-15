@@ -1,4 +1,3 @@
-import { Image } from "../../lib/next/components";
 import type { GenericProps, NextComponent } from "../../types/main";
 
 export const Hangout: NextComponent<GenericProps> = ({ className, style }: GenericProps): JSX.Element => {

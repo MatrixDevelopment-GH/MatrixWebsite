@@ -12,6 +12,7 @@ import { PageContainer } from "../components/layout/PageContainer";
 import { PageBreak } from "../components/layout/PageBreak";
 import { PageSection } from "../components/layout/PageSection";
 
+import illustrations from "../components/illustrations/exports";
 import products from "../lib/data/products.json";
 import metadata from "../lib/data/meta.json";
 import { links } from "../lib/constants";
@@ -70,19 +71,21 @@ const About: NextPage = () => {
             <PageBreak height="10" />
             <PageSection className="py-20 md:py-0 px-20" id="header">
                 <AnimatedContainer fadeDirection="right">
-                    <div className="flex flex-row flex-wrap dark:text-mtxWhite">
-                        <div className="lg:w-1/2">
-                            <h1 className="text-5xl md:text-6xl lg:text-7xl font-black leading-10 tracking-tight lg:tracking-tighter">The organization powering developers.</h1>
+                    <div className="flex flex-row dark:text-mtxWhite items-center">
+                        <div className="lg:w-1/2 h-full pr-10">
+                            <h1 className="text-5xl md:text-6xl lg:text-7xl font-black leading-10 tracking-tight lg:tracking-tighter">An organisation and community.</h1>
                             <p className="pt-5">{metadata["about"].description}</p>
 
                             <div className="flex flex-col lg:flex-row gap-y-3 gap-x-5 text-mtxGray text-base pt-10 md:pt-5 w-max">
-                                <button className="inline-block px-6 py-2 text-xs leading-6 text-center text-mtxGray transition bg-white rounded-full shadow ripple hover:shadow-lg hover:bg-white-800 hover:text-mtxBlue focus:outline-none"
+                                <button className="inline-block px-6 py-2 tracking-tight text-xs leading-6 text-center text-mtxGray transition bg-white rounded-full shadow ripple hover:shadow-lg hover:bg-white-800 hover:text-mtxBlue focus:outline-none"
                                     onClick={(): void => window.scrollTo({ top: document.getElementById("who-we-are") ? (document.getElementById("who-we-are") as HTMLElement).offsetTop : 0, behavior: "smooth" })}
                                 >
                                     Learn more
                                 </button>
                             </div>
                         </div>
+
+                        <illustrations.About className="lg:w-1/2 h-full" />
                     </div>
                 </AnimatedContainer>
             </PageSection>
@@ -180,7 +183,7 @@ const About: NextPage = () => {
                             No events to show here.
                         </p> : events && events.map((event: GuildScheduledEvent) => <EventCard event={event} key={event.id} />
                         )}
-                    </FeatureContainer> 
+                    </FeatureContainer>
                 </AnimatedContainer>
             </PageSection>
         </PageContainer>

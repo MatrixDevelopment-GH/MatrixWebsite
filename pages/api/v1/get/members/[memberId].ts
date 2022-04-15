@@ -16,7 +16,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse<
     } = req.query;
 
     if (req.method === "GET") {
-        if (!await validateCredentials(req, res as NextApiResponse<unknown>)) return;
+        if (!await validateCredentials(req, res as NextApiResponse<unknown>, true)) return;
 
         try {
             await limiter.check(req, res, 10, "CACHE_TOKEN");

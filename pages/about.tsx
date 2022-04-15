@@ -73,11 +73,11 @@ const About: NextPage = () => {
                 <AnimatedContainer fadeDirection="right">
                     <div className="flex flex-row dark:text-mtxWhite items-center">
                         <div className="lg:w-1/2 h-full pr-10">
-                            <h1 className="text-5xl md:text-6xl lg:text-7xl font-black leading-10 tracking-tight lg:tracking-tighter">An organisation and community.</h1>
+                            <h1 className="text-5xl md:text-6xl lg:text-7xl font-black leading-10 tracking-tight lg:tracking-tighter">The organisation and community.</h1>
                             <p className="pt-5">{metadata["about"].description}</p>
 
                             <div className="flex flex-col lg:flex-row gap-y-3 gap-x-5 text-mtxGray text-base pt-10 md:pt-5 w-max">
-                                <button className="inline-block px-6 py-2 tracking-tight text-xs leading-6 text-center text-mtxGray transition bg-white rounded-full shadow ripple hover:shadow-lg hover:bg-white-800 hover:text-mtxBlue focus:outline-none"
+                                <button className="inline-block px-6 py-2 text-xs leading-6 text-center text-mtxGray transition bg-white rounded-full shadow ripple hover:shadow-lg hover:bg-white-800 hover:text-mtxBlue focus:outline-none"
                                     onClick={(): void => window.scrollTo({ top: document.getElementById("who-we-are") ? (document.getElementById("who-we-are") as HTMLElement).offsetTop : 0, behavior: "smooth" })}
                                 >
                                     Learn more
@@ -93,8 +93,8 @@ const About: NextPage = () => {
             <PageSection className="py-20 md:py-0 px-20 bg-gray-100 dark:bg-mtxGray" id="who-we-are">
                 <AnimatedContainer fadeDirection="left">
                     <div className="flex flex-col md:flex-row justify-start xl:gap-x-10 gap-y-5">
-                        <h2 className="text-mtxGray dark:text-white text-5xl font-black tracking-tighter md:w-1/2 xl:text-7xl">Matrix Development - as a community and <span className="text-indigo-500">organization</span></h2>
-                        <div className="flex flex-col flex-wrap gap-y-10 md:w-1/2 xl:text-xl">
+                        <h2 className="text-mtxGray dark:text-white text-5xl font-black tracking-tighter md:w-1/2 2xl:text-7xl">Matrix Development - as a community and <span className="text-indigo-500">organization</span></h2>
+                        <div className="flex flex-col flex-wrap gap-y-10 md:w-1/2 2xl:text-xl">
                             <p className="dark:text-white">
                                 Matrix Development is a development group. We&apos;re a group that develops things. These things can range from Discord bots to video games on different platforms. We&apos;re a development group striving to become one of the best development groups to ever exist. We are currently developing products on several platforms.
                             </p>
@@ -110,8 +110,8 @@ const About: NextPage = () => {
             <PageSection className="py-20 md:py-0 px-20" id="what-we-do">
                 <AnimatedContainer fadeDirection="right">
                     <div className="flex flex-col md:flex-row justify-start xl:gap-x-10 gap-y-5">
-                        <h2 className="text-mtxGray dark:text-white text-5xl font-black tracking-tighter md:w-1/2 xl:text-7xl">What we do as a community and <span className="text-indigo-500">organization</span></h2>
-                        <div className="flex flex-col flex-wrap gap-y-10 md:w-1/2 xl:text-xl">
+                        <h2 className="text-mtxGray dark:text-white text-5xl font-black tracking-tighter md:w-1/2 2xl:text-7xl">What we do as a community and <span className="text-indigo-500">organization</span></h2>
+                        <div className="flex flex-col flex-wrap gap-y-10 md:w-1/2 2xl:text-xl">
                             <p className="dark:text-white">
                                 As a development group, we&apos;re only developing a couple Discord bots and a utility API for other Discord-based-developers to use. We plan on doing something with RPCs after our API is setup. We may expand to a completely different platform or develop something else developers can use in their programming journey. However, we&apos;re not only a development group.
                             </p>
@@ -127,8 +127,8 @@ const About: NextPage = () => {
             <PageSection className="py-20 md:py-0 px-20 bg-gray-100 dark:bg-mtxGray" id="our-story">
                 <AnimatedContainer fadeDirection="left">
                     <div className="flex flex-col md:flex-row justify-start xl:gap-x-10 gap-y-5">
-                        <h2 className="text-mtxGray dark:text-white text-5xl font-black tracking-tighter md:w-1/2 xl:text-7xl">The story behind the development of our <span className="text-indigo-500">organization</span></h2>
-                        <div className="flex flex-col flex-wrap gap-y-10 md:w-1/2 xl:text-xl">
+                        <h2 className="text-mtxGray dark:text-white text-5xl font-black tracking-tighter md:w-1/2 2xl:text-7xl">The story behind the development of our <span className="text-indigo-500">organization</span></h2>
+                        <div className="flex flex-col flex-wrap gap-y-10 md:w-1/2 2xl:text-xl">
                             <p className="dark:text-white">
                                 We started out as a small development group. We didn&apos;t have any products at the time, just a bunch of promises. Only a few people believed in us at the time but overtime, we grew. We continued to fight and we eventually saw some progress. Fast forward to the present, we&apos;ve had some amazing achievements and we&apos;ve got a decent reputation at the moment.
                             </p>
@@ -140,8 +140,8 @@ const About: NextPage = () => {
             <PageSection className="flex flex-col" id="products" padding>
                 <AnimatedContainer className="flex flex-col gap-y-20" fadeDirection="right">
                     <div className="flex flex-col justify-start gap-y-5 w-full px-0 lg:px-20 pt-20">
-                        <h2 className="lg:px-0 text-6xl font-black leading-10 tracking-tighter leading-extratight text-gray-900 dark:text-mtxWhite xl:text-7xl">Products</h2>
-                        <p className="dark:text-mtxWhite xl:text-xl">The following are the Discord bots we&apos;ve been working on for quite a while now. To view more information about each bot, visit our <span className="text-blue-400 underline"><Link href={links["docs"]}>documentation site.</Link></span></p>
+                        <h2 className="lg:px-0 text-6xl font-black leading-10 tracking-tighter leading-extratight text-gray-900 dark:text-mtxWhite 2xl:text-7xl">Products</h2>
+                        <p className="dark:text-mtxWhite 2xl:text-xl">The following are the Discord bots we&apos;ve been working on for quite a while now. To view more information about each bot, visit our <span className="text-blue-400 underline"><Link href={links["docs"]}>documentation site.</Link></span></p>
                     </div>
                     <FeatureContainer>
                         {(products.bots as Feature[]).map((feature: Feature, index: number): JSX.Element =>
@@ -162,8 +162,8 @@ const About: NextPage = () => {
             <PageSection className="flex flex-col bg-gray-100 dark:bg-mtxGray" id="staff" padding>
                 <AnimatedContainer className="flex flex-col gap-y-20" fadeDirection="right">
                     <div className="flex flex-col justify-start gap-y-5 w-full px-0 lg:px-20 pt-20">
-                        <h2 className="lg:px-0 text-6xl font-black leading-10 tracking-tighter leading-extratight text-gray-900 dark:text-mtxWhite xl:text-7xl">Staff</h2>
-                        <p className="dark:text-mtxWhite xl:text-xl">Meet the diligent, hard-working staff who dedicate their full commitment to Matrix Development.</p>
+                        <h2 className="lg:px-0 text-6xl font-black leading-10 tracking-tighter leading-extratight text-gray-900 dark:text-mtxWhite 2xl:text-7xl">Staff</h2>
+                        <p className="dark:text-mtxWhite 2xl:text-xl">Meet the diligent, hard-working staff who dedicate their full commitment to Matrix Development.</p>
                     </div>
                     <FeatureContainer>
                         {staff?.sort((a: GuildMember, b: GuildMember) => (guild?.roles?.find((role: Role): boolean => role.id === (b.roles as string[])[0])?.position as number) - (guild?.roles?.find((role: Role): boolean => role.id === (a.roles as string[])[0])?.position as number)).map((member: GuildMember): JSX.Element => <MemberCard key={member.user.id} member={member} nickname className="cursor-pointer" linkToProfile />)}
@@ -174,8 +174,8 @@ const About: NextPage = () => {
             <PageSection className="flex flex-col" id="events" padding>
                 <AnimatedContainer className="flex flex-col gap-y-20" fadeDirection="right">
                     <div className="flex flex-col justify-start gap-y-5 w-full px-0 lg:px-20 pt-20">
-                        <h2 className="lg:px-0 text-6xl font-black leading-10 tracking-tighter leading-extratight text-gray-900 dark:text-mtxWhite xl:text-7xl">Events</h2>
-                        <p className="dark:text-mtxWhite xl:text-xl">View the latest events going on at Matrix Development.</p>
+                        <h2 className="lg:px-0 text-6xl font-black leading-10 tracking-tighter leading-extratight text-gray-900 dark:text-mtxWhite 2xl:text-7xl">Events</h2>
+                        <p className="dark:text-mtxWhite 2xl:text-xl">View the latest events going on at Matrix Development.</p>
                     </div>
 
                     <FeatureContainer>

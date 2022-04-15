@@ -1,10 +1,12 @@
 import { AnimatedContainer } from "../components/layout/AnimatedContainer";
+import { Icon, Link } from "../lib/next/components";
 import type { NextPage } from "next";
 import { PageBreak } from "../components/layout/PageBreak";
 import { PageContainer } from "../components/layout/PageContainer";
 import { PageSection } from "../components/layout/PageSection";
 
 import metadata from "../lib/data/meta.json";
+import { faArrowDown } from "@fortawesome/free-solid-svg-icons";
 
 const Applications: NextPage = () => {
     return (
@@ -29,9 +31,88 @@ const Applications: NextPage = () => {
                 </AnimatedContainer>
             </PageSection>
 
-            <div className="flex flex-col gap-y-5 dark:text-mtxWhite h-96 text-center py-20 px-10 md:px-20" id="intro">
+            <div className="flex flex-col gap-y-5 dark:text-mtxWhite h-max text-center py-20 px-10 md:px-20 bg-gray-100 dark:bg-mtxGray" id="intro">
                 <h1 className="text-4xl md:text-5xl font-black tracking-tighter w-full">The ultimate workspace experience.</h1>
                 <p className="w-full">Being part of our awesome staff team here at Matrix Development doesn&apos;t just mean you gain higher roles. Staff here at Matrix also learn essential communications skills with both other staff members and server members, while establishing strong relationships with others creating memories they will cherish, learn to participate in a teamwork environment with other staff members of the same department, and much more.</p>
+                <span className="flex flex-row gap-x-1 justify-center items-center mx-auto text-indigo-500 cursor-pointer" onClick={(): void => window.scrollTo({ top: document.getElementById("departments") ? (document.getElementById("departments") as HTMLElement).offsetTop : 0, behavior: "smooth" })}>View departments <Icon icon={faArrowDown} className="h-4" /></span>
+            </div>
+
+            <div className="flex flex-col md:flex-row justify-center items-center h-max gap-x-5 gap-y-5 py-20" id="departments">
+                <div className="px-5 md:px-0 md:w-1/3 flex flex-col gap-y-5">
+                    <div className="flex flex-col justify-center items-center rounded-xl bg-gray-100">
+                        <div className="flex flex-col py-10 gap-y-3 justify-center items-center">
+                            <h1 className="font-bold text-2xl tracking-tight">Management</h1>
+                            <Link href="/applications/management">
+                                <button className="w-max px-6 py-2 text-xs text-mtxWhite leading-6 text-center text-mtxGray transition bg-gray-800 rounded-full shadow ripple hover:shadow-lg hover:bg-gray-700 focus:outline-none">
+                                    Apply Now
+                                </button>
+                            </Link>
+                        </div>
+                        <p className="px-10 pb-10">{metadata["management"].description}</p>
+                    </div>
+
+                    <div className="flex flex-col justify-center items-center rounded-xl bg-gray-100">
+                        <div className="flex flex-col py-10 gap-y-3 justify-center items-center">
+                            <h1 className="font-bold text-2xl tracking-tight">Moderation</h1>
+                            <Link href="/applications/moderation">
+                                <button className="w-max px-6 py-2 text-xs text-mtxWhite leading-6 text-center text-mtxGray transition bg-gray-800 rounded-full shadow ripple hover:shadow-lg hover:bg-gray-700 focus:outline-none">
+                                    Apply Now
+                                </button>
+                            </Link>
+                        </div>
+                        <p className="px-10 pb-10">{metadata["moderation"].description}</p>
+                    </div>
+
+                    <div className="flex flex-col justify-center items-center rounded-xl bg-gray-100">
+                        <div className="flex flex-col py-10 gap-y-3 justify-center items-center">
+                            <h1 className="font-bold text-2xl tracking-tight">Marketing</h1>
+                            <Link href="/applications/marketing">
+                                <button className="w-max px-6 py-2 text-xs text-mtxWhite leading-6 text-center text-mtxGray transition bg-gray-800 rounded-full shadow ripple hover:shadow-lg hover:bg-gray-700 focus:outline-none">
+                                    Apply Now
+                                </button>
+                            </Link>
+                        </div>
+                        <p className="px-10 pb-10">{metadata["marketing"].description}</p>
+                    </div>
+                </div>
+
+                <div className="px-5 md:px-0 md:w-1/3 flex flex-col gap-y-5 md:pt-48">
+                    <div className="flex flex-col justify-center items-center rounded-xl bg-gray-100">
+                        <div className="flex flex-col py-10 gap-y-3 justify-center items-center">
+                            <h1 className="font-bold text-2xl tracking-tight">Development</h1>
+                            <Link href="/applications/development">
+                                <button className="w-max px-6 py-2 text-xs text-mtxWhite leading-6 text-center text-mtxGray transition bg-gray-800 rounded-full shadow ripple hover:shadow-lg hover:bg-gray-700 focus:outline-none">
+                                    Apply Now
+                                </button>
+                            </Link>
+                        </div>
+                        <p className="px-10 pb-10">{metadata["development"].description}</p>
+                    </div>
+
+                    <div className="flex flex-col justify-center items-center rounded-xl bg-gray-100">
+                        <div className="flex flex-col py-10 gap-y-3 justify-center items-center">
+                            <h1 className="font-bold text-2xl tracking-tight">Support</h1>
+                            <Link href="/applications/support">
+                                <button className="w-max px-6 py-2 text-xs text-mtxWhite leading-6 text-center text-mtxGray transition bg-gray-800 rounded-full shadow ripple hover:shadow-lg hover:bg-gray-700 focus:outline-none">
+                                    Apply Now
+                                </button>
+                            </Link>
+                        </div>
+                        <p className="px-10 pb-10">{metadata["support"].description}</p>
+                    </div>
+
+                    <div className="flex flex-col justify-center items-center rounded-xl bg-gray-100">
+                        <div className="flex flex-col py-10 gap-y-3 justify-center items-center">
+                            <h1 className="font-bold text-2xl tracking-tight">Public</h1>
+                            <Link href="/applications/public">
+                                <button className="w-max px-6 py-2 text-xs text-mtxWhite leading-6 text-center text-mtxGray transition bg-gray-800 rounded-full shadow ripple hover:shadow-lg hover:bg-gray-700 focus:outline-none">
+                                    Apply Now
+                                </button>
+                            </Link>
+                        </div>
+                        <p className="px-10 pb-10">{metadata["public"].description}</p>
+                    </div>
+                </div>
             </div>
         </PageContainer>
     );

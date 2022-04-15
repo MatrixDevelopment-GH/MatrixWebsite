@@ -24,38 +24,30 @@ import { getFeatures } from "../lib/util/features";
 
 const Home: NextPage = () => {
     const [boosters, setBoosters]: [GuildMember[] | null, Dispatch<SetStateAction<null | GuildMember[]>>] = useState(null) as [GuildMember[] | null, Dispatch<SetStateAction<null | GuildMember[]>>];
-    const [data, setData]: [Guild | null, Dispatch<SetStateAction<null | any>>] = useState(null) as [Guild | null, Dispatch<SetStateAction<null | any>>];
+    const [guild, setGuild]: [Guild | null, Dispatch<SetStateAction<null | any>>] = useState(null) as [Guild | null, Dispatch<SetStateAction<null | any>>];
 
     useEffect((): void => {
-        fetch("/api/v1/get/members", {
+        fetch("/api/v1/get/boosters", {
             headers: {
                 authorization: process.env.API_KEY
             }
         })
             .then((res: Response): Promise<APIResponse<GuildMember[]>> => res.json())
             .then((res: APIResponse<GuildMember[]>): void => {
-                fetch("api/v1/get/guild", {
-                    headers: {
-                        authorization: process.env.API_KEY
-                    }
-                })
-                    .then((response: Response): Promise<APIResponse<Guild>> => response.json())
-                    .then((response: APIResponse<Guild>): void => {
-                        setData(response.data);
-
-                        if (res.data) {
-                            const boosters: GuildMember[] = [];
-
-                            res.data.filter((member: GuildMember): boolean => member.roles ? member.roles.includes("764581469108043788") : false).forEach((member: GuildMember): void => {
-                                boosters.push(member);
-                            });
-
-                            setBoosters(boosters);
-                        }
-                    })
-                    .catch((): void => setData(null));
+                res.data ? setBoosters(res.data) : setBoosters(null);
             })
-            .catch((): null => null);
+            .catch((): void => setBoosters(null));
+
+        fetch("/api/v1/get/guild", {
+            headers: {
+                authorization: process.env.API_KEY
+            }
+        })
+            .then((res: Response): Promise<APIResponse<Guild>> => res.json())
+            .then((res: APIResponse<Guild>): void => {
+                res.data ? setGuild(res.data) : setGuild(null);
+            })
+            .catch((): void => setGuild(null));
     }, []);
 
     return (
@@ -224,7 +216,7 @@ const Home: NextPage = () => {
                     </div>
 
                     <FeatureContainer>
-                        {getFeatures(data).map((feature: Feature): JSX.Element =>
+                        {getFeatures(guild).map((feature: Feature): JSX.Element =>
                             feature.icon ?
                                 <FeatureCard key={feature.title} icon={feature.icon} title={feature.title} description={feature.description} color={feature.color} /> :
                                 <FeatureCard key={feature.title} title={feature.title} description={feature.description} color={feature.color}>

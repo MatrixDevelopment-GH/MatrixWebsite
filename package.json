@@ -43,7 +43,6 @@
         "aos": "^2.3.4",
         "autoprefixer": "^10.4.2",
         "css-doodle": "^0.26.3",
-        "discord.js": "^13.6.0",
         "dotenv-cli": "^5.1.0",
         "lru-cache": "^7.4.2",
         "next": "12.1.0",

@@ -1,10 +1,13 @@
 import { Calendar } from "../../icons/Calendar";
 import { Dispatch, SetStateAction, useEffect, useState } from "react";
-import type { GuildMember, GuildScheduledEvent, Response as APIResponse } from "../../../types/api";
+import type { GuildChannel, GuildMember, GuildScheduledEvent, Response as APIResponse } from "../../../types/api";
 import { Icon, Image, Link, ReactTooltip } from "../../../lib/next/components";
 import { Location } from "../../icons/Location";
 import type { NextComponent } from "../../../types/main";
+import { TextChannel } from "../../icons/TextChanenl";
+import { VoiceChannel } from "../../icons/VoiceChannel";
 
+import { channel } from "../../../lib/constants";
 import { faShare, faUser } from "@fortawesome/free-solid-svg-icons";
 import { formatShortDate } from "../../../lib/util/format";
 
@@ -17,6 +20,7 @@ export const EventCard: NextComponent<EventCardProps> = ({ event }: EventCardPro
     let av: HTMLDivElement | null;
     let pill: HTMLDivElement | null;
     const [member, setMember]: [GuildMember | null, Dispatch<SetStateAction<GuildMember | null>>] = useState(null) as [GuildMember | null, Dispatch<SetStateAction<GuildMember | null>>];
+    const [channels, setChannels]: [GuildChannel[] | null, Dispatch<SetStateAction<GuildChannel[] | null>>] = useState(null) as [GuildChannel[] | null, Dispatch<SetStateAction<GuildChannel[] | null>>];
 
     useEffect((): void => {
         fetch("/api/v1/get/members/" + event.creator_id, {
@@ -27,11 +31,20 @@ export const EventCard: NextComponent<EventCardProps> = ({ event }: EventCardPro
             .then((res: Response): Promise<APIResponse<GuildMember>> => res.json())
             .then((res: APIResponse<GuildMember>): void => res.data ? setMember(res.data) : setMember(null))
             .catch((): void => setMember(null));
+
+        fetch("/api/v1/get/channels", {
+            headers: {
+                authorization: process.env.API_KEY
+            }
+        })
+            .then((res: Response): Promise<APIResponse<GuildChannel[]>> => res.json())
+            .then((res: APIResponse<GuildChannel[]>): void => res.data ? setChannels(res.data) : setChannels(null))
+            .catch((): void => setChannels(null));
     }, [event.creator_id]);
 
     return (
         <div className="w-full md:w-1/2 lg:w-1/2 pr-5 min-h-full">
-            <div className="flex flex-col gap-y-1 w-full h-full ease-in-out pt-5 pr-5 pl-5 pb-3 place-content-between rounded-lg cursor-pointer bg-mtxLightGray hover:bg-gray-900 -translate-y-10 transition duration-500 ease-in-out">
+            <div className="flex flex-col gap-y-1 w-full h-full ease-in-out pt-5 pr-5 pl-5 pb-3 place-content-between rounded-lg cursor-pointer bg-mtxLightGray hover:bg-mtxGray -translate-y-10 transition duration-500 ease-in-out">
                 <div className="pb-2">
                     <div className="flex flex-row items-center justify-between">
                         <div className="flex flex-row items-center gap-x-1 text-gray-400 font-bold text-xs">
@@ -59,8 +72,43 @@ export const EventCard: NextComponent<EventCardProps> = ({ event }: EventCardPro
                 </div>
 
                 <div className="flex flex-col">
-                    <hr className="border-gray-500"/>
-                    {event["entity_metadata"].location ? <div className="flex flex-row items-center pt-2 justify-between h-min">
+                    <hr className="border-gray-500" />
+                    {event.channel_id && channels && <div className="flex flex-row items-center pt-2 justify-between h-min">
+                        <div className="flex flex-row items-center gap-x-2">
+                            {// @ts-ignore
+                                channel[channels.find((channel: GuildChannel): boolean => channel.id === event.channel_id)?.type.toString()] === "GUILD_TEXT" && <TextChannel className="text-gray-400" />
+                            }
+                            {// @ts-ignore
+                                channel[channels.find((channel: GuildChannel): boolean => channel.id === event.channel_id)?.type.toString()] === "GUILD_VOICE" && <VoiceChannel className="text-gray-400" />
+                            }
+                            <span className="text-xs text-gray-400 hover:underline">
+                                <Link href={`https://discord.com/channels/${event.guild_id}/${event.channel_id}`}>
+                                    {channels.find((channel: GuildChannel): boolean => channel.id === event.channel_id)?.name}
+                                </Link>
+                            </span>
+                        </div>
+
+                        <div className="flex flex-row items-center gap-x-2">
+                            <span className="relative inline-flex w-auto"
+                                ref={(ref: HTMLSpanElement | null): HTMLSpanElement | null => btn = ref}
+                                data-tip="Copied to clipboard"
+                                data-event="click"
+                                data-event-off="click"
+                            >
+                                <a
+                                    type="button"
+                                    className="inline-flex flex-row gap-x-1 font-semibold items-center justify-center w-auto px-4 py-2 text-xs rounded-sm md:w-auto bg-indigo-400 hover:bg-indigo-300 text-mtxWhite"
+                                    onClick={(): Promise<void> => navigator.clipboard.writeText(`https://discord.com/events/${event.guild_id}/${event.id}`)}
+                                >
+                                    <Icon className="text-mtxWhite h-3" icon={faShare} />
+                                    Share
+                                </a>
+                                <ReactTooltip class="tooltip" effect="solid" event="click" eventOff="click" />
+                            </span>
+                        </div>
+                    </div>}
+
+                    {event["entity_metadata"] && event["entity_metadata"].location && <div className="flex flex-row items-center pt-2 justify-between h-min">
                         <div className="flex flex-row items-center gap-x-2">
                             <Location className="text-gray-400" />
                             <span className="text-xs text-gray-400">{event["entity_metadata"].location}</span>
@@ -84,7 +132,7 @@ export const EventCard: NextComponent<EventCardProps> = ({ event }: EventCardPro
                                 <ReactTooltip class="tooltip" effect="solid" event="click" eventOff="click" />
                             </span>
                         </div>
-                    </div> : <></>}
+                    </div>}
                 </div>
             </div>
         </div>

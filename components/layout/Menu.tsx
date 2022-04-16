@@ -1,11 +1,14 @@
 import { Image, Link } from "../../lib/next/components";
 import type { NextComponent } from "../../types/main";
+import { NextRouter, useRouter } from "next/router";
 import { ThemeButton } from "./ThemeButton";
 
 import { links, meta } from "../../lib/constants";
 import styles from "../../styles/menu.module.css";
 
-export const Menu: NextComponent = () => {   
+export const Menu: NextComponent = () => {
+    const router: NextRouter = useRouter();
+
     return (
         <div className={styles.menuToggle}>
             <input className={styles.input} type="checkbox" />
@@ -20,22 +23,22 @@ export const Menu: NextComponent = () => {
                     <h1>Matrix Development</h1>
                 </div>
 
-                <ul className="mt-10 md:mt-0 dark:text-mtxWhite">
-                    <li className=" hover:text-indigo-500">
-                        <Link href="/" passHref>Home</Link>
-                    </li>
-                    <li>
-                        <Link href="/about" passHref>About Us</Link>
-                    </li>
-                    <li>
-                        <Link href="/applications" passHref>Applications</Link>
-                    </li>
-                    <li>
-                        <Link href="/affiliates" passHref>Affiliates</Link>
-                    </li>
-                    <li>
-                        <Link href="/resources" passHref>Resources</Link>
-                    </li>
+                <ul className="mt-10 md:mt-0 text-mtxGray dark:text-mtxWhite">
+                    <Link href="/" passHref>
+                        <li className={`${typeof window !== "undefined" && router.pathname === "/" ? "text-indigo-500" : ""} cursor-pointer hover:text-indigo-500`}>Home</li>
+                    </Link>
+                    <Link href="/about" passHref>
+                        <li className={`${typeof window !== "undefined" && router.pathname === "/about" ? "text-indigo-500" : ""} cursor-pointer hover:text-indigo-500`}>About</li>
+                    </Link>
+                    <Link href="/applications" passHref>
+                        <li className={`${typeof window !== "undefined" && router.pathname === "/applications" ? "text-indigo-500" : ""} cursor-pointer hover:text-indigo-500`}>Applications</li>
+                    </Link>
+                    <Link href="/affiliates" passHref>
+                        <li className={`${typeof window !== "undefined" && router.pathname === "/affiliates" ? "text-indigo-500" : ""} cursor-pointer hover:text-indigo-500`}>Affiliates</li>
+                    </Link>
+                    <Link href="/resources" passHref>
+                        <li className={`${typeof window !== "undefined" && router.pathname === "/resources" ? "text-indigo-500" : ""} cursor-pointer hover:text-indigo-500`}>Resources</li>
+                    </Link>
                 </ul>
 
                 <ul className="dark:text-mtxWhite">

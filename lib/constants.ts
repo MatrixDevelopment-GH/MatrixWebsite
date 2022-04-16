@@ -4,7 +4,7 @@ export const meta = {
     icon: "/assets/img/lZzmDkdGNWiMwCniFlBhX145acTSJABa.png",
     iconType: "png",
     image: "/assets/img/rjTiRpRuVriELAec6MlBoYA4caG0dEQt.png"
-}
+};
 
 export const channels = {
     WEB_DEV: "https://discord.com/channels/755687537753718815/936007324710076437",
@@ -15,7 +15,7 @@ export const channels = {
     OFF_TOPIC_ANNOUNCEMENTS: "https://discord.com/channels/755687537753718815/932189166370951169",
     GIVEAWAYS: "https://discord.com/channels/755687537753718815/846855905395736606",
     EVENTS: "https://discord.com/channels/755687537753718815/941717186593058896"
-}
+};
 
 export const links = {
     home: "/",
@@ -28,7 +28,7 @@ export const links = {
     twitter: "/twitter",
     instagram: "/instagram",
     github: "/github"
-}
+};
 
 export const flags = {
     1: "STAFF", // Discord Employee
@@ -45,4 +45,19 @@ export const flags = {
     131072: "VERIFIED_DEVELOPER", // Early Verified Bot Developer
     262144: "CERTIFIED_MODERATOR", // Discord Certified Moderator
     524288: "BOT_HTTP_INTERACTIONS" // Bot uses only HTTP interactions and is shown in the online member list
-}
+};
+
+export const channel = {
+    0: "GUILD_TEXT",
+    1: "DM",
+    2: "GUILD_VOICE",
+    3: "GROUP_DM",
+    4: "GUILD_CATEGORY",
+    5: "GUILD_NEWS",
+    10: "GUILD_NEWS_THREAD",
+    11: "GUILD_PUBLIC_THREAD",
+    12: "GUILD_PRIVATE_THREAD",
+    13: "GUILD_STAGE_VOICE",
+    14: "GUILD_DIRECTORY",
+    15: "GUILD_FORUM"
+};

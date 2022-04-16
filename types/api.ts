@@ -54,6 +54,36 @@ export type Guild = {
     widget_enabled: boolean;
 };
 
+export type GuildChannel = {
+    id: string;
+    type: number;
+    guild_id?: string;
+    position: string;
+    permission_overwrites?: Object[];
+    name?: string;
+    topic?: string;
+    nsfw?: boolean;
+    last_message_id?: string;
+    bitrate?: number;
+    user_limit?: number;
+    rate_limit_per_user?: number;
+    recipients?: User[];
+    icon?: string;
+    owner_id?: string;
+    application_id?: string;
+    parent_id?: string;
+    last_pin_timestamp?: string;
+    rtc_region?: string;
+    video_quality_mode?: number;
+    message_count?: number;
+    member_count?: number;
+    thread_metadata?: ThreadMetadata;
+    member?: ThreadMember;
+    default_auto_archive_duration?: string;
+    permissions?: string;
+    flags?: number;
+}
+
 export type GuildMember = {
     roles: string[] | null;
     nick: string | null;
@@ -125,6 +155,22 @@ export type Sticker = {
     tags: string;
     type: number;
 };
+
+export type ThreadMember = {
+    id?: string;
+    user_id?: string;
+    join_timestamp: string;
+    flags: number;
+}
+
+export type ThreadMetadata = {
+    archived: boolean;
+    auto_archive_duration: number;
+    archive_timestamp: string;
+    locked: boolean;
+    invitable?: boolean;
+    create_timestamp?: string;
+}
 
 export type User = {
     id: string;

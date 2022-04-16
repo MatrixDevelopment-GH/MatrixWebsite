@@ -183,7 +183,7 @@ const About: NextPage = () => {
                     <FeatureContainer>
                         {!events || events?.length === 0 ? <p>
                             No events to show here.
-                        </p> : events && events.map((event: GuildScheduledEvent) => <EventCard event={event} key={event.id} />
+                        </p> : events && events.map && events.map((event: GuildScheduledEvent) => <EventCard event={event} key={event.id} />
                         )}
                     </FeatureContainer>
                 </AnimatedContainer>

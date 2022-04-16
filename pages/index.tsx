@@ -150,7 +150,7 @@ const Home: NextPage = () => {
 
             <PageSection className="bg-gray-100 dark:bg-mtxGray" id="developers" padding>
                 <TextContainer position="left" animated="right">
-                    <TextHeader>Providing the <span className="text-indigo-500">support</span> developers need.</TextHeader>
+                    <TextHeader>Providing <span className="text-indigo-500">support</span> for developers.</TextHeader>
                     <TextContent>Are you a developer needing help with those ambitious projects, school assignments or simply want to learn more? We&apos;ve got you covered with dedicated programming support channel consisting of several text channels covering an extensive variation of programming/scripting languages.
                         <br />
                         <br />
@@ -184,11 +184,11 @@ const Home: NextPage = () => {
                 </IllustrationContainer>
 
                 <TextContainer position="right" animated="left">
-                    <TextHeader>Keeping you up to date all in <span className="text-indigo-500">one</span> place.</TextHeader>
+                    <TextHeader>Keeping you <span className="text-indigo-500">connected.</span></TextHeader>
                     <TextContent>Server members can often feel overwhelmed by servers with several announcement/update-purposed channels scattered all over the place. That&apos;s why we&apos;ve decided to create a dedicated channel category and in-website blog to neatly organize the important updates in once place.
                         <br />
                         <br />
-                        <Link href="/discord" passHref={true}>
+                        <Link href="/about#events" passHref={true}>
                             <span className="hover:brightness-75 text-indigo-500 text-sm flex flex-row items-center gap-x-2 w-48 2xl:text-xl"
                                 onMouseOver={(): void => {
                                     const bar: HTMLElement = document.getElementById("link-bar-five") as HTMLElement;

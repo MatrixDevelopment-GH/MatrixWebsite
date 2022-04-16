@@ -66,7 +66,7 @@ export const EventCard: NextComponent<EventCardProps> = ({ event }: EventCardPro
                         </div>
                     </div>
                     <Link href={`https://discord.com/events/${event.guild_id}/${event.id}`}>
-                        <h1 className="font-bold tracking-tighter text-lg text-mtxWhite hover:underline w-max">{event.name}</h1>
+                        <h1 className="font-bold tracking-tight text-lg text-mtxWhite hover:underline w-max">{event.name}</h1>
                     </Link>
                     <p className="text-xs text-gray-300">{event.description ? event.description : "No description has been provided by the creator."}</p>
                 </div>

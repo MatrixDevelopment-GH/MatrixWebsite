@@ -25,6 +25,7 @@ export const MetaData: NextComponent<MetaDataProps> = ({ title, description, ima
             <meta property="og:title" content={title} />
             <meta property="og:description" content={description} />
             <meta property="og:image" content={image || meta.image} />
+            <meta property="og:site_name" content="Matrix Development" />
 
             <meta property="twitter:card" content="summary_large_image" />
             <meta property="twitter:url" content={meta.url} />

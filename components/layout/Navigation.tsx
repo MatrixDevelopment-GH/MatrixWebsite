@@ -46,7 +46,7 @@ export const Navigation: NextComponent = (): JSX.Element => {
             "transition duration-700 ease-in-out fixed top-0 w-full px-7 py-5 flex flex-row justify-between items-center bg-white dark:bg-mtxGray" :
             "bg-white dark:bg-mtxGray transition duration-700 ease-in-out shadow-2xl fixed top-0 w-full px-7 py-5 flex flex-row justify-between items-center"} style={{ zIndex: 1002 }} id="ctx">
             <Link href="/">
-                <div className="flex flex-row justify-start items-center font-bold tracking-tighter text-mtxGray dark:text-mtxWhite gap-x-3 text-xl cursor-pointer">
+                <div className="flex flex-row justify-start items-center font-bold tracking-tighter text-mtxGray dark:text-mtxWhite gap-x-2 text-xl cursor-pointer">
                     <Image src={meta.icon} height={40} width={40} className="fill-current h-8 w-8 mr-2" alt="Matrix Development logo" />
                     Matrix Development
                 </div>

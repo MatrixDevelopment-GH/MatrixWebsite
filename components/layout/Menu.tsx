@@ -18,12 +18,12 @@ export const Menu: NextComponent = () => {
             <span className={styles.span + " " + "bg-mtxGray dark:bg-mtxWhite"} />
 
             <div className={styles.menu + " " + "dark:bg-mtxGray"}>
-                <div className={styles.header + " " + "dark:text-mtxWhite font-black tracking-tighter text-xl"}>
+                <div className={styles.header + " " + "dark:text-mtxWhite font-bold tracking-tighter text-xl"}>
                     <Image src={meta.icon} height={40} width={40} alt="Matrix Development logo" />
                     <h1>Matrix Development</h1>
                 </div>
 
-                <ul className="mt-10 md:mt-0 text-mtxGray dark:text-mtxWhite">
+                <ul className="mt-20 md:mt-0 text-mtxGray dark:text-mtxWhite">
                     <Link href="/" passHref>
                         <li className={`${router.pathname === "/" ? "text-indigo-500" : ""} cursor-pointer hover:text-indigo-500`}>Home</li>
                     </Link>
@@ -56,7 +56,7 @@ export const Menu: NextComponent = () => {
                     </li>
                 </ul>
 
-                <div className="flex flex-row gap-x-5 items-center md:mb-5">
+                <div className="flex flex-row gap-x-5 items-center mb-10">
                     <Link href="/oauth/signin">
                         <button className="px-6 py-2 text-xs leading-6 text-center text-mtxGray transition bg-white rounded-full shadow ripple hover:shadow-lg hover:bg-white-800  hover:text-indigo-500 focus:outline-none">
                             Login

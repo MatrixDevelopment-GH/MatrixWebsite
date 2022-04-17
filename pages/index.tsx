@@ -48,7 +48,7 @@ const Home: NextPage<PageProps> = ({ boosters, guild }: PageProps) => {
                             <Link href="/discord" passHref>
                                 <a
                                     type="button"
-                                    className="drop-shadow-2xl inline-flex items-center justify-center w-auto px-8 py-4 text-base font-bold leading-6 text-white bg-indigo-600 border border-transparent rounded-lg md:w-auto hover:bg-indigo-500 transition duration-500 ease-in-out transform hover:-translate-y-1 focus-none"
+                                    className="drop-shadow-2xl inline-flex items-center justify-center w-auto px-8 py-4 text-sm md:text-base font-bold leading-6 text-white bg-indigo-600 border border-transparent rounded-lg md:w-auto hover:bg-indigo-500 transition duration-500 ease-in-out transform hover:-translate-y-1 focus-none"
                                 >
                                     Join Us
                                 </a>
@@ -58,7 +58,7 @@ const Home: NextPage<PageProps> = ({ boosters, guild }: PageProps) => {
                             <a
                                 onClick={(): void => window.scrollTo({ top: document.getElementById("introduction") ? (document.getElementById("introduction") as HTMLElement).offsetTop : 0, behavior: "smooth" })}
                                 type="button"
-                                className="drop-shadow-2xl inline-flex items-center justify-center w-auto px-8 py-4 text-base font-bold leading-6 text-mtxGray bg-white border border-transparent rounded-lg md:w-auto hover:bg-gray-200 transition duration-500 ease-in-out transform hover:-translate-y-1"
+                                className="drop-shadow-2xl inline-flex items-center justify-center w-auto px-8 py-4 text-sm md:text-base font-bold leading-6 text-mtxGray bg-white border border-transparent rounded-lg md:w-auto hover:bg-gray-200 transition duration-500 ease-in-out transform hover:-translate-y-1"
                             >
                                 Learn More
                             </a>
@@ -67,10 +67,10 @@ const Home: NextPage<PageProps> = ({ boosters, guild }: PageProps) => {
                 </div>
             </PageSection>
 
-            <PageSection className="bg-gray-100 dark:bg-mtxDarkGray" id="introduction">
+            <PageSection className="bg-gray-100 dark:bg-mtxDarkGray py-20  md:py-0 md:px-0" id="introduction">
                 <div className="w-full lg:w-1/2 h-full flex flex-col justify-center justify-items-center gap-y-8 px-10 md:px-20" data-aos="fade-right" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
                     <span className="bg-gray-300 text-gray-700 font-bold rounded-full px-2 py-1 uppercase w-max text-xs hover:text-mtxBlue">Welcome to Matrix Development</span>
-                    <h1 className="text-6xl md:text-7xl font-black leading-10 tracking-tight leading-tightest lg:tracking-tighter text-gray-900 dark:text-mtxWhite 2xl:text-7xl">
+                    <h1 className="text-5xl md:text-7xl font-black leading-10 tracking-tight leading-tightest lg:tracking-tighter text-gray-900 dark:text-mtxWhite 2xl:text-7xl">
                         Powering the developers.
                     </h1>
                     <p className="dark:text-mtxWhite 2xl:text-xl">We&apos;re a small collective of imaginative developers aiming high, inspired by our love for programming. We believe in assisting the growth and developers of developers all kind, new or experienced and pride ourselves on the things we can do in order to make a difference to people across the world.</p>
@@ -87,7 +87,7 @@ const Home: NextPage<PageProps> = ({ boosters, guild }: PageProps) => {
                     </span>
                 </div>
 
-                <div className="w-1/2 min-h-screen hidden lg:block" style={{
+                <div className="w-0 lg:w-1/2 min-h-screen" style={{
                     background: "url(/assets/img/EEkxT1z8FT3TkWgusOlMJFJU810UlX2c.gif)",
                     backgroundRepeat: "no-repeat",
                     backgroundSize: "cover",
@@ -225,9 +225,9 @@ const Home: NextPage<PageProps> = ({ boosters, guild }: PageProps) => {
             </PageSection>
 
             <CallToAction className="bg-gray-100 dark:bg-mtxDarkGray" id="join">
-                <h1 className="text-5xl md:text-6xl font-black leading-10 tracking-tight leading-extratight text-gray-900 dark:text-white" data-aos="fade-up" data-aos-duration="1000">Ready to join the crew?</h1>
-                <button className="flex flex-row gap-x-3 items-center inline-block px-8 py-4 text-xs md:text-base font-medium leading-6 text-center text-white transition bg-blue-700 rounded shadow ripple hover:shadow-lg hover:bg-blue-800 focus:outline-none font-segoe" data-aos="fade-up" data-aos-duration="1000">
-                    <Discord className="h-4 md:h-8" style={{ fill: "white" }} />
+                <h1 className="text-4xl md:text-6xl font-black leading-10 tracking-tight leading-extratight text-gray-900 dark:text-white" data-aos="fade-up" data-aos-duration="1000">Ready to join the crew?</h1>
+                <button className="w-max flex flex-row gap-x-3 items-center inline-block px-8 py-4 text-xs md:text-base font-medium leading-6 text-center text-white transition bg-blue-700 rounded shadow ripple hover:shadow-lg hover:bg-blue-800 focus:outline-none" data-aos="fade-up" data-aos-duration="1000">
+                    <Discord className="h-6 md:h-8" style={{ fill: "white" }} />
                     Join us on Discord
                 </button>
             </CallToAction>

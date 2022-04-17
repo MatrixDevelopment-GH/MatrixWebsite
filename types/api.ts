@@ -135,7 +135,7 @@ export type Role = {
     color: number;
     hoist: number;
     icon: string | null;
-    id: "755687537753718815";
+    id: string;
     managed: boolean;
     mentionable: boolean;
     name: string;

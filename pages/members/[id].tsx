@@ -5,13 +5,13 @@ import { Bravery } from "../../components/icons/Bravery";
 import { Brilliance } from "../../components/icons/Brilliance";
 import type { GetServerSidePropsContext, NextPage } from "next";
 import type { Guild } from "../../types/api";
-import { Image } from "../../lib/next/components";
+import { Head, Image } from "../../lib/next/components";
 import { PageContainer } from "../../components/layout/PageContainer";
 import { PageSection } from "../../components/layout/PageSection";
 import { ParsedUrlQuery } from "querystring";
 import { ReactTooltip } from "../../lib/next/components";
 
-import { flags } from "../../lib/constants";
+import { flags, meta } from "../../lib/constants";
 import { formatDate, formatFullDate } from "../../lib/util/format";
 
 type PageProps = {
@@ -20,13 +20,33 @@ type PageProps = {
 };
 
 const Profile: NextPage<PageProps> = ({ guild, member }: PageProps) => {
+    const title: string = member && member.user ? `${member.user.username}#${member.user.discriminator} | Matrix Development` : "Member not found | Matrix Development";
+    const description: string = member && member.user ? `View ${member.user.username}'s Matrix Development server member profile on the Matrix Development website, one of the many awesome server members of the community powering developers.` : "Mmeber not found.";
     let timestamp: HTMLSpanElement | null;
 
     return (
-        <PageContainer nav footer metadata={{
-            title: member && member.user ? `${member.user.username}#${member.user.discriminator} | Matrix Development` : "Member not found | Matrix Development",
-            description: member && member.user ? `View ${member.user.username}'s Matrix Development server member profile on the Matrix Development website, one of the many awesome server members of the community powering developers.` : "Mmeber not found."
-        }}>
+        <PageContainer nav footer>
+            <Head>
+                <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+                <meta name="title" content={title} />
+                <meta name="description" content={description} />
+
+                <meta name="theme-color" content={meta["theme-color"]} />
+                <meta name="apple-mobile-web-app-status-bar-style" content={meta["theme-color"]} />
+                <meta name="msapplication-navbutton-color" content={meta["theme-color"]} />
+
+                <meta property="og:type" content="website" />
+                <meta property="og:url" content={meta.url} />
+                <meta property="og:title" content={title} />
+                <meta property="og:description" content={description} />
+                <meta property="og:image" content={`https://cdn.discordapp.com/avatars/${member?.user.id}/${member?.user.avatar}.png?size=4096`} />
+                <meta property="og:site_name" content="Matrix Development" />
+
+                <title>{title}</title>
+                <link rel="icon" type={meta.iconType} href={meta.icon} />
+                <link rel="shortcut icon" type={meta.iconType} href={meta.icon} />
+                <link rel="apple-touch-icon" type={meta.iconType} href={meta.icon} />
+            </Head>
             {member && member.user ? <PageSection className="bg-mtxWhite dark:bg-mtxGray py-20 mt-10">
                 <div className="flex flex-col bg-mtxWhite dark:bg-mtxGray rounded-lg w-5/6 gap-y-10">
                     <div className="w-full flex flex-row justify-between">

@@ -6,9 +6,10 @@ import { meta } from "../../lib/constants";
 export type MetaDataProps = {
     title: string;
     description: string;
+    image?: string;
 };
 
-export const MetaData: NextComponent<MetaDataProps> = ({ title, description }: MetaDataProps): JSX.Element => {
+export const MetaData: NextComponent<MetaDataProps> = ({ title, description, image }: MetaDataProps): JSX.Element => {
     return (
         <Head>
             <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -23,13 +24,13 @@ export const MetaData: NextComponent<MetaDataProps> = ({ title, description }: M
             <meta property="og:url" content={meta.url} />
             <meta property="og:title" content={title} />
             <meta property="og:description" content={description} />
-            <meta property="og:image" content={meta.image} />
+            <meta property="og:image" content={image || meta.image} />
 
             <meta property="twitter:card" content="summary_large_image" />
             <meta property="twitter:url" content={meta.url} />
             <meta property="twitter:title" content={title} />
             <meta property="twitter:description" content={description} />
-            <meta property="twitter:image" content={meta.image} />
+            <meta property="twitter:image" content={image || meta.image} />
 
             <title>{title}</title>
             <link rel="icon" type={meta.iconType} href={meta.icon} />

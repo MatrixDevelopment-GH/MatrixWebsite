@@ -18,19 +18,23 @@
     },
     "cookies": {
         "title": "Cookie Policy | Matrix Development",
-        "description": "View Matrix Development's official cookie policy. This Cookie Policy explains how Matrix Development uses cookies and similar technologies to recognize you when you visit our websites at https://matrixdev.xyz. It explains what these technologies are and why we use them, as well as your rights to control our use of them."
+        "description": "View Matrix Development's official cookie policy. This Cookie Policy explains how Matrix Development uses cookies and similar technologies to recognize you when you visit our websites at https://matrixdev.xyz. It explains what these technologies are and why we use them, as well as your rights to control our use of them.",
+        "image": "/assets/img/pAiZ2AO1S8DrjGRAz6boAvVUE1zeCLJz.png"
     },
     "terms": {
         "title": "Terms of Service | Matrix Development",
-        "description": "View Matrix Development's official terms of service. These Terms of Use constitute a legally binding agreement made between you, whether personally or on behalf of an entity, and Matrix Development, doing business as Matrix, concerning your access to and use of the https://matrixdev.xyz website as well as any other media form, media channel, mobile website or mobile application related, linked, or otherwise connected thereto (collectively, the “Site”)."
+        "description": "View Matrix Development's official terms of service. These Terms of Use constitute a legally binding agreement made between you, whether personally or on behalf of an entity, and Matrix Development, doing business as Matrix, concerning your access to and use of the https://matrixdev.xyz website as well as any other media form, media channel, mobile website or mobile application related, linked, or otherwise connected thereto (collectively, the “Site”).",
+        "image": "/assets/img/FX7Em5jr66NDqaqtn4M9elAuP90DWHeq.png"
     },
     "privacy": {
         "title": "Privacy Policy | Matrix Development",
-        "description": "View Matrix Development's official privacy policy. Thank you for choosing to be part of our community at Matrix Development. We are committed to protecting your personal information and your right to privacy. If you have any questions or concerns about this privacy notice, or our practices with regards to your personal information, please contact us at legal@matrixdev.xyz."
+        "description": "View Matrix Development's official privacy policy. Thank you for choosing to be part of our community at Matrix Development. We are committed to protecting your personal information and your right to privacy. If you have any questions or concerns about this privacy notice, or our practices with regards to your personal information, please contact us at legal@matrixdev.xyz.",
+        "image": "/assets/img/H5WU8Zt6j6JpDHeUtpPRprvOd2FK58zh.png"
     },
     "disclaimer": {
         "title": "Disclaimer | Matrix Development",
-        "description": "View Matrix Development's official disclaimer. The information provided by Matrix Development on https://matrixdev.xyz is for general informational purposes only. All information on the Site is provided in good faith, however we make no representation or warranty of any kind, express or implied, regarding the accuracy, adequacy, validity, reliability, availability or completeness of any information on the Site."
+        "description": "View Matrix Development's official disclaimer. The information provided by Matrix Development on https://matrixdev.xyz is for general informational purposes only. All information on the Site is provided in good faith, however we make no representation or warranty of any kind, express or implied, regarding the accuracy, adequacy, validity, reliability, availability or completeness of any information on the Site.",
+        "image": "/assets/img/AF4vpCO9KEHjik9mn1WMlIcSmAF5nWoa.png"
     },
     "about": {
         "title": "About | Matrix Development",
@@ -40,7 +44,7 @@
     "development": {
         "title": "Developer Application | Matrix Development",
         "description": "Join our diverse team of experienced bot, app, website and game developers from across the world and learn new skills and languages along the way.",
-        "image": "/assets/5vCKaEPAsG3PfzMwwTqYNcBIP2AECsLK.png"
+        "image": "/assets/img/5vCKaEPAsG3PfzMwwTqYNcBIP2AECsLK.png"
     },
     "management": {
         "title": "Manager Application | Matrix Development",

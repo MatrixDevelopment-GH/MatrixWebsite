@@ -12,7 +12,7 @@ const Applications: NextPage = () => {
     return (
         <PageContainer nav footer metadata={metadata["applications"]}>
             <PageBreak height="10" />
-            <PageSection className="py-20 md:py-0 px-20" id="header">
+            <PageSection className="py-20 md:py-0 px-10 md:px-20" id="header">
                 <AnimatedContainer fadeDirection="right">
                     <div className="flex flex-row flex-wrap dark:text-mtxWhite">
                         <div className="lg:w-1/2">

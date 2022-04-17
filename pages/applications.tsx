@@ -18,18 +18,18 @@ const Applications: NextPage = () => {
                     <div className="flex flex-row flex-wrap dark:text-mtxWhite items-center">
                         <div className="lg:w-1/2 pr-10">
                             <h1 className="text-5xl md:text-6xl lg:text-7xl font-black leading-10 tracking-tight lg:tracking-tighter">The <span className="hover:brightness-50" style={{
-                            backgroundImage: "linear-gradient(90deg, rgba(154,19,112,1) 0%, rgba(182,87,169,1) 43%, rgba(24,175,242,1) 100%)",
-                            backgroundClip: "text",
-                            color: "transparent",
-                            WebkitBackgroundClip: "text",
-                            WebkitTextFillColor: "transparent"
-                        }}>staff</span> powering the <span className="hover:brightness-50" style={{
-                            backgroundImage: "linear-gradient(90deg, rgba(154,19,112,1) 0%, rgba(182,87,169,1) 43%, rgba(24,175,242,1) 100%)",
-                            backgroundClip: "text",
-                            color: "transparent",
-                            WebkitBackgroundClip: "text",
-                            WebkitTextFillColor: "transparent"
-                        }}>community.</span></h1>
+                                backgroundImage: "linear-gradient(90deg, rgba(154,19,112,1) 0%, rgba(182,87,169,1) 43%, rgba(24,175,242,1) 100%)",
+                                backgroundClip: "text",
+                                color: "transparent",
+                                WebkitBackgroundClip: "text",
+                                WebkitTextFillColor: "transparent"
+                            }}>staff</span> powering the <span className="hover:brightness-50" style={{
+                                backgroundImage: "linear-gradient(90deg, rgba(154,19,112,1) 0%, rgba(182,87,169,1) 43%, rgba(24,175,242,1) 100%)",
+                                backgroundClip: "text",
+                                color: "transparent",
+                                WebkitBackgroundClip: "text",
+                                WebkitTextFillColor: "transparent"
+                            }}>community.</span></h1>
                             <p className="pt-5">{metadata["applications"].description}</p>
 
                             <div className="flex flex-col lg:flex-row gap-y-3 gap-x-5 text-mtxGray text-base pt-10 md:pt-5 w-max">
@@ -46,7 +46,7 @@ const Applications: NextPage = () => {
                 </AnimatedContainer>
             </PageSection>
 
-        <div className="flex flex-col gap-y-5 dark:text-mtxWhite h-max text-center py-40 px-10 md:px-20 bg-gray-100 dark:bg-mtxGray" id="intro" data-aos="fade-up" data-aos-duration="1000">
+            <div className="flex flex-col gap-y-5 dark:text-mtxWhite h-max text-center py-40 px-10 md:px-20 bg-gray-100 dark:bg-mtxGray" id="intro" data-aos="fade-up" data-aos-duration="1000">
                 <h1 className="text-4xl md:text-5xl font-black tracking-tighter w-full">The ultimate workspace experience.</h1>
                 <p className="w-full">Being part of our awesome staff team here at Matrix Development doesn&apos;t just mean you gain higher roles. Staff here at Matrix also learn essential communications skills with both other staff members and server members, while establishing strong relationships with others creating memories they will cherish, learn to participate in a teamwork environment with other staff members of the same department, and much more.</p>
                 <span className="flex flex-row gap-x-1 justify-center items-center mx-auto text-indigo-500 cursor-pointer hover:text-indigo-600" onClick={(): void => window.scrollTo({ top: document.getElementById("departments") ? (document.getElementById("departments") as HTMLElement).offsetTop : 0, behavior: "smooth" })}>View departments <Icon icon={faArrowDown} className="h-4" /></span>

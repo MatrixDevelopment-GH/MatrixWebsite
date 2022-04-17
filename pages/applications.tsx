@@ -16,7 +16,19 @@ const Applications: NextPage = () => {
                 <AnimatedContainer fadeDirection="right">
                     <div className="flex flex-row flex-wrap dark:text-mtxWhite">
                         <div className="lg:w-1/2">
-                            <h1 className="text-5xl md:text-6xl lg:text-7xl font-black leading-10 tracking-tight lg:tracking-tighter">The staff powering the community.</h1>
+                            <h1 className="text-5xl md:text-6xl lg:text-7xl font-black leading-10 tracking-tight lg:tracking-tighter">The <span className="hover:brightness-50" style={{
+                            backgroundImage: "linear-gradient(90deg, rgba(154,19,112,1) 0%, rgba(182,87,169,1) 43%, rgba(24,175,242,1) 100%)",
+                            backgroundClip: "text",
+                            color: "transparent",
+                            WebkitBackgroundClip: "text",
+                            WebkitTextFillColor: "transparent"
+                        }}>staff</span> powering the <span className="hover:brightness-50" style={{
+                            backgroundImage: "linear-gradient(90deg, rgba(154,19,112,1) 0%, rgba(182,87,169,1) 43%, rgba(24,175,242,1) 100%)",
+                            backgroundClip: "text",
+                            color: "transparent",
+                            WebkitBackgroundClip: "text",
+                            WebkitTextFillColor: "transparent"
+                        }}>community.</span></h1>
                             <p className="pt-5">{metadata["applications"].description}</p>
 
                             <div className="flex flex-col lg:flex-row gap-y-3 gap-x-5 text-mtxGray text-base pt-10 md:pt-5 w-max">

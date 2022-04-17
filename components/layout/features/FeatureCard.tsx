@@ -29,7 +29,7 @@ export const FeatureCard: NextComponent<FeatureCardProps> = ({ icon, title, desc
                             <br />
                             <br />
                             <Link href={`/products/${title.toLowerCase()}`} passHref={true}>
-                                <span className="hover:brightness-75 text-indigo-500 text-sm flex flex-row items-center gap-x-2 w-max"
+                                <span className="cursor-pointer hover:brightness-75 text-indigo-500 text-sm flex flex-row items-center gap-x-2 w-max"
                                     onMouseOver={(): void => {
                                         const bar: HTMLElement = document.getElementById(barName) as HTMLElement;
                                         if (bar) bar.style.width = "1.75rem";

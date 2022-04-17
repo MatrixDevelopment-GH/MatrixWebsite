@@ -129,7 +129,7 @@ const Home: NextPage = () => {
                         <br />
                         <br />
                         <Link href="/discord" passHref={true}>
-                            <span className="hover:brightness-75 text-indigo-500 text-sm flex flex-row items-center gap-x-2 w-max 2xl:text-xl"
+                            <span className="cursor-pointer hover:brightness-75 text-indigo-500 text-sm flex flex-row items-center gap-x-2 w-max 2xl:text-xl"
                                 onMouseOver={(): void => {
                                     const bar: HTMLElement = document.getElementById("link-bar-three") as HTMLElement;
                                     if (bar) bar.style.width = "1.75rem";
@@ -155,7 +155,7 @@ const Home: NextPage = () => {
                         <br />
                         <br />
                         <Link href="/discord" passHref={true}>
-                            <span className="hover:brightness-75 text-indigo-500 text-sm flex flex-row items-center gap-x-2 w-max 2xl:text-xl"
+                            <span className="cursor-pointer hover:brightness-75 text-indigo-500 text-sm flex flex-row items-center gap-x-2 w-max 2xl:text-xl"
                                 onMouseOver={(): void => {
                                     const bar: HTMLElement = document.getElementById("link-bar-four") as HTMLElement;
                                     if (bar) bar.style.width = "1.75rem";
@@ -189,7 +189,7 @@ const Home: NextPage = () => {
                         <br />
                         <br />
                         <Link href="/about#events" passHref={true}>
-                            <span className="hover:brightness-75 text-indigo-500 text-sm flex flex-row items-center gap-x-2 w-48 2xl:text-xl"
+                            <span className="cursor-pointer hover:brightness-75 text-indigo-500 text-sm flex flex-row items-center gap-x-2 w-48 2xl:text-xl"
                                 onMouseOver={(): void => {
                                     const bar: HTMLElement = document.getElementById("link-bar-five") as HTMLElement;
                                     if (bar) bar.style.width = "1.75rem";

@@ -2,7 +2,7 @@
 <br />
 <div align="center">
     <a href="https://github.com/MatrixDevelopment-GH/MatrixWebsite">
-        <img src="public/images/banner-2-transparent.png" alt="Matrix Website banner" width="80%" style="max-width: 80%">
+        <img src="public/assets/img/WBqMzVRDbehc3OgB85SVKC7YlfPJ3Kvf.png" alt="Matrix Website banner">
     </a>
 </div>
 <br />

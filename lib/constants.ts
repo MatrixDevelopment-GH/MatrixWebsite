@@ -1,5 +1,5 @@
 export const meta = {
-    "theme-color": "#2B3BB5",
+    "theme-color": "#C83394", //"#2B3BB5",
     url: process.env.NODE_ENV === "production" ? "https://matrixdev.xyz/" : "http://localhost:3000",
     icon: "/assets/img/lZzmDkdGNWiMwCniFlBhX145acTSJABa.png",
     iconType: "png",

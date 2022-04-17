@@ -22,30 +22,8 @@ export const FeatureCard: NextComponent<FeatureCardProps> = ({ icon, title, desc
                             <Icon icon={icon} />
                         </svg>
                     </span> : <></>}
-                    {children}
                     <h1 className="font-black tracking-tighter text-xl text-gray-800 dark:text-mtxWhite">{title}</h1>
-                    <p className="text-gray-500 dark:text-mtxWhite">{description}
-                        {barName && <>
-                            <br />
-                            <br />
-                            <Link href={`/products/${title.toLowerCase()}`} passHref={true}>
-                                <span className="cursor-pointer hover:brightness-75 text-indigo-500 text-sm flex flex-row items-center gap-x-2 w-max"
-                                    onMouseOver={(): void => {
-                                        const bar: HTMLElement = document.getElementById(barName) as HTMLElement;
-                                        if (bar) bar.style.width = "1.75rem";
-                                    }}
-
-                                    onMouseLeave={(): void => {
-                                        const bar: HTMLElement = document.getElementById(barName) as HTMLElement;
-                                        if (bar) bar.style.width = "1.25rem";
-                                    }}>
-                                    <div className="bg-indigo-500 w-5 h-0.5" id={barName} style={{
-                                        transition: "width 1s"
-                                    }}></div>Learn More
-                                </span>
-                            </Link>
-                        </>}
-                    </p>
+                    <p className="text-gray-500 dark:text-mtxWhite">{description}</p>
                 </div>
             );
         case "green":
@@ -56,30 +34,8 @@ export const FeatureCard: NextComponent<FeatureCardProps> = ({ icon, title, desc
                             <Icon icon={icon} />
                         </svg>
                     </span> : <></>}
-                    {children}
                     <h1 className="font-black tracking-tighter text-xl text-gray-800 dark:text-mtxWhite">{title}</h1>
-                    <p className="text-gray-500 dark:text-mtxWhite">{description}
-                        {barName && <>
-                            <br />
-                            <br />
-                            <Link href={`/products/${title.toLowerCase()}`} passHref={true}>
-                                <span className="hover:brightness-75 text-green-500 text-sm flex flex-row items-center gap-x-2 w-max"
-                                    onMouseOver={(): void => {
-                                        const bar: HTMLElement = document.getElementById(barName) as HTMLElement;
-                                        if (bar) bar.style.width = "1.75rem";
-                                    }}
-
-                                    onMouseLeave={(): void => {
-                                        const bar: HTMLElement = document.getElementById(barName) as HTMLElement;
-                                        if (bar) bar.style.width = "1.25rem";
-                                    }}>
-                                    <div className="bg-indigo-500 w-5 h-0.5" id={barName} style={{
-                                        transition: "width 1s"
-                                    }}></div>Learn More
-                                </span>
-                            </Link>
-                        </>}
-                    </p>
+                    <p className="text-gray-500 dark:text-mtxWhite">{description}</p>
                 </div>
             );
         case "indigo":
@@ -90,30 +46,8 @@ export const FeatureCard: NextComponent<FeatureCardProps> = ({ icon, title, desc
                             <Icon icon={icon} />
                         </svg>
                     </span> : <></>}
-                    {children}
                     <h1 className="font-black tracking-tighter text-xl text-gray-800 dark:text-mtxWhite">{title}</h1>
-                    <p className="text-gray-500 dark:text-mtxWhite">{description}
-                        {barName && <>
-                            <br />
-                            <br />
-                            <Link href={`/products/${title.toLowerCase()}`} passHref={true}>
-                                <span className="hover:brightness-75 text-indigo-500 text-sm flex flex-row items-center gap-x-2 w-max"
-                                    onMouseOver={(): void => {
-                                        const bar: HTMLElement = document.getElementById(barName) as HTMLElement;
-                                        if (bar) bar.style.width = "1.75rem";
-                                    }}
-
-                                    onMouseLeave={(): void => {
-                                        const bar: HTMLElement = document.getElementById(barName) as HTMLElement;
-                                        if (bar) bar.style.width = "1.25rem";
-                                    }}>
-                                    <div className="bg-indigo-500 w-5 h-0.5" id={barName} style={{
-                                        transition: "width 1s"
-                                    }}></div>Learn More
-                                </span>
-                            </Link>
-                        </>}
-                    </p>
+                    <p className="text-gray-500 dark:text-mtxWhite">{description}</p>
                 </div>
             );
         case "orange":
@@ -124,30 +58,8 @@ export const FeatureCard: NextComponent<FeatureCardProps> = ({ icon, title, desc
                             <Icon icon={icon} />
                         </svg>
                     </span> : <></>}
-                    {children}
                     <h1 className="font-black tracking-tighter text-xl text-gray-800 dark:text-mtxWhite">{title}</h1>
-                    <p className="text-gray-500 dark:text-mtxWhite">{description}
-                        {barName && <>
-                            <br />
-                            <br />
-                            <Link href={`/products/${title.toLowerCase()}`} passHref={true}>
-                                <span className="hover:brightness-75 text-indigo-500 text-sm flex flex-row items-center gap-x-2 w-max"
-                                    onMouseOver={(): void => {
-                                        const bar: HTMLElement = document.getElementById(barName) as HTMLElement;
-                                        if (bar) bar.style.width = "1.75rem";
-                                    }}
-
-                                    onMouseLeave={(): void => {
-                                        const bar: HTMLElement = document.getElementById(barName) as HTMLElement;
-                                        if (bar) bar.style.width = "1.25rem";
-                                    }}>
-                                    <div className="bg-indigo-500 w-5 h-0.5" id={barName} style={{
-                                        transition: "width 1s"
-                                    }}></div>Learn More
-                                </span>
-                            </Link>
-                        </>}
-                    </p>
+                    <p className="text-gray-500 dark:text-mtxWhite">{description}</p>
                 </div>
             );
         case "pink":
@@ -158,30 +70,8 @@ export const FeatureCard: NextComponent<FeatureCardProps> = ({ icon, title, desc
                             <Icon icon={icon} />
                         </svg>
                     </span> : <></>}
-                    {children}
                     <h1 className="font-black tracking-tighter text-xl text-gray-800 dark:text-mtxWhite">{title}</h1>
-                    <p className="text-gray-500 dark:text-mtxWhite">{description}
-                        {barName && <>
-                            <br />
-                            <br />
-                            <Link href={`/products/${title.toLowerCase()}`} passHref={true}>
-                                <span className="hover:brightness-75 text-indigo-500 text-sm flex flex-row items-center gap-x-2 w-max"
-                                    onMouseOver={(): void => {
-                                        const bar: HTMLElement = document.getElementById(barName) as HTMLElement;
-                                        if (bar) bar.style.width = "1.75rem";
-                                    }}
-
-                                    onMouseLeave={(): void => {
-                                        const bar: HTMLElement = document.getElementById(barName) as HTMLElement;
-                                        if (bar) bar.style.width = "1.25rem";
-                                    }}>
-                                    <div className="bg-indigo-500 w-5 h-0.5" id={barName} style={{
-                                        transition: "width 1s"
-                                    }}></div>Learn More
-                                </span>
-                            </Link>
-                        </>}
-                    </p>
+                    <p className="text-gray-500 dark:text-mtxWhite">{description}</p>
                 </div>
             );
         default: {
@@ -199,7 +89,7 @@ export const FeatureCard: NextComponent<FeatureCardProps> = ({ icon, title, desc
                             <br />
                             <br />
                             <Link href={`/products/${title.toLowerCase()}`} passHref={true}>
-                                <span className="hover:brightness-75 text-indigo-500 text-sm flex flex-row items-center gap-x-2 w-max"
+                                <span className="cursor-pointer hover:brightness-75 text-indigo-500 text-sm flex flex-row items-center gap-x-2 w-max"
                                     onMouseOver={(): void => {
                                         const bar: HTMLElement = document.getElementById(barName) as HTMLElement;
                                         if (bar) bar.style.width = "1.75rem";

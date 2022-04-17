@@ -3,55 +3,24 @@ import type { Bits, GuildMember, Role } from "../../types/api";
 import { Booster } from "../../components/icons/Booster";
 import { Bravery } from "../../components/icons/Bravery";
 import { Brilliance } from "../../components/icons/Brilliance";
-import { Dispatch, SetStateAction, useEffect, useState } from "react";
+import type { GetServerSidePropsContext, NextPage } from "next";
 import type { Guild } from "../../types/api";
 import { Image } from "../../lib/next/components";
-import type { NextPage } from "next";
-import { NextRouter, useRouter } from "next/router";
 import { PageContainer } from "../../components/layout/PageContainer";
 import { PageSection } from "../../components/layout/PageSection";
-import type { ParsedUrlQuery } from "querystring";
+import { ParsedUrlQuery } from "querystring";
 import { ReactTooltip } from "../../lib/next/components";
-import type { Response as APIResponse } from "../../types/api";
 
 import { flags } from "../../lib/constants";
 import { formatDate, formatFullDate } from "../../lib/util/format";
 
-const Profile: NextPage = () => {
-    const [guild, setGuild]: [Guild | null, Dispatch<SetStateAction<null | any>>] = useState(null) as [Guild | null, Dispatch<SetStateAction<null | any>>];
-    const [member, setMember]: [GuildMember | null, Dispatch<SetStateAction<GuildMember | null>>] = useState(null) as [GuildMember | null, Dispatch<SetStateAction<GuildMember | null>>];
-    const router: NextRouter = useRouter();
-    const { id }: ParsedUrlQuery = router.query;
+type PageProps = {
+    guild: Guild | null;
+    member: GuildMember | null;
+};
+
+const Profile: NextPage<PageProps> = ({ guild, member }: PageProps) => {
     let timestamp: HTMLSpanElement | null;
-
-    useEffect((): void => {
-        fetch("/api/v1/get/members/" + id, {
-            headers: {
-                authorization: process.env.API_KEY
-            }
-        })
-            .then((res: Response): Promise<APIResponse<GuildMember>> => res.json())
-            .then((res: APIResponse<GuildMember>): void => {
-                fetch("/api/v1/get/guild", {
-                    headers: {
-                        authorization: process.env.API_KEY
-                    }
-                })
-                    .then((response: Response): Promise<APIResponse<Guild>> => response.json())
-                    .then((response: APIResponse<Guild>): void => {
-                        setGuild(response.data);
-
-                        if (res.data) {
-                            if (res.data.roles) {
-                                res.data.roles = res.data.roles.sort((a: string, b: string): number => (response.data?.roles?.find((role: Role): boolean => role.id === b)?.position as number) - (response.data?.roles?.find((role: Role): boolean => role.id === a)?.position as number));
-                                setMember(res.data);
-                            } else setMember(res.data);
-                        } else setMember(null);
-                    })
-                    .catch((): void => setGuild(null));
-            })
-            .catch((): void => setMember(null));
-    }, [id]);
 
     return (
         <PageContainer nav footer metadata={{
@@ -120,5 +89,33 @@ const Profile: NextPage = () => {
         </PageContainer>
     );
 };
+
+export async function getServerSideProps(context: GetServerSidePropsContext): Promise<{
+    props: PageProps;
+}> {
+    const guildRes: Response = await fetch("https://discord.com/api/v9/guilds/755687537753718815?with_counts=true", {
+        headers: {
+            "Authorization": `Bot ${process.env.TOKEN}`
+        }
+    });
+
+    const guild: Guild = await guildRes.json();
+    const { id } = context.params as ParsedUrlQuery;
+
+    const member: GuildMember = await (await fetch(`https://discord.com/api/v9/guilds/755687537753718815/members/${id}`, {
+        headers: {
+            "Authorization": `Bot ${process.env.TOKEN}`
+        }
+    })).json() as GuildMember;
+
+    member?.roles?.sort((a: string, b: string): number => (guild?.roles?.find((role: Role): boolean => role.id === b)?.position as number) - (guild?.roles?.find((role: Role): boolean => role.id === a)?.position as number));
+
+    return {
+        props: {
+            member: member || null,
+            guild: guild || null
+        }
+    };
+}
 
 export default Profile;

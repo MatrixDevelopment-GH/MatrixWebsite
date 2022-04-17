@@ -1,11 +1,10 @@
 import { AnimatedContainer } from "../components/layout/AnimatedContainer";
 import { CallToAction } from "../components/layout/CallToAction";
 import { Discord } from "../components/icons/Discord";
-import { Dispatch, SetStateAction, useEffect, useState } from "react";
 import type { Feature } from "../types/main";
 import { FeatureCard } from "../components/layout/features/FeatureCard";
 import { FeatureContainer } from "../components/layout/features/FeatureContainer";
-import type { Guild, GuildMember, Response as APIResponse } from "../types/api";
+import type { Guild, GuildMember } from "../types/api";
 import { IllustrationContainer } from "../components/layout/IllustrationContainer";
 import { Link } from "../lib/next/components";
 import { MemberCard } from "../components/layout/features/MemberCard";
@@ -22,34 +21,12 @@ import metadata from "../lib/data/meta.json";
 
 import { getFeatures } from "../lib/util/features";
 
-const Home: NextPage = () => {
-    const [boosters, setBoosters]: [GuildMember[] | null, Dispatch<SetStateAction<null | GuildMember[]>>] = useState(null) as [GuildMember[] | null, Dispatch<SetStateAction<null | GuildMember[]>>];
-    const [guild, setGuild]: [Guild | null, Dispatch<SetStateAction<null | any>>] = useState(null) as [Guild | null, Dispatch<SetStateAction<null | any>>];
+type PageProps = {
+    boosters: GuildMember[] | null;
+    guild: Guild | null;
+};
 
-    useEffect((): void => {
-        fetch("/api/v1/get/boosters", {
-            headers: {
-                authorization: process.env.API_KEY
-            }
-        })
-            .then((res: Response): Promise<APIResponse<GuildMember[]>> => res.json())
-            .then((res: APIResponse<GuildMember[]>): void => {
-                res.data ? setBoosters(res.data) : setBoosters(null);
-            })
-            .catch((): void => setBoosters(null));
-
-        fetch("/api/v1/get/guild", {
-            headers: {
-                authorization: process.env.API_KEY
-            }
-        })
-            .then((res: Response): Promise<APIResponse<Guild>> => res.json())
-            .then((res: APIResponse<Guild>): void => {
-                res.data ? setGuild(res.data) : setGuild(null);
-            })
-            .catch((): void => setGuild(null));
-    }, []);
-
+const Home: NextPage<PageProps> = ({ boosters, guild }: PageProps) => {
     return (
         <PageContainer metadata={metadata["home"]} nav footer>
             <PageSection id="header">
@@ -257,5 +234,52 @@ const Home: NextPage = () => {
         </PageContainer>
     );
 };
+
+export async function getServerSideProps(): Promise<{
+    props: PageProps;
+}> {
+    const guildRes: Response = await fetch("https://discord.com/api/v9/guilds/755687537753718815?with_counts=true", {
+        headers: {
+            "Authorization": `Bot ${process.env.TOKEN}`
+        }
+    });
+
+    const guild: Guild = await guildRes.json();
+    let boosters: GuildMember[] = [];
+    let highestId: string | undefined = undefined;
+    const members: number = guild.approximate_member_count;
+    const threshold: number = parseInt((parseInt(members.toString()[0]) + 1).toString() + "000");
+
+    for (let i: number = 1000; i <= threshold; i += 1000) {
+        // @ts-ignore
+        if (!highestId) {
+            const data: GuildMember[] = await (await fetch(`https://discord.com/api/v9/guilds/755687537753718815/members?limit=1000`, {
+                headers: {
+                    "Authorization": `Bot ${process.env.TOKEN}`
+                }
+            })).json() as GuildMember[];
+
+            highestId = data[data.length - 1].user.id;
+
+            data.filter((member: GuildMember): boolean => member.roles?.includes("764581469108043788") as boolean).forEach((member: GuildMember): number => boosters.push(member));
+        } else if (highestId) {
+            const data: GuildMember[] = await (await fetch(`https://discord.com/api/v9/guilds/755687537753718815/members?limit=1000&after=${highestId}`, {
+                headers: {
+                    "Authorization": `Bot ${process.env.TOKEN}`
+                }
+            })).json() as GuildMember[];
+
+            highestId = data[data.length - 1].user.id;
+            data.filter((member: GuildMember): boolean => member.roles?.includes("764581469108043788") as boolean).forEach((member: GuildMember): number => boosters.push(member));
+        }
+    }
+
+    return {
+        props: {
+            boosters: boosters || null,
+            guild: guild || null
+        }
+    };
+}
 
 export default Home;

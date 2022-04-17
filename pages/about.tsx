@@ -1,10 +1,9 @@
 import { AnimatedContainer } from "../components/layout/AnimatedContainer";
-import { Dispatch, SetStateAction, useEffect, useState } from "react";
 import { EventCard } from "../components/layout/features/EventCard";
 import type { Feature } from "../types/main";
 import { FeatureCard } from "../components/layout/features/FeatureCard";
 import { FeatureContainer } from "../components/layout/features/FeatureContainer";
-import type { Guild, GuildMember, GuildScheduledEvent, Response as APIResponse, Role } from "../types/api";
+import type { Guild, GuildMember, GuildScheduledEvent, Role } from "../types/api";
 import { Link } from "../lib/next/components";
 import { MemberCard } from "../components/layout/features/MemberCard";
 import type { NextPage } from "next";
@@ -17,55 +16,12 @@ import products from "../lib/data/products.json";
 import metadata from "../lib/data/meta.json";
 import { links } from "../lib/constants";
 
-const About: NextPage = () => {
-    const [events, setEvents]: [GuildScheduledEvent[] | null, Dispatch<SetStateAction<GuildScheduledEvent[] | null>>] = useState(null) as [GuildScheduledEvent[] | null, Dispatch<SetStateAction<GuildScheduledEvent[] | null>>];
-    const [guild, setGuild]: [Guild | null, Dispatch<SetStateAction<null | any>>] = useState(null) as [Guild | null, Dispatch<SetStateAction<null | any>>];
-    const [staff, setStaff]: [GuildMember[] | null, Dispatch<SetStateAction<null | GuildMember[]>>] = useState(null) as [GuildMember[] | null, Dispatch<SetStateAction<null | GuildMember[]>>];
+type PageProps = {
+    events: GuildScheduledEvent[] | null;
+    staff: GuildMember[] | null;
+};
 
-    useEffect((): void => {
-        fetch("/api/v1/get/events", {
-            headers: {
-                authorization: process.env.API_KEY
-            }
-        })
-            .then((res: Response): Promise<APIResponse<GuildScheduledEvent[]>> => res.json())
-            .then((res: APIResponse<GuildScheduledEvent[]>): void => res.data ? setEvents(res.data) : setEvents(null))
-            .catch((): void => setEvents(null));
-
-        fetch("/api/v1/get/members?staff=true", {
-            headers: {
-                authorization: process.env.API_KEY
-            }
-        })
-            .then((res: Response): Promise<APIResponse<GuildMember[]>> => res.json())
-            .then((res: APIResponse<GuildMember[]>): void => {
-                fetch("api/v1/get/staff/guild", {
-                    headers: {
-                        authorization: process.env.API_KEY
-                    }
-                })
-                    .then((response: Response): Promise<APIResponse<Guild>> => response.json())
-                    .then((response: APIResponse<Guild>): void => {
-                        setGuild(response.data);
-                        if (res.data) {
-                            const staff: GuildMember[] = [];
-
-                            res.data.filter((member: GuildMember): boolean => !member.roles?.includes("933960562461782116")).forEach((member: GuildMember): void => {
-                                if (member.roles) {
-                                    member.roles = member.roles?.sort((a: string, b: string): number => (response.data?.roles?.find((role: Role): boolean => role.id === b)?.position as number) - (response.data?.roles?.find((role: Role): boolean => role.id === a)?.position as number));
-                                }
-
-                                staff.push(member);
-                            });
-
-                            setStaff(staff);
-                        }
-                    })
-                    .catch((): void => setGuild(null));
-            })
-            .catch((): void => setStaff(null));
-    }, []);
-
+const About: NextPage<PageProps> = ({ events, staff }: PageProps) => {
     return (
         <PageContainer metadata={metadata["about"]} nav footer>
             <PageBreak height="10" />
@@ -74,18 +30,18 @@ const About: NextPage = () => {
                     <div className="flex flex-row dark:text-mtxWhite items-center">
                         <div className="lg:w-1/2 h-full pr-10">
                             <h1 className="text-5xl md:text-6xl lg:text-6xl font-black leading-10 tracking-tight lg:tracking-tighter">The <span className="hover:brightness-50" style={{
-                            backgroundImage: "linear-gradient(90deg, rgba(154,19,112,1) 0%, rgba(182,87,169,1) 43%, rgba(24,175,242,1) 100%)",
-                            backgroundClip: "text",
-                            color: "transparent",
-                            WebkitBackgroundClip: "text",
-                            WebkitTextFillColor: "transparent"
-                        }}>organisation</span> and <span className="hover:brightness-50" style={{
-                            backgroundImage: "linear-gradient(90deg, rgba(154,19,112,1) 0%, rgba(182,87,169,1) 43%, rgba(24,175,242,1) 100%)",
-                            backgroundClip: "text",
-                            color: "transparent",
-                            WebkitBackgroundClip: "text",
-                            WebkitTextFillColor: "transparent"
-                        }}>community.</span></h1>
+                                backgroundImage: "linear-gradient(90deg, rgba(154,19,112,1) 0%, rgba(182,87,169,1) 43%, rgba(24,175,242,1) 100%)",
+                                backgroundClip: "text",
+                                color: "transparent",
+                                WebkitBackgroundClip: "text",
+                                WebkitTextFillColor: "transparent"
+                            }}>organisation</span> and <span className="hover:brightness-50" style={{
+                                backgroundImage: "linear-gradient(90deg, rgba(154,19,112,1) 0%, rgba(182,87,169,1) 43%, rgba(24,175,242,1) 100%)",
+                                backgroundClip: "text",
+                                color: "transparent",
+                                WebkitBackgroundClip: "text",
+                                WebkitTextFillColor: "transparent"
+                            }}>community.</span></h1>
                             <p className="pt-5">{metadata["about"].description}</p>
 
                             <div className="flex flex-col lg:flex-row gap-y-3 gap-x-5 text-mtxGray text-base pt-10 md:pt-5 w-max">
@@ -181,7 +137,7 @@ const About: NextPage = () => {
                     <FeatureContainer>
                         {!staff || staff.length === 0 ? <p className="dark:text-mtxWhite">
                             No staff to show here.
-                        </p> : staff?.sort((a: GuildMember, b: GuildMember) => (guild?.roles?.find((role: Role): boolean => role.id === (b.roles as string[])[0])?.position as number) - (guild?.roles?.find((role: Role): boolean => role.id === (a.roles as string[])[0])?.position as number)).map((member: GuildMember): JSX.Element => <MemberCard key={member.user.id} member={member} nickname className="cursor-pointer" linkToProfile />)}
+                        </p> : staff?.map((member: GuildMember): JSX.Element => <MemberCard key={member.user.id} member={member} nickname className="cursor-pointer" linkToProfile />)}
                     </FeatureContainer>
                 </AnimatedContainer>
             </PageSection>
@@ -204,5 +160,42 @@ const About: NextPage = () => {
         </PageContainer>
     );
 };
+
+export async function getServerSideProps(): Promise<{
+    props: PageProps;
+}> {
+    const guild: Guild = await (await fetch("https://discord.com/api/v9/guilds/844417768555151362?with_counts=true", {
+        headers: {
+            "Authorization": `Bot ${process.env.TOKEN}`
+        }
+    })).json() as Guild;
+
+    const staff: GuildMember[] = [];
+
+    (await (await fetch(`https://discord.com/api/v9/guilds/844417768555151362/members?limit=1000`, {
+        headers: {
+            "Authorization": `Bot ${process.env.TOKEN}`
+        }
+    })).json() as GuildMember[]).filter((member: GuildMember): boolean => !member.roles?.includes("933960562461782116")).forEach((member: GuildMember): void => {
+        if (member.roles) {
+            member.roles = member.roles?.sort((a: string, b: string): number => (guild.roles?.find((role: Role): boolean => role.id === b)?.position as number) - (guild?.roles?.find((role: Role): boolean => role.id === a)?.position as number));
+        }
+
+        staff.push(member);
+    });
+
+    const events: GuildScheduledEvent[] = await (await fetch("https://discord.com/api/v9/guilds/755687537753718815/scheduled-events?with_user_count=true", {
+        headers: {
+            "Authorization": `Bot ${process.env.TOKEN}`
+        }
+    })).json() as GuildScheduledEvent[];
+
+    return {
+        props: {
+            events: events || null,
+            staff: staff.sort((a: GuildMember, b: GuildMember): number => (guild.roles?.find((role: Role): boolean => role.id === (b.roles as string[])[0])?.position as number) - (guild.roles?.find((role: Role): boolean => role.id === (a.roles as string[])[0])?.position as number)) || null
+        }
+    };
+}
 
 export default About;

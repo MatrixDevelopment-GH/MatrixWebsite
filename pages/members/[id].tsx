@@ -53,12 +53,12 @@ const Profile: NextPage = () => {
             .catch((): void => setMember(null));
     }, [id]);
 
-    return (
+    return member ? (
         <PageContainer nav footer metadata={{
-            title: member && member.user ? member.user.username + "'s Profile | Matrix Development" : "Member not found",
-            description: member && member.user ? `View ${member.user.username}'s Matrix Development profile.` : `Member not found.`,
+            title: `${member.user.username}#${member.user.discriminator} | Matrix Development`,
+            description: `View ${member.user.username}'s Matrix Development server member profile on the Matrix Development website, one of the many awesome server members of the community powering developers.`
         }}>
-            {member && member.user ? <PageSection className="bg-mtxWhite dark:bg-mtxGray py-20 mt-10">
+            <PageSection className="bg-mtxWhite dark:bg-mtxGray py-20 mt-10">
                 <div className="flex flex-col bg-mtxWhite dark:bg-mtxGray rounded-lg w-5/6 gap-y-10">
                     <div className="w-full flex flex-row justify-between">
                         <div className="flex flex-row gap-x-5 items-center dark:text-mtxWhite">
@@ -114,9 +114,16 @@ const Profile: NextPage = () => {
                         </div>
                     </div>
                 </div>
-            </PageSection> : <PageSection className="dark:bg-mtxGray" padding>
+            </PageSection>
+        </PageContainer>
+    ) : (
+        <PageContainer nav footer metadata={{
+            title: "Member not found",
+            description: `Member not found.`,
+        }}>
+            <PageSection className="dark:bg-mtxGray" padding>
                 <h1 className="text-2xl dark:text-mtxWhite">Member not found.</h1>
-            </PageSection>}
+            </PageSection>
         </PageContainer>
     );
 };

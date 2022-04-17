@@ -3,6 +3,31 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Fonts */
+@font-face {
+    font-family: "Segoe UI";
+    font-style: normal;
+    font-weight: normal;
+    src: local("Segoe UI"),
+        url("../public/assets/fonts/SegoeUI.woff") format("woff");
+}
+
+@font-face {
+    font-family: "Helvetica Neue";
+    font-style: normal;
+    font-weight: normal;
+    src: local("Helvetica Neue"),
+        url("../public/assets/fonts/Helvetica\ Neue.ttf") format("ttf");
+}
+
+@font-face {
+    font-family: "Noto Sans";
+    font-style: normal;
+    font-weight: normal;
+    src: local("Noto Sans"),
+        url("../public/assets/fonts/NotoSans.ttf") format("ttf");
+}
+
 /* Generic Styling */
 html,
 body {

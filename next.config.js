@@ -35,12 +35,12 @@ const nextConfig = {
             },
             {
                 source: "/invite/lynx",
-                destination: "https://discord.com/oauth2/authorize?client_id=771621658741178368&scope=bot%20applications.commands&permissions=32767",
+                destination: "https://discord.com/oauth2/authorize?client_id=771621658741178368&permissions=1644971949559&scope=bot%20applications.commands",
                 permanent: true
             },
             {
                 source: "/invite/adix",
-                destination: "https://discord.com/oauth2/authorize?client_id=853464071940603954&scope=bot%20applications.commands&permissions=32767",
+                destination: "https://discord.com/oauth2/authorize?client_id=853464071940603954&scope=bot%20applications.commands&permissions=1644971949559",
                 permanent: true
             },
             {

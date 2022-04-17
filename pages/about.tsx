@@ -97,7 +97,7 @@ const About: NextPage = () => {
                             </div>
                         </div>
 
-                        <illustrations.About className="lg:w-1/2 h-full" />
+                        <illustrations.About className="w-0 lg:w-1/2 h-full" />
                     </div>
                 </AnimatedContainer>
             </PageSection>

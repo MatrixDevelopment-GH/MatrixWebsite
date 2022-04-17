@@ -1,4 +1,5 @@
 import { About } from "./About";
+import { Applications } from "./Applications";
 import { Announcements } from "./Announcements";
 import { Hangout } from "./Hangout";
 import { Header } from "./Header";
@@ -7,6 +8,7 @@ import { Programming } from "./Programming";
 
 const illustrations: Illustrations = {
     About,
+    Applications,
     Announcements,
     Hangout,
     Header,

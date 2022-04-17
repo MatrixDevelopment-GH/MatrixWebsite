@@ -1,12 +1,14 @@
-import type { NextPage } from "next";
+import { PageBreak } from "../../components/layout/PageBreak";
 import { PageContainer } from "../../components/layout/PageContainer";
 import { PageSection } from "../../components/layout/PageSection";
+import type { NextPage } from "next";
 
 import metadata from "../../lib/data/meta.json";
 
 const Disclaimer: NextPage = () => {
     return (
         <PageContainer metadata={metadata["disclaimer"]} nav footer>
+            <PageBreak height="10" />
             <PageSection id="header">
                 <div className="container max-w-lg px-8 py-32 mx-auto my-auto md:max-w-none text-center" data-aos="fade-up" data-aos-duration="1000">
                     <h1 className="dark:text-mtxWhite w-full text-5xl font-black leading-10 tracking-tighter text-gray-900 sm:leading-none md:text-6xl lg:text-7xl flex flex-col gap-y-2 md:gap-y-0">

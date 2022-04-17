@@ -31,13 +31,13 @@ const Applications: NextPage = () => {
                 </AnimatedContainer>
             </PageSection>
 
-            <div className="flex flex-col gap-y-5 dark:text-mtxWhite h-max text-center py-40 px-10 md:px-20 bg-gray-100 dark:bg-mtxGray" id="intro"  data-aos="fade-up" data-aos-duration="1000">
+        <div className="flex flex-col gap-y-5 dark:text-mtxWhite h-max text-center py-40 px-10 md:px-20 bg-gray-100 dark:bg-mtxGray" id="intro" data-aos="fade-up" data-aos-duration="1000">
                 <h1 className="text-4xl md:text-5xl font-black tracking-tighter w-full">The ultimate workspace experience.</h1>
                 <p className="w-full">Being part of our awesome staff team here at Matrix Development doesn&apos;t just mean you gain higher roles. Staff here at Matrix also learn essential communications skills with both other staff members and server members, while establishing strong relationships with others creating memories they will cherish, learn to participate in a teamwork environment with other staff members of the same department, and much more.</p>
                 <span className="flex flex-row gap-x-1 justify-center items-center mx-auto text-indigo-500 cursor-pointer hover:text-indigo-600" onClick={(): void => window.scrollTo({ top: document.getElementById("departments") ? (document.getElementById("departments") as HTMLElement).offsetTop : 0, behavior: "smooth" })}>View departments <Icon icon={faArrowDown} className="h-4" /></span>
             </div>
 
-            <div className="flex flex-col md:flex-row justify-center items-center h-max gap-x-5 gap-y-5 py-20" id="departments">
+            <div className="flex flex-col md:flex-row justify-center items-center h-max gap-x-5 gap-y-5 py-20" id="departments" data-aos="fade-up" data-aos-duration="1000">
                 <div className="px-5 md:px-0 md:w-1/3 flex flex-col gap-y-5">
                     <div className="flex flex-col justify-center items-center rounded-xl bg-gray-100 transition duration-1000 ease-in-out transform hover:-translate-y-4 cursor-pointer">
                         <div className="flex flex-col py-10 gap-y-3 justify-center items-center">

@@ -90,7 +90,7 @@ const About: NextPage = () => {
                 </AnimatedContainer>
             </PageSection>
 
-            <PageSection className="py-20 md:py-0 px-10 md:px-20bg-gray-100 dark:bg-mtxGray" id="who-we-are">
+            <PageSection className="py-20 md:py-0 px-10 md:px-20 bg-gray-100 dark:bg-mtxGray" id="who-we-are">
                 <AnimatedContainer fadeDirection="left">
                     <div className="flex flex-col md:flex-row justify-start xl:gap-x-10 gap-y-5">
                         <h2 className="text-mtxGray dark:text-white text-5xl font-black tracking-tighter md:w-1/2 2xl:text-7xl">Matrix Development - as a community and <span className="text-indigo-500">organization</span></h2>
@@ -165,7 +165,7 @@ const About: NextPage = () => {
                         <h2 className="lg:px-0 text-6xl font-black leading-10 tracking-tighter leading-extratight text-gray-900 dark:text-mtxWhite 2xl:text-7xl">Staff</h2>
                         <p className="dark:text-mtxWhite 2xl:text-xl">Meet the diligent, hard-working staff who dedicate their full commitment to Matrix Development.</p>
                     </div>
-                    
+
                     <FeatureContainer>
                         {!staff || staff.length === 0 ? <p className="dark:text-mtxWhite">
                             No staff to show here.

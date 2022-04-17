@@ -32,6 +32,7 @@ module.exports = {
 
             mtxLightGray: "#2F3136",
             mtxGray: "#1A1A1A",
+            mtxDarkGray: "#141414",
             mtxBlue: "#2B3BB5",
             mtxLightBlue: "#1D4ED8",
             mtxWhite: "#FFFFFF",

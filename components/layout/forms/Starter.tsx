@@ -4,14 +4,14 @@ import { Slider } from "./Slider";
 export const Starter: NextComponent = (): JSX.Element => {
     return (
         <>
-            <label className="text-base opacity-70">Email*</label>
+            <label className="text-base dark:text-mtxWhite">Email*</label>
             <input
                 type="email"
                 className="p-3 mt-2 mb-4 w-full bg-slate-200 rounded border-2 border-slate-200 focus:border-slate-600 focus:outline-none"
                 placeholder="E.g. admin@matrixdev.xyz"
                 required
             />
-            <label className="text-base opacity-70">Discord Username/Tag*</label>
+            <label className="text-base dark:text-mtxWhite">Discord Username/Tag*</label>
             <input
                 type="text"
                 className="p-3 mt-2 mb-4 w-full bg-slate-200 rounded border-2 border-slate-200 focus:border-slate-600 focus:outline-none"
@@ -19,7 +19,7 @@ export const Starter: NextComponent = (): JSX.Element => {
                 required
                 pattern="^.{3,32}#[0-9]{4}$"
             />
-            <label className="text-base opacity-70">Discord User ID*</label>
+            <label className="text-base dark:text-mtxWhite">Discord User ID*</label>
             <input
                 type="text"
                 className="p-3 mt-2 mb-4 w-full bg-slate-200 rounded border-2 border-slate-200 focus:border-slate-600 focus:outline-none"
@@ -28,7 +28,7 @@ export const Starter: NextComponent = (): JSX.Element => {
                 minLength={18}
                 maxLength={18}
             />
-            <label className="text-base opacity-70">Timezone (UTC)*</label>
+            <label className="text-base dark:text-mtxWhite">Timezone (UTC)*</label>
             <input
                 type="text"
                 className="p-3 mt-2 mb-4 w-full bg-slate-200 rounded border-2 border-slate-200 focus:border-slate-600 focus:outline-none"

@@ -90,7 +90,7 @@ const Home: NextPage = () => {
                 </div>
             </PageSection>
 
-            <PageSection className="bg-gray-100 dark:bg-mtxGray" id="introduction">
+            <PageSection className="bg-gray-100 dark:bg-mtxDarkGray" id="introduction">
                 <div className="w-full lg:w-1/2 h-full flex flex-col justify-center justify-items-center gap-y-8 px-10 md:px-20" data-aos="fade-right" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
                     <span className="bg-gray-300 text-gray-700 font-bold rounded-full px-2 py-1 uppercase w-max text-xs hover:text-mtxBlue">Welcome to Matrix Development</span>
                     <h1 className="text-6xl md:text-7xl font-black leading-10 tracking-tight leading-tightest lg:tracking-tighter text-gray-900 dark:text-mtxWhite 2xl:text-7xl">
@@ -148,7 +148,7 @@ const Home: NextPage = () => {
                 </TextContainer>
             </PageSection>
 
-            <PageSection className="bg-gray-100 dark:bg-mtxGray" id="developers" padding>
+            <PageSection className="bg-gray-100 dark:bg-mtxDarkGray" id="developers" padding>
                 <TextContainer position="left" animated="right">
                     <TextHeader>Providing <span className="text-indigo-500">support</span> for developers.</TextHeader>
                     <TextContent>Are you a developer needing help with those ambitious projects, school assignments or simply want to learn more? We&apos;ve got you covered with dedicated programming support channel consisting of several text channels covering an extensive variation of programming/scripting languages.
@@ -208,7 +208,7 @@ const Home: NextPage = () => {
                 </TextContainer>
             </PageSection>
 
-            <PageSection className="flex flex-col bg-gray-100 dark:bg-mtxGray" id="features" padding>
+            <PageSection className="flex flex-col bg-gray-100 dark:bg-mtxDarkGray" id="features" padding>
                 <AnimatedContainer className="flex flex-col gap-y-20" fadeDirection="right">
                     <div className="flex flex-col justify-start gap-y-5 w-full px-0 lg:px-20 pt-20">
                         <h2 className="lg:px-0 text-6xl font-black leading-10 tracking-tighter leading-extratight text-gray-900 dark:text-mtxWhite 2xl:text-7xl">Features</h2>
@@ -247,7 +247,7 @@ const Home: NextPage = () => {
                 </AnimatedContainer>
             </PageSection>
 
-            <CallToAction className="bg-gray-100 dark:bg-mtxGray" id="join">
+            <CallToAction className="bg-gray-100 dark:bg-mtxDarkGray" id="join">
                 <h1 className="text-5xl md:text-6xl font-black leading-10 tracking-tight leading-extratight text-gray-900 dark:text-white" data-aos="fade-up" data-aos-duration="1000">Ready to join the crew?</h1>
                 <button className="flex flex-row gap-x-3 items-center inline-block px-8 py-4 text-xs md:text-base font-medium leading-6 text-center text-white transition bg-blue-700 rounded shadow ripple hover:shadow-lg hover:bg-blue-800 focus:outline-none font-segoe" data-aos="fade-up" data-aos-duration="1000">
                     <Discord className="h-4 md:h-8" style={{ fill: "white" }} />

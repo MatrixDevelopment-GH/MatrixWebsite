@@ -21,7 +21,7 @@ export const Applications: NextComponent<GenericProps> = ({ className, style }: 
                                 height={288}
                                 rx={21}
                                 ry={21}
-                                style={{ fill: "#1A1A1A" }}
+                                style={{ fill: "#141414" }}
                             />
                             <image
                                 transform="translate(351 138) scale(.5)"
@@ -36,7 +36,7 @@ export const Applications: NextComponent<GenericProps> = ({ className, style }: 
                                 height={288}
                                 rx={21}
                                 ry={21}
-                                style={{ fill: "#1A1A1A" }}
+                                style={{ fill: "#141414" }}
                             />
                             <image
                                 transform="translate(73 188) scale(.78)"
@@ -51,7 +51,7 @@ export const Applications: NextComponent<GenericProps> = ({ className, style }: 
                                 height={288}
                                 rx={21}
                                 ry={21}
-                                style={{ fill: "#1A1A1A" }}
+                                style={{ fill: "#141414" }}
                             />
                             <image
                                 transform="translate(354 450) scale(.78)"
@@ -65,7 +65,7 @@ export const Applications: NextComponent<GenericProps> = ({ className, style }: 
                                 height={288}
                                 rx={21}
                                 ry={21}
-                                style={{ fill: "#1A1A1A" }}
+                                style={{ fill: "#141414" }}
                             />
                             <path
                                 d="M123,557c14.2,0,25.71-11.19,25.71-25s-11.51-25-25.71-25-25.71,11.19-25.71,25,11.51,25,25.71,25Zm10.19,9.37h-20.37c-19.21,0-34.79,15.14-34.81,33.81,0,3.75,3.11,6.81,6.96,6.81h76.08c3.85,0,6.96-3.02,6.96-6.77,0-18.69-15.59-33.85-34.81-33.85Z"
@@ -79,7 +79,7 @@ export const Applications: NextComponent<GenericProps> = ({ className, style }: 
                                 height={288}
                                 rx={21}
                                 ry={21}
-                                style={{ fill: "#1A1A1A" }}
+                                style={{ fill: "#141414" }}
                             />
                             <image
                                 transform="translate(629 94) scale(.5)"
@@ -94,7 +94,7 @@ export const Applications: NextComponent<GenericProps> = ({ className, style }: 
                                 height={288}
                                 rx={21}
                                 ry={21}
-                                style={{ fill: "#1A1A1A" }}
+                                style={{ fill: "#141414" }}
                             />
                             <image
                                 transform="translate(629 407) scale(1.04)"

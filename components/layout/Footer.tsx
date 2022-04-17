@@ -11,7 +11,7 @@ import { links, meta } from "../../lib/constants";
 export const Footer: NextComponent = (): JSX.Element => {
     return (
         <footer className="relative w-full h-full" style={{ zIndex: 1000 }} id="ctx">
-            <div className="w-full px-4 pt-10 py-5 bg-gray-100 dark:bg-mtxGray">
+            <div className="w-full px-4 pt-10 py-5 bg-gray-100 dark:bg-mtxDarkGray">
                 <div className="flex flex-wrap flex-row text-left w-full">
                     <div className="px-4">
                         <h5 className="text-3xl mt-2 font-black w-3/5 dark:text-white tracking-tighter">We don&apos;t shape reality, we create it.</h5>

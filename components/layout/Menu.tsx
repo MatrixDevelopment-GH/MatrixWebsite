@@ -25,19 +25,19 @@ export const Menu: NextComponent = () => {
 
                 <ul className="mt-10 md:mt-0 text-mtxGray dark:text-mtxWhite">
                     <Link href="/" passHref>
-                        <li className={`${typeof window !== "undefined" && router.pathname === "/" ? "text-indigo-500" : ""} cursor-pointer hover:text-indigo-500`}>Home</li>
+                        <li className={`${router.pathname === "/" ? "text-indigo-500" : ""} cursor-pointer hover:text-indigo-500`}>Home</li>
                     </Link>
                     <Link href="/about" passHref>
-                        <li className={`${typeof window !== "undefined" && router.pathname === "/about" ? "text-indigo-500" : ""} cursor-pointer hover:text-indigo-500`}>About</li>
+                        <li className={`${router.pathname === "/about" ? "text-indigo-500" : ""} cursor-pointer hover:text-indigo-500`}>About</li>
                     </Link>
                     <Link href="/applications" passHref>
-                        <li className={`${typeof window !== "undefined" && router.pathname === "/applications" ? "text-indigo-500" : ""} cursor-pointer hover:text-indigo-500`}>Applications</li>
+                        <li className={`${router.pathname === "/applications" ? "text-indigo-500" : ""} cursor-pointer hover:text-indigo-500`}>Applications</li>
                     </Link>
                     <Link href="/affiliates" passHref>
-                        <li className={`${typeof window !== "undefined" && router.pathname === "/affiliates" ? "text-indigo-500" : ""} cursor-pointer hover:text-indigo-500`}>Affiliates</li>
+                        <li className={`${router.pathname === "/affiliates" ? "text-indigo-500" : ""} cursor-pointer hover:text-indigo-500`}>Affiliates</li>
                     </Link>
                     <Link href="/resources" passHref>
-                        <li className={`${typeof window !== "undefined" && router.pathname === "/resources" ? "text-indigo-500" : ""} cursor-pointer hover:text-indigo-500`}>Resources</li>
+                        <li className={`${router.pathname === "/resources" ? "text-indigo-500" : ""} cursor-pointer hover:text-indigo-500`}>Resources</li>
                     </Link>
                 </ul>
 

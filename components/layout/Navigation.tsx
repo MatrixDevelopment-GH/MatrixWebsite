@@ -54,13 +54,13 @@ export const Navigation: NextComponent = (): JSX.Element => {
 
             <ul className="list-none text-mtxGray dark:text-white hidden lg:inline" id="nav">
                 <Link href="/" passHref>
-                    <li className={`${typeof window !== "undefined" && router.pathname === "/" ? "text-indigo-500" : ""} inline-block mr-10 cursor-pointer hover:text-indigo-500`}>Home</li>
+                    <li className={`${router.pathname === "/" ? "text-indigo-500" : ""} inline-block mr-10 cursor-pointer hover:text-indigo-500`}>Home</li>
                 </Link>
                 <li className="inline-block mr-10 cursor-pointer">
                     <div className="group inline-block">
                         <button className="outline-none focus:outline-none flex items-center">
                             <Link href="/about">
-                                <span className={`${typeof window !== "undefined" && router.pathname === "/about" ? "text-indigo-500" : ""} pr-1 hover:text-indigo-500`}>About Us</span>
+                                <span className={`${router.pathname === "/about" ? "text-indigo-500" : ""} pr-1 hover:text-indigo-500`}>About Us</span>
                             </Link>
                             <span>
                                 <svg className="dark:stroke-mtxWhite h-4 w-4 transform group-click:-rotate-180 transition duration-150 ease-in-out" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
@@ -95,7 +95,7 @@ export const Navigation: NextComponent = (): JSX.Element => {
                     <div className="group inline-block">
                         <button className="outline-none focus:outline-none flex items-center">
                             <Link href="/applications">
-                                <span className={`${typeof window !== "undefined" && router.pathname === "/applications" ? "text-indigo-500" : ""} pr-1 hover:text-indigo-500`}>Applications</span>
+                                <span className={`${router.pathname === "/applications" ? "text-indigo-500" : ""} pr-1 hover:text-indigo-500`}>Applications</span>
                             </Link>
                             <span>
                                 <svg className="dark:stroke-mtxWhite h-4 w-4 transform group-click:-rotate-180 transition duration-150 ease-in-out" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
@@ -105,32 +105,32 @@ export const Navigation: NextComponent = (): JSX.Element => {
                         </button>
                         <ul className="bg-white rounded-lg shadow-2xl transform scale-0 group-click:scale-100 absolute transition duration-150 ease-in-out origin-top min-w-32">
                             <Link href="/applications/management">
-                                <li className={`${typeof window !== "undefined" && router.pathname === "/applications/management" ? "text-indigo-500" : ""} rounded-t-lg px-4 py-3 hover:bg-gray-100 dark:text-mtxGray`}>Management</li>
+                                <li className={`${router.pathname === "/applications/management" ? "text-indigo-500" : ""} rounded-t-lg px-4 py-3 hover:bg-gray-100 dark:text-mtxGray`}>Management</li>
                             </Link>
                             <Link href="/applications/development">
-                                <li className={`${typeof window !== "undefined" && router.pathname === "/applications/development" ? "text-indigo-500" : ""} px-4 py-3 hover:bg-gray-100 dark:text-mtxGray`}>Development</li>
+                                <li className={`${router.pathname === "/applications/development" ? "text-indigo-500" : ""} px-4 py-3 hover:bg-gray-100 dark:text-mtxGray`}>Development</li>
                             </Link>
                             <Link href="/applications/moderation">
-                                <li className={`${typeof window !== "undefined" && router.pathname === "/applications/moderation" ? "text-indigo-500" : ""} px-4 py-3 hover:bg-gray-100 dark:text-mtxGray`}>Moderation</li>
+                                <li className={`${router.pathname === "/applications/moderation" ? "text-indigo-500" : ""} px-4 py-3 hover:bg-gray-100 dark:text-mtxGray`}>Moderation</li>
                             </Link>
                             <Link href="/applications/support">
-                                <li className={`${typeof window !== "undefined" && router.pathname === "/applications/support" ? "text-indigo-500" : ""} px-4 py-3 hover:bg-gray-100 dark:text-mtxGray`}>Support</li>
+                                <li className={`${router.pathname === "/applications/support" ? "text-indigo-500" : ""} px-4 py-3 hover:bg-gray-100 dark:text-mtxGray`}>Support</li>
                             </Link>
                             <Link href="/applications/marketing">
-                                <li className={`${typeof window !== "undefined" && router.pathname === "/applications/marketing" ? "text-indigo-500" : ""} px-4 py-3 hover:bg-gray-100 dark:text-mtxGray`}>Marketing</li>
+                                <li className={`${router.pathname === "/applications/marketing" ? "text-indigo-500" : ""} px-4 py-3 hover:bg-gray-100 dark:text-mtxGray`}>Marketing</li>
                             </Link>
                             <Link href="/applications/public">
-                                <li className={`${typeof window !== "undefined" && router.pathname === "/applications/public" ? "text-indigo-500" : ""} rounded-b-lg px-4 py-3 hover:bg-gray-100 dark:text-mtxGray`}>Public</li>
+                                <li className={`${router.pathname === "/applications/public" ? "text-indigo-500" : ""} rounded-b-lg px-4 py-3 hover:bg-gray-100 dark:text-mtxGray`}>Public</li>
                             </Link>
                         </ul>
                     </div>
 
                 </li>
                 <Link href="/affiliates" passHref>
-                    <li className={`${typeof window !== "undefined" && router.pathname === "/affiliates" ? "text-indigo-500" : ""} inline-block mr-10 cursor-pointer hover:text-indigo-500`}>Affiliates</li>
+                    <li className={`${router.pathname === "/affiliates" ? "text-indigo-500" : ""} inline-block mr-10 cursor-pointer hover:text-indigo-500`}>Affiliates</li>
                 </Link>
                 <Link href="/resources" passHref>
-                    <li className={`${typeof window !== "undefined" && router.pathname === "/resources" ? "text-indigo-500" : ""} inline-block mr-10 cursor-pointer hover:text-indigo-500`}>Resources</li>
+                    <li className={`${router.pathname === "/resources" ? "text-indigo-500" : ""} inline-block mr-10 cursor-pointer hover:text-indigo-500`}>Resources</li>
                 </Link>
             </ul>
 

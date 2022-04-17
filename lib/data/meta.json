@@ -4,7 +4,7 @@
         "description": "Welcome to Matrix Development. We're a small group of developers inspired by our love for programming. We pride ourselves on the things we can do in order to make a difference to people across the world. We strive on becoming a popular development group, not for the money but for the reputation it can bring to us and the opportunities we can earn from this."
     },
     "home": {
-        "title": "Matrix Development | We don't shape reality, we create it",
+        "title": "We don't shape reality, we create it",
         "description": "Welcome to Matrix Development. We're a small group of developers inspired by our love for programming. We pride ourselves on the things we can do in order to make a difference to people across the world. We strive on becoming a popular development group, not for the money but for the reputation it can bring to us and the opportunities we can earn from this."
     },
     "404": {
@@ -29,7 +29,7 @@
     },
     "disclaimer": {
         "title": "Disclaimer | Matrix Development",
-        "description": "View Matrix Development's official disclaimer."
+        "description": "View Matrix Development's official disclaimer. The information provided by Matrix Development on https://matrixdev.xyz is for general informational purposes only. All information on the Site is provided in good faith, however we make no representation or warranty of any kind, express or implied, regarding the accuracy, adequacy, validity, reliability, availability or completeness of any information on the Site."
     },
     "about": {
         "title": "About | Matrix Development",

@@ -240,7 +240,7 @@ const Home: NextPage = () => {
                         <p className="dark:text-mtxWhite 2xl:text-xl">A sepcial thanks to the awesome people powering an awesome community.</p>
                     </div>
                     <FeatureContainer>
-                        {!boosters || boosters.length === 0 ? <p>
+                        {!boosters || boosters.length === 0 ? <p className="dark:text-mtxWhite">
                             No boosters to show here.
                         </p> : boosters?.map((member: GuildMember): JSX.Element => <MemberCard key={member.user.id} member={member} linkToProfile className="cursor-pointer" />)}
                     </FeatureContainer>

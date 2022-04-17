@@ -166,7 +166,7 @@ const About: NextPage = () => {
                         <p className="dark:text-mtxWhite 2xl:text-xl">Meet the diligent, hard-working staff who dedicate their full commitment to Matrix Development.</p>
                     </div>
                     <FeatureContainer>
-                        {!staff || staff.length === 0 ? <p>
+                        {!staff || staff.length === 0 ? <p className="dark:text-mtxWhite">
                             No staff to show here.
                         </p> : staff?.sort((a: GuildMember, b: GuildMember) => (guild?.roles?.find((role: Role): boolean => role.id === (b.roles as string[])[0])?.position as number) - (guild?.roles?.find((role: Role): boolean => role.id === (a.roles as string[])[0])?.position as number)).map((member: GuildMember): JSX.Element => <MemberCard key={member.user.id} member={member} nickname className="cursor-pointer" linkToProfile />)}
                     </FeatureContainer>
@@ -181,7 +181,7 @@ const About: NextPage = () => {
                     </div>
 
                     <FeatureContainer>
-                        {!events || events?.length === 0 ? <p>
+                        {!events || events?.length === 0 ? <p className="dark:text-mtxWhite">
                             No events to show here.
                         </p> : events && events.map && events.map((event: GuildScheduledEvent) => <EventCard event={event} key={event.id} />
                         )}

@@ -15,6 +15,9 @@ export const MetaData: NextComponent<MetaDataProps> = ({ title, description, ima
             <meta name="viewport" content="width=device-width, initial-scale=1.0" />
             <meta name="title" content={title} />
             <meta name="description" content={description} />
+            <meta name="robots" content="all" />
+            <meta name="DC.title" content={title} />
+            <meta name="keywords" content="Matrix,Development,Matrix Development,Programming,Discord,Server,Community,Organization,Organisation,Node.js,NodeJS,Python,HTML,CSS,Web,Website,Dev,Web dev,Website dev,Website development,web development,c,c++,c,c#" />
 
             <meta name="theme-color" content={meta["theme-color"]} />
             <meta name="apple-mobile-web-app-status-bar-style" content={meta["theme-color"]} />

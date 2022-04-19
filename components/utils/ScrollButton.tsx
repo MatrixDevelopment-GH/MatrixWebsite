@@ -10,8 +10,8 @@ export const ScrollButton: NextComponent = (): JSX.Element => {
 
     useEffect((): void => {
         const button: HTMLElement = document.getElementById(id) as HTMLElement;
-        if (button.style.opacity === "0") button.style.display = "none";
-        if (button.style.opacity === "1") button.style.display = "block";
+        if (button && button.style.opacity === "0") button.style.display = "none";
+        if (button && button.style.opacity === "1") button.style.display = "block";
 
         document.addEventListener("scroll", (_e: Event): void => {
             if (window.pageYOffset > 300) {

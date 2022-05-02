@@ -176,7 +176,7 @@ export async function getServerSideProps(): Promise<{
         headers: {
             "Authorization": `Bot ${process.env.TOKEN}`
         }
-    })).json() as GuildMember[]).filter((member: GuildMember): boolean => !member.roles?.includes("933960562461782116")).forEach((member: GuildMember): void => {
+    })).json() as GuildMember[]).filter((member: GuildMember): boolean => !member.roles?.includes("933960562461782116") && !member.roles?.includes("934972624449192006")).forEach((member: GuildMember): void => {
         if (member.roles) {
             member.roles = member.roles?.sort((a: string, b: string): number => (guild.roles?.find((role: Role): boolean => role.id === b)?.position as number) - (guild?.roles?.find((role: Role): boolean => role.id === a)?.position as number));
         }

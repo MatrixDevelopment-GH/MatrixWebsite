@@ -32,7 +32,7 @@ const About: NextPage<PageProps> = ({ events, staff }: PageProps) => {
                             <div className="text-4xl md:text-6xl lg:text-6xl font-black leading-10 tracking-tighter lg:tracking-tighter">The <span className="text-indigo-500">organisation</span> and community.</div>
                             <div className="py-5">{metadata["about"].description}</div>
 
-                            <div className="flex flex-col lg:flex-row gap-y-3 gap-x-5 text-mtxGray text-base w-max">
+                            <div className="flex flex-col lg:flex-row gap-y-3 gap-x-5 text-base w-max">
                                 <a
                                     onClick={(): void => window.scrollTo({ top: document.getElementById("who-we-are") ? (document.getElementById("who-we-are") as HTMLElement).offsetTop : 0, behavior: "smooth" })}
                                     type="button"

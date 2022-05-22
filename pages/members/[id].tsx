@@ -18,7 +18,7 @@ import { prisma } from "../../lib/client";
 type PageProps = {
     guild: Guild | null;
     member: GuildMember | null;
-    about?: string;
+    about: string | null;
 };
 
 const Profile: NextPage<PageProps> = ({ guild, member, about }: PageProps) => {
@@ -125,25 +125,27 @@ export async function getServerSideProps(context: GetServerSidePropsContext): Pr
         }
     });
 
-    let about: string | undefined;
+    let about: string | null;
     const guild: Guild = await guildRes.json();
     const { id } = context.params as ParsedUrlQuery;
 
-    if (id) if (await prisma.userProfile.findUnique({
-        where: {
-            userID: id as string
-        }
-    }) && (await prisma.userProfile.findUnique({
-        where: {
-            userID: id as string
-        }
-    }))?.description) {
-        about = (await prisma.userProfile.findUnique({
+    if (id) {
+        if (await prisma.userProfile.findUnique({
             where: {
                 userID: id as string
             }
-        }))?.description;
-    }
+        }) && (await prisma.userProfile.findUnique({
+            where: {
+                userID: id as string
+            }
+        }))?.description) {
+            about = (await prisma.userProfile.findUnique({
+                where: {
+                    userID: id as string
+                }
+            }))?.description as string;
+        } else about = null;
+    } else about = null;
 
     const member: GuildMember = await (await fetch(`https://discord.com/api/v9/guilds/755687537753718815/members/${id}`, {
         headers: {

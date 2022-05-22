@@ -13,13 +13,15 @@ import { ReactTooltip } from "../../lib/next/components";
 
 import { flags, meta } from "../../lib/constants";
 import { formatDate, formatFullDate } from "../../lib/util/format";
+import { prisma } from "../../lib/client";
 
 type PageProps = {
     guild: Guild | null;
     member: GuildMember | null;
+    about?: string;
 };
 
-const Profile: NextPage<PageProps> = ({ guild, member }: PageProps) => {
+const Profile: NextPage<PageProps> = ({ guild, member, about }: PageProps) => {
     const title: string = member && member.user ? `${member.user.username}#${member.user.discriminator} | Matrix Development` : "Member not found | Matrix Development";
     const description: string = member && member.user ? `View ${member.user.username}'s Matrix Development server member profile on the Matrix Development website, one of the many awesome server members of the community powering developers.` : "Mmeber not found.";
     let timestamp: HTMLSpanElement | null;
@@ -80,6 +82,10 @@ const Profile: NextPage<PageProps> = ({ guild, member }: PageProps) => {
                             <ReactTooltip class="tooltip" effect="solid" />
                             <hr />
                         </div>
+                        {about && <>
+                            <h1 className="text-xl font-black tracking-tighter dark:text-mtxWhite">About</h1>
+                            <p>{about}</p>
+                        </>}
                         <h1 className="text-xl font-black tracking-tighter dark:text-mtxWhite">Roles</h1>
                         <div className="w-full flex flex-row flex-wrap gap-x-1 gap-y-1">
                             {member.roles?.map((r: string): JSX.Element => {
@@ -119,8 +125,25 @@ export async function getServerSideProps(context: GetServerSidePropsContext): Pr
         }
     });
 
+    let about: string | undefined;
     const guild: Guild = await guildRes.json();
     const { id } = context.params as ParsedUrlQuery;
+
+    if (id) if (await prisma.userProfile.findUnique({
+        where: {
+            userID: id as string
+        }
+    }) && (await prisma.userProfile.findUnique({
+        where: {
+            userID: id as string
+        }
+    }))?.description) {
+        about = (await prisma.userProfile.findUnique({
+            where: {
+                userID: id as string
+            }
+        }))?.description;
+    }
 
     const member: GuildMember = await (await fetch(`https://discord.com/api/v9/guilds/755687537753718815/members/${id}`, {
         headers: {
@@ -133,7 +156,8 @@ export async function getServerSideProps(context: GetServerSidePropsContext): Pr
     return {
         props: {
             member: member || null,
-            guild: guild || null
+            guild: guild || null,
+            about
         }
     };
 }

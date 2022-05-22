@@ -70,22 +70,22 @@ export const Navigation: NextComponent = (): JSX.Element => {
                         </button>
                         <ul className="bg-white rounded-lg shadow-2xl transform scale-0 group-click:scale-100 absolute transition duration-150 ease-in-out origin-top min-w-32">
                             <Link href="/about#who-we-are">
-                                <li className={`${typeof document !== "undefined" && (document.getElementById("who-we-are") as HTMLElement) && (document.getElementById("who-we-are") as HTMLElement).getBoundingClientRect().top < window.innerHeight && (document.getElementById("who-we-are") as HTMLElement).getBoundingClientRect().bottom >= 0 ? "text-indigo-500" : ""} rounded-t-lg px-4 py-3 hover:bg-gray-100 dark:text-mtxGray`}>Who we are</li>
+                                <li className={`rounded-t-lg px-4 py-3 hover:bg-gray-100 dark:text-mtxGray`}>Who we are</li>
                             </Link>
                             <Link href="/about#what-we-do">
-                                <li className={`${typeof document !== "undefined" && (document.getElementById("what-we-do") as HTMLElement) && (document.getElementById("what-we-do") as HTMLElement).getBoundingClientRect().top < window.innerHeight && (document.getElementById("what-we-do") as HTMLElement).getBoundingClientRect().bottom >= 0 ? "text-indigo-500" : ""} px-4 py-3 hover:bg-gray-100 dark:text-mtxGray`}>What we do</li>
+                                <li className={`px-4 py-3 hover:bg-gray-100 dark:text-mtxGray`}>What we do</li>
                             </Link>
                             <Link href="/about#our-story">
-                                <li className={`${typeof document !== "undefined" && (document.getElementById("our-story") as HTMLElement) && (document.getElementById("our-story") as HTMLElement).getBoundingClientRect().top < window.innerHeight && (document.getElementById("our-story") as HTMLElement).getBoundingClientRect().bottom >= 0 ? "text-indigo-500" : ""} px-4 py-3 hover:bg-gray-100 dark:text-mtxGray`}>Our story</li>
+                                <li className={`px-4 py-3 hover:bg-gray-100 dark:text-mtxGray`}>Our story</li>
                             </Link>
                             <Link href="/about#products">
-                                <li className={`${typeof document !== "undefined" && (document.getElementById("products") as HTMLElement) && (document.getElementById("products") as HTMLElement).getBoundingClientRect().top < window.innerHeight && (document.getElementById("products") as HTMLElement).getBoundingClientRect().bottom >= 0 ? "text-indigo-500" : ""} px-4 py-3 hover:bg-gray-100 dark:text-mtxGray`}>Products</li>
+                                <li className={`px-4 py-3 hover:bg-gray-100 dark:text-mtxGray`}>Products</li>
                             </Link>
                             <Link href="/about#staff">
-                                <li className={`${typeof document !== "undefined" && (document.getElementById("staff") as HTMLElement) && (document.getElementById("staff") as HTMLElement).getBoundingClientRect().top < window.innerHeight && (document.getElementById("staff") as HTMLElement).getBoundingClientRect().bottom >= 0 ? "text-indigo-500" : ""} px-4 py-3 hover:bg-gray-100 dark:text-mtxGray`}>Staff</li>
+                                <li className={`px-4 py-3 hover:bg-gray-100 dark:text-mtxGray`}>Staff</li>
                             </Link>
                             <Link href="/about#events">
-                                <li className={`${typeof document !== "undefined" && (document.getElementById("events") as HTMLElement) && (document.getElementById("events") as HTMLElement).getBoundingClientRect().top < window.innerHeight && (document.getElementById("events") as HTMLElement).getBoundingClientRect().bottom >= 0 ? "text-indigo-500" : ""} px-4 py-3 hover:bg-gray-100 dark:text-mtxGray`}>Events</li>
+                                <li className={`px-4 py-3 hover:bg-gray-100 dark:text-mtxGray`}>Events</li>
                             </Link>
                         </ul>
                     </div>
@@ -137,7 +137,7 @@ export const Navigation: NextComponent = (): JSX.Element => {
             <div className="hidden lg:flex flex-row gap-x-5 items-center">
                 <ThemeButton />
 
-                {status === "unauthenticated" && <button className="px-6 py-2 text-xs text-mtxWhite leading-6 text-center text-mtxGray transition bg-indigo-500 rounded-full shadow ripple hover:shadow-lg hover:bg-indigo-400 focus:outline-none" onClick={(): Promise<undefined> => signIn("discord")}>
+                {status === "unauthenticated" && <button className="px-6 py-2 text-xs dark:text-mtxWhite leading-6 text-center text-mtxGray transition bg-indigo-500 rounded-full shadow ripple hover:shadow-lg hover:bg-indigo-400 focus:outline-none" onClick={(): Promise<undefined> => signIn("discord")}>
                     Login
                 </button>}
 

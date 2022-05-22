@@ -17,27 +17,17 @@ const Applications: NextPage = () => {
                 <AnimatedContainer fadeDirection="right">
                     <div className="flex flex-row flex-wrap dark:text-mtxWhite items-center">
                         <div className="lg:w-1/2 pr-10">
-                            <h1 className="text-5xl md:text-6xl lg:text-7xl font-black leading-10 tracking-tight lg:tracking-tighter">The <span className="hover:brightness-50" style={{
-                                backgroundImage: "linear-gradient(90deg, rgba(154,19,112,1) 0%, rgba(182,87,169,1) 43%, rgba(24,175,242,1) 100%)",
-                                backgroundClip: "text",
-                                color: "transparent",
-                                WebkitBackgroundClip: "text",
-                                WebkitTextFillColor: "transparent"
-                            }}>staff</span> powering the <span className="hover:brightness-50" style={{
-                                backgroundImage: "linear-gradient(90deg, rgba(154,19,112,1) 0%, rgba(182,87,169,1) 43%, rgba(24,175,242,1) 100%)",
-                                backgroundClip: "text",
-                                color: "transparent",
-                                WebkitBackgroundClip: "text",
-                                WebkitTextFillColor: "transparent"
-                            }}>community.</span></h1>
-                            <p className="pt-5">{metadata["applications"].description}</p>
+                        <div className="text-4xl md:text-6xl lg:text-6xl font-black leading-10 tracking-tighter lg:tracking-tighter">The <span className="text-indigo-500">staff</span> powering the community.</div>
+                            <p className="py-5">{metadata["applications"].description}</p>
 
-                            <div className="flex flex-col lg:flex-row gap-y-3 gap-x-5 text-mtxGray text-base pt-10 md:pt-5 w-max">
-                                <button className="inline-block px-6 py-2 text-xs leading-6 text-center text-mtxGray transition bg-white rounded-full shadow ripple hover:shadow-lg hover:bg-white-800 hover:text-mtxBlue focus:outline-none"
+                            <div className="flex flex-col lg:flex-row gap-y-3 gap-x-5 text-base w-max">
+                                <a
                                     onClick={(): void => window.scrollTo({ top: document.getElementById("intro") ? (document.getElementById("intro") as HTMLElement).offsetTop : 0, behavior: "smooth" })}
+                                    type="button"
+                                    className="cursor-pointer drop-shadow-2xl inline-flex items-center justify-center w-auto px-8 py-4 text-sm font-bold leading-6 text-white bg-indigo-600 border border-transparent rounded-lg md:w-auto hover:bg-indigo-500 transition duration-500 ease-in-out transform hover:-translate-y-1 focus-none"
                                 >
-                                    Learn more
-                                </button>
+                                    Learn More
+                                </a>
                             </div>
                         </div>
 
@@ -58,7 +48,7 @@ const Applications: NextPage = () => {
                         <div className="flex flex-col py-10 gap-y-3 justify-center items-center">
                             <h1 className="font-bold text-2xl tracking-tight hover:underline">Management</h1>
                             <Link href="/applications/management">
-                                <button className="w-max px-6 py-2 text-xs text-mtxWhite leading-6 text-center text-mtxGray transition bg-gray-800 rounded-full shadow ripple hover:shadow-lg hover:bg-gray-700 focus:outline-none">
+                                <button className="w-max px-6 py-2 text-xs text-mtxWhite leading-6 text-center transition bg-gray-800 rounded-full shadow ripple hover:shadow-lg hover:bg-gray-700 focus:outline-none">
                                     Apply Now
                                 </button>
                             </Link>
@@ -70,7 +60,7 @@ const Applications: NextPage = () => {
                         <div className="flex flex-col py-10 gap-y-3 justify-center items-center">
                             <h1 className="font-bold text-2xl tracking-tight hover:underline">Moderation</h1>
                             <Link href="/applications/moderation">
-                                <button className="w-max px-6 py-2 text-xs text-mtxWhite leading-6 text-center text-mtxGray transition bg-gray-800 rounded-full shadow ripple hover:shadow-lg hover:bg-gray-700 focus:outline-none">
+                                <button className="w-max px-6 py-2 text-xs text-mtxWhite leading-6 text-center transition bg-gray-800 rounded-full shadow ripple hover:shadow-lg hover:bg-gray-700 focus:outline-none">
                                     Apply Now
                                 </button>
                             </Link>
@@ -82,7 +72,7 @@ const Applications: NextPage = () => {
                         <div className="flex flex-col py-10 gap-y-3 justify-center items-center">
                             <h1 className="font-bold text-2xl tracking-tight hover:underline">Marketing</h1>
                             <Link href="/applications/marketing">
-                                <button className="w-max px-6 py-2 text-xs text-mtxWhite leading-6 text-center text-mtxGray transition bg-gray-800 rounded-full shadow ripple hover:shadow-lg hover:bg-gray-700 focus:outline-none">
+                                <button className="w-max px-6 py-2 text-xs text-mtxWhite leading-6 text-center transition bg-gray-800 rounded-full shadow ripple hover:shadow-lg hover:bg-gray-700 focus:outline-none">
                                     Apply Now
                                 </button>
                             </Link>
@@ -96,7 +86,7 @@ const Applications: NextPage = () => {
                         <div className="flex flex-col py-10 gap-y-3 justify-center items-center">
                             <h1 className="font-bold text-2xl tracking-tight hover:underline">Development</h1>
                             <Link href="/applications/development">
-                                <button className="w-max px-6 py-2 text-xs text-mtxWhite leading-6 text-center text-mtxGray transition bg-gray-800 rounded-full shadow ripple hover:shadow-lg hover:bg-gray-700 focus:outline-none">
+                                <button className="w-max px-6 py-2 text-xs text-mtxWhite leading-6 text-center transition bg-gray-800 rounded-full shadow ripple hover:shadow-lg hover:bg-gray-700 focus:outline-none">
                                     Apply Now
                                 </button>
                             </Link>
@@ -108,7 +98,7 @@ const Applications: NextPage = () => {
                         <div className="flex flex-col py-10 gap-y-3 justify-center items-center">
                             <h1 className="font-bold text-2xl tracking-tight hover:underline">Support</h1>
                             <Link href="/applications/support">
-                                <button className="w-max px-6 py-2 text-xs text-mtxWhite leading-6 text-center text-mtxGray transition bg-gray-800 rounded-full shadow ripple hover:shadow-lg hover:bg-gray-700 focus:outline-none">
+                                <button className="w-max px-6 py-2 text-xs text-mtxWhite leading-6 text-center transition bg-gray-800 rounded-full shadow ripple hover:shadow-lg hover:bg-gray-700 focus:outline-none">
                                     Apply Now
                                 </button>
                             </Link>
@@ -120,7 +110,7 @@ const Applications: NextPage = () => {
                         <div className="flex flex-col py-10 gap-y-3 justify-center items-center">
                             <h1 className="font-bold text-2xl tracking-tight hover:underline">Public</h1>
                             <Link href="/applications/public">
-                                <button className="w-max px-6 py-2 text-xs text-mtxWhite leading-6 text-center text-mtxGray transition bg-gray-800 rounded-full shadow ripple hover:shadow-lg hover:bg-gray-700 focus:outline-none">
+                                <button className="w-max px-6 py-2 text-xs text-mtxWhite leading-6 text-center transition bg-gray-800 rounded-full shadow ripple hover:shadow-lg hover:bg-gray-700 focus:outline-none">
                                     Apply Now
                                 </button>
                             </Link>

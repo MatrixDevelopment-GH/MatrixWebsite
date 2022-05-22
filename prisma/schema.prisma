@@ -48,3 +48,9 @@ enum CaseType {
     WARN
     TEMPBAN
 }
+
+model UserProfile {
+    id          Int     @id @default(autoincrement())
+    userID      String  @unique
+    description String
+}

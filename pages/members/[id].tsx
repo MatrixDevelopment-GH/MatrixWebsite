@@ -24,7 +24,7 @@ type PageProps = {
 const Profile: NextPage<PageProps> = ({ guild, member, about }: PageProps) => {
     const title: string = member && member.user ? `${member.user.username}#${member.user.discriminator} | Matrix Development` : "Member not found | Matrix Development";
     const description: string = member && member.user ? `View ${member.user.username}'s Matrix Development server member profile on the Matrix Development website, one of the many awesome server members of the community powering developers.` : "Mmeber not found.";
-    let timestamp: HTMLSpanElement | null;
+    let timestamp: HTMLSpanElement | null
 
     return (
         <PageContainer nav footer>
@@ -117,7 +117,11 @@ const Profile: NextPage<PageProps> = ({ guild, member, about }: PageProps) => {
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext): Promise<{
-    props: PageProps;
+    redirect?: {
+        permanent: boolean;
+        destination: string;
+    },
+    props?: PageProps;
 }> {
     const guildRes: Response = await fetch("https://discord.com/api/v9/guilds/755687537753718815?with_counts=true", {
         headers: {
@@ -147,11 +151,20 @@ export async function getServerSideProps(context: GetServerSidePropsContext): Pr
         } else about = null;
     } else about = null;
 
-    const member: GuildMember = await (await fetch(`https://discord.com/api/v9/guilds/755687537753718815/members/${id}`, {
+    const res: Response = (await fetch(`https://discord.com/api/v9/guilds/755687537753718815/members/${id}`, {
         headers: {
             "Authorization": `Bot ${process.env.TOKEN}`
         }
-    })).json() as GuildMember;
+    }));
+
+    if (!res.ok) return {
+        redirect: {
+            permanent: false,
+            destination: "/404",
+        }
+    }
+
+    const member: GuildMember = await res.json() as GuildMember;
 
     member?.roles?.sort((a: string, b: string): number => (guild?.roles?.find((role: Role): boolean => role.id === b)?.position as number) - (guild?.roles?.find((role: Role): boolean => role.id === a)?.position as number));
 

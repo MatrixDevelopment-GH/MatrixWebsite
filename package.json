@@ -5,9 +5,9 @@
     "main": "pages/_app.tsx",
     "private": true,
     "scripts": {
-        "prisma:generate": "npx prisma generate",
-        "db:push": "npx prisma db push",
-        "db:pull": "npx prisma db pull",
+        "prisma:generate": "dotenv -e .env.local npx prisma generate",
+        "db:push": "dotenv -e .env.local npx prisma db push",
+        "db:pull": "dotenv -e .env.local npx prisma db pull",
         "dev": "dotenv -e .env.local next dev",
         "build": "next build",
         "start": "dotenv -e .env.local next start",

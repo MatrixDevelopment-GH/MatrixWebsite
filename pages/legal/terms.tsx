@@ -38,7 +38,7 @@ const Terms: NextPage = () => {
             </PageSection>
 
             <div className="min-h-screen w-full" id="policy">
-                <p className="font-semibold px-14 py-32 dark:text-mtxWhite" data-aos="fade-right" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
+                <p className="px-14 py-32 dark:text-mtxWhite" data-aos="fade-right" data-aos-duration="1000" data-aos-offset="200" data-aos-easing="ease-in-sine">
                     Lasted updated: Friday 25th March 2022
                     <br />
                     <br />

@@ -41,7 +41,7 @@ const Home: NextPage<PageProps> = ({ boosters, guild }: PageProps) => {
                         }}>Matrix.</span></span>
                     </h1>
                     <div className="mx-auto mt-5 dark:text-mtxWhite md:mt-12 md:max-w-xl md:text-center lg:text-lg text-gray-700">
-                        Welcome to the homepage of the aspiring organization with big ideas. A passionate, engaging community. The next generation of developers.
+                        Welcome to the homepage of the aspiring organisation with big ideas. A passionate, engaging community. The next generation of developers.
                     </div>
                     <div className="flex flex-row justify-center items-center content-center gap-x-5 gap-y-5 mt-12 text-center">
                         <span className="relative inline-flex w-auto">
@@ -102,7 +102,7 @@ const Home: NextPage<PageProps> = ({ boosters, guild }: PageProps) => {
 
                 <TextContainer position="right" animated="left">
                     <TextHeader>Your <span className="text-indigo-500">ultimate</span> Discord chillzone.</TextHeader>
-                    <TextContent>We believe that inclusion of all people is a must. That&apos;s why Matrix Development has decided to become not just an organization specific to developers, but to any ordinary Discord user. We&apos;ve created a welcoming, interactive and engaging community environment with giveaways, events, self roles and much more. So what are you waiting for? Come on in!
+                    <TextContent>We believe that inclusion of all people is a must. That&apos;s why Matrix Development has decided to become not just an organisation specific to developers, but to any ordinary Discord user. We&apos;ve created a welcoming, interactive and engaging community environment with giveaways, events, self roles and much more. So what are you waiting for? Come on in!
                         <br />
                         <br />
                         <Link href="/discord" passHref={true}>
@@ -197,7 +197,7 @@ const Home: NextPage<PageProps> = ({ boosters, guild }: PageProps) => {
                             feature.icon ?
                                 <FeatureCard key={feature.title} icon={feature.icon} title={feature.title} description={feature.description} color={feature.color} /> :
                                 <FeatureCard key={feature.title} title={feature.title} description={feature.description} color={feature.color}>
-                                    <span className={`mb-4 inline-block p-2 rounded-lg bg-purple-100 w-10 h-10 flex justify-center items-center`}>
+                                    <span className={`mb-4 p-2 rounded-lg bg-purple-100 w-10 h-10 flex justify-center items-center`}>
                                         <svg className={`w-10 h-10 text-purple-600`} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
                                             <path d="M3 1a1 1 0 000 2h1.22l.305 1.222a.997.997 0 00.01.042l1.358 5.43-.893.892C3.74 11.846 4.632 14 6.414 14H15a1 1 0 000-2H6.414l1-1H14a1 1 0 00.894-.553l3-6A1 1 0 0017 3H6.28l-.31-1.243A1 1 0 005 1H3zM16 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM6.5 18a1.5 1.5 0 100-3 1.5 1.5 0 000 3z" />
                                         </svg>
@@ -226,7 +226,7 @@ const Home: NextPage<PageProps> = ({ boosters, guild }: PageProps) => {
 
             <CallToAction className="bg-gray-100 dark:bg-mtxDarkGray" id="join">
                 <h1 className="text-4xl md:text-6xl font-black leading-10 tracking-tight leading-extratight text-gray-900 dark:text-white" data-aos="fade-up" data-aos-duration="1000">Ready to join the crew?</h1>
-                <button className="w-max flex flex-row gap-x-3 items-center inline-block px-8 py-4 text-xs md:text-base font-medium leading-6 text-center text-white transition bg-blue-700 rounded shadow ripple hover:shadow-lg hover:bg-blue-800 focus:outline-none" data-aos="fade-up" data-aos-duration="1000">
+                <button className="w-max flex flex-row gap-x-3 items-center px-8 py-4 text-xs md:text-base font-medium leading-6 text-center text-white transition bg-blue-700 rounded shadow ripple hover:shadow-lg hover:bg-blue-800 focus:outline-none" data-aos="fade-up" data-aos-duration="1000">
                     <Discord className="h-6 md:h-8" style={{ fill: "white" }} />
                     Join us on Discord
                 </button>

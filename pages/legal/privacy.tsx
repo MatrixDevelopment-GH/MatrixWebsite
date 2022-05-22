@@ -182,10 +182,10 @@ const PrivacyPolicy: NextPage = () => {
                     7. HOW DO WE KEEP YOUR INFORMATION SAFE?
                     <br />
                     <br />
-                    In Short:  We aim to protect your personal information through a system of organizational and technical security measures.
+                    In Short:  We aim to protect your personal information through a system of organisational and technical security measures.
                     <br />
                     <br />
-                    We have implemented appropriate technical and organizational security measures designed to protect the security of any personal information we process. However, despite our safeguards and efforts to secure your information, no electronic transmission over the Internet or information storage technology can be guaranteed to be 100% secure, so we cannot promise or guarantee that hackers, cybercriminals, or other unauthorized third parties will not be able to defeat our security, and improperly collect, access, steal, or modify your information. Although we will do our best to protect your personal information, transmission of personal information to and from our Website is at your own risk. You should only access the Website within a secure environment.
+                    We have implemented appropriate technical and organisational security measures designed to protect the security of any personal information we process. However, despite our safeguards and efforts to secure your information, no electronic transmission over the Internet or information storage technology can be guaranteed to be 100% secure, so we cannot promise or guarantee that hackers, cybercriminals, or other unauthorized third parties will not be able to defeat our security, and improperly collect, access, steal, or modify your information. Although we will do our best to protect your personal information, transmission of personal information to and from our Website is at your own risk. You should only access the Website within a secure environment.
                     <br />
                     <br />
                     8. DO WE COLLECT INFORMATION FROM MINORS?

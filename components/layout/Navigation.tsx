@@ -137,7 +137,7 @@ export const Navigation: NextComponent = (): JSX.Element => {
             <div className="hidden lg:flex flex-row gap-x-5 items-center">
                 <ThemeButton />
 
-                {status === "unauthenticated" && <button className="px-6 py-2 text-xs dark:text-mtxWhite leading-6 text-center text-mtxGray transition bg-indigo-500 rounded-full shadow ripple hover:shadow-lg hover:bg-indigo-400 focus:outline-none" onClick={(): Promise<undefined> => signIn("discord")}>
+                {status === "unauthenticated" && <button className="px-6 py-2 text-xs leading-6 text-center text-mtxWhite transition bg-indigo-500 rounded-full shadow ripple hover:shadow-lg hover:bg-indigo-400 focus:outline-none" onClick={(): Promise<undefined> => signIn("discord")}>
                     Login
                 </button>}
 

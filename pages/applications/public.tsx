@@ -3,10 +3,13 @@ import type { NextPage } from "next";
 import { PageContainer } from "../../components/layout/PageContainer";
 import { Question } from "../../components/layout/forms/Question";
 
+import { useSession } from "next-auth/react";
 import metadata from "../../lib/data/meta.json";
 
 const Public: NextPage = () => {
-    return (
+    const { data: session } = useSession();
+    
+    return session && session.user.id ? (
         <PageContainer metadata={metadata["public"]} nav footer>
             <Form type="public relations" description={metadata["public"].description}>
                 <Question question="How reliable are you?*" required />
@@ -17,7 +20,9 @@ const Public: NextPage = () => {
                 <Question question="What would you do to get a user to talk in the server?" required />
             </Form>
         </PageContainer>
-    );
+    ) : <PageContainer metadata={metadata["development"]} nav footer>
+    <p className="h-screen flex flex-row justify-center items-center text-xl text-center">You have to be logged in to access this page.</p>
+</PageContainer>
 };
 
 export default Public;

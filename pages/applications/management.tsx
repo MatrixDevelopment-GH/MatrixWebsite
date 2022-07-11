@@ -3,10 +3,13 @@ import type { NextPage } from "next";
 import { PageContainer } from "../../components/layout/PageContainer";
 import { Question } from "../../components/layout/forms/Question";
 
+import { useSession } from "next-auth/react";
 import metadata from "../../lib/data/meta.json";
 
 const Management: NextPage = () => {
-    return (
+    const { data: session } = useSession();
+
+    return session && session.user.id ? (
         <PageContainer metadata={metadata["management"]} nav footer>
             <Form type="manager" description={metadata["management"].description}>
                 <Question question="How long have you been in the server?*" required />
@@ -20,7 +23,9 @@ const Management: NextPage = () => {
                 <Question question="Do you consider yourself to be a well-connected individual on Discord?*" required />
             </Form>
         </PageContainer>
-    );
+    ) : <PageContainer metadata={metadata["development"]} nav footer>
+    <p className="h-screen flex flex-row justify-center items-center text-xl text-center">You have to be logged in to access this page.</p>
+</PageContainer>
 };
 
 export default Management;

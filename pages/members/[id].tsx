@@ -133,7 +133,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext): Pr
     const guild: Guild = await guildRes.json();
     const { id } = context.params as ParsedUrlQuery;
 
-    if (id) {
+    /*if (id) {
         if (await prisma.userProfile.findUnique({
             where: {
                 userID: id as string
@@ -149,7 +149,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext): Pr
                 }
             }))?.description as string;
         } else about = null;
-    } else about = null;
+    } else*/ about = null;
 
     const res: Response = (await fetch(`https://discord.com/api/v9/guilds/755687537753718815/members/${id}`, {
         headers: {

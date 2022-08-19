@@ -20,7 +20,7 @@ const Moderation: NextPage = () => {
                 <Question question="How would you handle a situation of a user breaking multiple level-two or level-three rules at once? Include as much info as possible." required />
             </Form>
         </PageContainer>
-    ) : <PageContainer metadata={metadata["development"]} nav footer>
+    ) : <PageContainer metadata={metadata["moderation"]} nav footer>
     <p className="h-screen flex flex-row justify-center items-center text-xl text-center">You have to be logged in to access this page.</p>
 </PageContainer>
 };

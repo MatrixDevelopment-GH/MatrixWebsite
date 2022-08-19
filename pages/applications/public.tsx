@@ -20,7 +20,7 @@ const Public: NextPage = () => {
                 <Question question="What would you do to get a user to talk in the server?" required />
             </Form>
         </PageContainer>
-    ) : <PageContainer metadata={metadata["development"]} nav footer>
+    ) : <PageContainer metadata={metadata["public"]} nav footer>
     <p className="h-screen flex flex-row justify-center items-center text-xl text-center">You have to be logged in to access this page.</p>
 </PageContainer>
 };

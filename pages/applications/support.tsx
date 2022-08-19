@@ -21,7 +21,7 @@ const Support: NextPage = () => {
                 <Question question="What would you do if you were in a situation where a user became rude/toxic while you were helping them?*" required />
             </Form>
         </PageContainer>
-    ) : <PageContainer metadata={metadata["development"]} nav footer>
+    ) : <PageContainer metadata={metadata["support"]} nav footer>
     <p className="h-screen flex flex-row justify-center items-center text-xl text-center">You have to be logged in to access this page.</p>
 </PageContainer>
 };

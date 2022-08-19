@@ -23,7 +23,7 @@ const Management: NextPage = () => {
                 <Question question="Do you consider yourself to be a well-connected individual on Discord?*" required />
             </Form>
         </PageContainer>
-    ) : <PageContainer metadata={metadata["development"]} nav footer>
+    ) : <PageContainer metadata={metadata["management"]} nav footer>
     <p className="h-screen flex flex-row justify-center items-center text-xl text-center">You have to be logged in to access this page.</p>
 </PageContainer>
 };

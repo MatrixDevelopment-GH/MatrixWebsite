@@ -8,7 +8,7 @@ import metadata from "../../lib/data/meta.json";
 
 const Public: NextPage = () => {
     const { data: session } = useSession();
-    
+
     return session && session.user.id ? (
         <PageContainer metadata={metadata["public"]} nav footer>
             <Form type="public relations" description={metadata["public"].description}>
@@ -20,9 +20,9 @@ const Public: NextPage = () => {
                 <Question question="What would you do to get a user to talk in the server?" required />
             </Form>
         </PageContainer>
-    ) : <PageContainer metadata={metadata["development"]} nav footer>
+    ) : <PageContainer metadata={metadata["public"]} nav footer>
         <p className="h-screen flex flex-row justify-center items-center text-xl text-center font-black tracking-tighter">You need to be logged in to access this page.</p>
-</PageContainer>
+    </PageContainer>;
 };
 
 export default Public;

@@ -8,7 +8,7 @@ import metadata from "../../lib/data/meta.json";
 
 const Support: NextPage = () => {
     const { data: session } = useSession();
-    
+
     return session && session.user.id ? (
         <PageContainer metadata={metadata["support"]} nav footer>
             <Form type="support agent" description={metadata["support"].description}>
@@ -21,9 +21,9 @@ const Support: NextPage = () => {
                 <Question question="What would you do if you were in a situation where a user became rude/toxic while you were helping them?*" required />
             </Form>
         </PageContainer>
-    ) : <PageContainer metadata={metadata["development"]} nav footer>
+    ) : <PageContainer metadata={metadata["support"]} nav footer>
         <p className="h-screen flex flex-row justify-center items-center text-xl text-center font-black tracking-tighter">You need to be logged in to access this page.</p>
-</PageContainer>
+    </PageContainer>;
 };
 
 export default Support;

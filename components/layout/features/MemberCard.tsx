@@ -11,7 +11,7 @@ type MemberCardProps = {
 
 export const MemberCard: NextComponent<MemberCardProps> = ({ member, nickname, className, linkToProfile }: MemberCardProps): JSX.Element => {
     return linkToProfile ? <Link href={`/members/${member.user.id}`}>
-        <div className={className + " " + "flex flex-col gap-y-5 w-full md:w-1/2 lg:w-1/4 ease-in-out pr-12 justify-start text-center"}>
+        <div className={className + " " + "flex flex-col gap-y-5 w-full md:w-1/2 lg:w-1/4 ease-in-out pr-12 justify-start text-center hover:scale-110 transform duration-700"}>
             <div className="h-full w-full">
                 <div className="h-24 w-24 rounded-full mx-auto" style={{
                     backgroundImage: `url(https://cdn.discordapp.com/avatars/${member.user.id}/${member.user.avatar}.png?size=4096)`,

@@ -28,7 +28,7 @@ const PrivacyPolicy: NextPage = () => {
                             <a
                                 onClick={(): void => window.scrollTo({ top: document.getElementById("policy") ? (document.getElementById("policy") as HTMLElement).offsetTop : 0, behavior: "smooth" })}
                                 type="button"
-                                className="drop-shadow-2xl inline-flex items-center justify-center w-auto px-8 py-4 text-base font-bold leading-6 text-mtxGray bg-white border border-transparent rounded-lg md:w-auto hover:bg-gray-200 transition duration-500 ease-in-out transform hover:-translate-y-1"
+                                className="cursor-pointer drop-shadow-2xl inline-flex items-center justify-center w-auto px-8 py-4 text-base font-bold leading-6 text-mtxGray bg-white border border-transparent rounded-lg md:w-auto hover:bg-gray-200 transition duration-500 ease-in-out transform hover:-translate-y-1"
                             >
                                 Learn More
                             </a>

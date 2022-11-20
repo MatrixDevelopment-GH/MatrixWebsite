@@ -46,7 +46,7 @@ export const Navigation: NextComponent = (): JSX.Element => {
             "transition duration-700 ease-in-out fixed top-0 w-full px-7 py-5 flex flex-row justify-between items-center bg-white dark:bg-mtxGray" :
             "bg-white dark:bg-mtxGray transition duration-700 ease-in-out shadow-2xl fixed top-0 w-full px-7 py-5 flex flex-row justify-between items-center"} style={{ zIndex: 1002 }} id="ctx">
             <Link href="/">
-                <div className="flex flex-row justify-start items-center font-bold tracking-tighter text-mtxGray dark:text-mtxWhite gap-x-2 text-xl cursor-pointer">
+                <div className="flex flex-row justify-start items-center font-extrabold tracking-tighter text-mtxGray dark:text-mtxWhite gap-x-2 text-xl cursor-pointer">
                     <Image src={meta.icon} height={40} width={40} className="fill-current h-8 w-8 mr-2" alt="Matrix Development logo" />
                     Matrix Development
                 </div>
@@ -58,12 +58,32 @@ export const Navigation: NextComponent = (): JSX.Element => {
                 </Link>
                 <li className="inline-block mr-10 cursor-pointer">
                     <div className="group inline-block">
-                        <button className="outline-none focus:outline-none flex items-center">
+                        <button className="outline-none focus:outline-none flex items-center"
+                            onMouseEnter={(e: React.MouseEvent<HTMLButtonElement, MouseEvent>): void => {
+                                if (router.pathname !== "/about") {
+                                    const text: HTMLElement = e.currentTarget.children[0] as HTMLElement;
+                                    const icon: SVGSVGElement | null = (e.currentTarget.children[1] as HTMLElement).querySelector("svg");
+
+                                    text.style.color = "#6366F1";
+                                    icon && (icon.style.fill = "#6366F1");
+                                }
+                            }}
+
+                            onMouseLeave={(e: React.MouseEvent<HTMLButtonElement, MouseEvent>): void => {
+                                if (router.pathname !== "/about") {
+                                    const text: HTMLElement = e.currentTarget.children[0] as HTMLElement;
+                                    const icon: SVGSVGElement | null = (e.currentTarget.children[1] as HTMLElement).querySelector("svg");
+
+                                    text.style.color = "rgb(26 26 26 / var(--tw-text-opacity))";
+                                    icon && (icon.style.fill = "currentColor");
+                                }
+                            }}
+                        >
                             <Link href="/about">
                                 <span className={`${router.pathname === "/about" ? "text-indigo-500" : ""} pr-1 hover:text-indigo-500`}>About Us</span>
                             </Link>
                             <span>
-                                <svg className="dark:stroke-mtxWhite h-4 w-4 transform group-click:-rotate-180 transition duration-150 ease-in-out" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+                                <svg className="h-4 w-4 transform group-click:-rotate-180 transition duration-150 ease-in-out" fill={router.pathname === "/about" ? "#6366F1" : "currentColor"} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
                                     <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z" />
                                 </svg>
                             </span>
@@ -93,12 +113,31 @@ export const Navigation: NextComponent = (): JSX.Element => {
                 </li>
                 <li className="inline-block mr-10 cursor-pointer">
                     <div className="group inline-block">
-                        <button className="outline-none focus:outline-none flex items-center">
+                        <button className="outline-none focus:outline-none flex items-center"
+                            onMouseEnter={(e: React.MouseEvent<HTMLButtonElement, MouseEvent>): void => {
+                                if (router.pathname !== "/applications") {
+                                    const text: HTMLElement = e.currentTarget.children[0] as HTMLElement;
+                                    const icon: SVGSVGElement | null = (e.currentTarget.children[1] as HTMLElement).querySelector("svg");
+
+                                    text.style.color = "#6366F1";
+                                    icon && (icon.style.fill = "#6366F1");
+                                }
+                            }}
+
+                            onMouseLeave={(e: React.MouseEvent<HTMLButtonElement, MouseEvent>): void => {
+                                if (router.pathname !== "/applications") {
+                                    const text: HTMLElement = e.currentTarget.children[0] as HTMLElement;
+                                    const icon: SVGSVGElement | null = (e.currentTarget.children[1] as HTMLElement).querySelector("svg");
+
+                                    text.style.color = "rgb(26 26 26 / var(--tw-text-opacity))";
+                                    icon && (icon.style.fill = "currentColor");
+                                }
+                            }}>
                             <Link href="/applications">
                                 <span className={`${router.pathname === "/applications" ? "text-indigo-500" : ""} pr-1 hover:text-indigo-500`}>Applications</span>
                             </Link>
                             <span>
-                                <svg className="dark:stroke-mtxWhite h-4 w-4 transform group-click:-rotate-180 transition duration-150 ease-in-out" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+                                <svg className="h-4 w-4 transform group-click:-rotate-180 transition duration-150 ease-in-out" fill={router.pathname === "/applications" ? "#6366F1" : "currentColor"} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
                                     <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z" />
                                 </svg>
                             </span>
@@ -149,7 +188,7 @@ export const Navigation: NextComponent = (): JSX.Element => {
                         {`${session.user?.name}`}
                     </div>
 
-                    <ul className="-mt-4 hidden absolute top-20 bg-white rounded-lg shadow-2xl transition duration-500 ease-in-out" id="menu-options">
+                    <ul className="-mt-4 hidden absolute top-20 right-[1.5rem] bg-white rounded-lg shadow-2xl transition duration-500 ease-in-out" id="menu-options">
                         {member && <>
                             <li className="rounded-t-lg cursor-pointer hover:bg-gray-100 px-5 py-4 flex flex-row items-center gap-x-1.5">
                                 <Icon icon={faCog} className="h-4 text-gray-800" />

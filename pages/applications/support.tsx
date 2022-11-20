@@ -22,7 +22,7 @@ const Support: NextPage = () => {
             </Form>
         </PageContainer>
     ) : <PageContainer metadata={metadata["development"]} nav footer>
-    <p className="h-screen flex flex-row justify-center items-center text-xl text-center">You have to be logged in to access this page.</p>
+        <p className="h-screen flex flex-row justify-center items-center text-xl text-center font-black tracking-tighter">You need to be logged in to access this page.</p>
 </PageContainer>
 };
 

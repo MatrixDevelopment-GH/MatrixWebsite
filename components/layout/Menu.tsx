@@ -13,12 +13,12 @@ export const Menu: NextComponent = () => {
         <div className={styles.menuToggle}>
             <input className={styles.input} type="checkbox" />
 
-            <span className={styles.span + " " + "bg-mtxGray dark:bg-mtxWhite"} />
-            <span className={styles.span + " " + "bg-mtxGray dark:bg-mtxWhite"} />
-            <span className={styles.span + " " + "bg-mtxGray dark:bg-mtxWhite"} />
+            <span className={styles.span + " " + "bg-mtxGray dark:bg-mtxWhite hover:bg-indigo-500"} />
+            <span className={styles.span + " " + "bg-mtxGray dark:bg-mtxWhite hover:bg-indigo-500"} />
+            <span className={styles.span + " " + "bg-mtxGray dark:bg-mtxWhite hover:bg-indigo-500"} />
 
             <div className={styles.menu + " " + "dark:bg-mtxGray"}>
-                <div className={styles.header + " " + "dark:text-mtxWhite font-bold tracking-tighter text-xl"}>
+                <div className={styles.header + " " + "dark:text-mtxWhite font-extrabold tracking-tighter text-xl"}>
                     <Image src={meta.icon} height={40} width={40} alt="Matrix Development logo" />
                     <h1>Matrix Development</h1>
                 </div>

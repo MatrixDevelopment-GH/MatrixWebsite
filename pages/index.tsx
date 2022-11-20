@@ -44,24 +44,24 @@ const Home: NextPage<PageProps> = ({ boosters, guild }: PageProps) => {
                         Welcome to the homepage of the aspiring organisation with big ideas. A passionate, engaging community. The next generation of developers.
                     </div>
                     <div className="flex flex-row justify-center items-center content-center gap-x-5 gap-y-5 mt-12 text-center">
+                    <span className="relative inline-flex w-auto">
+                            <a
+                                onClick={(): void => window.scrollTo({ top: document.getElementById("introduction") ? (document.getElementById("introduction") as HTMLElement).offsetTop : 0, behavior: "smooth" })}
+                                type="button"
+                                className="drop-shadow-2xl inline-flex items-center justify-center w-auto px-8 py-4 text-sm md:text-base font-bold leading-6 text-white bg-indigo-600 border border-transparent rounded-lg md:w-auto hover:bg-indigo-500 transition duration-500 ease-in-out transform hover:-translate-y-1 cursor-pointer"
+                            >
+                                Learn More
+                            </a>
+                        </span>
                         <span className="relative inline-flex w-auto">
                             <Link href="/discord" passHref>
                                 <a
                                     type="button"
-                                    className="drop-shadow-2xl inline-flex items-center justify-center w-auto px-8 py-4 text-sm md:text-base font-bold leading-6 text-white bg-indigo-600 border border-transparent rounded-lg md:w-auto hover:bg-indigo-500 transition duration-500 ease-in-out transform hover:-translate-y-1 focus-none"
+                                    className="drop-shadow-2xl inline-flex items-center justify-center w-auto px-8 py-4 text-sm md:text-base font-bold leading-6 text-mtxGray bg-white border border-transparent rounded-lg md:w-auto hover:bg-gray-200 transition duration-500 ease-in-out transform hover:-translate-y-1 focus-none"
                                 >
                                     Join Us
                                 </a>
                             </Link>
-                        </span>
-                        <span className="relative inline-flex w-auto">
-                            <a
-                                onClick={(): void => window.scrollTo({ top: document.getElementById("introduction") ? (document.getElementById("introduction") as HTMLElement).offsetTop : 0, behavior: "smooth" })}
-                                type="button"
-                                className="drop-shadow-2xl inline-flex items-center justify-center w-auto px-8 py-4 text-sm md:text-base font-bold leading-6 text-mtxGray bg-white border border-transparent rounded-lg md:w-auto hover:bg-gray-200 transition duration-500 ease-in-out transform hover:-translate-y-1"
-                            >
-                                Learn More
-                            </a>
                         </span>
                     </div>
                 </div>
@@ -214,7 +214,7 @@ const Home: NextPage<PageProps> = ({ boosters, guild }: PageProps) => {
                 <AnimatedContainer className="flex flex-col gap-y-20" fadeDirection="right">
                     <div className="flex flex-col justify-start gap-y-5 w-full px-0 lg:px-20 pt-20">
                         <h2 className="lg:px-0 text-6xl font-black leading-10 tracking-tighter leading-extratight text-gray-900 dark:text-mtxWhite 2xl:text-7xl">Boosters</h2>
-                        <p className="dark:text-mtxWhite 2xl:text-xl">A sepcial thanks to the awesome people powering an awesome community.</p>
+                        <p className="dark:text-mtxWhite 2xl:text-xl">A special thanks to the awesome people powering an awesome community.</p>
                     </div>
                     <FeatureContainer>
                         {!boosters || boosters.length === 0 ? <p className="dark:text-mtxWhite">

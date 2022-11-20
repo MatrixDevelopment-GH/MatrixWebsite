@@ -8,7 +8,7 @@ import { TextChannel } from "../../icons/TextChanenl";
 import { VoiceChannel } from "../../icons/VoiceChannel";
 
 import { channel } from "../../../lib/constants";
-import { faShare, faUser } from "@fortawesome/free-solid-svg-icons";
+import { faEye, faUser } from "@fortawesome/free-solid-svg-icons";
 import { formatShortDate } from "../../../lib/util/format";
 
 type EventCardProps = {
@@ -16,7 +16,6 @@ type EventCardProps = {
 };
 
 export const EventCard: NextComponent<EventCardProps> = ({ event }: EventCardProps): JSX.Element => {
-    let btn: HTMLSpanElement | null;
     let av: HTMLDivElement | null;
     let pill: HTMLDivElement | null;
     const [member, setMember]: [GuildMember | null, Dispatch<SetStateAction<GuildMember | null>>] = useState(null) as [GuildMember | null, Dispatch<SetStateAction<GuildMember | null>>];
@@ -44,7 +43,7 @@ export const EventCard: NextComponent<EventCardProps> = ({ event }: EventCardPro
 
     return (
         <div className="w-full md:w-1/2 lg:w-1/2 pr-5 min-h-full">
-            <div className="flex flex-col gap-y-1 w-full h-full ease-in-out pt-5 pr-5 pl-5 pb-3 place-content-between rounded-lg cursor-pointer bg-mtxLightGray hover:bg-mtxGray -translate-y-10 transition duration-500 ease-in-out">
+            <div className="flex flex-col gap-y-1 w-full h-full pt-5 pr-5 pl-5 pb-3 place-content-between rounded-lg cursor-pointer bg-mtxLightGray hover:bg-mtxGray -translate-y-10 transition duration-500 ease-in-out">
                 <div className="pb-2">
                     <div className="flex flex-row items-center justify-between">
                         <div className="flex flex-row items-center gap-x-1 text-gray-400 font-bold text-xs">
@@ -58,7 +57,7 @@ export const EventCard: NextComponent<EventCardProps> = ({ event }: EventCardPro
                                 <ReactTooltip class="tooltip w-max" place="top" effect="solid" />
                             </div>
 
-                            <div className="flex flex-row gap-x-1 items-center bg-mtxGray text-gray-400 rounded-full text-xs px-1" ref={(ref: HTMLDivElement | null): HTMLDivElement | null => pill = ref} data-tip={`${event.user_count} people are interested`}>
+                            <div className="flex flex-row gap-x-1 items-center bg-mtxGray text-gray-400 rounded-full text-xs px-1" ref={(ref: HTMLDivElement | null): HTMLDivElement | null => pill = ref} data-tip={`${event.user_count} ${event.user_count === 1 ? "person is" : "people are"} interested`}>
                                 <Icon icon={faUser} className="h-2 " />
                                 {event.user_count}
                                 <ReactTooltip class="tooltip w-max" place="top" effect="solid" />
@@ -89,22 +88,15 @@ export const EventCard: NextComponent<EventCardProps> = ({ event }: EventCardPro
                         </div>
 
                         <div className="flex flex-row items-center gap-x-2">
-                            <span className="relative inline-flex w-auto"
-                                ref={(ref: HTMLSpanElement | null): HTMLSpanElement | null => btn = ref}
-                                data-tip="Copied to clipboard"
-                                data-event="click"
-                                data-event-off="click"
-                            >
+                            <Link href={`https://discord.com/events/${event.guild_id}/${event.id}`} passHref>
                                 <a
                                     type="button"
                                     className="inline-flex flex-row gap-x-1 font-semibold items-center justify-center w-auto px-4 py-2 text-xs rounded-sm md:w-auto bg-indigo-400 hover:bg-indigo-300 text-mtxWhite"
-                                    onClick={(): Promise<void> => navigator.clipboard.writeText(`https://discord.com/events/${event.guild_id}/${event.id}`)}
                                 >
-                                    <Icon className="text-mtxWhite h-3" icon={faShare} />
-                                    Share
+                                    <Icon className="text-mtxWhite h-3" icon={faEye} />
+                                    View
                                 </a>
-                                <ReactTooltip class="tooltip" effect="solid" event="click" eventOff="click" />
-                            </span>
+                            </Link>
                         </div>
                     </div>}
 
@@ -115,22 +107,15 @@ export const EventCard: NextComponent<EventCardProps> = ({ event }: EventCardPro
                         </div>
 
                         <div className="flex flex-row items-center gap-x-2">
-                            <span className="relative inline-flex w-auto"
-                                ref={(ref: HTMLSpanElement | null): HTMLSpanElement | null => btn = ref}
-                                data-tip="Copied to clipboard"
-                                data-event="click"
-                                data-event-off="click"
-                            >
+                            <Link href={`https://discord.com/events/${event.guild_id}/${event.id}`} passHref>
                                 <a
                                     type="button"
                                     className="inline-flex flex-row gap-x-1 font-semibold items-center justify-center w-auto px-4 py-2 text-xs rounded-sm md:w-auto bg-indigo-400 hover:bg-indigo-300 text-mtxWhite"
-                                    onClick={(): Promise<void> => navigator.clipboard.writeText(`https://discord.com/events/${event.guild_id}/${event.id}`)}
                                 >
-                                    <Icon className="text-mtxWhite h-3" icon={faShare} />
-                                    Share
+                                    <Icon className="text-mtxWhite h-3" icon={faEye} />
+                                    View
                                 </a>
-                                <ReactTooltip class="tooltip" effect="solid" event="click" eventOff="click" />
-                            </span>
+                            </Link>
                         </div>
                     </div>}
                 </div>

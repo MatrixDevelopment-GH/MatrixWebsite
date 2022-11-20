@@ -14,8 +14,7 @@ const Applications: NextPage = () => {
         <PageContainer nav footer metadata={metadata["applications"]}>
             <PageBreak height="10" />
             <PageSection className="py-20 md:py-0 px-10 md:px-20" id="header">
-                <AnimatedContainer fadeDirection="right">
-                    <div className="flex flex-row flex-wrap dark:text-mtxWhite items-center">
+                    <div className="flex flex-row flex-wrap dark:text-mtxWhite items-center overflow-hidden" data-aos="fade-up" data-aos-duration="1000">
                         <div className="lg:w-1/2 pr-10">
                         <div className="text-4xl md:text-6xl lg:text-6xl font-black leading-10 tracking-tighter lg:tracking-tighter">The <span className="text-indigo-500">staff</span> powering the community.</div>
                             <p className="py-5">{metadata["applications"].description}</p>
@@ -24,7 +23,7 @@ const Applications: NextPage = () => {
                                 <a
                                     onClick={(): void => window.scrollTo({ top: document.getElementById("intro") ? (document.getElementById("intro") as HTMLElement).offsetTop : 0, behavior: "smooth" })}
                                     type="button"
-                                    className="cursor-pointer drop-shadow-2xl inline-flex items-center justify-center w-auto px-8 py-4 text-sm font-bold leading-6 text-white bg-indigo-600 border border-transparent rounded-lg md:w-auto hover:bg-indigo-500 transition duration-500 ease-in-out transform hover:-translate-y-1 focus-none"
+                                    className="cursor-pointer inline-flex items-center justify-center w-auto px-8 py-4 text-sm font-bold leading-6 text-white bg-indigo-600 border border-transparent rounded-lg md:w-auto hover:bg-indigo-500 transition duration-500 ease-in-out transform hover:-translate-y-1 focus-none"
                                 >
                                     Learn More
                                 </a>
@@ -33,7 +32,6 @@ const Applications: NextPage = () => {
 
                         <illustrations.Applications className="w-0 lg:w-1/2 h-full" />
                     </div>
-                </AnimatedContainer>
             </PageSection>
 
             <div className="flex flex-col gap-y-5 dark:text-mtxWhite h-max text-center py-40 px-10 md:px-20 bg-gray-100 dark:bg-mtxDarkGray" id="intro" data-aos="fade-up" data-aos-duration="1000">

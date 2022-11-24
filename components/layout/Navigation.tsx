@@ -189,19 +189,17 @@ export const Navigation: NextComponent = (): JSX.Element => {
                     </div>
 
                     <ul className="-mt-4 hidden absolute top-20 right-[1.5rem] bg-white rounded-lg shadow-2xl transition duration-500 ease-in-out" id="menu-options">
-                        {member && <>
-                            <li className="rounded-t-lg cursor-pointer hover:bg-gray-100 px-5 py-4 flex flex-row items-center gap-x-1.5">
-                                <Icon icon={faCog} className="h-4 text-gray-800" />
-                                Settings
+                        <li className="rounded-t-lg cursor-pointer hover:bg-gray-100 px-5 py-4 flex flex-row items-center gap-x-1.5">
+                            <Icon icon={faCog} className="h-4 text-gray-800" />
+                            Settings
+                        </li>
+                        <Link href={`/members/${session.user?.id}`}>
+                            <li className="cursor-pointer hover:bg-gray-100 px-5 py-4 flex flex-row items-center gap-x-1.5">
+                                <Icon icon={faUser} className="h-4 text-gray-800" />
+                                Profile
                             </li>
-                            <Link href={`/members/${session.user?.id}`}>
-                                <li className="cursor-pointer hover:bg-gray-100 px-5 py-4 flex flex-row items-center gap-x-1.5">
-                                    <Icon icon={faUser} className="h-4 text-gray-800" />
-                                    Profile
-                                </li>
-                            </Link>
-                        </>}
-                        <li className={`${member ? "rounded-b-lg" : "rounded-lg"} cursor-pointer hover:bg-gray-100 px-5 py-4 flex flex-row items-center gap-x-1.5`} onClick={(): Promise<undefined> => signOut()}>
+                        </Link>
+                        <li className="rounded-lg cursor-pointer hover:bg-gray-100 px-5 py-4 flex flex-row items-center gap-x-1.5" onClick={(): Promise<undefined> => signOut()}>
                             <Icon icon={faSignOut} className="h-4 text-gray-800" />
                             Logout
                         </li>

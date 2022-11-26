@@ -11,7 +11,7 @@ const Marketing: NextPage = () => {
 
     return session && session.user.id ? (
         <PageContainer metadata={metadata["marketing"]} nav footer>
-            <Form type="marketing agent" description={metadata["marketing"].description}>
+            <Form type="marketing" description={metadata["marketing"].description}>
                 <Question question="How reliable are you?*" required />
                 <Question question="How long have you been in the server?*" required />
                 <Question question="Do you have any experience as a marketing agent?*" required />

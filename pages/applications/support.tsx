@@ -11,7 +11,7 @@ const Support: NextPage = () => {
 
     return session && session.user.id ? (
         <PageContainer metadata={metadata["support"]} nav footer>
-            <Form type="support agent" description={metadata["support"].description}>
+            <Form type="support" description={metadata["support"].description}>
                 <Question question="How reliable are you?*" required />
                 <Question question="How long have you been in the server?*" required />
                 <Question question="Why do you want to become a support agent for Matrix Development?*" required />

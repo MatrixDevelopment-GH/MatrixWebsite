@@ -11,7 +11,7 @@ const Public: NextPage = () => {
 
     return session && session.user.id ? (
         <PageContainer metadata={metadata["public"]} nav footer>
-            <Form type="public relations" description={metadata["public"].description}>
+            <Form type="public" description={metadata["public"].description}>
                 <Question question="How reliable are you?*" required />
                 <Question question="How long have you been in the server?*" required />
                 <Question question="Do you have any experience as a public relations agent?*" required />

@@ -19,21 +19,21 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse<
         try {
             await limiter.check(req, res, 10, "CACHE_TOKEN");
 
-            const data: GuildScheduledEvent[] = await (await fetch("https://discord.com/api/v9/guilds/755687537753718815/scheduled-events?with_user_count=true", {
+            const data: GuildScheduledEvent[] = await (await fetch("https://discord.com/api/v10/guilds/755687537753718815/scheduled-events?with_user_count=true", {
                 headers: {
                     "Authorization": `Bot ${process.env.TOKEN}`
                 }
             })).json() as GuildScheduledEvent[];
-    
+
             res.statusMessage = "Success";
-    
+
             return res.status(200).send({
                 code: res.statusCode,
                 message: res.statusMessage,
                 data
             });
         } catch {
-            res.statusMessage = "Rate limit exceeded"
+            res.statusMessage = "Rate limit exceeded";
             return res.status(429).send({
                 code: res.statusCode,
                 message: res.statusMessage

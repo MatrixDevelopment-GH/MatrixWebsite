@@ -24,7 +24,7 @@ type PageProps = {
 const Profile: NextPage<PageProps> = ({ guild, member, about }: PageProps) => {
     const title: string = member && member.user ? `${member.user.username}#${member.user.discriminator} | Matrix Development` : "Member not found | Matrix Development";
     const description: string = member && member.user ? `View ${member.user.username}'s Matrix Development server member profile on the Matrix Development website, one of the many awesome server members of the community powering developers.` : "Mmeber not found.";
-    let timestamp: HTMLSpanElement | null
+    let timestamp: HTMLSpanElement | null;
 
     return (
         <PageContainer nav footer>
@@ -75,13 +75,14 @@ const Profile: NextPage<PageProps> = ({ guild, member, about }: PageProps) => {
 
                     <div className="flex flex-col gap-y-3">
                         <div className="flex flex-col gap-y-5">
-                            <p className="dark:text-mtxWhite">Joined at <span ref={(ref: HTMLSpanElement | null): HTMLSpanElement | null => timestamp = ref} className="bg-gray-300 rounded-sm px-1 dark:text-mtxGray"
+                            <p className="dark:text-mtxWhite">Joined on <span ref={(ref: HTMLSpanElement | null): HTMLSpanElement | null => timestamp = ref} className="bg-[#2f3136] rounded-sm px-1.5 py-0.5 cursor-pointer text-mtxWhite hover:opacity-75"
                                 data-tip={formatFullDate(new Date(Date.parse(member.joined_at)))} onMouseEnter={(): {} => ReactTooltip.show(timestamp as HTMLSpanElement)}
                                 onMouseLeave={(): {} => ReactTooltip.hide(timestamp as HTMLSpanElement)}
                             >{formatDate(new Date(Date.parse(member.joined_at)))}</span></p>
                             <ReactTooltip class="tooltip" effect="solid" />
                             <hr />
                         </div>
+
                         {about && <>
                             <h1 className="text-xl font-black tracking-tighter dark:text-mtxWhite">About</h1>
                             <p>{about}</p>
@@ -90,15 +91,7 @@ const Profile: NextPage<PageProps> = ({ guild, member, about }: PageProps) => {
                         <div className="w-full flex flex-row flex-wrap gap-x-1 gap-y-1">
                             {member.roles?.map((r: string): JSX.Element => {
                                 const role: Role | undefined = guild?.roles.find((role: Role): boolean => role.id === r);
-                                return <div key={r} className="flex flex-row gap-x-1 text-xs items-center text-mtxWhite" style={{
-                                    backgroundColor: "#292b2f",
-                                    paddingRight: "1rem",
-                                    paddingLeft: "1rem",
-                                    paddingTop: "0.5rem",
-                                    paddingBottom: "0.5rem",
-                                    width: "max-content",
-                                    borderRadius: "0.25rem"
-                                }}>
+                                return <div key={r} className="flex flex-row gap-x-1 text-xs items-center text-mtxWhite w-max bg-[#292b2f] px-[1rem] py-[0.5rem] rounded-[0.25rem]">
                                     <div className="rounded-full h-2 w-2" style={{
                                         backgroundColor: role?.color ? "#" + role?.color.toString(16).padStart(6, "0") : "rgb(185, 187, 190)"
                                     }} />
@@ -123,7 +116,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext): Pr
     },
     props?: PageProps;
 }> {
-    const guildRes: Response = await fetch("https://discord.com/api/v9/guilds/755687537753718815?with_counts=true", {
+    const guildRes: Response = await fetch("https://discord.com/api/v10/guilds/755687537753718815?with_counts=true", {
         headers: {
             "Authorization": `Bot ${process.env.TOKEN}`
         }
@@ -151,7 +144,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext): Pr
         } else about = null;
     } else*/ about = null;
 
-    const res: Response = (await fetch(`https://discord.com/api/v9/guilds/755687537753718815/members/${id}`, {
+    const res: Response = (await fetch(`https://discord.com/api/v10/guilds/755687537753718815/members/${id}`, {
         headers: {
             "Authorization": `Bot ${process.env.TOKEN}`
         }
@@ -162,7 +155,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext): Pr
             permanent: false,
             destination: "/404",
         }
-    }
+    };
 
     const member: GuildMember = await res.json() as GuildMember;
 

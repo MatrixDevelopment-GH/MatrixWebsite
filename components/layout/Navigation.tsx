@@ -1,4 +1,4 @@
-import { Dispatch, SetStateAction, useEffect, useState } from "react";
+import React, { Dispatch, SetStateAction, useEffect, useState } from "react";
 import type { GuildMember, Response as APIResponse } from "../../types/api";
 import { Icon, Image, Link } from "../../lib/next/components";
 import { Menu } from "./Menu";
@@ -74,7 +74,7 @@ export const Navigation: NextComponent = (): JSX.Element => {
                                     const text: HTMLElement = e.currentTarget.children[0] as HTMLElement;
                                     const icon: SVGSVGElement | null = (e.currentTarget.children[1] as HTMLElement).querySelector("svg");
 
-                                    text.style.color = "rgb(26 26 26 / var(--tw-text-opacity))";
+                                    text.style.color = "inherit";
                                     icon && (icon.style.fill = "currentColor");
                                 }
                             }}
@@ -90,22 +90,22 @@ export const Navigation: NextComponent = (): JSX.Element => {
                         </button>
                         <ul className="bg-white rounded-lg shadow-2xl transform scale-0 group-click:scale-100 absolute transition duration-150 ease-in-out origin-top min-w-32">
                             <Link href="/about#who-we-are">
-                                <li className={`rounded-t-lg px-4 py-3 hover:bg-gray-100 dark:text-mtxGray`}>Who we are</li>
+                                <li className={`rounded-t-lg px-4 py-3 hover:bg-gray-100 hover:text-indigo-500 dark:hover:text-indigo-500 dark:text-mtxGray`}>Who we are</li>
                             </Link>
                             <Link href="/about#what-we-do">
-                                <li className={`px-4 py-3 hover:bg-gray-100 dark:text-mtxGray`}>What we do</li>
+                                <li className={`px-4 py-3 hover:bg-gray-100 hover:text-indigo-500 dark:hover:text-indigo-500 dark:text-mtxGray`}>What we do</li>
                             </Link>
                             <Link href="/about#our-story">
-                                <li className={`px-4 py-3 hover:bg-gray-100 dark:text-mtxGray`}>Our story</li>
+                                <li className={`px-4 py-3 hover:bg-gray-100 hover:text-indigo-500 dark:hover:text-indigo-500 dark:text-mtxGray`}>Our story</li>
                             </Link>
                             <Link href="/about#products">
-                                <li className={`px-4 py-3 hover:bg-gray-100 dark:text-mtxGray`}>Products</li>
+                                <li className={`px-4 py-3 hover:bg-gray-100 hover:text-indigo-500 dark:hover:text-indigo-500 dark:text-mtxGray`}>Products</li>
                             </Link>
                             <Link href="/about#staff">
-                                <li className={`px-4 py-3 hover:bg-gray-100 dark:text-mtxGray`}>Staff</li>
+                                <li className={`px-4 py-3 hover:bg-gray-100 hover:text-indigo-500 dark:hover:text-indigo-500 dark:text-mtxGray`}>Staff</li>
                             </Link>
                             <Link href="/about#events">
-                                <li className={`px-4 py-3 hover:bg-gray-100 dark:text-mtxGray`}>Events</li>
+                                <li className={`px-4 py-3 hover:bg-gray-100 hover:text-indigo-500 dark:hover:text-indigo-500 dark:text-mtxGray`}>Events</li>
                             </Link>
                         </ul>
                     </div>
@@ -129,7 +129,7 @@ export const Navigation: NextComponent = (): JSX.Element => {
                                     const text: HTMLElement = e.currentTarget.children[0] as HTMLElement;
                                     const icon: SVGSVGElement | null = (e.currentTarget.children[1] as HTMLElement).querySelector("svg");
 
-                                    text.style.color = "rgb(26 26 26 / var(--tw-text-opacity))";
+                                    text.style.color = "inherit";
                                     icon && (icon.style.fill = "currentColor");
                                 }
                             }}>
@@ -144,22 +144,22 @@ export const Navigation: NextComponent = (): JSX.Element => {
                         </button>
                         <ul className="bg-white rounded-lg shadow-2xl transform scale-0 group-click:scale-100 absolute transition duration-150 ease-in-out origin-top min-w-32">
                             <Link href="/applications/management">
-                                <li className={`${router.pathname === "/applications/management" ? "text-indigo-500" : ""} rounded-t-lg px-4 py-3 hover:bg-gray-100 dark:text-mtxGray`}>Management</li>
+                                <li className={`${router.pathname === "/applications/management" ? "text-indigo-500" : ""} hover:text-indigo-500 dark:hover:text-indigo-500 rounded-t-lg px-4 py-3 hover:bg-gray-100 dark:text-mtxGray`}>Management</li>
                             </Link>
                             <Link href="/applications/development">
-                                <li className={`${router.pathname === "/applications/development" ? "text-indigo-500" : ""} px-4 py-3 hover:bg-gray-100 dark:text-mtxGray`}>Development</li>
+                                <li className={`${router.pathname === "/applications/development" ? "text-indigo-500" : ""} hover:text-indigo-500 dark:hover:text-indigo-500 px-4 py-3 hover:bg-gray-100 dark:text-mtxGray`}>Development</li>
                             </Link>
                             <Link href="/applications/moderation">
-                                <li className={`${router.pathname === "/applications/moderation" ? "text-indigo-500" : ""} px-4 py-3 hover:bg-gray-100 dark:text-mtxGray`}>Moderation</li>
+                                <li className={`${router.pathname === "/applications/moderation" ? "text-indigo-500" : ""} hover:text-indigo-500 dark:hover:text-indigo-500 px-4 py-3 hover:bg-gray-100 dark:text-mtxGray`}>Moderation</li>
                             </Link>
                             <Link href="/applications/support">
-                                <li className={`${router.pathname === "/applications/support" ? "text-indigo-500" : ""} px-4 py-3 hover:bg-gray-100 dark:text-mtxGray`}>Support</li>
+                                <li className={`${router.pathname === "/applications/support" ? "text-indigo-500" : ""} hover:text-indigo-500 dark:hover:text-indigo-500 px-4 py-3 hover:bg-gray-100 dark:text-mtxGray`}>Support</li>
                             </Link>
                             <Link href="/applications/marketing">
-                                <li className={`${router.pathname === "/applications/marketing" ? "text-indigo-500" : ""} px-4 py-3 hover:bg-gray-100 dark:text-mtxGray`}>Marketing</li>
+                                <li className={`${router.pathname === "/applications/marketing" ? "text-indigo-500" : ""} hover:text-indigo-500 dark:hover:text-indigo-500 px-4 py-3 hover:bg-gray-100 dark:text-mtxGray`}>Marketing</li>
                             </Link>
                             <Link href="/applications/public">
-                                <li className={`${router.pathname === "/applications/public" ? "text-indigo-500" : ""} rounded-b-lg px-4 py-3 hover:bg-gray-100 dark:text-mtxGray`}>Public</li>
+                                <li className={`${router.pathname === "/applications/public" ? "text-indigo-500" : ""} hover:text-indigo-500 dark:hover:text-indigo-500 rounded-b-lg px-4 py-3 hover:bg-gray-100 dark:text-mtxGray`}>Public</li>
                             </Link>
                         </ul>
                     </div>
@@ -181,25 +181,36 @@ export const Navigation: NextComponent = (): JSX.Element => {
                 </button>}
 
                 {status === "authenticated" && <div className="flex flex-col">
-                    <div className="flex flex-row gap-x-2 items-center cursor-pointer dark:text-mtxWhite"
+                    <div className="flex flex-row gap-x-2 items-center cursor-pointer dark:text-mtxWhite hover:text-indigo-500 dark:hover:text-indigo-500"
                         onClick={(): void => toggleMenu(!menuVisible)}
                     >
-                        <Image src={session.user?.image as string} alt="Profile picture" height={30} width={30} className="rounded-full" />
-                        {`${session.user?.name}`}
+                        <Image src={`https://cdn.discordapp.com/avatars/${member?.user.id}/${member?.user.avatar}.png?size=4096`} alt="Profile picture" height={30} width={30} className="rounded-full" />
+                        {session.user?.name}
                     </div>
 
                     <ul className="-mt-4 hidden absolute top-20 right-[1.5rem] bg-white rounded-lg shadow-2xl transition duration-500 ease-in-out" id="menu-options">
-                        <li className="rounded-t-lg cursor-pointer hover:bg-gray-100 px-5 py-4 flex flex-row items-center gap-x-1.5">
-                            <Icon icon={faCog} className="h-4 text-gray-800" />
-                            Settings
-                        </li>
-                        <Link href={`/members/${session.user?.id}`}>
-                            <li className="cursor-pointer hover:bg-gray-100 px-5 py-4 flex flex-row items-center gap-x-1.5">
-                                <Icon icon={faUser} className="h-4 text-gray-800" />
-                                Profile
-                            </li>
-                        </Link>
-                        <li className="rounded-lg cursor-pointer hover:bg-gray-100 px-5 py-4 flex flex-row items-center gap-x-1.5" onClick={(): Promise<undefined> => signOut()}>
+                        {member && <>
+                            {/* <li className="rounded-t-lg cursor-pointer hover:bg-gray-100 px-5 py-4 flex flex-row items-center gap-x-1.5 hover:text-indigo-500 dark:hover:text-indigo-500"
+                                onMouseEnter={(e: React.MouseEvent<HTMLLIElement, MouseEvent>): boolean => e.currentTarget.children[0].classList.replace("text-gray-800", "text-indigo-500")}
+                                onMouseLeave={(e: React.MouseEvent<HTMLLIElement, MouseEvent>): boolean => e.currentTarget.children[0].classList.replace("text-indigo-500", "text-gray-800")}
+                            >
+                                <Icon icon={faCog} className="h-4 text-gray-800" />
+                                Settings
+                            </li> */}
+                            <Link href={`/members/${session.user?.id}`}>
+                                <li className="rounded-t-lg cursor-pointer hover:bg-gray-100 px-5 py-4 flex flex-row items-center gap-x-1.5 hover:text-indigo-500 dark:hover:text-indigo-500"
+                                    onMouseEnter={(e: React.MouseEvent<HTMLLIElement, MouseEvent>): boolean => e.currentTarget.children[0].classList.replace("text-gray-800", "text-indigo-500")}
+                                    onMouseLeave={(e: React.MouseEvent<HTMLLIElement, MouseEvent>): boolean => e.currentTarget.children[0].classList.replace("text-indigo-500", "text-gray-800")}
+                                >
+                                    <Icon icon={faUser} className="h-4 text-gray-800" />
+                                    Profile
+                                </li>
+                            </Link>
+                        </>}
+                        <li className={`${member ? "rounded-b-lg" : "rounded-lg"} cursor-pointer hover:bg-gray-100 px-5 py-4 flex flex-row items-center gap-x-1.5 hover:text-indigo-500 dark:hover:text-indigo-500`} onClick={(): Promise<undefined> => signOut()}
+                            onMouseEnter={(e: React.MouseEvent<HTMLLIElement, MouseEvent>): boolean => e.currentTarget.children[0].classList.replace("text-gray-800", "text-indigo-500")}
+                            onMouseLeave={(e: React.MouseEvent<HTMLLIElement, MouseEvent>): boolean => e.currentTarget.children[0].classList.replace("text-indigo-500", "text-gray-800")}
+                        >
                             <Icon icon={faSignOut} className="h-4 text-gray-800" />
                             Logout
                         </li>

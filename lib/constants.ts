@@ -70,32 +70,3 @@ export const applicationWebhooks = {
     marketing: "https://discord.com/api/webhooks/908933334141394954/jAxj-gC-vfyoGlQjWtxdO5qTXjMEsVmfhPhNElvg_ovx034URBgami3VA_gUH9I5qPxN",
     DSA: "https://discord.com/api/webhooks/908933518887878716/U5XAZVMTsJScCLXxezkeXgb6b6b9lnKJUskrV05UmQfiE9w1NtG1We-wd6sMZFf6odZ9"
 };
-
-const genericStarterFormQuestions: string = `
-**Email:** {email}
-**Discord Username/Tag:** {dsc}
-**Discord User ID: ** {id}
-**Timezone (UTC):** {timezone}
-**On a scale of 1-10, how active are you on Discord?** {active}
-**On a scale of 1-10, how good is your grammar?** {grammar}
-**On a scale of 1-10, how good are you at co-operating with others?** {co-operation}
-`;
-
-const genericEndFormQuestions: string = `
-**If your application is accepted, then you will receive an email/message (on Discord) from us. It can take up to two weeks for us to process your application. Messaging our staff members won&apos;t make it go any faster. You will also be given an interview (through Discord) at a time of your choosing. When you submit your application, all of our available positions might be filled. Would you like us to hold your application until one of our positions become available?** {hold-application}
-**Any other questions?** {questions}
-`;
-
-export const applicationForms = {
-    developer: `${genericStarterFormQuestions}
-**How reliable are you?** {reliability}
-**How long have you been in the server?** {member-duration}
-**Why do you want to become a developer for Matrix?** {motives}
-**How many months/years of experience do you have as a developer?** {experience}
-**What languages, tools, and/or frameworks do you know and/or work with? Which one do you prefer using?** {skillset}
-**Preferred development type (Next.js used for main website)** {preferences}
-**How capable are you when it comes to maintaining a project?** {maintenance}
-**Do you have any previous work that you can show us?** {previous-work}
-**Do you have GitHub? If you don't then find out what it is and get a GitHub account.** {github}
-${genericEndFormQuestions}`
-};

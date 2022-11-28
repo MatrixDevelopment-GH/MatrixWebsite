@@ -36,6 +36,7 @@ export const Navigation: NextComponent = (): JSX.Element => {
         })
             .then((res: Response): Promise<APIResponse<GuildMember>> => res.json())
             .then((res: APIResponse<GuildMember>): void => {
+                console.log(res);
                 res.data ? setMember(res.data) : setMember(null);
             })
             .catch((): void => setMember(null));

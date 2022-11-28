@@ -21,11 +21,11 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse<
         try {
             await limiter.check(req, res, 10, "CACHE_TOKEN");
 
-            const data: GuildMember[] = staff === "true" ? await (await fetch(`https://discord.com/api/v10/guilds/844417768555151362/members?limit=1000`, {
+            const data: GuildMember[] = staff === "true" ? await (await fetch(`https://discord.com/api/v9/guilds/844417768555151362/members?limit=1000`, {
                 headers: {
                     "Authorization": `Bot ${process.env.TOKEN}`
                 }
-            })).json() as GuildMember[] : await (await fetch(`https://discord.com/api/v10/guilds/755687537753718815/members?limit=1000`, {
+            })).json() as GuildMember[] : await (await fetch(`https://discord.com/api/v9/guilds/755687537753718815/members?limit=1000`, {
                 headers: {
                     "Authorization": `Bot ${process.env.TOKEN}`
                 }

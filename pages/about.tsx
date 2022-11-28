@@ -152,7 +152,7 @@ const About: NextPage<PageProps> = ({ events, staff }: PageProps) => {
 export async function getServerSideProps(): Promise<{
     props: PageProps;
 }> {
-    const guild: Guild = await (await fetch("https://discord.com/api/v10/guilds/844417768555151362?with_counts=true", {
+    const guild: Guild = await (await fetch("https://discord.com/api/v9/guilds/844417768555151362?with_counts=true", {
         headers: {
             "Authorization": `Bot ${process.env.TOKEN}`
         }
@@ -160,7 +160,7 @@ export async function getServerSideProps(): Promise<{
 
     const staff: GuildMember[] = [];
 
-    (await (await fetch(`https://discord.com/api/v10/guilds/844417768555151362/members?limit=1000`, {
+    (await (await fetch(`https://discord.com/api/v9/guilds/844417768555151362/members?limit=1000`, {
         headers: {
             "Authorization": `Bot ${process.env.TOKEN}`
         }
@@ -172,7 +172,7 @@ export async function getServerSideProps(): Promise<{
         staff.push(member);
     });
 
-    const events: GuildScheduledEvent[] = await (await fetch("https://discord.com/api/v10/guilds/755687537753718815/scheduled-events?with_user_count=true", {
+    const events: GuildScheduledEvent[] = await (await fetch("https://discord.com/api/v9/guilds/755687537753718815/scheduled-events?with_user_count=true", {
         headers: {
             "Authorization": `Bot ${process.env.TOKEN}`
         }

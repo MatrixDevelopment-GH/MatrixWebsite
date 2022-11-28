@@ -238,7 +238,7 @@ const Home: NextPage<PageProps> = ({ boosters, guild }: PageProps) => {
 export async function getServerSideProps(): Promise<{
     props: PageProps;
 }> {
-    const guildRes: Response = await fetch("https://discord.com/api/v10/guilds/755687537753718815?with_counts=true", {
+    const guildRes: Response = await fetch("https://discord.com/api/v9/guilds/755687537753718815?with_counts=true", {
         headers: {
             "Authorization": `Bot ${process.env.TOKEN}`
         }
@@ -253,7 +253,7 @@ export async function getServerSideProps(): Promise<{
     for (let i: number = 1000; i <= threshold; i += 1000) {
         // @ts-ignore
         if (!highestId) {
-            const data: GuildMember[] = await (await fetch(`https://discord.com/api/v10/guilds/755687537753718815/members?limit=1000`, {
+            const data: GuildMember[] = await (await fetch(`https://discord.com/api/v9/guilds/755687537753718815/members?limit=1000`, {
                 headers: {
                     "Authorization": `Bot ${process.env.TOKEN}`
                 }
@@ -263,7 +263,7 @@ export async function getServerSideProps(): Promise<{
 
             data.filter((member: GuildMember): boolean => member.roles?.includes("764581469108043788") as boolean).forEach((member: GuildMember): number => boosters.push(member));
         } else if (highestId) {
-            const data: GuildMember[] = await (await fetch(`https://discord.com/api/v10/guilds/755687537753718815/members?limit=1000&after=${highestId}`, {
+            const data: GuildMember[] = await (await fetch(`https://discord.com/api/v9/guilds/755687537753718815/members?limit=1000&after=${highestId}`, {
                 headers: {
                     "Authorization": `Bot ${process.env.TOKEN}`
                 }

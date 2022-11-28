@@ -19,7 +19,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse<
         try {
             await limiter.check(req, res, 10, "CACHE_TOKEN");
 
-            const data: Guild = await (await fetch("https://discord.com/api/v10/guilds/844417768555151362?with_counts=true", {
+            const data: Guild = await (await fetch("https://discord.com/api/v9/guilds/844417768555151362?with_counts=true", {
                 headers: {
                     "Authorization": `Bot ${process.env.TOKEN}`
                 }

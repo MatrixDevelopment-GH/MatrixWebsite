@@ -116,7 +116,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext): Pr
     },
     props?: PageProps;
 }> {
-    const guildRes: Response = await fetch("https://discord.com/api/v10/guilds/755687537753718815?with_counts=true", {
+    const guildRes: Response = await fetch("https://discord.com/api/v9/guilds/755687537753718815?with_counts=true", {
         headers: {
             "Authorization": `Bot ${process.env.TOKEN}`
         }
@@ -144,7 +144,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext): Pr
         } else about = null;
     } else*/ about = null;
 
-    const res: Response = (await fetch(`https://discord.com/api/v10/guilds/755687537753718815/members/${id}`, {
+    const res: Response = (await fetch(`https://discord.com/api/v9/guilds/755687537753718815/members/${id}`, {
         headers: {
             "Authorization": `Bot ${process.env.TOKEN}`
         }

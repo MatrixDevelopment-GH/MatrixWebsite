@@ -12,12 +12,11 @@ const Public: NextPage = () => {
     return session && session.user.id ? (
         <PageContainer metadata={metadata["public"]} nav footer>
             <Form type="public" description={metadata["public"].description}>
-                <Question question="How reliable are you?*" required />
-                <Question question="How long have you been in the server?*" required />
-                <Question question="Do you have any experience as a public relations agent?*" required />
-                <Question question="Why do you want to become a public relations agent for Matrix?*" required />
+            <Question question="Describe your personality in a few words.*" required />
                 <Question question="What methods would you use to get the server active?*" required />
-                <Question question="What would you do to get a user to talk in the server?" required />
+                <Question question="What would you do to get a user to talk in the server?*" required />
+                <Question question="If you were tasked to host an event, what kind of event would you host?*" required />
+                <Question question="How good are you at initiating/maintain conversations?*" required />
             </Form>
         </PageContainer>
     ) : <PageContainer metadata={metadata["public"]} nav footer>

@@ -1,3 +1,4 @@
+import type { APIEmbed } from "discord-api-types/v10";
 import { GuildMember } from "../../types/api";
 
 import { applicationWebhooks } from "../constants";
@@ -24,30 +25,26 @@ export class FormHandler {
         this.webhooks = applicationWebhooks;
     }
 
-    public async postApplication(type: FormType, form: FormAnswer[], user: {
+    public async postApplication(type: FormType, form: FormAnswer[], member: GuildMember | null, user: {
         id?: string | null | undefined;
     } & {
         name?: string | null | undefined;
         email?: string | null | undefined;
         image?: string | null | undefined;
     } | undefined): Promise<void> {
-        // const member: GuildMember = await (await fetch(`https://discord.com/api/v10/guilds/755687537753718815/members/${user?.id}`, {
-        //     headers: {
-        //         "Authorization": `Bot ${process.env.TOKEN}`
-        //     }
-        // })).json() as GuildMember;
-
-        const message: { embeds?: object[]; } = {
+        const message: { embeds?: APIEmbed[]; } = {
             embeds: [
                 {
                     author: {
-                        name: `${capitalise(type)} Application submitted by ${user?.name}`
-                        // name: `${capitalise(type)} Application submitted by ${member.user.username}#${member.user.discriminator}`,
-                        // "icon_url": `https://cdn.discordapp.com/avatars/${member?.user.id}/${member?.user.avatar}.png?size=4096`
+                        name: `${capitalise(type)} Application submitted by ${member?.user.username}#${member?.user.discriminator}`,
+                        "icon_url": `https://cdn.discordapp.com/avatars/${member?.user.id}/${member?.user.avatar}.png?size=4096`
                     },
                     color: 0x2f3136,
-                    // @ts-ignore
-                    description: `**__Applicant Information__**\n**Username:** ${user?.name}\n**Email:** ${user?.email}\n**ID:** ${user.id}\n\n**__Applicant Answers__**\n` + form.map((question: FormAnswer): string => `${question.question} ${question.answer}`).join("\n"),
+                    thumbnail: {
+                        url: `https://cdn.discordapp.com/avatars/${member?.user.id}/${member?.user.avatar}.png?size=4096`
+                    },
+                    description: `**__Applicant Information__**\n**Username:** ${member?.user.username}#${member?.user.discriminator}\n**Email:** ${user?.email}\n**ID:** ${user?.id}\n\n**__Applicant Answers__**\n` + form.map((question: FormAnswer): string => `${question.question} ${question.answer}`).join("\n"),
+                    timestamp: new Date().toISOString()
                 }
             ]
         };

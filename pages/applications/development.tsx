@@ -13,24 +13,18 @@ const Development: NextPage = () => {
     return session && session.user.id ? (
         <PageContainer metadata={metadata["development"]} nav footer>
             <Form type="developer" description={metadata["development"].description}>
-                <Question question="How reliable are you?*" required id="reliability" />
-                <Question question="How long have you been in the server?*" required id="member-duration" />
-                <Question question="Why do you want to become a developer for Matrix?*" required id="motives" />
-                <Question question="How many months/years of experience do you have as a developer?*" required id="experience" />
-                <Question question="What languages, tools, and/or frameworks do you know and/or work with? Which one do you prefer using?" required id="skillset" />
+                <Question question="What languages, tools or frameworks do you know and/or work with? Which one do you prefer using?" required id="skillset" />
 
-                <Dropdown question="Preferred development type (Next.js used for main website)*" options={[
+                <Dropdown question="What is your preferred development type?*" options={[
                     "Discord Bot Development",
-                    "Front-end Website Development",
-                    "Back-end Website Development",
-                    "Full-stack Website Development",
+                    "Website Development (not the main site)",
                     "Game Development",
                     "Other"
                 ]} required id="preferences" />
 
                 <Question question="How capable are you when it comes to maintaining a project?*" required id="maintenance" />
                 <Question question="Do you have any previous work that you can show us?*" required id="previous-work" />
-                <Question question="Do you have GitHub? If you don't then find out what it is and get a GitHub account.*" required id="github" />
+                <Question question="Do you have a GitHub account? If so, enter your profile link.*" required id="github" />
             </Form>
         </PageContainer>
     ) : <PageContainer metadata={metadata["development"]} nav footer>

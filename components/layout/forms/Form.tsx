@@ -1,6 +1,7 @@
 import { Consent } from "./Consent";
-import { FormEvent, ReactNode } from "react";
+import { Dispatch, FormEvent, ReactNode, SetStateAction, useEffect, useState } from "react";
 import { FormAnswer, FormHandler, FormType } from "../../../lib/util/formhandler";
+import { GuildMember, Response as APIResponse } from "../../../types/api";
 import type { NextComponent } from "../../../types/main";
 import { Starter } from "./Starter";
 
@@ -14,6 +15,20 @@ type FormProps = {
 
 export const Form: NextComponent<FormProps> = ({ type, description, children }: FormProps): JSX.Element => {
     const { data: session } = useSession();
+    const [member, setMember]: [GuildMember | null, Dispatch<SetStateAction<GuildMember | null>>] = useState<GuildMember | null>(null);
+
+    useEffect((): void => {
+        session && fetch("/api/v1/get/members/" + session.user.id, {
+            headers: {
+                authorization: process.env.API_KEY
+            }
+        })
+            .then((res: Response): Promise<APIResponse<GuildMember>> => res.json())
+            .then((res: APIResponse<GuildMember>): void => {
+                res.data ? setMember(res.data) : setMember(null);
+            })
+            .catch((): void => setMember(null));
+    }, [session]);
 
     return (
         <div className="flex items-center justify-center min-h-screen py-28">
@@ -38,7 +53,7 @@ export const Form: NextComponent<FormProps> = ({ type, description, children }: 
                         });
 
                         new FormHandler()
-                            .postApplication(type, answers, session?.user);
+                            .postApplication(type, answers, member, session?.user);
 
                         window.alert("Success");
                     }}>

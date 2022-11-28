@@ -12,13 +12,10 @@ const Marketing: NextPage = () => {
     return session && session.user.id ? (
         <PageContainer metadata={metadata["marketing"]} nav footer>
             <Form type="marketing" description={metadata["marketing"].description}>
-                <Question question="How reliable are you?*" required />
-                <Question question="How long have you been in the server?*" required />
-                <Question question="Do you have any experience as a marketing agent?*" required />
-                <Question question="Why do you want to become a marketing agent for Matrix?*" required />
+                <Question question="Summarise Matrix Development in a few words." required />
                 <Question question="What methods would you use to get members to join our group/use our products?*" required />
-                <Question question="What would you do to spread our name across the platform?" required />
-
+                <Question question="What would you do to spread our name?*" required />
+                <Question question="Do you have any connections that could assist with marketing?*" required />
             </Form>
         </PageContainer>
     ) : <PageContainer metadata={metadata["marketing"]} nav footer>

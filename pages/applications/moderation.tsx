@@ -12,12 +12,12 @@ const Moderation: NextPage = () => {
     return session && session.user.id ? (
         <PageContainer metadata={metadata["moderation"]} nav footer>
             <Form type="moderator" description={metadata["moderation"].description}>
-                <Question question="How reliable are you?*" required />
-                <Question question="How long have you been in the server?*" required />
-                <Question question="Do you have any experience as a moderator?*" required />
-                <Question question="Why do you want to become a moderator for Matrix?*" required />
-                <Question question="How would you handle a situation of a user breaking a level-one rule? Include as much info as possible." required />
-                <Question question="How would you handle a situation of a user breaking multiple level-two or level-three rules at once? Include as much info as possible." required />
+                <Question question="How would you handle a situation of a user breaking a level-one rule? Include as much info as possible.*" required />
+                <Question question="How would you handle a situation of a user breaking multiple level-two or level-three rules at once? Include as much info as possible.*" required />
+                <Question question="If you catch a staff member violating our guidelines, what actions would you take?*" required />
+                <Question question="What actions would you take during a server raid?*" required />
+                <Question question="What would you do if you see a user asking for free Nitro?*" required />
+                <Question question="How would you response if a user advertised either via DMs or in the server?*" required />
             </Form>
         </PageContainer>
     ) : <PageContainer metadata={metadata["moderation"]} nav footer>

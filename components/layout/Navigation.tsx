@@ -29,17 +29,16 @@ export const Navigation: NextComponent = (): JSX.Element => {
             }
         };
 
-        session && fetch("/api/v1/get/members/" + session.user.id, {
+        session ? fetch("/api/v1/get/members/" + session.user.id, {
             headers: {
                 authorization: process.env.API_KEY
             }
         })
             .then((res: Response): Promise<APIResponse<GuildMember>> => res.json())
             .then((res: APIResponse<GuildMember>): void => {
-                console.log(res);
                 res.data ? setMember(res.data) : setMember(null);
             })
-            .catch((): void => setMember(null));
+            .catch((): void => setMember(null)) : setMember(null);
     }, [menuVisible, session]);
 
     return (

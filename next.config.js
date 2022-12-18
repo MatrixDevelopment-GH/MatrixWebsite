@@ -76,6 +76,11 @@ const nextConfig = {
                 source: "/support",
                 destination: "https://support.matrixdev.xyz",
                 permanent: true
+            },
+            {
+                source: "/reddit",
+                destination: "https://www.reddit.com/r/MatrixDevelopment/",
+                permanent: true
             }
         ];
     }

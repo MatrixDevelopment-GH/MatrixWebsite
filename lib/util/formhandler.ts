@@ -12,7 +12,6 @@ export type FormAnswer = {
 export type FormType =
     | "developer"
     | "support"
-    | "manager"
     | "moderator"
     | "marketing"
     | "public"

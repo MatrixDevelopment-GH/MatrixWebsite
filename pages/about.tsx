@@ -50,7 +50,7 @@ const About: NextPage<PageProps> = ({ events, staff }: PageProps) => {
                 <AnimatedContainer animated="up">
                     <div className="flex flex-col md:flex-row justify-start xl:gap-x-10 gap-y-5">
                         <h2 className="text-mtxGray dark:text-white text-4xl md:text-5xl font-black tracking-tighter md:w-1/2 2xl:text-7xl">We don&apos;t shape reality, we <span className="text-indigo-500">create</span> it.</h2>
-                        
+
                         <div className="flex flex-col flex-wrap gap-y-10 md:w-1/2 2xl:text-xl">
                             <p className="dark:text-white">
                                 Matrix Development is a development group. We&apos;re a group that develops things. These things can range from Discord bots to video games on different platforms. We&apos;re a development group striving to become one of the best development groups to ever exist. We are currently developing products on several platforms.
@@ -95,56 +95,63 @@ const About: NextPage<PageProps> = ({ events, staff }: PageProps) => {
             </PageSection>
 
             <PageSection className="flex flex-col" id="products" padding>
-                <AnimatedContainer className="flex flex-col gap-y-20" animated="right">
+                <div className="flex flex-col gap-y-20">
                     <div className="flex flex-col justify-start gap-y-5 w-full px-0 lg:px-20 pt-20">
                         <h2 className="lg:px-0 text-4xl md:text-6xl font-black leading-10 tracking-tighter leading-extratight text-gray-900 dark:text-mtxWhite 2xl:text-7xl">Products</h2>
-                        <p className="dark:text-mtxWhite 2xl:text-xl">The following are the Discord bots we&apos;ve been working on for quite a while now. To view more information about each bot, visit our <span className="text-blue-400 underline"><Link href={links["docs"]}>documentation site.</Link></span></p>
+                        <p className="dark:text-mtxWhite 2xl:text-xl">The following are the Discord bots we&apos;ve been working on for quite a while now. To view more information about each bot, visit our <span className="text-blue-400 underline hover:text-blue-500"><Link href={links["docs"]}>documentation site.</Link></span></p>
                     </div>
-                    <FeatureContainer>
-                        {(products.bots as Feature[]).map((feature: Feature, index: number): JSX.Element =>
-                            <FeatureCard key={feature.title} title={feature.title} description={feature.description} color={feature.color} barName={feature.title === "Adix" || feature.title === "Lynx" ? `product-bar-${index}` : undefined}>
-                                <div className="h-12 w-12 rounded-full" style={{
-                                    backgroundImage: `url(${feature.iconURL})`,
-                                    backgroundRepeat: "no-repeat",
-                                    backgroundSize: "cover",
-                                    backgroundPosition: "center"
-                                }} />
-                                <PageBreak height="4" />
-                            </FeatureCard>
-                        )}
-                    </FeatureContainer>
-                </AnimatedContainer>
+
+                    <AnimatedContainer animated="up">
+                        <FeatureContainer>
+                            {(products.bots as Feature[]).map((feature: Feature, index: number): JSX.Element =>
+                                <FeatureCard key={feature.title} title={feature.title} description={feature.description} color={feature.color} barName={feature.title === "Adix" || feature.title === "Lynx" ? `product-bar-${index}` : undefined}>
+                                    <div className="h-12 w-12 rounded-full" style={{
+                                        backgroundImage: `url(${feature.iconURL})`,
+                                        backgroundRepeat: "no-repeat",
+                                        backgroundSize: "cover",
+                                        backgroundPosition: "center"
+                                    }} />
+                                    <PageBreak height="4" />
+                                </FeatureCard>
+                            )}
+                        </FeatureContainer>
+                    </AnimatedContainer>
+                </div>
             </PageSection>
 
             <PageSection className="flex flex-col bg-gray-100 dark:bg-mtxDarkGray" id="staff" padding>
-                <AnimatedContainer className="flex flex-col gap-y-20" animated="right">
+                <div className="flex flex-col gap-y-20">
                     <div className="flex flex-col justify-start gap-y-5 w-full px-0 lg:px-20 pt-20">
                         <h2 className="lg:px-0 text-4xl md:text-6xl font-black leading-10 tracking-tighter leading-extratight text-gray-900 dark:text-mtxWhite 2xl:text-7xl">Staff</h2>
                         <p className="dark:text-mtxWhite 2xl:text-xl">Meet the diligent, hard-working staff who dedicate their full commitment to Matrix Development.</p>
                     </div>
 
-                    <FeatureContainer>
-                        {!staff || staff.length === 0 ? <p className="dark:text-mtxWhite">
-                            No staff to show here.
-                        </p> : staff?.map((member: GuildMember): JSX.Element => <MemberCard key={member.user.id} member={member} nickname className="cursor-pointer" linkToProfile />)}
-                    </FeatureContainer>
-                </AnimatedContainer>
+                    <AnimatedContainer animated="up">
+                        <FeatureContainer>
+                            {!staff || staff.length === 0 ? <p className="dark:text-mtxWhite">
+                                No staff to show here.
+                            </p> : staff?.map((member: GuildMember): JSX.Element => <MemberCard key={member.user.id} member={member} nickname className="cursor-pointer" linkToProfile />)}
+                        </FeatureContainer>
+                    </AnimatedContainer>
+                </div>
             </PageSection>
 
             <PageSection className="flex flex-col" id="events" padding>
-                <AnimatedContainer className="flex flex-col gap-y-20" animated="left">
+                <div className="flex flex-col gap-y-20">
                     <div className="flex flex-col justify-start gap-y-5 w-full px-0 lg:px-20 pt-20">
                         <h2 className="lg:px-0 text-4xl md:text-6xl font-black leading-10 tracking-tighter leading-extratight text-gray-900 dark:text-mtxWhite 2xl:text-7xl">Events</h2>
                         <p className="dark:text-mtxWhite 2xl:text-xl">View the latest events going on at Matrix Development.</p>
                     </div>
 
-                    <FeatureContainer>
-                        {!events || events?.length === 0 ? <p className="dark:text-mtxWhite">
-                            No events to show here.
-                        </p> : events && events.map && events.map((event: GuildScheduledEvent) => <EventCard event={event} key={event.id} />
-                        )}
-                    </FeatureContainer>
-                </AnimatedContainer>
+                    <AnimatedContainer animated="up">
+                        <FeatureContainer>
+                            {!events || events?.length === 0 ? <p className="dark:text-mtxWhite">
+                                No events to show here.
+                            </p> : events && events.map && events.map((event: GuildScheduledEvent) => <EventCard event={event} key={event.id} />
+                            )}
+                        </FeatureContainer>
+                    </AnimatedContainer>
+                </div>
             </PageSection>
         </PageContainer>
     );

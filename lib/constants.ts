@@ -6,17 +6,6 @@ export const meta = {
     image: "/assets/img/rjTiRpRuVriELAec6MlBoYA4caG0dEQt.png"
 };
 
-export const channels = {
-    WEB_DEV: "https://discord.com/channels/755687537753718815/936007324710076437",
-    JAVASCRIPT_TYPESCRIPT: "https://discord.com/channels/755687537753718815/936007137111445524",
-    PYTHON: "https://discord.com/channels/755687537753718815/936007166307991553",
-    C_LANGS: "https://discord.com/channels/755687537753718815/936007201389166694",
-    ANNOUNCEMENTS: "https://discord.com/channels/755687537753718815/755711571530874920",
-    OFF_TOPIC_ANNOUNCEMENTS: "https://discord.com/channels/755687537753718815/932189166370951169",
-    GIVEAWAYS: "https://discord.com/channels/755687537753718815/846855905395736606",
-    EVENTS: "https://discord.com/channels/755687537753718815/941717186593058896"
-};
-
 export const links = {
     home: "/",
     docs: "/docs",
@@ -27,7 +16,8 @@ export const links = {
     discord: "/discord",
     twitter: "/twitter",
     instagram: "/instagram",
-    github: "/github"
+    github: "/github",
+    reddit: "/reddit"
 };
 
 export const flags = {
@@ -63,7 +53,6 @@ export const channel = {
 };
 
 export const applicationWebhooks = {
-    manager: "https://discord.com/api/webhooks/908932774449258586/O5oNqzCcDEFcaV-K7_PLSPG8lmHzu0DgewPI28FsshSD8PCiW0RM8V1-n8-KmmOqaP_M",
     developer: "https://discord.com/api/webhooks/908932551794638899/QQz8HP3HU-cz4DzNhzEDStUyRpgIA9pM-3636LgegwkcSBtK41mdhNJs1MlgVPolC8p_",
     support: "https://discord.com/api/webhooks/908932865729904670/VjLgSoEWSyVUlM1AGivcucXv8Gvj3IVZS9Y9oFGcDxAge8tWAmoE4E-3aicCRzSbYws9",
     supervisor: "https://discord.com/api/webhooks/908932774449258586/O5oNqzCcDEFcaV-K7_PLSPG8lmHzu0DgewPI28FsshSD8PCiW0RM8V1-n8-KmmOqaP_M",

@@ -46,11 +46,6 @@
         "description": "Join our diverse team of experienced bot, app, website and game developers from across the world and learn new skills and languages along the way.",
         "image": "/assets/img/5vCKaEPAsG3PfzMwwTqYNcBIP2AECsLK.png"
     },
-    "management": {
-        "title": "Manager Application | Matrix Development",
-        "description": "Join our experienced and global management team and become a manager for the group. We'll definitely make it worth the time and effort you put in.",
-        "image": "/assets/img/qogvC74wQb6EKvUQenW922Z2C6vi92MI.png"
-    },
     "support": {
         "title": "Support Agent Application | Matrix Development",
         "description": "Join our esteemed and kind support team, full of experienced individuals with training in helping people with any background.",
@@ -67,7 +62,7 @@
         "image": "/assets/img/ZuJ29X5zKfnWdQiEiuUsbWcRbDRd4kU0.png"
     },
     "public": {
-        "title": "Public Relations Manager Application | Matrix Development",
+        "title": "Public Relations Application | Matrix Development",
         "description": "Enjoy hosting server events, having conversations with members and making sure everyone is having a good time? Then this is the department for you.",
         "image": "/assets/img/WxX1BDUKJ4ZXC71dpvHk6Uyg02EWx0Le.png"
     },

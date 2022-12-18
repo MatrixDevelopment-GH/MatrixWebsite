@@ -53,7 +53,7 @@ const Profile: NextPage<PageProps> = ({ guild, member, about }: PageProps) => {
                 <div className="flex flex-col bg-mtxWhite dark:bg-mtxGray rounded-lg w-5/6 gap-y-10">
                     <div className="w-full flex flex-row justify-between">
                         <div className="flex flex-row gap-x-5 items-center dark:text-mtxWhite">
-                            <Image src={`https://cdn.discordapp.com/avatars/${member?.user.id}/${member?.user.avatar}.png?size=4096`} alt="Profile picture" height={130} width={130} className="rounded-full" />
+                            <Image src={`https://cdn.discordapp.com/avatars/${member?.user.id}/${member?.user.avatar}.png?size=4096`} alt="Profile picture" height={130} width={130} className="rounded-full select-none" />
                             <div className="flex flex-col gap-y-1">
                                 <p className="text-2xl md:text-4xl font-extrabold tracking-tighter w-full flex flex-row items-center 2xl:text-6xl">{member?.user.username}<span className="text-gray-600 font-black tracking-tighter">#{member?.user.discriminator}</span>{member.premium_since && <Booster className="text-pink-500 ml-2" tooltip />}</p>
                                 {member.nick && <p className="text-sm 2xl:text-lg"><strong>AKA</strong> {member.nick}</p>}

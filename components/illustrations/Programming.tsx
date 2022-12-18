@@ -1,7 +1,4 @@
-import { Link } from "../../lib/next/components";
 import type { GenericProps, NextComponent } from "../../types/main";
-
-import { channels } from "../../lib/constants";
 
 export const Programming: NextComponent<GenericProps> = ({ className, style }: GenericProps): JSX.Element => {
     return (
@@ -44,7 +41,6 @@ export const Programming: NextComponent<GenericProps> = ({ className, style }: G
                         <text className="j" transform="translate(298.95 52.52) scale(1.03 1)">
                             <tspan x={0} y={0}>#</tspan>
                         </text>
-                        <Link href={channels["WEB_DEV"]} passHref>
                             <g className=" transition duration-1000 ease-in-out transform hover:-translate-y-2 cursor-pointer" >
                                 <rect className="i" x="71.95" y="33.34" width="144.82" height="52.06" rx="6.46" ry="6.46" />
                                 <text className="j" transform="translate(83.09 71.01) scale(1.03 1)">
@@ -60,8 +56,6 @@ export const Programming: NextComponent<GenericProps> = ({ className, style }: G
                                     <path className="g" d="M195.55,55.43c1,3.45,1.84,6.46,2.04,7.68h.02c.29-1.68,1.33-4.75,2.24-7.68h2.9l-3.72,10.17h-3.06l-3.56-10.17h3.13Z" />
                                 </g>
                             </g>
-                        </Link>
-                        <Link href={channels["JAVASCRIPT_TYPESCRIPT"]} passHref>
                             <g className=" transition duration-1000 ease-in-out transform hover:-translate-y-2 cursor-pointer" >
                                 <rect className="i" y="104.66" width="261.88" height="52.06" rx="6.46" ry="6.46" />
                                 <text className="j" transform="translate(11.14 142.32) scale(1.03 1)">
@@ -91,8 +85,6 @@ export const Programming: NextComponent<GenericProps> = ({ className, style }: G
                                     <path className="d" d="M238.39,126.75h1.62v-2.75h2.91v2.75h2.06v2.12h-2.06v5.02c0,.77,.24,1.07,1.11,1.07,.16,0,.45,0,.66-.03v1.94c-.58,.19-1.37,.19-1.96,.19-2.05,0-2.73-1.06-2.73-2.84v-5.35h-1.62v-2.12Z" />
                                 </g>
                             </g>
-                        </Link>
-                        <Link href={channels["PYTHON"]} passHref>
                             <g className=" transition duration-1000 ease-in-out transform hover:-translate-y-2 cursor-pointer" >
                                 <rect className="i" x="84.73" y="175.97" width="133.26" height="52.06" rx="6.46" ry="6.46" />
                                 <text className="j" transform="translate(95.87 213.64) scale(1.03 1)">
@@ -107,8 +99,6 @@ export const Programming: NextComponent<GenericProps> = ({ className, style }: G
                                     <path className="g" d="M189.15,200.63c0-.86,0-1.81-.02-2.56h2.82c.06,.26,.1,.97,.11,1.3,.36-.64,1.21-1.53,3.05-1.53,2.11,0,3.49,1.38,3.49,3.94v6.47h-2.91v-6.16c0-1.14-.39-1.97-1.68-1.97s-1.95,.67-1.95,2.46v5.67h-2.91v-7.61Z" />
                                 </g>
                             </g>
-                        </Link>
-                        <Link href={channels["C_LANGS"]} passHref>
                             <g className=" transition duration-1000 ease-in-out transform hover:-translate-y-2 cursor-pointer" >
                                 <rect className="i" x="82.94" y="247.29" width="133.26" height="52.06" rx="6.46" ry="6.46" />
                                 <text className="j" transform="translate(94.08 284.95) scale(1.03 1)">
@@ -124,7 +114,6 @@ export const Programming: NextComponent<GenericProps> = ({ className, style }: G
                                     <path className="g" d="M195.16,276.49c.22,.81,.9,1.27,1.99,1.27s1.47-.37,1.47-.99c0-.65-.45-.91-1.96-1.27-3.43-.82-3.99-1.84-3.99-3.28s1.09-3.08,4.27-3.08,4.27,1.68,4.36,3.06h-2.77c-.09-.38-.35-1.09-1.72-1.09-.96,0-1.27,.41-1.27,.87,0,.51,.33,.75,2.03,1.14,3.51,.79,4.01,1.95,4.01,3.44,0,1.68-1.32,3.22-4.53,3.22s-4.51-1.49-4.74-3.29h2.86Z" />
                                 </g>
                             </g>
-                        </Link>
                         <g className="animate-pulse">
                             <rect className="f" x="329.27" y="72.65" width="146.37" height="15.13" rx="5.39" ry="5.39" />
                             <ellipse className="g" cx="308.14" cy="87.78" rx="13.79" ry="13.34" />

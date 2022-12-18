@@ -28,6 +28,11 @@
         url("../public/assets/fonts/NotoSans.ttf") format("ttf");
 }
 
+@font-face {
+    font-family: "Acumin";
+    src: url("../public/assets/fonts/Acumin-Variable-Concept.ttf");
+}
+
 /* Generic Styling */
 html,
 body {

@@ -143,11 +143,8 @@ export const Navigation: NextComponent = (): JSX.Element => {
                             </span>
                         </button>
                         <ul className="bg-white rounded-lg shadow-2xl transform scale-0 group-click:scale-100 absolute transition duration-150 ease-in-out origin-top min-w-32">
-                            <Link href="/applications/management">
-                                <li className={`${router.pathname === "/applications/management" ? "text-indigo-500" : ""} hover:text-indigo-500 dark:hover:text-indigo-500 rounded-t-lg px-4 py-3 hover:bg-gray-100 dark:text-mtxGray`}>Management</li>
-                            </Link>
                             <Link href="/applications/development">
-                                <li className={`${router.pathname === "/applications/development" ? "text-indigo-500" : ""} hover:text-indigo-500 dark:hover:text-indigo-500 px-4 py-3 hover:bg-gray-100 dark:text-mtxGray`}>Development</li>
+                                <li className={`${router.pathname === "/applications/development" ? "text-indigo-500" : ""} hover:text-indigo-500 dark:hover:text-indigo-500 rounded-t-lg px-4 py-3 hover:bg-gray-100 dark:text-mtxGray`}>Development</li>
                             </Link>
                             <Link href="/applications/moderation">
                                 <li className={`${router.pathname === "/applications/moderation" ? "text-indigo-500" : ""} hover:text-indigo-500 dark:hover:text-indigo-500 px-4 py-3 hover:bg-gray-100 dark:text-mtxGray`}>Moderation</li>

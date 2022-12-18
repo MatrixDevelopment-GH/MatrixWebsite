@@ -23,11 +23,11 @@ export const Footer: NextComponent = (): JSX.Element => {
                                     <Twitter className="h-5 w-5" style={{ fill: "#1DA1F2" }} />
                                 </button>
                             </a>
-                            {/* <a href="https://reddit.com/" target="_blank" rel="noreferrer">
+                            <a href={links.reddit} target="_blank" rel="noreferrer">
                                 <button className="transition duration-500 ease-in-out transform hover:-translate-y-3 bg-white text-lightBlue-600 shadow-lg font-normal h-10 w-10 flex items-center justify-center align-center rounded-full outline-none focus:outline-none mr-2 hover:brightness-50" type="button">
                                     <Reddit className="h-5 w-5" style={{ fill: "#FF4500" }} />
                                 </button>
-                            </a> */}
+                            </a>
                             <a href={links.instagram} target="_blank" rel="noreferrer">
                                 <button className="transition duration-500 ease-in-out transform hover:-translate-y-3 bg-white text-pink-400 shadow-lg font-normal h-10 w-10 flex items-center justify-center align-center rounded-full outline-none focus:outline-none mr-2 hover:brightness-50" type="button">
                                     <Instagram className="h-5 w-5" style={{ fill: "#E4405F" }} />
@@ -106,9 +106,6 @@ export const Footer: NextComponent = (): JSX.Element => {
                                 <span className="block text-indigo-500 text-sm font-bold mb-2">Applications</span>
                             </Link>
                             <ul className="list-unstyled">
-                                <li>
-                                    <Link href="/applications/management" passHref><p className="text-blueGray-600 dark:text-white font-normal block pb-2 text-sm cursor-pointer hover:text-indigo-500 dark:hover:text-indigo-500">Management</p></Link>
-                                </li>
                                 <li>
                                     <Link href="/applications/development" passHref><p className="text-blueGray-600 dark:text-white font-normal block pb-2 text-sm cursor-pointer hover:text-indigo-500 dark:hover:text-indigo-500">Development</p></Link>
                                 </li>

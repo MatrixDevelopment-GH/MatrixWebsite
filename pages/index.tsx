@@ -12,12 +12,14 @@ import type { NextPage } from "next";
 import { PageBreak } from "../components/layout/PageBreak";
 import { PageContainer } from "../components/layout/PageContainer";
 import { PageSection } from "../components/layout/PageSection";
+import { ReviewCard } from "../components/layout/features/ReviewCard";
 import { TextContainer } from "../components/layout/TextContainer";
 import { TextContent } from "../components/layout/TextContent";
 import { TextHeader } from "../components/layout/TextHeader";
 
 import illustrations from "../components/illustrations/exports";
 import metadata from "../lib/data/meta.json";
+import reviews from "../lib/data/reviews.json";
 
 import { getFeatures } from "../lib/util/features";
 
@@ -212,7 +214,7 @@ const Home: NextPage<PageProps> = ({ boosters, guild }: PageProps) => {
                 <PageBreak height="44" />
             </PageSection>
 
-            <PageSection className="flex flex-col" id="staff" padding>
+            <PageSection className="flex flex-col" id="boosters" padding>
                 <div className="flex flex-col gap-y-20">
                     <div className="flex flex-col justify-start gap-y-5 w-full px-0 lg:px-20 pt-20">
                         <h2 className="lg:px-0 text-6xl font-black leading-10 tracking-tighter leading-extratight text-gray-900 dark:text-mtxWhite 2xl:text-7xl">Boosters</h2>
@@ -229,7 +231,22 @@ const Home: NextPage<PageProps> = ({ boosters, guild }: PageProps) => {
                 </div>
             </PageSection>
 
-            <CallToAction className="bg-gray-100 dark:bg-mtxDarkGray" id="join">
+            <PageSection className="flex flex-col bg-gray-100 dark:bg-mtxDarkGray" id="boosters" padding>
+                <div className="flex flex-col gap-y-20">
+                    <div className="flex flex-col justify-start items-center text-center gap-y-5 w-full px-0 lg:px-20 pt-20">
+                        <h2 className="lg:px-0 text-6xl font-black leading-10 tracking-tighter leading-extratight text-gray-900 dark:text-mtxWhite 2xl:text-7xl">Reviews</h2>
+                        <p className="dark:text-mtxWhite 2xl:text-xl">Here&apos;s what members and customers have to say about us.</p>
+                    </div>
+
+                    <AnimatedContainer animated="up">
+                        <div className="w-screen h-full px-20 flex flex-row justify-center items-start gap-10 flex-wrap pb-10">
+                            {reviews.data.map((data, index): JSX.Element => <ReviewCard key={index} text={data.text} name={data.name} role={data.role} iconURL={data.iconURL} />)}
+                        </div>
+                    </AnimatedContainer>
+                </div>
+            </PageSection>
+
+            <CallToAction id="join">
                 <h1 className="text-4xl md:text-6xl font-black leading-10 tracking-tight leading-extratight text-gray-900 dark:text-white" data-aos="fade-up" data-aos-duration="1000">Ready to join the crew?</h1>
                 <button className="w-max flex flex-row gap-x-3 items-center px-8 py-4 text-xs md:text-base font-medium leading-6 text-center text-white transition bg-blue-700 rounded shadow ripple hover:shadow-lg hover:bg-blue-800 focus:outline-none" data-aos="fade-up" data-aos-duration="1000">
                     <Discord className="h-6 md:h-8" style={{ fill: "white" }} />
@@ -256,7 +273,6 @@ export async function getServerSideProps(): Promise<{
     const threshold: number = parseInt((parseInt(members.toString()[0]) + 1).toString() + "000");
 
     for (let i: number = 1000; i <= threshold; i += 1000) {
-        // @ts-ignore
         if (!highestId) {
             const data: GuildMember[] = await (await fetch(`https://discord.com/api/v10/guilds/755687537753718815/members?limit=1000`, {
                 headers: {

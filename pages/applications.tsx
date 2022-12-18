@@ -40,20 +40,8 @@ const Applications: NextPage = () => {
                 <span className="flex flex-row gap-x-1 justify-center items-center mx-auto text-indigo-500 cursor-pointer hover:text-indigo-600" onClick={(): void => window.scrollTo({ top: document.getElementById("departments") ? (document.getElementById("departments") as HTMLElement).offsetTop : 0, behavior: "smooth" })}>View departments <Icon icon={faArrowDown} className="h-4" /></span>
             </div>
 
-            <div className="flex flex-col md:flex-row justify-center items-center h-max gap-x-5 gap-y-5 py-20" id="departments" data-aos="fade-up" data-aos-duration="1000">
+            <div className="flex flex-col md:flex-row justify-center items-center h-max gap-x-5 gap-y-5 pb-20" id="departments" data-aos="fade-up" data-aos-duration="1000">
                 <div className="px-5 md:px-0 md:w-1/3 flex flex-col gap-y-5">
-                    <div className="flex flex-col justify-center items-center rounded-xl bg-gray-100 transition duration-1000 ease-in-out transform hover:-translate-y-4 cursor-pointer">
-                        <div className="flex flex-col py-10 gap-y-3 justify-center items-center">
-                            <h1 className="font-bold text-2xl tracking-tight hover:underline">Management</h1>
-                            <Link href="/applications/management">
-                                <button className="w-max px-6 py-2 text-xs text-mtxWhite leading-6 text-center transition bg-gray-800 rounded-full shadow ripple hover:shadow-lg hover:bg-gray-700 focus:outline-none">
-                                    Apply Now
-                                </button>
-                            </Link>
-                        </div>
-                        <p className="px-10 pb-10">{metadata["management"].description}</p>
-                    </div>
-
                     <div className="flex flex-col justify-center items-center rounded-xl bg-gray-100 transition duration-1000 ease-in-out transform hover:-translate-y-4 cursor-pointer">
                         <div className="flex flex-col py-10 gap-y-3 justify-center items-center">
                             <h1 className="font-bold text-2xl tracking-tight hover:underline">Moderation</h1>

@@ -181,7 +181,7 @@ export const Navigation: NextComponent = (): JSX.Element => {
                     <div className="flex flex-row gap-x-2 items-center cursor-pointer dark:text-mtxWhite hover:text-indigo-500 dark:hover:text-indigo-500"
                         onClick={(): void => toggleMenu(!menuVisible)}
                     >
-                        <Image src={session.user.image as string} alt="Profile picture" height={30} width={30} className="rounded-full" />
+                        <Image src={`https://discord.com/avatars/${member?.user.id}/${member?.avatar}`} alt="Profile picture" height={30} width={30} className="rounded-full" />
                         {session.user?.name}
                     </div>
 

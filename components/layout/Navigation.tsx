@@ -21,7 +21,7 @@ export const Navigation: NextComponent = (): JSX.Element => {
         const menuOptions: HTMLElement | null = document.getElementById("menu-options");
         if (menuOptions) menuVisible ? menuOptions.style.display = "block" : menuOptions.style.display = "none";
 
-        document.body.onscroll = (): void => {
+        document.body.onscroll = (): void    => {
             if (document.body.scrollTop > 1 || document.documentElement.scrollTop > 1) {
                 setPageTop(false);
             } else {
@@ -168,9 +168,6 @@ export const Navigation: NextComponent = (): JSX.Element => {
                 <Link href="/affiliates" passHref>
                     <li className={`${router.pathname === "/affiliates" ? "text-indigo-500" : ""} inline-block mr-10 cursor-pointer hover:text-indigo-500`}>Affiliates</li>
                 </Link>
-                <Link href="/resources" passHref>
-                    <li className={`${router.pathname === "/resources" ? "text-indigo-500" : ""} inline-block mr-10 cursor-pointer hover:text-indigo-500`}>Resources</li>
-                </Link>
             </ul>
 
             <div className="hidden lg:flex flex-row gap-x-5 items-center">
@@ -184,7 +181,7 @@ export const Navigation: NextComponent = (): JSX.Element => {
                     <div className="flex flex-row gap-x-2 items-center cursor-pointer dark:text-mtxWhite hover:text-indigo-500 dark:hover:text-indigo-500"
                         onClick={(): void => toggleMenu(!menuVisible)}
                     >
-                        <Image src={`https://cdn.discordapp.com/avatars/${member?.user.id}/${member?.user.avatar}.png?size=4096`} alt="Profile picture" height={30} width={30} className="rounded-full" />
+                        <Image src={session.user.image as string} alt="Profile picture" height={30} width={30} className="rounded-full" />
                         {session.user?.name}
                     </div>
 

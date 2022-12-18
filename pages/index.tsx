@@ -96,11 +96,11 @@ const Home: NextPage<PageProps> = ({ boosters, guild }: PageProps) => {
             </PageSection>
 
             <PageSection id="hangout" padding>
-                <IllustrationContainer position="left" animated="left">
+                <IllustrationContainer position="left" animated="up">
                     <illustrations.Hangout className="hidden md:block h-full w-full" />
                 </IllustrationContainer>
 
-                <TextContainer position="right" animated="left">
+                <TextContainer position="right" animated="up">
                     <TextHeader>Your <span className="text-indigo-500">ultimate</span> Discord chillzone.</TextHeader>
                     <TextContent>We believe that inclusion of all people is a must. That&apos;s why Matrix Development has decided to become not just an organisation specific to developers, but to any ordinary Discord user. We&apos;ve created a welcoming, interactive and engaging community environment with giveaways, events, self roles and much more. So what are you waiting for? Come on in!
                         <br />
@@ -126,7 +126,7 @@ const Home: NextPage<PageProps> = ({ boosters, guild }: PageProps) => {
             </PageSection>
 
             <PageSection className="bg-gray-100 dark:bg-mtxDarkGray" id="developers" padding>
-                <TextContainer position="left" animated="right">
+                <TextContainer position="left" animated="up">
                     <TextHeader>Providing <span className="text-indigo-500">support</span> for developers.</TextHeader>
                     <TextContent>Are you a developer needing help with those ambitious projects, school assignments or simply want to learn more? We&apos;ve got you covered with dedicated programming support channel consisting of several text channels covering an extensive variation of programming/scripting languages.
                         <br />
@@ -150,17 +150,17 @@ const Home: NextPage<PageProps> = ({ boosters, guild }: PageProps) => {
                     </TextContent>
                 </TextContainer>
 
-                <IllustrationContainer position="right" animated="right">
+                <IllustrationContainer position="right" animated="up">
                     <illustrations.Programming className="hidden md:block w-full h-full lg:scale-110" />
                 </IllustrationContainer>
             </PageSection>
 
             <PageSection id="updates" padding>
-                <IllustrationContainer position="left" animated="left">
+                <IllustrationContainer position="left" animated="up">
                     <illustrations.Announcements className="w-full h-full hidden md:block lg:scale-110" />
                 </IllustrationContainer>
 
-                <TextContainer position="right" animated="left">
+                <TextContainer position="right" animated="up">
                     <TextHeader>Keeping you <span className="text-indigo-500">connected.</span></TextHeader>
                     <TextContent>Server members can often feel overwhelmed by servers with several announcement/update-purposed channels scattered all over the place. That&apos;s why we&apos;ve decided to create a dedicated channel category and in-website blog to neatly organize the important updates in once place.
                         <br />
@@ -186,42 +186,47 @@ const Home: NextPage<PageProps> = ({ boosters, guild }: PageProps) => {
             </PageSection>
 
             <PageSection className="flex flex-col bg-gray-100 dark:bg-mtxDarkGray" id="features" padding>
-                <AnimatedContainer className="flex flex-col gap-y-20" fadeDirection="right">
+                <div className="flex flex-col gap-y-20">
                     <div className="flex flex-col justify-start gap-y-5 w-full px-0 lg:px-20 pt-20">
                         <h2 className="lg:px-0 text-6xl font-black leading-10 tracking-tighter leading-extratight text-gray-900 dark:text-mtxWhite 2xl:text-7xl">Features</h2>
                         <p className="dark:text-mtxWhite 2xl:text-xl">Enjoy the following perks of being part of our awesome Discord community, and much more!</p>
                     </div>
 
-                    <FeatureContainer>
-                        {getFeatures(guild).map((feature: Feature): JSX.Element =>
-                            feature.icon ?
-                                <FeatureCard key={feature.title} icon={feature.icon} title={feature.title} description={feature.description} color={feature.color} /> :
-                                <FeatureCard key={feature.title} title={feature.title} description={feature.description} color={feature.color}>
-                                    <span className={`mb-4 p-2 rounded-lg bg-purple-100 w-10 h-10 flex justify-center items-center`}>
-                                        <svg className={`w-10 h-10 text-purple-600`} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
-                                            <path d="M3 1a1 1 0 000 2h1.22l.305 1.222a.997.997 0 00.01.042l1.358 5.43-.893.892C3.74 11.846 4.632 14 6.414 14H15a1 1 0 000-2H6.414l1-1H14a1 1 0 00.894-.553l3-6A1 1 0 0017 3H6.28l-.31-1.243A1 1 0 005 1H3zM16 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM6.5 18a1.5 1.5 0 100-3 1.5 1.5 0 000 3z" />
-                                        </svg>
-                                    </span>
-                                </FeatureCard>
-                        )}
-                    </FeatureContainer>
-                </AnimatedContainer>
+                    <AnimatedContainer animated="up">
+                        <FeatureContainer>
+                            {getFeatures(guild).map((feature: Feature): JSX.Element =>
+                                feature.icon ?
+                                    <FeatureCard key={feature.title} icon={feature.icon} title={feature.title} description={feature.description} color={feature.color} /> :
+                                    <FeatureCard key={feature.title} title={feature.title} description={feature.description} color={feature.color}>
+                                        <span className={`mb-4 p-2 rounded-lg bg-purple-100 w-10 h-10 flex justify-center items-center`}>
+                                            <svg className={`w-10 h-10 text-purple-600`} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                                                <path d="M3 1a1 1 0 000 2h1.22l.305 1.222a.997.997 0 00.01.042l1.358 5.43-.893.892C3.74 11.846 4.632 14 6.414 14H15a1 1 0 000-2H6.414l1-1H14a1 1 0 00.894-.553l3-6A1 1 0 0017 3H6.28l-.31-1.243A1 1 0 005 1H3zM16 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM6.5 18a1.5 1.5 0 100-3 1.5 1.5 0 000 3z" />
+                                            </svg>
+                                        </span>
+                                    </FeatureCard>
+                            )}
+                        </FeatureContainer>
+                    </AnimatedContainer>
+                </div>
 
                 <PageBreak height="44" />
             </PageSection>
 
             <PageSection className="flex flex-col" id="staff" padding>
-                <AnimatedContainer className="flex flex-col gap-y-20" fadeDirection="right">
+                <div className="flex flex-col gap-y-20">
                     <div className="flex flex-col justify-start gap-y-5 w-full px-0 lg:px-20 pt-20">
                         <h2 className="lg:px-0 text-6xl font-black leading-10 tracking-tighter leading-extratight text-gray-900 dark:text-mtxWhite 2xl:text-7xl">Boosters</h2>
                         <p className="dark:text-mtxWhite 2xl:text-xl">A special thanks to the awesome people powering an awesome community.</p>
                     </div>
-                    <FeatureContainer>
-                        {!boosters || boosters.length === 0 ? <p className="dark:text-mtxWhite">
-                            No boosters to show here.
-                        </p> : boosters?.map((member: GuildMember): JSX.Element => <MemberCard key={member.user.id} member={member} linkToProfile className="cursor-pointer" />)}
-                    </FeatureContainer>
-                </AnimatedContainer>
+
+                    <AnimatedContainer animated="up">
+                        <FeatureContainer>
+                            {!boosters || boosters.length === 0 ? <p className="dark:text-mtxWhite">
+                                No boosters to show here.
+                            </p> : boosters?.map((member: GuildMember): JSX.Element => <MemberCard key={member.user.id} member={member} linkToProfile className="cursor-pointer" />)}
+                        </FeatureContainer>
+                    </AnimatedContainer>
+                </div>
             </PageSection>
 
             <CallToAction className="bg-gray-100 dark:bg-mtxDarkGray" id="join">

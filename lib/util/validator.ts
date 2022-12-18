@@ -1,6 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import type { Response } from "../../types/api";
-import { prisma } from "../client";
+// import { prisma } from "../client";
 
 export default async function validateCredentials(req: NextApiRequest, res: NextApiResponse<Response<unknown>>, privateRoute?: boolean): Promise<boolean> {
     if (privateRoute) {
@@ -34,7 +34,7 @@ export default async function validateCredentials(req: NextApiRequest, res: Next
 
             return false;
         }
-    } else {
+    } /*else {
         if (req.headers && typeof req.headers.authorization === "undefined") {
             res.statusMessage = "Unauthorized";
             res.status(401).send({
@@ -55,6 +55,6 @@ export default async function validateCredentials(req: NextApiRequest, res: Next
             });
 
             return false;
-        } else return true;
-    }
+        }*/ else return true;
+    // }
 }

@@ -17,7 +17,7 @@ const Development: NextPage = () => {
 
                 <Dropdown question="What is your preferred development type?*" options={[
                     "Discord Bot Development",
-                    "Website Development (not the main site)",
+                    "Website Development",
                     "Game Development",
                     "Other"
                 ]} required id="preferences" />

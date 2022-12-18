@@ -55,7 +55,7 @@ export const Form: NextComponent<FormProps> = ({ type, description, children }: 
                         new FormHandler()
                             .postApplication(type, answers, member, session?.user);
 
-                        window.alert("Success");
+                        window.alert("Thanks for submitting your application! You will be contacted once we review your application via our Discord server.");
                     }}>
                         <h2 className="text-2xl font-black tracking-tighter dark:text-mtxWhite">Submit your {type} application</h2>
                         <p className="my-4 pb-10 dark:text-mtxWhite">

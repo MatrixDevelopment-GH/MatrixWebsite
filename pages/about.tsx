@@ -47,9 +47,10 @@ const About: NextPage<PageProps> = ({ events, staff }: PageProps) => {
             </PageSection>
 
             <PageSection className="py-20 md:py-0 px-10 md:px-20 bg-gray-100 dark:bg-mtxDarkGray" id="who-we-are">
-                <AnimatedContainer fadeDirection="left">
+                <AnimatedContainer animated="up">
                     <div className="flex flex-col md:flex-row justify-start xl:gap-x-10 gap-y-5">
-                        <h2 className="text-mtxGray dark:text-white text-4xl md:text-5xl font-black tracking-tighter md:w-1/2 2xl:text-7xl">We don&apos;t <span className="text-indigo-500">shape</span> reality, we <span className="text-indigo-500">create</span> it.</h2>
+                        <h2 className="text-mtxGray dark:text-white text-4xl md:text-5xl font-black tracking-tighter md:w-1/2 2xl:text-7xl">We don&apos;t shape reality, we <span className="text-indigo-500">create</span> it.</h2>
+                        
                         <div className="flex flex-col flex-wrap gap-y-10 md:w-1/2 2xl:text-xl">
                             <p className="dark:text-white">
                                 Matrix Development is a development group. We&apos;re a group that develops things. These things can range from Discord bots to video games on different platforms. We&apos;re a development group striving to become one of the best development groups to ever exist. We are currently developing products on several platforms.
@@ -64,9 +65,9 @@ const About: NextPage<PageProps> = ({ events, staff }: PageProps) => {
             </PageSection>
 
             <PageSection className="py-20 md:py-0 px-10 md:px-20" id="what-we-do">
-                <AnimatedContainer fadeDirection="right">
+                <AnimatedContainer animated="up">
                     <div className="flex flex-col md:flex-row justify-start xl:gap-x-10 gap-y-5">
-                        <h2 className="text-mtxGray dark:text-white text-4xl md:text-5xl font-black tracking-tighter md:w-1/2 2xl:text-7xl">What we do as a <span className="text-indigo-500">community</span> and <span className="text-indigo-500">organisation</span></h2>
+                        <h2 className="text-mtxGray dark:text-white text-4xl md:text-5xl font-black tracking-tighter md:w-1/2 2xl:text-7xl">Matrix not just as an organisation, but a <span className="text-indigo-500">community</span>.</h2>
                         <div className="flex flex-col flex-wrap gap-y-10 md:w-1/2 2xl:text-xl">
                             <p className="dark:text-white">
                                 As a development group, we&apos;re only developing a couple Discord bots and a utility API for other Discord-based-developers to use. We plan on doing something with RPCs after our API is setup. We may expand to a completely different platform or develop something else developers can use in their programming journey. However, we&apos;re not only a development group.
@@ -81,7 +82,7 @@ const About: NextPage<PageProps> = ({ events, staff }: PageProps) => {
             </PageSection>
 
             <PageSection className="py-20 md:py-0 px-10 md:px-20 bg-gray-100 dark:bg-mtxDarkGray" id="our-story">
-                <AnimatedContainer fadeDirection="left">
+                <AnimatedContainer animated="up">
                     <div className="flex flex-col md:flex-row justify-start xl:gap-x-10 gap-y-5">
                         <h2 className="text-mtxGray dark:text-white text-4xl md:text-5xl font-black tracking-tighter md:w-1/2 2xl:text-7xl">Growth from <span className="text-indigo-500">humble</span> beginnings.</h2>
                         <div className="flex flex-col flex-wrap gap-y-10 md:w-1/2 2xl:text-xl">
@@ -94,7 +95,7 @@ const About: NextPage<PageProps> = ({ events, staff }: PageProps) => {
             </PageSection>
 
             <PageSection className="flex flex-col" id="products" padding>
-                <AnimatedContainer className="flex flex-col gap-y-20" fadeDirection="right">
+                <AnimatedContainer className="flex flex-col gap-y-20" animated="right">
                     <div className="flex flex-col justify-start gap-y-5 w-full px-0 lg:px-20 pt-20">
                         <h2 className="lg:px-0 text-4xl md:text-6xl font-black leading-10 tracking-tighter leading-extratight text-gray-900 dark:text-mtxWhite 2xl:text-7xl">Products</h2>
                         <p className="dark:text-mtxWhite 2xl:text-xl">The following are the Discord bots we&apos;ve been working on for quite a while now. To view more information about each bot, visit our <span className="text-blue-400 underline"><Link href={links["docs"]}>documentation site.</Link></span></p>
@@ -116,7 +117,7 @@ const About: NextPage<PageProps> = ({ events, staff }: PageProps) => {
             </PageSection>
 
             <PageSection className="flex flex-col bg-gray-100 dark:bg-mtxDarkGray" id="staff" padding>
-                <AnimatedContainer className="flex flex-col gap-y-20" fadeDirection="right">
+                <AnimatedContainer className="flex flex-col gap-y-20" animated="right">
                     <div className="flex flex-col justify-start gap-y-5 w-full px-0 lg:px-20 pt-20">
                         <h2 className="lg:px-0 text-4xl md:text-6xl font-black leading-10 tracking-tighter leading-extratight text-gray-900 dark:text-mtxWhite 2xl:text-7xl">Staff</h2>
                         <p className="dark:text-mtxWhite 2xl:text-xl">Meet the diligent, hard-working staff who dedicate their full commitment to Matrix Development.</p>
@@ -131,7 +132,7 @@ const About: NextPage<PageProps> = ({ events, staff }: PageProps) => {
             </PageSection>
 
             <PageSection className="flex flex-col" id="events" padding>
-                <AnimatedContainer className="flex flex-col gap-y-20" fadeDirection="left">
+                <AnimatedContainer className="flex flex-col gap-y-20" animated="left">
                     <div className="flex flex-col justify-start gap-y-5 w-full px-0 lg:px-20 pt-20">
                         <h2 className="lg:px-0 text-4xl md:text-6xl font-black leading-10 tracking-tighter leading-extratight text-gray-900 dark:text-mtxWhite 2xl:text-7xl">Events</h2>
                         <p className="dark:text-mtxWhite 2xl:text-xl">View the latest events going on at Matrix Development.</p>

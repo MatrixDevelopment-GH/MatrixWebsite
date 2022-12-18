@@ -16,7 +16,7 @@ const Public: NextPage = () => {
                 <Question question="What methods would you use to get the server active?*" required />
                 <Question question="What would you do to get a user to talk in the server?*" required />
                 <Question question="If you were tasked to host an event, what kind of event would you host?*" required />
-                <Question question="How good are you at initiating/maintain conversations?*" required />
+                <Question question="How good are you at initiating/maintaining conversations?*" required />
             </Form>
         </PageContainer>
     ) : <PageContainer metadata={metadata["public"]} nav footer>

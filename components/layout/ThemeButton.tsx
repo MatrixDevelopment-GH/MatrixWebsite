@@ -30,7 +30,7 @@ export const ThemeButton: NextComponent = (): JSX.Element => {
                     } else {
                         document.documentElement.classList.remove("dark");
                         localStorage.setItem("color-theme", "light");
-                    }
+                    }   
                 } else {
                     if (document.documentElement.classList.contains("dark")) {
                         document.documentElement.classList.remove("dark");

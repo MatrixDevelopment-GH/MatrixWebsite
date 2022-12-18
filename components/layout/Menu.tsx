@@ -4,6 +4,7 @@ import { NextRouter, useRouter } from "next/router";
 import { ThemeButton } from "./ThemeButton";
 
 import { links, meta } from "../../lib/constants";
+import { signIn } from "next-auth/react";
 import styles from "../../styles/menu.module.css";
 
 export const Menu: NextComponent = () => {
@@ -36,9 +37,6 @@ export const Menu: NextComponent = () => {
                     <Link href="/affiliates" passHref>
                         <li className={`${router.pathname === "/affiliates" ? "text-indigo-500" : ""} cursor-pointer hover:text-indigo-500`}>Affiliates</li>
                     </Link>
-                    <Link href="/resources" passHref>
-                        <li className={`${router.pathname === "/resources" ? "text-indigo-500" : ""} cursor-pointer hover:text-indigo-500`}>Resources</li>
-                    </Link>
                 </ul>
 
                 <ul className="dark:text-mtxWhite">
@@ -57,11 +55,9 @@ export const Menu: NextComponent = () => {
                 </ul>
 
                 <div className="flex flex-row gap-x-5 items-center mb-10">
-                    <Link href="/oauth/signin">
-                        <button className="px-6 py-2 text-xs leading-6 text-center text-mtxGray transition bg-white rounded-full shadow ripple hover:shadow-lg hover:bg-white-800  hover:text-indigo-500 focus:outline-none">
-                            Login
-                        </button>
-                    </Link>
+                    <button className="px-6 py-2 text-xs leading-6 text-center text-mtxGray transition bg-white rounded-full shadow ripple hover:shadow-lg hover:bg-white-800  hover:text-indigo-500 focus:outline-none" onClick={(): Promise<undefined> => signIn("discord")}>
+                        Login
+                    </button>
 
                     <ThemeButton />
                 </div>

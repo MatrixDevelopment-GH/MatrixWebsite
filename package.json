@@ -1,7 +1,8 @@
 {
-    "name": "matrixwebsitev2",
-    "description": "The second version of the official Matrix Development website.",
+    "name": "matrixwebsite",
+    "description": "The source code for the official Matrix Development website.",
     "version": "0.1.0",
+    "homepage": "https://github.com/MatrixDevelopment-GH/MatrixWebsite.git",
     "main": "pages/_app.tsx",
     "private": true,
     "scripts": {
@@ -11,11 +12,13 @@
         "dev": "dotenv -e .env.local next dev",
         "build": "next build",
         "start": "dotenv -e .env.local next start",
-        "lint": "next lint"
+        "lint": "next lint",
+        "format": "prettier --write pages/**/*.{js,jsx,ts,tsx} components/**/*.{js,jsx,ts,tsx} lib/**/*.{js,jsx,ts,tsx} types/**/*.{js,jsx,ts,tsx} *.js",
+        "prepare": "husky install"
     },
     "repository": {
         "type": "git",
-        "url": "+https://github.com/MatrixDevelopment-GH/MatrixWebsite/tree/dev"
+        "url": "git+https://github.com/MatrixDevelopment-GH/MatrixWebsite.git"
     },
     "author": {
         "name": "tncz",
@@ -31,7 +34,15 @@
         "Matrix Development",
         "Next.js",
         "Node.js",
-        "TailwindCSS"
+        "TailwindCSS",
+        "Programming",
+        "Development",
+        "Matrix",
+        "JavaScript",
+        "TypeScript",
+        "App",
+        "Discord Bots",
+        "Bots"
     ],
     "license": "BSD-3-Clause",
     "dependencies": {
@@ -42,7 +53,6 @@
         "@widgetbot/crate": "^3.3.0",
         "aos": "^2.3.4",
         "autoprefixer": "^10.4.2",
-        "css-doodle": "^0.26.3",
         "discord-api-types": "^0.37.20",
         "dotenv-cli": "^5.1.0",
         "lru-cache": "^7.4.2",
@@ -68,6 +78,9 @@
         "@types/tailwindcss": "^3.0.10",
         "eslint": "8.10.0",
         "eslint-config-next": "12.1.0",
+        "husky": "^8.0.0",
+        "lint-staged": "^13.1.0",
+        "prettier": "^2.8.1",
         "typescript": "4.6.2"
     }
 }

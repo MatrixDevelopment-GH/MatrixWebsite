@@ -1,11 +1,24 @@
+import packageJson from "../package.json";
+
+/**
+ * Meta data value constants.
+ */
 export const meta = {
+    "site-name": "Matrix Development",
     "theme-color": "#C83394", //"#2B3BB5",
-    url: process.env.NODE_ENV === "production" ? "https://matrixdev.xyz/" : "http://localhost:3000",
+    url:
+        process.env.NODE_ENV === "production"
+            ? "https://matrixdev.xyz/"
+            : "http://localhost:3000",
     icon: "/assets/img/lZzmDkdGNWiMwCniFlBhX145acTSJABa.png",
     iconType: "png",
-    image: "/assets/img/rjTiRpRuVriELAec6MlBoYA4caG0dEQt.png"
+    image: "/assets/img/rjTiRpRuVriELAec6MlBoYA4caG0dEQt.png",
+    keywords: packageJson.keywords
 };
 
+/**
+ * Links.
+ */
 export const links = {
     home: "/",
     docs: "/docs",
@@ -20,6 +33,9 @@ export const links = {
     reddit: "/reddit"
 };
 
+/**
+ * Discord user flags.
+ */
 export const flags = {
     1: "STAFF", // Discord Employee
     2: "PARTNER", // Partnered Server Owner
@@ -34,9 +50,13 @@ export const flags = {
     65536: "VERIFIED_BOT", // Verified Bot
     131072: "VERIFIED_DEVELOPER", // Early Verified Bot Developer
     262144: "CERTIFIED_MODERATOR", // Discord Certified Moderator
-    524288: "BOT_HTTP_INTERACTIONS" // Bot uses only HTTP interactions and is shown in the online member list
+    524288: "BOT_HTTP_INTERACTIONS", // Bot uses only HTTP interactions and is shown in the online member list
+    4194304: "ACTIVE_DEVELOPER" // User is an Active Developer
 };
 
+/**
+ * Discord channel types.
+ */
 export const channel = {
     0: "GUILD_TEXT",
     1: "DM",
@@ -52,12 +72,29 @@ export const channel = {
     15: "GUILD_FORUM"
 };
 
+/**
+ * Application form webhooks.
+ */
 export const applicationWebhooks = {
-    developer: "https://discord.com/api/webhooks/908932551794638899/QQz8HP3HU-cz4DzNhzEDStUyRpgIA9pM-3636LgegwkcSBtK41mdhNJs1MlgVPolC8p_",
-    support: "https://discord.com/api/webhooks/908932865729904670/VjLgSoEWSyVUlM1AGivcucXv8Gvj3IVZS9Y9oFGcDxAge8tWAmoE4E-3aicCRzSbYws9",
-    supervisor: "https://discord.com/api/webhooks/908932774449258586/O5oNqzCcDEFcaV-K7_PLSPG8lmHzu0DgewPI28FsshSD8PCiW0RM8V1-n8-KmmOqaP_M",
-    moderator: "https://discord.com/api/webhooks/908933132714139659/4g7O9lkW5gsz3VffxAUQdL7ON5KYli0le-WqzG0NkYDBxtfq4e7EdMfXNlhHKIXAh5Xt",
-    marketing: "https://discord.com/api/webhooks/908933334141394954/jAxj-gC-vfyoGlQjWtxdO5qTXjMEsVmfhPhNElvg_ovx034URBgami3VA_gUH9I5qPxN",
+    developer:
+        "https://discord.com/api/webhooks/908932551794638899/QQz8HP3HU-cz4DzNhzEDStUyRpgIA9pM-3636LgegwkcSBtK41mdhNJs1MlgVPolC8p_",
+    support:
+        "https://discord.com/api/webhooks/908932865729904670/VjLgSoEWSyVUlM1AGivcucXv8Gvj3IVZS9Y9oFGcDxAge8tWAmoE4E-3aicCRzSbYws9",
+    supervisor:
+        "https://discord.com/api/webhooks/908932774449258586/O5oNqzCcDEFcaV-K7_PLSPG8lmHzu0DgewPI28FsshSD8PCiW0RM8V1-n8-KmmOqaP_M",
+    moderator:
+        "https://discord.com/api/webhooks/908933132714139659/4g7O9lkW5gsz3VffxAUQdL7ON5KYli0le-WqzG0NkYDBxtfq4e7EdMfXNlhHKIXAh5Xt",
+    marketing:
+        "https://discord.com/api/webhooks/908933334141394954/jAxj-gC-vfyoGlQjWtxdO5qTXjMEsVmfhPhNElvg_ovx034URBgami3VA_gUH9I5qPxN",
     public: "https://discord.com/api/webhooks/1046729408771268668/XIjJbcge4yqYS_a_Af4kOEtqQ9U3FbYRshO1wnF3JDNsHIOFGBb8TjBs05sAzREO4pdt",
     DSA: "https://discord.com/api/webhooks/908933518887878716/U5XAZVMTsJScCLXxezkeXgb6b6b9lnKJUskrV05UmQfiE9w1NtG1We-wd6sMZFf6odZ9"
 };
+
+/**
+ * Roles from the staff server to exclude.
+ */
+export const excludedRoles: string[] = [
+    "993702005895864371",
+    "1017738074807083068",
+    "1022844273818861618"
+];

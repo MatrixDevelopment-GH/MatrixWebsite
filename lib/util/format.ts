@@ -1,10 +1,16 @@
 import type { Month } from "../../types/main";
 
+/**
+ * Formates a date to a string.
+ * @param {Date} date The current `Date` object.
+ * @returns
+ */
 export const formatDate = (date: Date): string => {
     let month: Month;
     const day: number = date.getDate();
     const year: number = date.getFullYear();
-    const hour: number = date.getHours() <= 12 ? date.getHours() : date.getHours() - 12;
+    const hour: number =
+        date.getHours() <= 12 ? date.getHours() : date.getHours() - 12;
     const minutes: string = date.getMinutes().toString().padStart(2, "0");
     const ampm: string = date.getHours() >= 12 ? "PM" : "AM";
 
@@ -53,23 +59,37 @@ export const formatDate = (date: Date): string => {
     return `${month} ${day}, ${year} ${hour}:${minutes} ${ampm}`;
 };
 
+/**
+ * Formates a date to a short string.
+ * @param {string} date The current `Date` object.
+ * @returns
+ */
 export const formatShortDate = (date: Date): string => {
-    const shortDayOfWeek: string = date.toLocaleString("en-US", { weekday: "short" });
+    const shortDayOfWeek: string = date.toLocaleString("en-US", {
+        weekday: "short"
+    });
     const shortMonth: string = date.toLocaleString("en-US", { month: "short" });
     const day: number = date.getDate();
     const dateSuffix: string = getDateSuffix(date);
-    const hour: number = date.getHours() <= 12 ? date.getHours() : date.getHours() - 12;
+    const hour: number =
+        date.getHours() <= 12 ? date.getHours() : date.getHours() - 12;
     const minutes: string = date.getMinutes().toString().padStart(2, "0");
     const ampm: string = date.getHours() >= 12 ? "PM" : "AM";
 
     return `${shortDayOfWeek} ${shortMonth} ${day}${dateSuffix} · ${hour}:${minutes} ${ampm}`;
 };
 
+/**
+ * Formates a date to a full string.
+ * @param {string} date The current `Date` object.
+ * @returns
+ */
 export const formatFullDate = (date: Date): string => {
     const dayOfWeek: string = date.toLocaleString("en-US", { weekday: "long" });
     const day: number = date.getDate();
     const year: number = date.getFullYear();
-    const hour: number = date.getHours() <= 12 ? date.getHours() : date.getHours() - 12;
+    const hour: number =
+        date.getHours() <= 12 ? date.getHours() : date.getHours() - 12;
     const minutes: string = date.getMinutes().toString().padStart(2, "0");
     const ampm: string = date.getHours() >= 12 ? "PM" : "AM";
     let month: Month;
@@ -119,6 +139,11 @@ export const formatFullDate = (date: Date): string => {
     return `${dayOfWeek}, ${month} ${day}, ${year} ${hour}:${minutes} ${ampm}`;
 };
 
+/**
+ * Gets the suffix of a date.
+ * @param {Date} date The current `Date` object.
+ * @returns
+ */
 export const getDateSuffix = (date: Date): string => {
     const day: number = date.getDate();
 

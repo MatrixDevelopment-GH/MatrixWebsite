@@ -10,11 +10,11 @@ export default NextAuth({
     providers: [
         DiscordProvider({
             clientId: process.env.CLIENT_ID,
-            clientSecret: process.env.CLIENT_SECRET,
+            clientSecret: process.env.CLIENT_SECRET
         })
     ],
     callbacks: {
-        async session({ session, token, user }) {
+        async session({ session, token }): Promise<typeof session> {
             session.user.id = token.sub;
             return session;
         }

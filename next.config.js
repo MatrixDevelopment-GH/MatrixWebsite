@@ -1,7 +1,6 @@
 /**
  * Next.js configuration options.
- * @type {import("next").NextConfig} 
- * 
+ * @type {import("next").NextConfig}
  */
 const nextConfig = {
     env: {
@@ -11,41 +10,47 @@ const nextConfig = {
         CLIENT_SECRET: process.env.CLIENT_SECRET,
         CALLBACK_URL: process.env.CALLBACK_URL,
         NEXTAUTH_SECRET: process.env.NEXTAUTH_SECRET,
-        NEXTAUTH_URL: process.env.NEXTAUTH_URL
+        NEXTAUTH_URL: process.env.NEXTAUTH_URL,
+        ARC_SCRIPT: process.env.ARC_SCRIPT,
+        DISCORD_API_VERSION: process.env.DISCORD_API_VERSION,
+        API_VERSION: process.env.API_VERSION,
+        STAFF_SERVER_ID: process.env.STAFF_SERVER_ID,
+        SERVER_ID: process.env.SERVER_ID
     },
     reactStrictMode: true,
     images: {
-        domains: [
-            "images.dmca.com",
-            "cdn.discordapp.com"
-        ]
+        domains: ["images.dmca.com", "cdn.discordapp.com"]
     },
     async redirects() {
         return [
             {
                 source: "/products/lynx",
-                destination: "https://docs.matrixdev.xyz/projects/our-discord-bots/lynx",
+                destination:
+                    "https://docs.matrixdev.xyz/projects/our-discord-bots/lynx",
                 permanent: true
             },
             {
                 source: "/products/adix",
-                destination: "https://docs.matrixdev.xyz/projects/our-discord-bots/adix",
+                destination:
+                    "https://docs.matrixdev.xyz/projects/our-discord-bots/adix",
                 permanent: true
             },
             {
                 source: "/invite/lynx",
-                destination: "https://discord.com/oauth2/authorize?client_id=771621658741178368&permissions=1644971949559&scope=bot%20applications.commands",
+                destination:
+                    "https://discord.com/oauth2/authorize?client_id=771621658741178368&permissions=1644971949559&scope=bot%20applications.commands",
                 permanent: true
             },
             {
                 source: "/invite/adix",
-                destination: "https://discord.com/oauth2/authorize?client_id=853464071940603954&permissions=1644971949559&scope=bot%20applications.commands",
+                destination:
+                    "https://discord.com/oauth2/authorize?client_id=853464071940603954&permissions=1644971949559&scope=bot%20applications.commands",
                 permanent: true
             },
             {
                 source: "/discord",
                 destination: "https://discord.com/invite/Cv6bBuAGZa",
-                permanent: true,
+                permanent: true
             },
             {
                 source: "/twitter",

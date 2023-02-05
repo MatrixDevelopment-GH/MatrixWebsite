@@ -14,8 +14,8 @@ import { PageSection } from "../../components/layout/sections/PageSection";
 import { ParsedUrlQuery } from "querystring";
 import { ReactTooltip } from "../../components/layout/Next";
 
-import { flags, meta } from "../../lib/constants";
-import { formatDate, formatFullDate } from "../../lib/util/format";
+import { formatDate, formatFlags, formatFullDate } from "../../lib/util/format";
+import { meta } from "../../lib/constants";
 
 interface ProfileProps {
     guild: Guild | null;
@@ -64,7 +64,6 @@ const Profile: NextPage<ProfileProps> = ({
                         content={`https://cdn.discordapp.com/avatars/${member.user.id}/${member.user.avatar}.png?size=4096`}
                     />
                 )}
-                |
                 <meta property="og:site_name" content="Matrix Development" />
                 <title>{title}</title>
                 <link rel="icon" type={meta.iconType} href={meta.icon} />
@@ -114,24 +113,23 @@ const Profile: NextPage<ProfileProps> = ({
                             </div>
 
                             <div className="flex flex-row gap-x-3">
-                                {flags[
-                                    member.user
-                                        .public_flags as keyof typeof flags
-                                ] === "HYPESQUAD_ONLINE_HOUSE_1" && (
-                                    <Bravery tooltip />
-                                )}
-                                {flags[
-                                    member.user
-                                        .public_flags as keyof typeof flags
-                                ] === "HYPESQUAD_ONLINE_HOUSE_2" && (
-                                    <Brilliance tooltip />
-                                )}
-                                {flags[
-                                    member.user
-                                        .public_flags as keyof typeof flags
-                                ] === "HYPESQUAD_ONLINE_HOUSE_3" && (
-                                    <Balance tooltip />
-                                )}
+                                {member.user.public_flags &&
+                                    formatFlags(member.user.public_flags).map(
+                                        (flag: string): JSX.Element => {
+                                            switch (flag) {
+                                                case "HYPESQUAD_ONLINE_HOUSE_1":
+                                                    return <Bravery tooltip />;
+                                                case "HYPESQUAD_ONLINE_HOUSE_2":
+                                                    return (
+                                                        <Brilliance tooltip />
+                                                    );
+                                                case "HYPESQUAD_ONLINE_HOUSE_3":
+                                                    return <Balance tooltip />;
+                                                default:
+                                                    return <></>;
+                                            }
+                                        }
+                                    )}
                             </div>
                         </div>
 
@@ -172,10 +170,6 @@ const Profile: NextPage<ProfileProps> = ({
                                 <hr />
                             </div>
 
-                            {/* {about && <>
-                            <h1 className="text-xl font-black tracking-tighter dark:text-mtxWhite">About</h1>
-                            <p>{about}</p>
-                        </>} */}
                             <h1 className="text-xl font-black tracking-tighter dark:text-mtxWhite">
                                 Roles
                             </h1>
@@ -268,11 +262,11 @@ export async function getServerSideProps(
 
     const member: GuildMember = (await res.json()) as GuildMember;
 
-    member?.roles?.sort(
+    member.roles.sort(
         (a: string, b: string): number =>
-            (guild?.roles?.find((role: Role): boolean => role.id === b)
+            (guild?.roles.find((role: Role): boolean => role.id === b)
                 ?.position as number) -
-            (guild?.roles?.find((role: Role): boolean => role.id === a)
+            (guild.roles.find((role: Role): boolean => role.id === a)
                 ?.position as number)
     );
 

@@ -36,6 +36,10 @@
         "description": "View Matrix Development's official disclaimer. The information provided by Matrix Development on https://matrixdev.xyz is for general informational purposes only. All information on the Site is provided in good faith, however we make no representation or warranty of any kind, express or implied, regarding the accuracy, adequacy, validity, reliability, availability or completeness of any information on the Site.",
         "image": "/assets/img/AF4vpCO9KEHjik9mn1WMlIcSmAF5nWoa.png"
     },
+    "services": {
+        "title": "Service Guidelines | Matrix Development",
+        "description": "At Matrix Development we need to prioritize the safety of the company and the people first. Therefore, we have put guidelines in place to ensure that any data that is being stored is kept safe and secure. These guidelines need to be followed by the members of public and Matrix Development Developers."
+    },
     "about": {
         "title": "About | Matrix Development",
         "description": "Learn more about who we are and what we do as an organisation. View our current development projects and meet the staff team who makes everything tick.",

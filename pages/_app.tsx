@@ -1,4 +1,5 @@
 import type { AppProps } from "next/app";
+import Crate from "@widgetbot/crate/dist/api";
 import { NextRouter, useRouter } from "next/router";
 import { Script } from "../components/layout/Next";
 import { ScrollButton } from "../components/utils/ScrollButton";
@@ -39,8 +40,9 @@ function App({
             const result: typeof import("@widgetbot/crate") = await import(
                 "@widgetbot/crate"
             );
+            const Widget: typeof Crate = await result.cdn();
 
-            new (await result.cdn())({
+            new Widget({
                 server: "755687537753718815",
                 channel: "846854591450185778",
                 css: `

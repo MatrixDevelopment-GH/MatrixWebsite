@@ -12,14 +12,22 @@ export const ScrollButton: NextComponent = (): JSX.Element => {
     const id: string = "_23rf4dqoE0PM";
 
     useEffect((): void => {
+        const mobileMenu: HTMLElement = document.getElementById(
+            "mobile-menu"
+        ) as HTMLElement;
         const button: HTMLElement = document.getElementById(id) as HTMLElement;
+
         if (button && button.style.opacity === "0")
             button.style.display = "none";
         if (button && button.style.opacity === "1")
             button.style.display = "block";
 
         document.addEventListener("scroll", (_e: Event): void => {
-            if (window.pageYOffset > 300) {
+            if (
+                (mobileMenu.querySelector("input") as HTMLInputElement).checked
+            ) {
+                return;
+            } else if (window.pageYOffset > 300) {
                 toggleVisbility(true);
             } else {
                 toggleVisbility(false);

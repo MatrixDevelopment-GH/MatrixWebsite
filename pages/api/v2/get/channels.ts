@@ -13,7 +13,7 @@ import {
     validateCredentials
 } from "../../../../lib/util/api";
 
-const limiter: RateLimiter = rateLimiter({
+const limiter: RateLimiter<GuildChannel<GuildChannelType>[]> = rateLimiter({
     interval: 60 * 1000,
     uniqueTokenPerInterval: 500
 });
@@ -24,9 +24,9 @@ export default async function handler(
 ): Promise<void> {
     if (req.method === "GET") {
         if (
-            !(await validateCredentials(
+            !(await validateCredentials<GuildChannel<GuildChannelType>[]>(
                 req,
-                res as NextApiResponse<unknown>,
+                res,
                 true
             ))
         )

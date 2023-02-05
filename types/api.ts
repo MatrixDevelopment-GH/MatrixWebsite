@@ -1,9 +1,9 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 
-export interface RateLimiter {
+export interface RateLimiter<T> {
     check: (
         req: NextApiRequest,
-        res: NextApiResponse<Response>,
+        res: NextApiResponse<Response<T>>,
         limit: number,
         token: string
     ) => Promise<void>;

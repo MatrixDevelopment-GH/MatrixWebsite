@@ -62,16 +62,24 @@ export function sendError<DataType = any>(
  * @param {RateLimitOptions} options Options for the ratelimiter.
  * @returns
  */
-export function rateLimiter(options: RateLimitOptions): RateLimiter {
+export function rateLimiter<T>(options: RateLimitOptions): RateLimiter<T> {
     const tokenCache: LRU<unknown, unknown> = new LRU({
         max: parseInt((options.uniqueTokenPerInterval || 500).toString(), 10),
         ttl: parseInt((options.interval || 60000).toString(), 10)
     });
 
+    function callback(
+        isRateLimited: boolean,
+        reject: (reason?: any) => void,
+        resolve: (value: void) => void
+    ): void {
+        return isRateLimited ? reject() : resolve();
+    }
+
     return {
         check: (
             req: NextApiRequest,
-            res: NextApiResponse<any>,
+            res: NextApiResponse<Response<T>>,
             limit: number,
             token: string
         ): Promise<void> =>
@@ -83,9 +91,11 @@ export function rateLimiter(options: RateLimitOptions): RateLimiter {
                     const tokenCount: number[] = (tokenCache.get(
                         token
                     ) as number[]) || [0];
+
                     if (tokenCount[0] === 0) {
                         tokenCache.set(token, tokenCount);
                     }
+
                     tokenCount[0] += 1;
 
                     const currentUsage: number = tokenCount[0];
@@ -100,8 +110,8 @@ export function rateLimiter(options: RateLimitOptions): RateLimiter {
                     if (req.headers.authorization) {
                         if (req.headers.authorization === process.env.API_KEY)
                             return resolve();
-                        return isRateLimited ? reject() : resolve();
-                    } else isRateLimited ? reject() : resolve();
+                        return callback(isRateLimited, reject, resolve);
+                    } else callback(isRateLimited, reject, resolve);
                 }
             )
     };
@@ -110,13 +120,13 @@ export function rateLimiter(options: RateLimitOptions): RateLimiter {
 /**
  * Utility function to validate the credentials of an API request.
  * @param {NextApiRequest} req  `req` param from Next.js API route handler.
- * @param {NextApiResponse<Response<unknown>>} res `res` param from Next.js API route handler.
+ * @param {NextApiResponse<Response<T>>} res `res` param from Next.js API route handler.
  * @param {boolean | undefined} privateRoute Determines whether the API route is private.
  * @returns
  */
-export async function validateCredentials(
+export async function validateCredentials<T>(
     req: NextApiRequest,
-    res: NextApiResponse<Response<unknown>>,
+    res: NextApiResponse<Response<T>>,
     privateRoute?: boolean
 ): Promise<boolean> {
     if (privateRoute) {

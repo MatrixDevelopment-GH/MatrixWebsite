@@ -263,6 +263,13 @@ export const Footer: NextComponent = (): JSX.Element => {
                                         </p>
                                     </Link>
                                 </li>
+                                <li>
+                                    <Link href="/legal/services" passHref>
+                                        <p className="text-blueGray-600 dark:text-white font-normal block pb-2 text-sm cursor-pointer hover:text-indigo-500 dark:hover:text-indigo-500">
+                                            Service Guidelines
+                                        </p>
+                                    </Link>
+                                </li>
                             </ul>
                         </div>
 

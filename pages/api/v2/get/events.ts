@@ -10,7 +10,7 @@ import {
     validateCredentials
 } from "../../../../lib/util/api";
 
-const limiter: RateLimiter = rateLimiter({
+const limiter: RateLimiter<GuildScheduledEvent[]> = rateLimiter({
     interval: 60 * 1000,
     uniqueTokenPerInterval: 500
 });
@@ -20,13 +20,7 @@ export default async function handler(
     res: NextApiResponse<Response<GuildScheduledEvent[]>>
 ): Promise<void> {
     if (req.method === "GET") {
-        if (
-            !(await validateCredentials(
-                req,
-                res as NextApiResponse<unknown>,
-                true
-            ))
-        )
+        if (!(await validateCredentials<GuildScheduledEvent[]>(req, res, true)))
             return;
 
         try {

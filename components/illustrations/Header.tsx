@@ -1,11 +1,15 @@
 import type { GenericProps } from "../../types/main";
 import type { NextComponent } from "../../types/main";
 
-export const Header: NextComponent<GenericProps> = ({ className, style }: GenericProps): JSX.Element => {
+export const Header: NextComponent<GenericProps> = ({
+    className,
+    style
+}: GenericProps): JSX.Element => {
     return (
         <div className={className} style={style}>
             {/* @ts-ignore */}
-            <css-doodle className="doodle">{`
+            <css-doodle className="doodle">
+                {`
             :doodle {
                 @grid: 500x1/ 40vmin;
             }

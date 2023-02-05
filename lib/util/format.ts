@@ -1,5 +1,7 @@
 import type { Month } from "../../types/main";
 
+import { flags } from "../constants";
+
 /**
  * Formates a date to a string.
  * @param {Date} date The current `Date` object.
@@ -58,6 +60,19 @@ export const formatDate = (date: Date): string => {
 
     return `${month} ${day}, ${year} ${hour}:${minutes} ${ampm}`;
 };
+
+/**
+ * Returns an array of string representations of the flag bits.
+ * @param {number} bits The flag bits to parse.
+ * @returns
+ */
+export function formatFlags(bits: number): string[] {
+    return Object.keys(flags).reduce((a: string[], b: string): string[] => {
+        if (bits & parseInt(b))
+            a.push(flags[parseInt(b) as keyof typeof flags]);
+        return a;
+    }, new Array<string>());
+}
 
 /**
  * Formates a date to a short string.

@@ -10,7 +10,7 @@ import {
     validateCredentials
 } from "../../../../../lib/util/api";
 
-const limiter: RateLimiter = rateLimiter({
+const limiter: RateLimiter<GuildMember[]> = rateLimiter({
     interval: 60 * 1000,
     uniqueTokenPerInterval: 500
 });
@@ -26,14 +26,7 @@ export default async function handler(
     } = req.query;
 
     if (req.method === "GET") {
-        if (
-            !(await validateCredentials(
-                req,
-                res as NextApiResponse<unknown>,
-                true
-            ))
-        )
-            return;
+        if (!(await validateCredentials<GuildMember[]>(req, res, true))) return;
 
         try {
             await limiter.check(req, res, 10, "CACHE_TOKEN");

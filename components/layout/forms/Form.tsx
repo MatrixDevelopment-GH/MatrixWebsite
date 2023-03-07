@@ -15,6 +15,7 @@ import {
 } from "../../../lib/util/formhandler";
 import { Response as APIResponse } from "../../../types/api";
 import type { NextComponent } from "../../../types/main";
+import { NextRouter, useRouter } from "next/router";
 import { Starter } from "./Starter";
 
 import { useSession } from "next-auth/react";
@@ -31,12 +32,26 @@ export const Form: NextComponent<FormProps> = ({
     children
 }: FormProps): JSX.Element => {
     const { data: session } = useSession();
+    const router: NextRouter = useRouter();
+    const [cooldown, setCooldown]: [
+        boolean,
+        Dispatch<SetStateAction<boolean>>
+    ] = useState<boolean>(false);
     const [member, setMember]: [
         GuildMember | null,
         Dispatch<SetStateAction<GuildMember | null>>
     ] = useState<GuildMember | null>(null);
 
     useEffect((): void => {
+        const storedCooldown: string | null = localStorage.getItem(
+            "application-cooldown"
+        );
+        if (!storedCooldown)
+            localStorage.setItem("application-cooldown", "false");
+
+        const onCooldown: boolean = JSON.parse(storedCooldown!);
+        setCooldown(onCooldown);
+
         session &&
             fetch(
                 `/api/v${process.env.API_VERSION}/get/members/` +
@@ -66,33 +81,38 @@ export const Form: NextComponent<FormProps> = ({
                         onSubmit={(e: FormEvent<HTMLFormElement>): void => {
                             e.preventDefault();
 
-                            const questions: string[] = [];
+                            if (cooldown)
+                                return window.alert(
+                                    "Please wait a week after you last submitted an application form before reapplying."
+                                );
 
-                            e.currentTarget
-                                .querySelectorAll("label")
-                                .forEach((label: HTMLLabelElement): void => {
-                                    questions.push(`**${label.innerText}**`);
-                                });
+                            const questions: string[] = Array.from(
+                                e.currentTarget.querySelectorAll("label")
+                            ).map(
+                                (label: HTMLLabelElement): string =>
+                                    `**${label.innerText}**`
+                            );
 
-                            const answers: FormAnswer[] = [];
-
-                            e.currentTarget
-                                .querySelectorAll(
+                            const answers: FormAnswer[] = Array.from(
+                                e.currentTarget.querySelectorAll(
                                     "input[type=email], input[type=range], input[type=text], textarea, select"
                                 )
-                                .forEach(
-                                    (element: Element, index: number): void => {
-                                        answers.push({
-                                            question: questions[index],
-                                            answer:
-                                                (
-                                                    element as
-                                                        | HTMLInputElement
-                                                        | HTMLTextAreaElement
-                                                ).value ?? "N/A"
-                                        });
-                                    }
-                                );
+                            ).map(
+                                (
+                                    element: Element,
+                                    index: number
+                                ): FormAnswer => {
+                                    return {
+                                        question: questions[index],
+                                        answer:
+                                            (
+                                                element as
+                                                    | HTMLInputElement
+                                                    | HTMLTextAreaElement
+                                            ).value ?? "N/A"
+                                    };
+                                }
+                            );
 
                             new FormHandler().postApplication(
                                 type,
@@ -104,6 +124,23 @@ export const Form: NextComponent<FormProps> = ({
                             window.alert(
                                 "Thanks for submitting your application! You will be contacted once we review your application via our Discord server."
                             );
+
+                            localStorage.setItem(
+                                "application-cooldown",
+                                "true"
+                            );
+                            setTimeout(
+                                (): void =>
+                                    localStorage.setItem(
+                                        "application-cooldown",
+                                        "false"
+                                    ),
+                                1000 * 60 * 60 * 24 * 7
+                            );
+
+                            if (e.currentTarget) e.currentTarget.reset();
+
+                            router.push("/");
                         }}>
                         <h2 className="text-2xl font-black tracking-tighter dark:text-mtxWhite">
                             Submit your {type} application

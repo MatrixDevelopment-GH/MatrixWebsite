@@ -34,6 +34,7 @@ export class FormHandler {
               })
             | undefined
     ): Promise<void> {
+        console.log(user);
         const message: { embeds?: Embed[] } = {
             embeds: [
                 {

@@ -114,33 +114,39 @@ export const Form: NextComponent<FormProps> = ({
                                 }
                             );
 
-                            new FormHandler().postApplication(
-                                type,
-                                answers,
-                                member,
-                                session?.user
-                            );
+                            try {
+                                new FormHandler().postApplication(
+                                    type,
+                                    answers,
+                                    member,
+                                    session?.user
+                                );
 
-                            window.alert(
-                                "Thanks for submitting your application! You will be contacted once we review your application via our Discord server."
-                            );
+                                window.alert(
+                                    "Thanks for submitting your application! You will be contacted once we review your application via our Discord server."
+                                );
 
-                            localStorage.setItem(
-                                "application-cooldown",
-                                "true"
-                            );
-                            setTimeout(
-                                (): void =>
-                                    localStorage.setItem(
-                                        "application-cooldown",
-                                        "false"
-                                    ),
-                                1000 * 60 * 60 * 24 * 7
-                            );
+                                localStorage.setItem(
+                                    "application-cooldown",
+                                    "true"
+                                );
+                                setTimeout(
+                                    (): void =>
+                                        localStorage.setItem(
+                                            "application-cooldown",
+                                            "false"
+                                        ),
+                                    1000 * 60 * 60 * 24 * 7
+                                );
 
-                            if (e.currentTarget) e.currentTarget.reset();
+                                if (e.currentTarget) e.currentTarget.reset();
 
-                            router.push("/");
+                                router.push("/");
+                            } catch (err) {
+                                window.alert(
+                                    "Something went wrong. Please try again later, and if this issue persists, contact a staff member in the Discord server."
+                                );
+                            }
                         }}>
                         <h2 className="text-2xl font-black tracking-tighter dark:text-mtxWhite">
                             Submit your {type} application

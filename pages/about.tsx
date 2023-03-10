@@ -24,8 +24,8 @@ import products from "../lib/data/products.json";
 import metadata from "../lib/data/meta.json";
 
 interface AboutProps {
-    events: GuildScheduledEvent[];
-    staff: GuildMember[];
+    events: GuildScheduledEvent[] | null;
+    staff: GuildMember[] | null;
 }
 
 const About: NextPage<AboutProps> = ({
@@ -254,7 +254,8 @@ const About: NextPage<AboutProps> = ({
                         <FeatureContainer>
                             {!staff || staff.length === 0 ? (
                                 <p className="dark:text-mtxWhite">
-                                    No staff to show here.
+                                    Unable to find staff members. Please try
+                                    again later.
                                 </p>
                             ) : (
                                 staff.map(
@@ -290,7 +291,7 @@ const About: NextPage<AboutProps> = ({
                         <FeatureContainer>
                             {!events || events.length === 0 ? (
                                 <p className="dark:text-mtxWhite">
-                                    No events to show here.
+                                    No events are currently scheduled.
                                 </p>
                             ) : (
                                 events &&
@@ -310,59 +311,69 @@ const About: NextPage<AboutProps> = ({
 export async function getServerSideProps(): Promise<{
     props: AboutProps;
 }> {
-    const events: GuildScheduledEvent[] = await fetchData<
+    const events: GuildScheduledEvent[] | undefined = await fetchData<
         GuildScheduledEvent[]
     >(
         `https://discord.com/api/v${process.env.DISCORD_API_VERSION}/guilds/${process.env.SERVER_ID}/scheduled-events?with_user_count=true`
     );
     const staff: GuildMember[] = [];
-    const guild: Guild = await fetchData<Guild>(
+    const guild: Guild | undefined = await fetchData<Guild>(
         `https://discord.com/api/v${process.env.DISCORD_API_VERSION}/guilds/${process.env.STAFF_SERVER_ID}?with_counts=true`
     );
-    const staffMembers: GuildMember[] = await fetchData<GuildMember[]>(
+    const staffMembers: GuildMember[] | undefined = await fetchData<
+        GuildMember[]
+    >(
         `https://discord.com/api/v${process.env.DISCORD_API_VERSION}/guilds/${process.env.STAFF_SERVER_ID}/members?limit=1000`
     );
 
-    staffMembers
-        .filter(
-            (member: GuildMember): boolean =>
-                !member.roles?.includes("933960562461782116") &&
-                !member.roles?.includes("934972624449192006")
-        )
-        .forEach((member: GuildMember): void => {
-            if (member.roles) {
-                member.roles = member.roles
-                    ?.filter(
-                        (role: string): boolean => !excludedRoles.includes(role)
-                    )
-                    .sort(
-                        (a: string, b: string): number =>
-                            (guild.roles?.find(
-                                (role: Role): boolean => role.id === b
-                            )?.position as number) -
-                            (guild?.roles?.find(
-                                (role: Role): boolean => role.id === a
-                            )?.position as number)
-                    );
-            }
+    console.log(staffMembers);
 
-            staff.push(member);
-        });
+    if (staffMembers && guild) {
+        staffMembers
+            .filter(
+                (member: GuildMember): boolean =>
+                    !member.roles.includes("933960562461782116") &&
+                    !member.roles.includes("934972624449192006")
+            )
+            .forEach((member: GuildMember): void => {
+                if (member.roles) {
+                    member.roles = member.roles
+                        .filter(
+                            (role: string): boolean =>
+                                !excludedRoles.includes(role)
+                        )
+                        .sort(
+                            (a: string, b: string): number =>
+                                (guild.roles.find(
+                                    (role: Role): boolean => role.id === b
+                                )?.position as number) -
+                                (guild.roles.find(
+                                    (role: Role): boolean => role.id === a
+                                )?.position as number)
+                        );
+                }
+
+                staff.push(member);
+            });
+    }
 
     return {
         props: {
-            events,
-            staff: staff.sort(
-                (a: GuildMember, b: GuildMember): number =>
-                    (guild.roles?.find(
-                        (role: Role): boolean =>
-                            role.id === (b.roles as string[])[0]
-                    )?.position as number) -
-                    (guild.roles?.find(
-                        (role: Role): boolean =>
-                            role.id === (a.roles as string[])[0]
-                    )?.position as number)
-            )
+            events: events || null,
+            staff:
+                staff.length > 0 && guild
+                    ? staff.sort(
+                          (a: GuildMember, b: GuildMember): number =>
+                              (guild.roles.find(
+                                  (role: Role): boolean =>
+                                      role.id === (b.roles as string[])[0]
+                              )?.position as number) -
+                              (guild.roles.find(
+                                  (role: Role): boolean =>
+                                      role.id === (a.roles as string[])[0]
+                              )?.position as number)
+                      )
+                    : null
         }
     };
 }

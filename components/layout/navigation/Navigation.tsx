@@ -357,7 +357,11 @@ export const Navigation: NextComponent = (): JSX.Element => {
                             className="flex flex-row gap-x-2 items-center cursor-pointer dark:text-mtxWhite hover:text-indigo-500 dark:hover:text-indigo-500"
                             onClick={(): void => toggleMenu(!menuVisible)}>
                             <Image
-                                src={`https://cdn.discordapp.com/avatars/${member?.user?.id}/${member?.user?.avatar}.png?size=4096`}
+                                src={
+                                    member && member.user
+                                        ? `https://cdn.discordapp.com/avatars/${member.user.id}/${member.user.avatar}.png?size=4096`
+                                        : "/avatars/placeholder.png"
+                                }
                                 alt="Profile picture"
                                 height={30}
                                 width={30}

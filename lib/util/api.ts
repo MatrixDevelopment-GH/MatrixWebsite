@@ -14,14 +14,25 @@ import LRU from "lru-cache";
  * @param {string} endpoint The endpoint to fetch data from.
  * @returns
  */
-export async function fetchData<T = any>(endpoint: string): Promise<T> {
-    return (await (
-        await fetch(endpoint, {
-            headers: {
-                Authorization: `Bot ${process.env.TOKEN}`
-            }
+export async function fetchData<T = any>(
+    endpoint: string
+): Promise<T | undefined> {
+    let data: T | undefined = undefined;
+
+    await fetch(endpoint, {
+        headers: {
+            Authorization: `Bot ${process.env.TOKEN}`
+        }
+    })
+        // @ts-ignore
+        .then((res): Promise<T> => res.json())
+        .then((res: T): void => {
+            if ((res as any).message === "401: Unauthorized") data = undefined;
+            else data = res;
         })
-    ).json()) as T;
+        .catch((): void => (data = undefined));
+
+    return data;
 }
 
 /**

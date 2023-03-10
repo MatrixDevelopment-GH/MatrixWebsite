@@ -29,8 +29,8 @@ import { fetchData } from "../lib/util/api";
 import { getFeatures } from "../lib/util/features";
 
 interface HomeProps {
-    boosters: GuildMember[];
-    guild: Guild;
+    boosters: GuildMember[] | null;
+    guild: Guild | null;
 }
 
 const Home: NextPage<HomeProps> = ({
@@ -387,49 +387,66 @@ const Home: NextPage<HomeProps> = ({
 export async function getServerSideProps(): Promise<{
     props: HomeProps;
 }> {
-    const members: number = (
-        await fetchData<Guild>(
-            `https://discord.com/api/v${process.env.DISCORD_API_VERSION}/guilds/${process.env.SERVER_ID}?with_counts=true`
-        )
-    ).approximate_member_count!;
-    const threshold: number = parseInt(
-        (parseInt(members.toString()[0]) + 1).toString() + "000"
-    );
-    const boosters: GuildMember[] = [];
-    let highestId: string | undefined = undefined;
-
-    for (let i: number = 1000; i <= threshold; i += 1000) {
-        if (!highestId) {
-            const data: GuildMember[] = await fetchData<GuildMember[]>(
-                `https://discord.com/api/v${process.env.DISCORD_API_VERSION}/guilds/${process.env.SERVER_ID}/members?limit=1000`
-            );
-            highestId = data[data.length - 1].user?.id;
-
-            data.filter(
-                (member: GuildMember): boolean =>
-                    member.roles?.includes("764581469108043788") as boolean
-            ).forEach((member: GuildMember): number => boosters.push(member));
-        } else if (highestId) {
-            const data: GuildMember[] = await fetchData<GuildMember[]>(
-                `https://discord.com/api/v${process.env.DISCORD_API_VERSION}/guilds/${process.env.SERVER_ID}/members?limit=1000&after=${highestId}`
-            );
-            highestId = data[data.length - 1].user?.id;
-
-            data.filter(
-                (member: GuildMember): boolean =>
-                    member.roles?.includes("764581469108043788") as boolean
-            ).forEach((member: GuildMember): number => boosters.push(member));
-        }
-    }
-
-    const guild: Guild = await fetchData<Guild>(
+    const guild: Guild | undefined = await fetchData<Guild>(
         `https://discord.com/api/v${process.env.DISCORD_API_VERSION}/guilds/${process.env.SERVER_ID}?with_counts=true`
     );
 
+    const boosters: GuildMember[] = [];
+    let highestId: string | undefined = undefined;
+
+    if (guild && guild.approximate_member_count) {
+        const members: number = guild.approximate_member_count;
+        const threshold: number = parseInt(
+            (parseInt(members.toString()[0]) + 1).toString() + "000"
+        );
+
+        for (let i: number = 1000; i <= threshold; i += 1000) {
+            if (!highestId) {
+                const data: GuildMember[] | undefined = await fetchData<
+                    GuildMember[]
+                >(
+                    `https://discord.com/api/v${process.env.DISCORD_API_VERSION}/guilds/${process.env.SERVER_ID}/members?limit=1000`
+                );
+
+                if (data) {
+                    highestId = data[data.length - 1].user?.id;
+
+                    data.filter(
+                        (member: GuildMember): boolean =>
+                            member.roles.includes(
+                                "764581469108043788"
+                            ) as boolean
+                    ).forEach((member: GuildMember): number =>
+                        boosters.push(member)
+                    );
+                }
+            } else if (highestId) {
+                const data: GuildMember[] | undefined = await fetchData<
+                    GuildMember[]
+                >(
+                    `https://discord.com/api/v${process.env.DISCORD_API_VERSION}/guilds/${process.env.SERVER_ID}/members?limit=1000&after=${highestId}`
+                );
+
+                if (data) {
+                    highestId = data[data.length - 1].user?.id;
+
+                    data.filter(
+                        (member: GuildMember): boolean =>
+                            member.roles.includes(
+                                "764581469108043788"
+                            ) as boolean
+                    ).forEach((member: GuildMember): number =>
+                        boosters.push(member)
+                    );
+                }
+            }
+        }
+    }
+
     return {
         props: {
-            boosters,
-            guild
+            boosters: boosters.length > 0 ? boosters : null,
+            guild: guild || null
         }
     };
 }

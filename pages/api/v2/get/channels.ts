@@ -13,33 +13,25 @@ import {
     validateCredentials
 } from "../../../../lib/util/api";
 
-const limiter: RateLimiter<GuildChannel<GuildChannelType>[]> = rateLimiter({
-    interval: 60 * 1000,
-    uniqueTokenPerInterval: 500
-});
-
 export default async function handler(
     req: NextApiRequest,
-    res: NextApiResponse<Response<GuildChannel<GuildChannelType>[]>>
+    res: NextApiResponse<Response<GuildChannel<GuildChannelType>[] | undefined>>
 ): Promise<void> {
+    const limiter: RateLimiter<typeof res> = rateLimiter({
+        interval: 60 * 1000,
+        uniqueTokenPerInterval: 500
+    });
+
     if (req.method === "GET") {
-        if (
-            !(await validateCredentials<GuildChannel<GuildChannelType>[]>(
-                req,
-                res,
-                true
-            ))
-        )
-            return;
+        if (!(await validateCredentials<typeof res>(req, res, true))) return;
 
         try {
             await limiter.check(req, res, 10, "CACHE_TOKEN");
 
-            const data: GuildChannel<GuildChannelType>[] = await fetchData<
-                GuildChannel<GuildChannelType>[]
-            >(
-                `https://discord.com/api/v${process.env.DISCORD_API_VERSION}/guilds/${process.env.SERVER_ID}/channels`
-            );
+            const data: GuildChannel<GuildChannelType>[] | undefined =
+                await fetchData<GuildChannel<GuildChannelType>[]>(
+                    `https://discord.com/api/v${process.env.DISCORD_API_VERSION}/guilds/${process.env.SERVER_ID}/channels`
+                );
             return sendData(res, data);
         } catch {
             return sendError(res, {

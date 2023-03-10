@@ -10,14 +10,9 @@ import {
     validateCredentials
 } from "../../../../../lib/util/api";
 
-const limiter: RateLimiter<GuildMember[]> = rateLimiter({
-    interval: 60 * 1000,
-    uniqueTokenPerInterval: 500
-});
-
 export default async function handler(
     req: NextApiRequest,
-    res: NextApiResponse<Response<GuildMember[]>>
+    res: NextApiResponse<Response<GuildMember[] | undefined>>
 ): Promise<void> {
     const {
         staff
@@ -25,13 +20,18 @@ export default async function handler(
         [key: string]: string | string[];
     } = req.query;
 
+    const limiter: RateLimiter<typeof res> = rateLimiter({
+        interval: 60 * 1000,
+        uniqueTokenPerInterval: 500
+    });
+
     if (req.method === "GET") {
-        if (!(await validateCredentials<GuildMember[]>(req, res, true))) return;
+        if (!(await validateCredentials<typeof res>(req, res, true))) return;
 
         try {
             await limiter.check(req, res, 10, "CACHE_TOKEN");
 
-            const data: GuildMember[] =
+            const data: GuildMember[] | undefined =
                 staff === "true"
                     ? await fetchData<GuildMember[]>(
                           `https://discord.com/api/v${process.env.DISCORD_API_VERSION}/guilds/${process.env.STAFF_SERVER_ID}/members?limit=1000`

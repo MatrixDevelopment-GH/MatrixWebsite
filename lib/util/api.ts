@@ -73,7 +73,9 @@ export function sendError<DataType = any>(
  * @param {RateLimitOptions} options Options for the ratelimiter.
  * @returns
  */
-export function rateLimiter<T>(options: RateLimitOptions): RateLimiter<T> {
+export function rateLimiter<T extends NextApiResponse<Response<any>>>(
+    options: RateLimitOptions
+): RateLimiter<T> {
     const tokenCache: LRU<unknown, unknown> = new LRU({
         max: parseInt((options.uniqueTokenPerInterval || 500).toString(), 10),
         ttl: parseInt((options.interval || 60000).toString(), 10)
@@ -90,7 +92,7 @@ export function rateLimiter<T>(options: RateLimitOptions): RateLimiter<T> {
     return {
         check: (
             req: NextApiRequest,
-            res: NextApiResponse<Response<T>>,
+            res: T,
             limit: number,
             token: string
         ): Promise<void> =>
@@ -135,11 +137,9 @@ export function rateLimiter<T>(options: RateLimitOptions): RateLimiter<T> {
  * @param {boolean | undefined} privateRoute Determines whether the API route is private.
  * @returns
  */
-export async function validateCredentials<T>(
-    req: NextApiRequest,
-    res: NextApiResponse<Response<T>>,
-    privateRoute?: boolean
-): Promise<boolean> {
+export async function validateCredentials<
+    T extends NextApiResponse<Response<any>>
+>(req: NextApiRequest, res: T, privateRoute?: boolean): Promise<boolean> {
     if (privateRoute) {
         if (req.headers) {
             if (typeof req.headers.authorization === "string") {

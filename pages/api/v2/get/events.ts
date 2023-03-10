@@ -10,23 +10,22 @@ import {
     validateCredentials
 } from "../../../../lib/util/api";
 
-const limiter: RateLimiter<GuildScheduledEvent[]> = rateLimiter({
-    interval: 60 * 1000,
-    uniqueTokenPerInterval: 500
-});
-
 export default async function handler(
     req: NextApiRequest,
-    res: NextApiResponse<Response<GuildScheduledEvent[]>>
+    res: NextApiResponse<Response<GuildScheduledEvent[] | undefined>>
 ): Promise<void> {
+    const limiter: RateLimiter<typeof res> = rateLimiter({
+        interval: 60 * 1000,
+        uniqueTokenPerInterval: 500
+    });
+
     if (req.method === "GET") {
-        if (!(await validateCredentials<GuildScheduledEvent[]>(req, res, true)))
-            return;
+        if (!(await validateCredentials<typeof res>(req, res, true))) return;
 
         try {
             await limiter.check(req, res, 10, "CACHE_TOKEN");
 
-            const data: GuildScheduledEvent[] = await fetchData<
+            const data: GuildScheduledEvent[] | undefined = await fetchData<
                 GuildScheduledEvent[]
             >(
                 `https://discord.com/api/v${process.env.DISCORD_API_VERSION}/guilds/${process.env.SERVER_ID}/scheduled-events?with_user_count=true`

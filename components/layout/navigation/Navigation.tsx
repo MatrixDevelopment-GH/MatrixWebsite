@@ -16,8 +16,10 @@ export const Navigation: NextComponent = (): JSX.Element => {
         boolean,
         Dispatch<SetStateAction<boolean>>
     ] = useState(false) as [boolean, Dispatch<SetStateAction<boolean>>];
+
     const [pageTop, setPageTop]: [boolean, Dispatch<SetStateAction<boolean>>] =
         useState(true) as [boolean, Dispatch<SetStateAction<boolean>>];
+
     const [member, setMember]: [
         GuildMember | null,
         Dispatch<SetStateAction<GuildMember | null>>
@@ -25,6 +27,7 @@ export const Navigation: NextComponent = (): JSX.Element => {
         GuildMember | null,
         Dispatch<SetStateAction<GuildMember | null>>
     ];
+
     const { data: session, status } = useSession();
     const router: NextRouter = useRouter();
 
@@ -68,6 +71,28 @@ export const Navigation: NextComponent = (): JSX.Element => {
             : setMember(null);
     }, [menuVisible, session]);
 
+    const links = [
+        {
+            about: [
+                { url: "/about#who-we-are", title: "Who we are" },
+                { url: "/about#what-we-do", title: "What we do" },
+                { url: "/about#our-story", title: "Our story" },
+                { url: "/about#products", title: "Products" },
+                { url: "/about#staff", title: "Staff" },
+                { url: "/about#events", title: "Events" }
+            ]
+        },
+        {
+            application: [
+                { url: "/applications/development", title: "Development" },
+                { url: "/applications/moderation", title: "Moderation" },
+                { url: "/applications/support", title: "Support" },
+                { url: "/applications/marketing", title: "Marketing" },
+                { url: "/applications/public", title: "Public" }
+            ]
+        }
+    ];
+
     return (
         <nav
             className={
@@ -78,7 +103,7 @@ export const Navigation: NextComponent = (): JSX.Element => {
             style={{ zIndex: 1002 }}
             id="ctx">
             <Link href="/">
-                <div className="flex flex-row justify-start items-center font-extrabold tracking-tighter text-mtxGray dark:text-mtxWhite gap-x-2 text-xl cursor-pointer">
+                <div className="flex flex-row justify-start items-center hover:text-black/70 transition duration-100 font-bold tracking-tighter text-mtxGray dark:text-mtxWhite gap-x-2 text-xl cursor-pointer">
                     <Image
                         src={meta.icon}
                         height={40}
@@ -95,9 +120,9 @@ export const Navigation: NextComponent = (): JSX.Element => {
                 id="nav">
                 <Link href="/" passHref>
                     <li
-                        className={`${
-                            router.pathname === "/" ? "text-indigo-500" : ""
-                        } inline-block mr-10 cursor-pointer hover:text-indigo-500`}>
+                        className={`
+                        ${router.pathname === "/" ? "text-indigo-500" : ""} 
+                        inline-block mr-10 font-semibold cursor-pointer hover:text-indigo-500 transition duration-50`}>
                         Home
                     </li>
                 </Link>
@@ -143,11 +168,13 @@ export const Navigation: NextComponent = (): JSX.Element => {
                             }}>
                             <Link href="/about">
                                 <span
-                                    className={`${
+                                    className={`
+                                    ${
                                         router.pathname === "/about"
                                             ? "text-indigo-500"
                                             : ""
-                                    } pr-1 hover:text-indigo-500`}>
+                                    } 
+                                    pr-1 hover:text-indigo-500 font-semibold transition duration-50`}>
                                     About Us
                                 </span>
                             </Link>
@@ -166,42 +193,15 @@ export const Navigation: NextComponent = (): JSX.Element => {
                             </span>
                         </button>
                         <ul className="bg-white rounded-lg shadow-2xl transform scale-0 group-click:scale-100 absolute transition duration-150 ease-in-out origin-top min-w-32">
-                            <Link href="/about#who-we-are">
-                                <li
-                                    className={`rounded-t-lg px-4 py-3 hover:bg-gray-100 hover:text-indigo-500 dark:hover:text-indigo-500 dark:text-mtxGray`}>
-                                    Who we are
-                                </li>
-                            </Link>
-                            <Link href="/about#what-we-do">
-                                <li
-                                    className={`px-4 py-3 hover:bg-gray-100 hover:text-indigo-500 dark:hover:text-indigo-500 dark:text-mtxGray`}>
-                                    What we do
-                                </li>
-                            </Link>
-                            <Link href="/about#our-story">
-                                <li
-                                    className={`px-4 py-3 hover:bg-gray-100 hover:text-indigo-500 dark:hover:text-indigo-500 dark:text-mtxGray`}>
-                                    Our story
-                                </li>
-                            </Link>
-                            <Link href="/about#products">
-                                <li
-                                    className={`px-4 py-3 hover:bg-gray-100 hover:text-indigo-500 dark:hover:text-indigo-500 dark:text-mtxGray`}>
-                                    Products
-                                </li>
-                            </Link>
-                            <Link href="/about#staff">
-                                <li
-                                    className={`px-4 py-3 hover:bg-gray-100 hover:text-indigo-500 dark:hover:text-indigo-500 dark:text-mtxGray`}>
-                                    Staff
-                                </li>
-                            </Link>
-                            <Link href="/about#events">
-                                <li
-                                    className={`px-4 py-3 hover:bg-gray-100 hover:text-indigo-500 dark:hover:text-indigo-500 dark:text-mtxGray`}>
-                                    Events
-                                </li>
-                            </Link>
+                            {links[0].about.map((link) => (
+                                <Link href={link.url}>
+                                    <li
+                                        className={`rounded-t-lg px-4 py-3 hover:bg-gray-100 
+                                    hover:text-indigo-500 dark:hover:text-indigo-500 dark:text-mtxGray`}>
+                                        {link.title}
+                                    </li>
+                                </Link>
+                            ))}
                         </ul>
                     </div>
                 </li>
@@ -251,7 +251,7 @@ export const Navigation: NextComponent = (): JSX.Element => {
                                         router.pathname === "/applications"
                                             ? "text-indigo-500"
                                             : ""
-                                    } pr-1 hover:text-indigo-500`}>
+                                    } pr-1 hover:text-indigo-500 font-semibold`}>
                                     Applications
                                 </span>
                             </Link>
@@ -270,61 +270,18 @@ export const Navigation: NextComponent = (): JSX.Element => {
                             </span>
                         </button>
                         <ul className="bg-white rounded-lg shadow-2xl transform scale-0 group-click:scale-100 absolute transition duration-150 ease-in-out origin-top min-w-32">
-                            <Link href="/applications/development">
-                                <li
-                                    className={`${
-                                        router.pathname ===
-                                        "/applications/development"
-                                            ? "text-indigo-500"
-                                            : ""
-                                    } hover:text-indigo-500 dark:hover:text-indigo-500 rounded-t-lg px-4 py-3 hover:bg-gray-100 dark:text-mtxGray`}>
-                                    Development
-                                </li>
-                            </Link>
-                            <Link href="/applications/moderation">
-                                <li
-                                    className={`${
-                                        router.pathname ===
-                                        "/applications/moderation"
-                                            ? "text-indigo-500"
-                                            : ""
-                                    } hover:text-indigo-500 dark:hover:text-indigo-500 px-4 py-3 hover:bg-gray-100 dark:text-mtxGray`}>
-                                    Moderation
-                                </li>
-                            </Link>
-                            <Link href="/applications/support">
-                                <li
-                                    className={`${
-                                        router.pathname ===
-                                        "/applications/support"
-                                            ? "text-indigo-500"
-                                            : ""
-                                    } hover:text-indigo-500 dark:hover:text-indigo-500 px-4 py-3 hover:bg-gray-100 dark:text-mtxGray`}>
-                                    Support
-                                </li>
-                            </Link>
-                            <Link href="/applications/marketing">
-                                <li
-                                    className={`${
-                                        router.pathname ===
-                                        "/applications/marketing"
-                                            ? "text-indigo-500"
-                                            : ""
-                                    } hover:text-indigo-500 dark:hover:text-indigo-500 px-4 py-3 hover:bg-gray-100 dark:text-mtxGray`}>
-                                    Marketing
-                                </li>
-                            </Link>
-                            <Link href="/applications/public">
-                                <li
-                                    className={`${
-                                        router.pathname ===
-                                        "/applications/public"
-                                            ? "text-indigo-500"
-                                            : ""
-                                    } hover:text-indigo-500 dark:hover:text-indigo-500 rounded-b-lg px-4 py-3 hover:bg-gray-100 dark:text-mtxGray`}>
-                                    Public
-                                </li>
-                            </Link>
+                            {links[1].application.map((link) => (
+                                <Link href={link.url}>
+                                    <li
+                                        className={`${
+                                            router.pathname === link.url
+                                                ? "text-indigo-500"
+                                                : ""
+                                        } hover:text-indigo-500 dark:hover:text-indigo-500 px-4 py-3 hover:bg-gray-100 dark:text-mtxGray`}>
+                                        {link.title}
+                                    </li>
+                                </Link>
+                            ))}
                         </ul>
                     </div>
                 </li>
@@ -334,7 +291,7 @@ export const Navigation: NextComponent = (): JSX.Element => {
                             router.pathname === "/affiliates"
                                 ? "text-indigo-500"
                                 : ""
-                        } inline-block mr-10 cursor-pointer hover:text-indigo-500`}>
+                        } inline-block mr-10 cursor-pointer font-semibold hover:text-indigo-500`}>
                         Affiliates
                     </li>
                 </Link>
@@ -375,13 +332,6 @@ export const Navigation: NextComponent = (): JSX.Element => {
                             id="menu-options">
                             {member && (
                                 <>
-                                    {/* <li className="rounded-t-lg cursor-pointer hover:bg-gray-100 px-5 py-4 flex flex-row items-center gap-x-1.5 hover:text-indigo-500 dark:hover:text-indigo-500"
-                                onMouseEnter={(e: React.MouseEvent<HTMLLIElement, MouseEvent>): boolean => e.currentTarget.children[0].classList.replace("text-gray-800", "text-indigo-500")}
-                                onMouseLeave={(e: React.MouseEvent<HTMLLIElement, MouseEvent>): boolean => e.currentTarget.children[0].classList.replace("text-indigo-500", "text-gray-800")}
-                            >
-                                <Icon icon={faCog} className="h-4 text-gray-800" />
-                                Settings
-                            </li> */}
                                     <Link href={`/members/${session.user?.id}`}>
                                         <li
                                             className="rounded-t-lg cursor-pointer hover:bg-gray-100 px-5 py-4 flex flex-row items-center gap-x-1.5 hover:text-indigo-500 dark:hover:text-indigo-500"

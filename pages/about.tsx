@@ -46,7 +46,7 @@ const About: NextPage<AboutProps> = ({
                         <div className="text-4xl md:text-6xl lg:text-6xl font-black leading-10 tracking-tighter lg:tracking-tighter">
                             The{" "}
                             <span className="text-indigo-500">
-                                organisation
+                                organization
                             </span>{" "}
                             and community.
                         </div>
@@ -328,7 +328,7 @@ export async function getServerSideProps(): Promise<{
 
     console.log(staffMembers);
 
-    if (staffMembers && guild) {
+    if (staffMembers && staffMembers.code != 0 && guild) {
         staffMembers
             .filter(
                 (member: GuildMember): boolean =>

@@ -3,6 +3,7 @@ import { Form } from "../../components/layout/forms/Form";
 import type { NextPage } from "next";
 import { PageContainer } from "../../components/layout/containers/PageContainer";
 import { Question } from "../../components/layout/forms/Question";
+import { Slider } from "../../components/layout/forms/Slider";
 
 import { useSession } from "next-auth/react";
 import metadata from "../../lib/data/meta.json";
@@ -15,10 +16,46 @@ const Development: NextPage = (): JSX.Element => {
             <Form
                 type="developer"
                 description={metadata["development"].description}>
+                <Slider
+                    question="On a scale of 1-10, how active are you on Discord?"
+                    required
+                    id="discord-activity"
+                />
+
+                <Slider
+                    question="On a scale of 1 - 10, how good is your grammar?"
+                    required
+                    id="grammar"
+                />
+
+                <Slider
+                    question="On a scale of 1 - 10, how good are you at working in a team environment?"
+                    required
+                    id="teamwork-env"
+                />
+
+                <Question
+                    question="How reliable are you? Please be specific?"
+                    required
+                    id="reliable"
+                />
+
+                <Question
+                    question="Why do you want to apply for this position at Matrix Development?"
+                    required
+                    id="why-apply"
+                />
+
+                <Question
+                    question="Do you have any experience in such a position?"
+                    required
+                    id="experience"
+                />
+
                 <Question
                     question="What languages, tools or frameworks do you know and/or work with? Which one do you prefer using?"
                     required
-                    id="skillset"
+                    id="experience"
                 />
 
                 <Dropdown
@@ -44,9 +81,9 @@ const Development: NextPage = (): JSX.Element => {
                     id="previous-work"
                 />
                 <Question
-                    question="Do you have a GitHub account? If so, enter your profile link.*"
+                    question="What is your Email/Github Page?"
                     required
-                    id="github"
+                    id="contact"
                 />
             </Form>
         </PageContainer>

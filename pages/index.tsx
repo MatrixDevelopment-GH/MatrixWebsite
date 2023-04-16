@@ -48,7 +48,7 @@ const Home: NextPage<HomeProps> = ({
                         <span className="inline md:block">
                             Enter the reality of the{" "}
                             <span
-                                className="hover:brightness-50"
+                                className="hover:brightness-50 transition duration-50"
                                 style={{
                                     backgroundImage:
                                         "linear-gradient(90deg, rgba(154,19,112,1) 0%, rgba(182,87,169,1) 43%, rgba(24,175,242,1) 100%)",

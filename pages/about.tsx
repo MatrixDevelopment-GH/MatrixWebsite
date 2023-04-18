@@ -328,7 +328,7 @@ export async function getServerSideProps(): Promise<{
 
     console.log(staffMembers);
 
-    if (staffMembers && staffMembers.code != 0 && guild) {
+    if (staffMembers && guild) {
         staffMembers
             .filter(
                 (member: GuildMember): boolean =>

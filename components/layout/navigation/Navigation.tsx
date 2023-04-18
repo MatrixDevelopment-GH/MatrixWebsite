@@ -73,19 +73,19 @@ export const Navigation: NextComponent = (): JSX.Element => {
 
     const links = {
         about: [
-                { url: "/about#who-we-are", title: "Who we are" },
-                { url: "/about#what-we-do", title: "What we do" },
-                { url: "/about#our-story", title: "Our story" },
-                { url: "/about#products", title: "Products" },
-                { url: "/about#staff", title: "Staff" },
-                { url: "/about#events", title: "Events" }
+            { url: "/about#who-we-are", title: "Who we are", id: 1 },
+            { url: "/about#what-we-do", title: "What we do", id: 2 },
+            { url: "/about#our-story", title: "Our story", id: 3 },
+            { url: "/about#products", title: "Products", id: 4 },
+            { url: "/about#staff", title: "Staff", id: 5 },
+            { url: "/about#events", title: "Events", id: 6 }
         ],
         application: [
-                { url: "/applications/development", title: "Development" },
-                { url: "/applications/moderation", title: "Moderation" },
-                { url: "/applications/support", title: "Support" },
-                { url: "/applications/marketing", title: "Marketing" },
-                { url: "/applications/public", title: "Public" }
+            { url: "/applications/development", title: "Development", id: 1 },
+            { url: "/applications/moderation", title: "Moderation", id: 2 },
+            { url: "/applications/support", title: "Support", id: 3 },
+            { url: "/applications/marketing", title: "Marketing", id: 4 },
+            { url: "/applications/public", title: "Public", id: 5 }
         ]
     };
 
@@ -189,8 +189,8 @@ export const Navigation: NextComponent = (): JSX.Element => {
                             </span>
                         </button>
                         <ul className="bg-white rounded-lg shadow-2xl transform scale-0 group-click:scale-100 absolute transition duration-150 ease-in-out origin-top min-w-32">
-                            {links.about.map((link) => (
-                                <Link href={link.url}>
+                            {links!.about.map((link) => (
+                                <Link href={link.url} key={link.id}>
                                     <li
                                         className={`rounded-t-lg px-4 py-3 hover:bg-gray-100 
                                     hover:text-indigo-500 dark:hover:text-indigo-500 dark:text-mtxGray`}>
@@ -266,8 +266,8 @@ export const Navigation: NextComponent = (): JSX.Element => {
                             </span>
                         </button>
                         <ul className="bg-white rounded-lg shadow-2xl transform scale-0 group-click:scale-100 absolute transition duration-150 ease-in-out origin-top min-w-32">
-                            {links.application.map((link) => (
-                                <Link href={link.url}>
+                            {links!.application.map((link) => (
+                                <Link href={link.url} key={link.id}>
                                     <li
                                         className={`${
                                             router.pathname === link.url

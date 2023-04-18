@@ -14,27 +14,32 @@ const Applications: NextPage = (): JSX.Element => {
         {
             title: "Moderation",
             url: "/applications/moderation",
-            description: metadata["moderation"].description
+            description: metadata["moderation"].description,
+            id: 1
         },
         {
             title: "Marketing",
             url: "/applications/marketing",
-            description: metadata["marketing"].description
+            description: metadata["marketing"].description,
+            id: 2
         },
         {
             title: "Development",
             url: "/applications/development",
-            description: metadata["development"].description
+            description: metadata["development"].description,
+            id: 3
         },
         {
             title: "Support",
             url: "/applications/support",
-            description: metadata["support"].description
+            description: metadata["support"].description,
+            id: 4
         },
         {
             title: "Public",
             url: "/applications/public",
-            description: metadata["public"].description
+            description: metadata["public"].description,
+            id: 5
         }
     ];
 
@@ -123,7 +128,12 @@ const Applications: NextPage = (): JSX.Element => {
                 data-aos-duration="1000">
                 <div className="flex flex-wrap gap-7 ">
                     {applyLinks.map((links) => (
-                        <div className="grow justify-center p-8 sm:w-[360px] items-center rounded-xl bg-gray-100 transition duration-300 ease-in-out transform md:hover:-translate-y-4 cursor-pointer">
+                        <div
+                            className="grow justify-center p-8 sm:w-[360px] 
+                        items-center rounded-xl bg-gray-100 transition 
+                        duration-300 ease-in-out transform md:hover:-translate-y-4 
+                        cursor-pointer"
+                            key={links.id}>
                             <div className="mx-auto text-center">
                                 <h1 className="w-fit font-bold text-2xl tracking-tight hover:underline">
                                     {links.title}

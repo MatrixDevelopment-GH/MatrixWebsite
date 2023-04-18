@@ -1,3 +1,5 @@
+import { useState, useEffect } from "react";
+
 import { AnimatedContainer } from "../components/layout/containers/AnimatedContainer";
 import { AnimatedLink } from "../components/layout/components/AnimatedLink";
 import type {
@@ -37,6 +39,41 @@ const Home: NextPage<HomeProps> = ({
     boosters,
     guild
 }: HomeProps): JSX.Element => {
+    const originalName = "Matrix."
+    const [name, setName] = useState("Matrix.")
+    const letters = "AaBbCcDdEeFfGgHhIiJjKkLlMmNnOoPpQqRrSsTtUuVvWwXxYyZz'!-+.,<>"
+
+    useEffect(() => {
+        let iterations = 0;
+
+        const interval = setInterval(() => {
+            let tempName = name
+            tempName = tempName.split("")
+            .map((letter, index) => {
+                if (index < iterations) {
+                    return originalName[index];
+                }
+                return letters[Math.floor(Math.random() * letters.length)]
+            })
+            .join("")
+            setName(tempName)
+      
+            if (iterations >= originalName.length) stop(interval)
+      
+            iterations += 1 / 5;
+        }, 30);
+        
+        return () => {
+            clearInterval(interval);
+        }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [])
+
+    function stop(interval: any) {
+        console.log('stop')
+        clearInterval(interval)
+    }
+
     return (
         <PageContainer metadata={metadata["home"]} nav footer>
             <PageSection id="header">
@@ -56,8 +93,10 @@ const Home: NextPage<HomeProps> = ({
                                     color: "transparent",
                                     WebkitBackgroundClip: "text",
                                     WebkitTextFillColor: "transparent"
-                                }}>
-                                Matrix.
+                                }}
+                                
+                                >
+                                {name}
                             </span>
                         </span>
                     </h1>

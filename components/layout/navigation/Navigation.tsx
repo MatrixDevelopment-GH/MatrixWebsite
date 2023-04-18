@@ -71,27 +71,23 @@ export const Navigation: NextComponent = (): JSX.Element => {
             : setMember(null);
     }, [menuVisible, session]);
 
-    const links = [
-        {
-            about: [
+    const links = {
+        about: [
                 { url: "/about#who-we-are", title: "Who we are" },
                 { url: "/about#what-we-do", title: "What we do" },
                 { url: "/about#our-story", title: "Our story" },
                 { url: "/about#products", title: "Products" },
                 { url: "/about#staff", title: "Staff" },
                 { url: "/about#events", title: "Events" }
-            ]
-        },
-        {
-            application: [
+        ],
+        application: [
                 { url: "/applications/development", title: "Development" },
                 { url: "/applications/moderation", title: "Moderation" },
                 { url: "/applications/support", title: "Support" },
                 { url: "/applications/marketing", title: "Marketing" },
                 { url: "/applications/public", title: "Public" }
-            ]
-        }
-    ];
+        ]
+    };
 
     return (
         <nav
@@ -193,7 +189,7 @@ export const Navigation: NextComponent = (): JSX.Element => {
                             </span>
                         </button>
                         <ul className="bg-white rounded-lg shadow-2xl transform scale-0 group-click:scale-100 absolute transition duration-150 ease-in-out origin-top min-w-32">
-                            {links[0].about.map((link) => (
+                            {links.about.map((link) => (
                                 <Link href={link.url}>
                                     <li
                                         className={`rounded-t-lg px-4 py-3 hover:bg-gray-100 
@@ -270,7 +266,7 @@ export const Navigation: NextComponent = (): JSX.Element => {
                             </span>
                         </button>
                         <ul className="bg-white rounded-lg shadow-2xl transform scale-0 group-click:scale-100 absolute transition duration-150 ease-in-out origin-top min-w-32">
-                            {links[1].application.map((link) => (
+                            {links.application.map((link) => (
                                 <Link href={link.url}>
                                     <li
                                         className={`${

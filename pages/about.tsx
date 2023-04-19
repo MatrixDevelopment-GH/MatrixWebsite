@@ -19,9 +19,12 @@ import { PageSection } from "../components/layout/sections/PageSection";
 import { excludedRoles, links } from "../lib/constants";
 import { fetchData } from "../lib/util/api";
 
-import illustrations from "../components/illustrations/exports";
 import products from "../lib/data/products.json";
 import metadata from "../lib/data/meta.json";
+
+import { Hero } from "../components/pages/about/Hero";
+import { Description } from "../components/pages/about/Description_1";
+import { Description_2 } from "../components/pages/about/Description_2";
 
 interface AboutProps {
     events: GuildScheduledEvent[] | null;
@@ -35,124 +38,10 @@ const About: NextPage<AboutProps> = ({
     return (
         <PageContainer metadata={metadata["about"]} nav footer>
             <PageBreak height="10" />
-            <PageSection
-                className="py-20 md:py-0 px-10 md:px-20 overflow-hidden"
-                id="header">
-                <div
-                    className="flex flex-row dark:text-mtxWhite items-center overflow-hidden"
-                    data-aos="fade-up"
-                    data-aos-duration="1000">
-                    <div className="w-max lg:w-1/2 h-full pr-10">
-                        <div className="text-4xl md:text-6xl lg:text-6xl font-black leading-10 tracking-tighter lg:tracking-tighter">
-                            The{" "}
-                            <span className="text-indigo-500">
-                                organization
-                            </span>{" "}
-                            and community.
-                        </div>
-                        <div className="py-5 leading-6">
-                            {metadata["about"].description}
-                        </div>
 
-                        <div className="flex flex-col lg:flex-row gap-y-3 gap-x-5 text-base w-max">
-                            <a
-                                onClick={(): void =>
-                                    window.scrollTo({
-                                        top: document.getElementById(
-                                            "who-we-are"
-                                        )
-                                            ? (
-                                                  document.getElementById(
-                                                      "who-we-are"
-                                                  ) as HTMLElement
-                                              ).offsetTop
-                                            : 0,
-                                        behavior: "smooth"
-                                    })
-                                }
-                                type="button"
-                                className="cursor-pointer inline-flex items-center justify-center w-auto px-8 py-4 text-sm font-bold leading-6 text-white bg-indigo-600 border border-transparent rounded-lg md:w-auto hover:bg-indigo-500 transition duration-500 ease-in-out transform hover:-translate-y-1 focus-none">
-                                Learn More
-                            </a>
-                        </div>
-                    </div>
-
-                    <illustrations.About className="w-0 lg:w-1/2 h-full" />
-                </div>
-            </PageSection>
-
-            <PageSection
-                className="py-20 md:py-0 px-10 md:px-20 bg-gray-100 dark:bg-mtxDarkGray"
-                id="who-we-are">
-                <AnimatedContainer animated="up">
-                    <div className="flex flex-col md:flex-row justify-start xl:gap-x-10 gap-y-5">
-                        <h2 className="text-mtxGray dark:text-white text-4xl md:text-5xl font-black tracking-tighter md:w-1/2 2xl:text-7xl">
-                            We don&apos;t shape reality, we{" "}
-                            <span className="text-indigo-500">create</span> it.
-                        </h2>
-
-                        <div className="flex flex-col flex-wrap gap-y-10 md:w-1/2 2xl:text-xl">
-                            <p className="dark:text-white">
-                                Matrix Development is a development group.
-                                We&apos;re a group that develops things. These
-                                things can range from Discord bots to video
-                                games on different platforms. We&apos;re a
-                                development group striving to become one of the
-                                best development groups to ever exist. We are
-                                currently developing products on several
-                                platforms.
-                            </p>
-
-                            <p className="dark:text-white">
-                                Our only motive is reputation. That&apos;s
-                                practically the only thing we strive for. We
-                                were founded by a group of individuals
-                                influenced by their love for programming. We
-                                chose the name Matrix Development, because
-                                it&apos;s a combination of Cryptography and
-                                Software development which is what we do and
-                                what we aim to become better at to benefit
-                                others across the globe.
-                            </p>
-                        </div>
-                    </div>
-                </AnimatedContainer>
-            </PageSection>
-
-            <PageSection
-                className="py-20 md:py-0 px-10 md:px-20"
-                id="what-we-do">
-                <AnimatedContainer animated="up">
-                    <div className="flex flex-col md:flex-row justify-start xl:gap-x-10 gap-y-5">
-                        <h2 className="text-mtxGray dark:text-white text-4xl md:text-5xl font-black tracking-tighter md:w-1/2 2xl:text-7xl">
-                            Matrix not just as an organisation, but a{" "}
-                            <span className="text-indigo-500">community</span>.
-                        </h2>
-                        <div className="flex flex-col flex-wrap gap-y-10 md:w-1/2 2xl:text-xl">
-                            <p className="dark:text-white">
-                                As a development group, we&apos;re only
-                                developing a couple Discord bots and a utility
-                                API for other Discord-based-developers to use.
-                                We plan on doing something with RPCs after our
-                                API is setup. We may expand to a completely
-                                different platform or develop something else
-                                developers can use in their programming journey.
-                                However, we&apos;re not only a development
-                                group.
-                            </p>
-
-                            <p className="dark:text-white">
-                                We&apos;re also a community and as a community,
-                                we do events, we do giveaways, and we have a
-                                bunch of perks and rewards for those that
-                                participate and are active members within our
-                                discord community. We also have a bunch of
-                                features for people within our community to use.
-                            </p>
-                        </div>
-                    </div>
-                </AnimatedContainer>
-            </PageSection>
+            <Hero />
+            <Description />
+            <Description_2 />
 
             <PageSection
                 className="py-20 md:py-0 px-10 md:px-20 bg-gray-100 dark:bg-mtxDarkGray"
@@ -326,10 +215,10 @@ export async function getServerSideProps(): Promise<{
         `https://discord.com/api/v${process.env.DISCORD_API_VERSION}/guilds/${process.env.STAFF_SERVER_ID}/members?limit=1000`
     );
 
-    console.log(staffMembers);
-
-    if (staffMembers && guild) {
-        staffMembers
+    console.log(staffMembers!.code);
+    // todo: fix this really weird bug, because I don't have the ENV file.
+    if (staffMembers!.code != 0 && guild) {
+        staffMembers!
             .filter(
                 (member: GuildMember): boolean =>
                     !member.roles.includes("933960562461782116") &&

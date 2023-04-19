@@ -45,6 +45,7 @@ const Applications: NextPage = (): JSX.Element => {
     return (
         <PageContainer nav footer metadata={metadata["applications"]}>
             <PageBreak height="10" />
+
             <Hero />
             <Description />
 

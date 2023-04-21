@@ -7,7 +7,6 @@ import type {
 } from "discord-api-types/v10";
 import { EventCard } from "../components/layout/cards/EventCard";
 import { FeatureContainer } from "../components/layout/containers/FeatureContainer";
-import { MemberCard } from "../components/layout/cards/MemberCard";
 import type { NextPage } from "next";
 import { PageContainer } from "../components/layout/containers/PageContainer";
 import { PageBreak } from "../components/utils/PageBreak";
@@ -23,6 +22,8 @@ import { Description } from "../components/pages/about/Description_1";
 import { Description_2 } from "../components/pages/about/Description_2";
 import { Description_3 } from "../components/pages/about/Description_3";
 import { Products } from "../components/pages/about/Products";
+import Staff from "../components/pages/about/Staff";
+import Events from "../components/pages/about/Events";
 
 interface AboutProps {
     events: GuildScheduledEvent[] | null;
@@ -45,75 +46,9 @@ const About: NextPage<AboutProps> = ({
 
             <Products />
 
-            <PageSection
-                className="flex flex-col bg-gray-100 dark:bg-mtxDarkGray"
-                id="staff"
-                padding>
-                <div className="flex flex-col gap-y-20">
-                    <div className="flex flex-col justify-start gap-y-5 w-full px-0 lg:px-20 pt-20">
-                        <h2 className="lg:px-0 text-4xl md:text-6xl font-black leading-10 tracking-tighter leading-extratight text-gray-900 dark:text-mtxWhite 2xl:text-7xl">
-                            Staff
-                        </h2>
-                        <p className="dark:text-mtxWhite 2xl:text-xl">
-                            Meet the diligent, hard-working staff who dedicate
-                            their full commitment to Matrix Development.
-                        </p>
-                    </div>
-
-                    <AnimatedContainer animated="up">
-                        <FeatureContainer>
-                            {!staff || staff.length === 0 ? (
-                                <p className="dark:text-mtxWhite">
-                                    Unable to find staff members. Please try
-                                    again later.
-                                </p>
-                            ) : (
-                                staff.map(
-                                    (member: GuildMember): JSX.Element => (
-                                        <MemberCard
-                                            key={member.user?.id}
-                                            member={member}
-                                            nickname
-                                            className="cursor-pointer"
-                                            linkToProfile
-                                        />
-                                    )
-                                )
-                            )}
-                        </FeatureContainer>
-                    </AnimatedContainer>
-                </div>
-            </PageSection>
-
-            <PageSection className="flex flex-col" id="events" padding>
-                <div className="flex flex-col gap-y-20">
-                    <div className="flex flex-col justify-start gap-y-5 w-full px-0 lg:px-20 pt-20">
-                        <h2 className="lg:px-0 text-4xl md:text-6xl font-black leading-10 tracking-tighter leading-extratight text-gray-900 dark:text-mtxWhite 2xl:text-7xl">
-                            Events
-                        </h2>
-                        <p className="dark:text-mtxWhite 2xl:text-xl">
-                            View the latest events going on at Matrix
-                            Development.
-                        </p>
-                    </div>
-
-                    <AnimatedContainer animated="up">
-                        <FeatureContainer>
-                            {!events || events.length === 0 ? (
-                                <p className="dark:text-mtxWhite">
-                                    No events are currently scheduled.
-                                </p>
-                            ) : (
-                                events &&
-                                events.map &&
-                                events.map((event: GuildScheduledEvent) => (
-                                    <EventCard event={event} key={event.id} />
-                                ))
-                            )}
-                        </FeatureContainer>
-                    </AnimatedContainer>
-                </div>
-            </PageSection>
+            <Staff staff={staff} />
+            <Events events={events} />
+            
         </PageContainer>
     );
 };

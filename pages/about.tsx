@@ -6,25 +6,24 @@ import type {
     APIRole as Role
 } from "discord-api-types/v10";
 import { EventCard } from "../components/layout/cards/EventCard";
-import type { Feature } from "../types/main";
-import { FeatureCard } from "../components/layout/cards/FeatureCard";
 import { FeatureContainer } from "../components/layout/containers/FeatureContainer";
-import { Link } from "../components/layout/Next";
-import { MemberCard } from "../components/layout/cards/MemberCard";
 import type { NextPage } from "next";
 import { PageContainer } from "../components/layout/containers/PageContainer";
 import { PageBreak } from "../components/utils/PageBreak";
 import { PageSection } from "../components/layout/sections/PageSection";
 
-import { excludedRoles, links } from "../lib/constants";
+import { excludedRoles} from "../lib/constants";
 import { fetchData } from "../lib/util/api";
 
-import products from "../lib/data/products.json";
 import metadata from "../lib/data/meta.json";
 
 import { Hero } from "../components/pages/about/Hero";
 import { Description } from "../components/pages/about/Description_1";
 import { Description_2 } from "../components/pages/about/Description_2";
+import { Description_3 } from "../components/pages/about/Description_3";
+import { Products } from "../components/pages/about/Products";
+import Staff from "../components/pages/about/Staff";
+import Events from "../components/pages/about/Events";
 
 interface AboutProps {
     events: GuildScheduledEvent[] | null;
@@ -40,159 +39,16 @@ const About: NextPage<AboutProps> = ({
             <PageBreak height="10" />
 
             <Hero />
+
             <Description />
             <Description_2 />
+            <Description_3 />
 
-            <PageSection
-                className="py-20 md:py-0 px-10 md:px-20 bg-gray-100 dark:bg-mtxDarkGray"
-                id="our-story">
-                <AnimatedContainer animated="up">
-                    <div className="flex flex-col md:flex-row justify-start xl:gap-x-10 gap-y-5">
-                        <h2 className="text-mtxGray dark:text-white text-4xl md:text-5xl font-black tracking-tighter md:w-1/2 2xl:text-7xl">
-                            Growth from{" "}
-                            <span className="text-indigo-500">humble</span>{" "}
-                            beginnings.
-                        </h2>
-                        <div className="flex flex-col flex-wrap gap-y-10 md:w-1/2 2xl:text-xl">
-                            <p className="dark:text-white">
-                                We started out as a small development group. We
-                                didn&apos;t have any products at the time, just
-                                a bunch of promises. Only a few people believed
-                                in us at the time but overtime, we grew. We
-                                continued to fight and we eventually saw some
-                                progress. Fast forward to the present,
-                                we&apos;ve had some amazing achievements and
-                                we&apos;ve got a decent reputation at the
-                                moment.
-                            </p>
-                        </div>
-                    </div>
-                </AnimatedContainer>
-            </PageSection>
+            <Products />
 
-            <PageSection className="flex flex-col" id="products" padding>
-                <div className="flex flex-col gap-y-20">
-                    <div className="flex flex-col justify-start gap-y-5 w-full px-0 lg:px-20 pt-20">
-                        <h2 className="lg:px-0 text-4xl md:text-6xl font-black leading-10 tracking-tighter leading-extratight text-gray-900 dark:text-mtxWhite 2xl:text-7xl">
-                            Products
-                        </h2>
-                        <p className="dark:text-mtxWhite 2xl:text-xl">
-                            The following are the Discord bots we&apos;ve been
-                            working on for quite a while now. To view more
-                            information about each bot, visit our{" "}
-                            <span className="text-blue-400 underline hover:text-blue-500">
-                                <Link href={links["docs"]}>
-                                    documentation site.
-                                </Link>
-                            </span>
-                        </p>
-                    </div>
-
-                    <AnimatedContainer animated="up">
-                        <FeatureContainer>
-                            {(products.bots as Feature[]).map(
-                                (
-                                    feature: Feature,
-                                    index: number
-                                ): JSX.Element => (
-                                    <FeatureCard
-                                        key={feature.title}
-                                        title={feature.title}
-                                        description={feature.description}
-                                        color={feature.color}
-                                        barName={
-                                            feature.title === "Adix" ||
-                                            feature.title === "Lynx"
-                                                ? `product-bar-${index}`
-                                                : undefined
-                                        }>
-                                        <div
-                                            className="h-12 w-12 rounded-full"
-                                            style={{
-                                                backgroundImage: `url(${feature.iconURL})`,
-                                                backgroundRepeat: "no-repeat",
-                                                backgroundSize: "cover",
-                                                backgroundPosition: "center"
-                                            }}
-                                        />
-                                        <PageBreak height="4" />
-                                    </FeatureCard>
-                                )
-                            )}
-                        </FeatureContainer>
-                    </AnimatedContainer>
-                </div>
-            </PageSection>
-
-            <PageSection
-                className="flex flex-col bg-gray-100 dark:bg-mtxDarkGray"
-                id="staff"
-                padding>
-                <div className="flex flex-col gap-y-20">
-                    <div className="flex flex-col justify-start gap-y-5 w-full px-0 lg:px-20 pt-20">
-                        <h2 className="lg:px-0 text-4xl md:text-6xl font-black leading-10 tracking-tighter leading-extratight text-gray-900 dark:text-mtxWhite 2xl:text-7xl">
-                            Staff
-                        </h2>
-                        <p className="dark:text-mtxWhite 2xl:text-xl">
-                            Meet the diligent, hard-working staff who dedicate
-                            their full commitment to Matrix Development.
-                        </p>
-                    </div>
-
-                    <AnimatedContainer animated="up">
-                        <FeatureContainer>
-                            {!staff || staff.length === 0 ? (
-                                <p className="dark:text-mtxWhite">
-                                    Unable to find staff members. Please try
-                                    again later.
-                                </p>
-                            ) : (
-                                staff.map(
-                                    (member: GuildMember): JSX.Element => (
-                                        <MemberCard
-                                            key={member.user?.id}
-                                            member={member}
-                                            nickname
-                                            className="cursor-pointer"
-                                            linkToProfile
-                                        />
-                                    )
-                                )
-                            )}
-                        </FeatureContainer>
-                    </AnimatedContainer>
-                </div>
-            </PageSection>
-
-            <PageSection className="flex flex-col" id="events" padding>
-                <div className="flex flex-col gap-y-20">
-                    <div className="flex flex-col justify-start gap-y-5 w-full px-0 lg:px-20 pt-20">
-                        <h2 className="lg:px-0 text-4xl md:text-6xl font-black leading-10 tracking-tighter leading-extratight text-gray-900 dark:text-mtxWhite 2xl:text-7xl">
-                            Events
-                        </h2>
-                        <p className="dark:text-mtxWhite 2xl:text-xl">
-                            View the latest events going on at Matrix
-                            Development.
-                        </p>
-                    </div>
-
-                    <AnimatedContainer animated="up">
-                        <FeatureContainer>
-                            {!events || events.length === 0 ? (
-                                <p className="dark:text-mtxWhite">
-                                    No events are currently scheduled.
-                                </p>
-                            ) : (
-                                events &&
-                                events.map &&
-                                events.map((event: GuildScheduledEvent) => (
-                                    <EventCard event={event} key={event.id} />
-                                ))
-                            )}
-                        </FeatureContainer>
-                    </AnimatedContainer>
-                </div>
-            </PageSection>
+            <Staff staff={staff} />
+            <Events events={events} />
+            
         </PageContainer>
     );
 };
@@ -215,9 +71,9 @@ export async function getServerSideProps(): Promise<{
         `https://discord.com/api/v${process.env.DISCORD_API_VERSION}/guilds/${process.env.STAFF_SERVER_ID}/members?limit=1000`
     );
 
-    console.log(staffMembers!.code);
+    console.log(staffMembers?.length);
     // todo: fix this really weird bug, because I don't have the ENV file.
-    if (staffMembers!.code != 0 && guild) {
+    if (staffMembers?.length != undefined && guild) {
         staffMembers!
             .filter(
                 (member: GuildMember): boolean =>

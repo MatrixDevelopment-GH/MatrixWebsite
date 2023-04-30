@@ -2,6 +2,7 @@ import { Form } from "../../components/layout/forms/Form";
 import type { NextPage } from "next";
 import { PageContainer } from "../../components/layout/containers/PageContainer";
 import { Question } from "../../components/layout/forms/Question";
+import { Slider } from "../../components/layout/forms/Slider";
 
 import { useSession } from "next-auth/react";
 import metadata from "../../lib/data/meta.json";
@@ -9,27 +10,88 @@ import metadata from "../../lib/data/meta.json";
 const Marketing: NextPage = (): JSX.Element => {
     const { data: session } = useSession();
 
+    const questionsSlider = [
+        {
+            id: "discord-activity",
+            question: "On a scale of 1-10, how active are you on Discord?*",
+            required: true
+        },
+        {
+            id: "grammar",
+            question: "On a scale of 1 - 10, how good is your grammar?*",
+            required: true
+        },
+        {
+            id: "teamwork-env",
+            question:
+                "On a scale of 1 - 10, how good are you at working in a team environment?*",
+            required: true
+        }
+    ];
+
+    const questionsStr = [
+        {
+            id: "reliable",
+            question: "How reliable are you? Please be specific?*",
+            required: true
+        },
+        {
+            id: "server",
+            question: "How long have you been in the server?",
+            required: false
+        },
+        {
+            id: "why-apply",
+            question:
+                "Why do you want to apply for this position at Matrix Development?*",
+            required: true
+        },
+        {
+            id: "experience",
+            question: "Do you have any experience in such a position?*",
+            required: true
+        },
+        {
+            id: "summarize",
+            question: "Summarise Matrix Development in a few words.*",
+            required: true
+        },
+        {
+            id: "methods",
+            question:
+                "What methods would you use to get members to join our group/use our products?* What would you do to spread our name?*",
+            required: true
+        },
+        {
+            id: "connections",
+            question:
+                "Do you have any connections that could assist with marketing?*",
+            required: true
+        }
+    ];
+
     return session && session.user.id ? (
         <PageContainer metadata={metadata["marketing"]} nav footer>
             <Form
                 type="marketing"
                 description={metadata["marketing"].description}>
-                <Question
-                    question="Summarise Matrix Development in a few words.*"
-                    required
-                />
-                <Question
-                    question="What methods would you use to get members to join our group/use our products?*"
-                    required
-                />
-                <Question
-                    question="What would you do to spread our name?*"
-                    required
-                />
-                <Question
-                    question="Do you have any connections that could assist with marketing?*"
-                    required
-                />
+                {questionsSlider.map((question) => (
+                    <Slider
+                        key={question.id}
+                        question={question.question}
+                        required={question.required}
+                        id={question.id}
+                    />
+                ))}
+
+                {questionsStr.map((question) => (
+                    <Question
+                        key={question.id}
+                        question={question.question}
+                        required={question.required}
+                        id={question.id}
+                    />
+                ))}
             </Form>
         </PageContainer>
     ) : (

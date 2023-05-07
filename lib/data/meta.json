@@ -70,6 +70,14 @@
         "description": "Enjoy hosting server events, having conversations with members and making sure everyone is having a good time? Then this is the department for you.",
         "image": "/assets/img/WxX1BDUKJ4ZXC71dpvHk6Uyg02EWx0Le.png"
     },
+    "administration: {
+        "title": "Administration Application | Matrix Development",
+        "description": "Administrators are essentially managers in charge of completing various tasks given to them by higher-ups, keeping our staff system in check, assisting various staff members in different situations, and more. This position is one of the highest positions within the group making it imperative for one to be well-suited for the position."
+    },
+    "event-coordination": {
+        "title": "Event Co-ordination Application | Matrix Development",
+        "description": "Event Coordinators are people responsible for maintaining engagement with our community in the group. This can be done through many ways but mainly through events which event coordinators are tasked with creating and managing. This position needs people that are active due to the frequent engagement needed with the community."
+    },
     "applications": {
         "title": "Applications | Matrix Development",
         "description": "Want to be part our awesome team here at Matrix Development? Now here's your chance! We've got a diverse variety of roles to work in so you can contribute to our awesome organisation and get to know fellow members better.",

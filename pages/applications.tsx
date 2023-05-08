@@ -7,19 +7,20 @@ import metadata from "../lib/data/meta.json";
 
 import { Hero } from "../components/pages/applications/Hero";
 import { Description } from "../components/pages/applications/Description";
+import { meta } from "../lib/constants";
 
 const Applications: NextPage = (): JSX.Element => {
     const applyLinks = [
         {
-            title: "Moderation",
-            url: "/applications/moderation",
-            description: metadata["moderation"].description,
+            title: "Admin",
+            url: "/applications/admin",
+            description: metadata["administration"].description,
             id: 1
         },
         {
-            title: "Marketing",
-            url: "/applications/marketing",
-            description: metadata["marketing"].description,
+            title: "Moderation",
+            url: "/applications/moderation",
+            description: metadata["moderation"].description,
             id: 2
         },
         {
@@ -29,17 +30,23 @@ const Applications: NextPage = (): JSX.Element => {
             id: 3
         },
         {
-            title: "Support",
-            url: "/applications/support",
-            description: metadata["support"].description,
+            title: "Marketing",
+            url: "/applications/marketing",
+            description: metadata["marketing"].description,
             id: 4
         },
         {
-            title: "Public",
+            title: "Public Relationships",
             url: "/applications/public",
             description: metadata["public"].description,
             id: 5
-        }
+        },
+        {
+            title: "Event Coordinator",
+            url: "/applications/coordinator",
+            description: metadata["event-coordination"].description,
+            id: 6
+        },
     ];
 
     return (

@@ -1,0 +1,29 @@
+{
+    "bots": [
+        {
+            "title": "Matrix Bot",
+            "description": "Matrix Bot is the official Discord bot for the Matrix Development Discord community server, designed to automate server management for server staff.",
+            "iconURL": "/avatars/4904c8ceb352e36e33bcbd7afe9d4bcb.png"
+        },
+        {
+            "title": "Adix",
+            "description": "Bringing music experience to a whole new level. Immerse yourself in your favourite music, streamed directly to your Discord server in high quality.",
+            "iconURL": "/avatars/733b77a922bb4b0c28ebb72646cce6fd.png"
+        },
+        {
+            "title": "Lynx",
+            "description": "Meet Lynx, the future of the next generation of powerful and easily customizable Discord bots powering communities and bringing users...",
+            "iconURL": "/avatars/263fda845f4a455aa03db0f6ad2c176b.png"
+        },
+        {
+            "title": "Michibot (Discontinued)",
+            "description": "Michibot is an anime entertainment bot for people to use and have fun with. It comes with a range of features for users to enjoy while they're on Discord. More features are yet to be added!",
+            "iconURL": "/avatars/41ace7212c322a5a7d9c8991d30add67.png"
+        },
+        {
+            "title": "Atriox (Discontinued)",
+            "description": "Atriox is a staff-management bot with features that can help server-owners manage their staff team to make sure that things are running smoothly. More features are yet to be added!",
+            "iconURL": "/avatars/73b23c881faeb4ba8679609336d2feb8.png"
+        }
+    ]
+}

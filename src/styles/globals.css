@@ -1,0 +1,130 @@
+/* Tailwind */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Fonts */
+@font-face {
+	font-family: "Segoe UI";
+	font-style: normal;
+	font-weight: normal;
+	src: local("Segoe UI"),
+		url("../../public/assets/fonts/SegoeUI.woff") format("woff");
+}
+
+@font-face {
+	font-family: "Helvetica Neue";
+	font-style: normal;
+	font-weight: normal;
+	src: local("Helvetica Neue"),
+		url("../../public/assets/fonts/Helvetica\ Neue.ttf") format("ttf");
+}
+
+@font-face {
+	font-family: "Noto Sans";
+	font-style: normal;
+	font-weight: normal;
+	src: local("Noto Sans"),
+		url("../../public/assets/fonts/NotoSans.ttf") format("ttf");
+}
+
+@font-face {
+	font-family: "Acumin";
+	src: url("../../public/assets/fonts/Acumin-Variable-Concept.ttf")format("ttf");
+}
+
+/* Generic Styling */
+html,
+body {
+	padding: 0;
+	margin: 0;
+	overflow-x: hidden;
+	scroll-behavior: smooth;
+	font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+		"Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif,
+		"Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+		"Noto Color Emoji";
+	background: #1a1a1a;
+	user-select: none;
+	-moz-user-select: none;
+	-webkit-user-select: none;
+	-webkit-user-drag: none;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+a {
+	color: inherit;
+	text-decoration: none;
+}
+
+::-webkit-scrollbar {
+	width: 10px;
+}
+
+::-webkit-scrollbar-track {
+	background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+	background: #1a1a1a;
+}
+
+::-webkit-scrollbar-thumb:hover {
+	background: #1a1a1a;
+	box-shadow: inset rgba(0, 0, 0, 0.2) 0 0 10000px;
+}
+
+.dark ::-webkit-scrollbar-track {
+	background: #1a1a1a;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+	background: #7289da;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+	background: #7289da;
+	box-shadow: inset rgba(0, 0, 0, 0.2) 0 0 10000px;
+}
+
+/* Navigation */
+#nav li>#nav {
+	transform: translatex(100%) scale(0);
+}
+
+#nav li:hover>#nav {
+	transform: translatex(101%) scale(1);
+}
+
+#nav li>button svg {
+	transform: rotate(-90deg);
+}
+
+#nav li:hover>button svg {
+	transform: rotate(-270deg);
+}
+
+.group:hover .group-click\:scale-100 {
+	transform: scale(1);
+}
+
+.group:hover .group-click\:-rotate-180 {
+	transform: rotate(180deg);
+}
+
+.tooltip {
+	padding-top: 0.3rem !important;
+	padding-bottom: 0.3rem !important;
+	padding-right: 0.7rem !important;
+	padding-left: 0.7rem !important;
+	letter-spacing: normal;
+	font-weight: normal;
+	font-size: 0.75rem;
+	line-height: 1rem;
+	text-align: center !important;
+	background-color: #1a1a1a !important;
+	color: white !important;
+}

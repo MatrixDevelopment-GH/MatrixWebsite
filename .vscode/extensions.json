@@ -1,0 +1,15 @@
+{
+    "recommendations": [
+        "dbaeumer.vscode-eslint",
+        "prisma.prisma",
+        "visualstudioexptteam.vscodeintellicode",
+        "christian-kohler.npm-intellisense",
+        "eg2.vscode-npm-script",
+        "ms-vsliveshare.vsliveshare",
+        "xabikos.javascriptsnippets",
+        "EditorConfig.EditorConfig"
+    ],
+    "unwantedRecommendations": [
+        "darkempire78.discord-tools"
+    ]
+}

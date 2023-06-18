@@ -1,0 +1,88 @@
+{
+    "welcome": {
+        "title": "Welcome | Matrix Development",
+        "description": "Welcome to Matrix Development. We're a small group of developers inspired by our love for programming. We pride ourselves on the things we can do in order to make a difference to people across the world. We strive on becoming a popular development group, not for the money but for the reputation it can bring to us and the opportunities we can earn from this."
+    },
+    "home": {
+        "title": "We don't shape reality, we create it.",
+        "description": "Welcome to the homepage of the aspiring organization with big ideas. A passionate, engaging community. The next generation of developers. Immerse yourselves into the diverse and welcoming organization of Matrix Development.",
+        "image": "/assets/img/WBqMzVRDbehc3OgB85SVKC7YlfPJ3Kvf.png"
+    },
+    "404": {
+        "title": "404 | Page not found",
+        "description": "The page you are looking for does not exist. Please check the URL and try again."
+    },
+    "500": {
+        "title": "500 | Internal server error",
+        "description": "An internal server error has occurred. Please try again later."
+    },
+    "cookies": {
+        "title": "Cookie Policy | Matrix Development",
+        "description": "View Matrix Development's official cookie policy. This Cookie Policy explains how Matrix Development uses cookies and similar technologies to recognize you when you visit our websites at https://matrixdev.xyz. It explains what these technologies are and why we use them, as well as your rights to control our use of them.",
+        "image": "/assets/img/pAiZ2AO1S8DrjGRAz6boAvVUE1zeCLJz.png"
+    },
+    "terms": {
+        "title": "Terms of Service | Matrix Development",
+        "description": "View Matrix Development's official terms of service. These Terms of Use constitute a legally binding agreement made between you, whether personally or on behalf of an entity, and Matrix Development, doing business as Matrix, concerning your access to and use of the https://matrixdev.xyz website as well as any other media form, media channel, mobile website or mobile application related, linked, or otherwise connected thereto (collectively, the “Site”).",
+        "image": "/assets/img/FX7Em5jr66NDqaqtn4M9elAuP90DWHeq.png"
+    },
+    "privacy": {
+        "title": "Privacy Policy | Matrix Development",
+        "description": "View Matrix Development's official privacy policy. Thank you for choosing to be part of our community at Matrix Development. We are committed to protecting your personal information and your right to privacy. If you have any questions or concerns about this privacy notice, or our practices with regards to your personal information, please contact us at legal@matrixdev.xyz.",
+        "image": "/assets/img/H5WU8Zt6j6JpDHeUtpPRprvOd2FK58zh.png"
+    },
+    "disclaimer": {
+        "title": "Disclaimer | Matrix Development",
+        "description": "View Matrix Development's official disclaimer. The information provided by Matrix Development on https://matrixdev.xyz is for general informational purposes only. All information on the Site is provided in good faith, however we make no representation or warranty of any kind, express or implied, regarding the accuracy, adequacy, validity, reliability, availability or completeness of any information on the Site.",
+        "image": "/assets/img/AF4vpCO9KEHjik9mn1WMlIcSmAF5nWoa.png"
+    },
+    "services": {
+        "title": "Service Guidelines | Matrix Development",
+        "description": "At Matrix Development we need to prioritize the safety of the company and the people first. Therefore, we have put guidelines in place to ensure that any data that is being stored is kept safe and secure. These guidelines need to be followed by the members of public and Matrix Development Developers."
+    },
+    "about": {
+        "title": "About | Matrix Development",
+        "description": "Learn more about who we are and what we do as an organization. View our current development projects and meet the staff team who makes everything tick.",
+        "image": "/assets/img/SJINnzV0blbZQM8gp7t86ReRjj4npKPi.png"
+    },
+    "development": {
+        "title": "Developer Application | Matrix Development",
+        "description": "Join our diverse team of experienced bot, app, website and game developers from across the world and learn new skills and languages along the way.",
+        "image": "/assets/img/5vCKaEPAsG3PfzMwwTqYNcBIP2AECsLK.png"
+    },
+    "support": {
+        "title": "Support Agent Application | Matrix Development",
+        "description": "Join our esteemed and kind support team, full of experienced individuals with training in helping people with any background.",
+        "image": "/assets/img/bkTeEL60bgPh8WzUv3N3hJrBTtExLZRT.png"
+    },
+    "moderation": {
+        "title": "Moderator Application | Matrix Development",
+        "description": "Rules are rules, and people need to follow them. If you're interested in enforcing our rules, then check out our moderation department.",
+        "image": "/assets/img/yRdlI4Vcz71kcH0L9hwXgRotGRmZhGeO.png"
+    },
+    "marketing": {
+        "title": "Marketing Application | Matrix Development",
+        "description": "Interested in spreading the word about Matrix Development? Join our marketing team and help us grow our community.",
+        "image": "/assets/img/ZuJ29X5zKfnWdQiEiuUsbWcRbDRd4kU0.png"
+    },
+    "public": {
+        "title": "Public Relations Application | Matrix Development",
+        "description": "Enjoy hosting server events, having conversations with members and making sure everyone is having a good time? Then this is the department for you.",
+        "image": "/assets/img/WxX1BDUKJ4ZXC71dpvHk6Uyg02EWx0Le.png"
+    },
+    "applications": {
+        "title": "Applications | Matrix Development",
+        "description": "Want to be part our awesome team here at Matrix Development? Now here's your chance! We've got a diverse variety of roles to work in so you can contribute to our awesome organization and get to know fellow members better.",
+        "image": "/assets/img/15SZssezMgiBVVLhhw8jQMR6igni09Gf.png"
+    },
+    "affiliates": {
+        "title": "Affiliates | Matrix Development",
+        "description": "View the full lists of affiliates of Matrix Development, the communities helping to power us.",
+        "image": "/assets/img/oqhmRIG6kZjAZMudLkM6vxGhOzRjKQ03.png"
+    },
+    "resources": {
+        "title": "Resources | Matrix Development",
+        "description": "View the full list of public resources we have to offer for other developers including our very own public API.",
+        "image": "/assets/img/ZOfXlIMnGkZo8cKSxhWnvCzYkqdy2eG2.png"
+    }
+}

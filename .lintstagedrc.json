@@ -1,0 +1,14 @@
+{
+    "*.ts": [
+        "npm run fix"
+    ],
+    "*.d.ts": [
+        "npm run fix"
+    ],
+    "*.tsx": [
+        "npm run fix"
+    ],
+    "*.js": [
+        "npm run fix"
+    ]
+}

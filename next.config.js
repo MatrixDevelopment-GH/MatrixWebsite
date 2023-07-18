@@ -49,7 +49,7 @@ const nextConfig = {
             },
             {
                 source: "/discord",
-                destination: "https://discord.com/invite/Cv6bBuAGZa",
+                destination: "https://discord.com/invite/Tz4aGqWfMb",
                 permanent: true
             },
             {

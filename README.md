@@ -20,9 +20,9 @@
 </div>
 
 <br />
-Note: does path aliases work?
+
 ## About
-Welcome to the GitHub repository for the official website for [**Matrix Development**](https://github.com/MatrixDevelopment-GH) written in TypeScript using [NextJS](https://nextjs.org/) and [Tailwind CSS](https://tailwindcss.com/). If contributing to the repository, please ensure you have prior knowledge in TypeScript/CSS and responsive web design (media queries and flexbox) and of React and/or NextJS and Tailwind CSS. This repository is primarily maintained by [unk0wn](https://github.com/unkn0wnF). 
+Welcome to the GitHub repository for the official website for [**Matrix Development**](https://github.com/MatrixDevelopment-GH) written in TypeScript using [NextJS](https://nextjs.org/) and [Tailwind CSS](https://tailwindcss.com/). If contributing to the repository, please ensure you have prior knowledge in TypeScript/CSS and responsive web design (media queries and flexbox) and of React and/or NextJS and Tailwind CSS. This repository is primarily maintained by [tncz](https://github.com/xtncz). 
 
 You can view any changes made to the repository in [#website-changelogs](https://discord.com/channels/755687537753718815/896253256626483211).
 You can view the website deployments at https://vercel.com/matrix-development/matrix-website.
